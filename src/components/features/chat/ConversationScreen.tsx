@@ -161,11 +161,11 @@ export function ConversationScreen({
       }
       return;
     }
-    // the field clears at once; a failed send puts the text and photos back
+    // the field clears at once; a failed send puts the text and photos back, unless new ones were added
     reset();
-    const restore = (error: unknown) => {
-      reset(values);
-      toast.error(t(apiErrorKey(error)));
+    const restore = () => {
+      const current = getValues();
+      if (!current.text.trim() && !current.photos.length) reset(values);
     };
     try {
       const attachmentIds = await Promise.all(
@@ -180,11 +180,13 @@ export function ConversationScreen({
         },
         {
           onSuccess: () => values.photos.forEach(({ url }) => URL.revokeObjectURL(url)),
+          // the toast comes from useSendMessage
           onError: restore,
         },
       );
     } catch (error) {
-      restore(error);
+      restore();
+      toast.error(t(apiErrorKey(error)));
     }
   };
 
