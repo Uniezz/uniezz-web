@@ -220,6 +220,7 @@
     "deleteDescription": "Se eliminará de este chat para todos los miembros.",
     "deleteForEveryone": "Eliminar para todos",
     "deleteTitle": "¿Eliminar este mensaje?",
+    "draftLabel": "Borrador:",
     "emptyThread": "Aún no hay mensajes. ¡Saluda!",
     "jumpToLatest": "Ir al último mensaje",
     "messageActions": "Acciones del mensaje",

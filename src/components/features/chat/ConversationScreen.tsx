@@ -26,9 +26,11 @@ import {
   CHAT_MESSAGE_MAX_LENGTH,
   CHAT_SKELETON_BUBBLES,
   chatTitle,
+  getChatDraft,
   isOwnMessage,
   LATEST_MESSAGE,
   messageKey,
+  setChatDraft,
   toast,
 } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
@@ -93,9 +95,13 @@ export function ConversationScreen({
   const { messages, firstItemIndex, isPending, isLoaded, loadOlderMessages, followNewMessages } =
     useChatMessageList(id, NO_UNREAD, { withSystem: true });
   const { control, setValue, reset, getValues } = useForm<ComposerValues>({
-    defaultValues: { text: '', photos: [] },
+    defaultValues: { text: getChatDraft(id), photos: [] },
   });
   const [text, photos] = useWatch({ control, name: ['text', 'photos'] });
+  // Typed text stays when the student opens another chat and comes back.
+  useEffect(() => {
+    if (id) setChatDraft(id, text);
+  }, [id, text]);
   const isValid =
     (text.trim().length > 0 || photos.length > 0) && text.length <= CHAT_MESSAGE_MAX_LENGTH;
   // a message request: the recipient answers first; the sender has one text message, then waits

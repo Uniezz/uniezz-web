@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ChatConversation } from '@/@types';
 import { UIAvatar } from '@/ui/components';
 import { appChatTime, chatMessageText, chatTitle } from '@/utils';
+import { ChatDraftPreview } from './ChatDraftPreview';
 
 /** The mobile app's ConversationRow: a 48px avatar, the name and time, then the preview and unread badge. */
 export function ConversationRow({
@@ -40,7 +41,9 @@ export function ConversationRow({
           <span
             className={`min-w-0 shrink truncate text-label leading-normal ${unreadCount > 0 ? 'text-white' : 'text-secondary'}`}
           >
-            {lastMessage ? chatMessageText(lastMessage, t) : ''}
+            <ChatDraftPreview conversationId={conversation.id}>
+              {lastMessage ? chatMessageText(lastMessage, t) : ''}
+            </ChatDraftPreview>
           </span>
           {unreadCount > 0 && (
             <span className="shrink-0 rounded-full bg-blue px-1.75 py-px text-micro font-semibold">

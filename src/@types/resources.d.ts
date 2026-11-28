@@ -231,6 +231,7 @@ export default interface Resources {
       "deleteMessageTitle": "Delete message?",
       "deleteTitle": "Delete this message?",
       "deletedMessage": "Message deleted",
+      "draftLabel": "Draft:",
       "emptyThread": "No messages yet. Say hi!",
       "jumpToLatest": "Jump to latest message",
       "leaveGroup": "Leave group",

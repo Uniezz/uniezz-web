@@ -23,6 +23,7 @@ import {
   matchesSearch,
   selectedConversationId,
 } from '@/utils';
+import { ChatDraftPreview } from './ChatDraftPreview';
 import { ConnectionsList } from './ConnectionsList';
 
 export function ConversationList({
@@ -133,7 +134,12 @@ export function ConversationList({
                     {c.lastMessage ? chatTime(c.lastMessage.createdAt, i18n.language) : ''}
                   </span>
                   <span className="block min-h-5 truncate text-label text-secondary">
-                    {c.preview}
+                    {/* the open chat's draft is in its message field */}
+                    {selectedId === c.id ? (
+                      c.preview
+                    ) : (
+                      <ChatDraftPreview conversationId={c.id}>{c.preview}</ChatDraftPreview>
+                    )}
                   </span>
                   {c.unreadCount > 0 && (
                     <span className="justify-self-end rounded-full bg-blue px-1.75 py-0.25 text-micro font-bold">
