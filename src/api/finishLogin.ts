@@ -1,4 +1,4 @@
-import { captureAnalytics, clearInviteCode } from '@/utils';
+import { captureAnalytics, clearChatDrafts, clearInviteCode } from '@/utils';
 import type { QueryClient } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
 import { api } from './client';
@@ -45,5 +45,6 @@ export async function finishLogin(
   captureAnalytics('sign_in_succeeded', { method: 'USOS' });
   clearInviteCode();
   queryClient.clear();
+  clearChatDrafts();
   throw redirect({ href: await homeAfterSignIn(), replace: true });
 }

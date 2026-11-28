@@ -30,6 +30,8 @@ function ChatPage() {
   if (isPhone) {
     return (
       <ConversationScreen
+        // a new chat starts with its own draft
+        key={conversation?.id}
         conversation={conversation}
         userId={isDraft ? userId : undefined}
         isError={isError}

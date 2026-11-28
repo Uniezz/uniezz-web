@@ -11,6 +11,7 @@ import {
   updateMyProfile,
 } from '@/api';
 import i18n from '@/i18n';
+import { clearChatDrafts } from '@/utils';
 
 export function myProfileQueryOptions() {
   return queryOptions({ queryKey: ['profile', 'me'], queryFn: getMyProfile });
@@ -70,6 +71,7 @@ export function useDeleteMyProfile() {
     mutationFn: deleteMyProfile,
     onSuccess: () => {
       queryClient.clear();
+      clearChatDrafts();
       window.location.replace('/login');
     },
   });

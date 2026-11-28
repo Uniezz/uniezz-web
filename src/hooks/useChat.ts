@@ -36,11 +36,13 @@ import {
   chatKeys,
   createPendingMessage,
   DRAFT_CHAT_ID,
+  getChatDraft,
   markMessageDeleted,
   mergeFetchedMessages,
   newestChangeSeq,
   patchCachedItem,
   removeMessage,
+  setChatDraft,
   toast,
   upsertMessage,
 } from '@/utils';
@@ -96,11 +98,13 @@ export function useSendMessage() {
         upsertMessage(data, createPendingMessage(input, me)),
       );
     },
-    onError: (_error, { conversationId, clientId }) => {
+    onError: (error, { conversationId, clientId, body }) => {
       queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(conversationId), (data) =>
         removeMessage(data, clientId),
       );
-      // the composer puts the text back and shows the toast
+      // This runs even when the chat was closed during the send; the open composer also puts it back.
+      if (body && !getChatDraft(conversationId)) setChatDraft(conversationId, body);
+      toast.error(i18n.t(apiErrorKey(error, 'app.sendError')));
     },
     // The sent message comes with the catch-up, not from this response: merging it first would move the
     // changedAfter cursor past a message someone else sent a moment earlier, which is then skipped.

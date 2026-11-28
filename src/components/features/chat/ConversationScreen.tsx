@@ -15,8 +15,7 @@ import {
   useMyProfile,
   usePublicProfile,
   useRefreshChatPhotos,
-  useSendMessage,
-  useUploadImage,
+  useSendDraft,
 } from '@/hooks';
 import { UIAvatar, UIButton, UIEmpty, UIQueryError } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
@@ -26,19 +25,20 @@ import {
   CHAT_MESSAGE_MAX_LENGTH,
   CHAT_SKELETON_BUBBLES,
   chatTitle,
+  getChatDraft,
   isOwnMessage,
   LATEST_MESSAGE,
   messageKey,
+  setChatDraft,
   toast,
 } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
 import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatRequestBar } from './ChatRequestBar';
-import type { DraftPhoto } from './DraftPhotos';
 import { Message } from './Message';
 import { MessageComposer } from './MessageComposer';
 
-type ComposerValues = { text: string; photos: DraftPhoto[] };
+type ComposerValues = { text: string };
 
 const NO_UNREAD = { count: 0, lastReadSeq: 0 };
 
@@ -85,19 +85,24 @@ export function ConversationScreen({
   const [composerHeight, setComposerHeight] = useState(0);
   const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
-  const { mutate: send } = useSendMessage();
-  const { mutateAsync: uploadImage } = useUploadImage('chat');
   const { mutateAsync: createRequest, isPending: isCreatingRequest } = useCreateChatRequest();
   const { mutate: deleteMessage, isPending: isDeleting } = useDeleteChatMessage(id);
   const refreshPhotos = useRefreshChatPhotos();
   const { messages, firstItemIndex, isPending, isLoaded, loadOlderMessages, followNewMessages } =
     useChatMessageList(id, NO_UNREAD, { withSystem: true });
   const { control, setValue, reset, getValues } = useForm<ComposerValues>({
-    defaultValues: { text: '', photos: [] },
+    defaultValues: { text: getChatDraft(id) },
   });
-  const [text, photos] = useWatch({ control, name: ['text', 'photos'] });
+  const text = useWatch({ control, name: 'text' });
+  const { attachments, isReady, add, remove, retry, send } = useSendDraft(id, {
+    get: () => getValues('text'),
+    set: (next) => reset({ text: next }),
+  });
   const isValid =
-    (text.trim().length > 0 || photos.length > 0) && text.length <= CHAT_MESSAGE_MAX_LENGTH;
+    (text.trim().length > 0 || attachments.length > 0) &&
+    text.length <= CHAT_MESSAGE_MAX_LENGTH &&
+    // an image still uploading, or failed, keeps the message here
+    isReady;
   // a message request: the recipient answers first; the sender has one text message, then waits
   const isRequestBlocking =
     conversation?.status === 'pending' &&
@@ -143,43 +148,18 @@ export function ConversationScreen({
   };
 
   const handleSend = async () => {
-    const values = getValues();
-    const body = values.text.trim();
+    const body = getValues('text').trim();
     if (userId && !conversation) {
       try {
         const { id: createdId } = await createRequest({ userId, body });
-        reset();
+        reset({ text: '' });
         onCreated(createdId);
       } catch (error) {
         toast.error(t(apiErrorKey(error)));
       }
       return;
     }
-    // the field clears at once; a failed send puts the text and photos back
-    reset();
-    const restore = (error: unknown) => {
-      reset(values);
-      toast.error(t(apiErrorKey(error)));
-    };
-    try {
-      const attachmentIds = await Promise.all(
-        values.photos.map(async ({ file }) => (await uploadImage(file)).mediaId),
-      );
-      send(
-        {
-          conversationId: id,
-          body: body || undefined,
-          attachmentIds: attachmentIds.length ? attachmentIds : undefined,
-          clientId: crypto.randomUUID(),
-        },
-        {
-          onSuccess: () => values.photos.forEach(({ url }) => URL.revokeObjectURL(url)),
-          onError: restore,
-        },
-      );
-    } catch (error) {
-      restore(error);
-    }
+    send(body);
   };
 
   const handleDeleteConfirm = () => {
@@ -195,7 +175,7 @@ export function ConversationScreen({
   const handlePhotoError = (message: ChatMessageView) =>
     void refreshPhotos(message).catch(() => undefined);
   const handleOpenDraftPhoto = (index: number) =>
-    setPreview({ images: photos.map(({ url, file }) => ({ url, name: file.name })), index });
+    setPreview({ images: attachments.map(({ url, file }) => ({ url, name: file.name })), index });
 
   const isEmpty = !isError && (isDraft || isLoaded) && messages.length === 0;
 
@@ -304,9 +284,15 @@ export function ConversationScreen({
             ) : (
               <MessageComposer
                 text={text}
-                onTextChange={(next) => setValue('text', next)}
-                photos={photos}
-                onPhotosChange={(next) => setValue('photos', next)}
+                onTextChange={(next) => {
+                  setValue('text', next);
+                  // Typed text stays when the student opens another chat and comes back.
+                  if (id) setChatDraft(id, next);
+                }}
+                photos={attachments}
+                onAddPhotos={add}
+                onRetryPhoto={retry}
+                onRemovePhoto={remove}
                 isAttachHidden={isDraft}
                 isSendDisabled={!isValid || isCreatingRequest}
                 onSend={() => void handleSend()}

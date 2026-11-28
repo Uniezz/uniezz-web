@@ -15,6 +15,8 @@ export * from './chatGroups';
 export * from './chatKeys';
 export * from './chatMessages';
 export * from './chatSkeletonData';
+export * from './chatText';
+export * from './compressImage';
 export * from './connections';
 export * from './exams';
 export * from './image';

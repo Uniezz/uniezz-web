@@ -9,12 +9,12 @@ import { UIAvatar } from '@/ui/components/UIAvatar';
 import { UIContextMenu } from '@/ui/components/UIContextMenu';
 import { cn } from '@/ui/cn';
 import { chatClock, initials } from '@/utils/chat';
-import { senderColor } from '@/utils/chatColors';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
+import { ChatMessageText } from './ChatMessageText';
 import { ChatMessageRow } from './ChatMessageRow';
 
 export type ChatMessageBubbleProps = {
@@ -45,7 +45,6 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   const isDeleted = message.deletedAt !== null;
   const images = message.attachments ?? [];
 
-  const showsSender = isGroup && !outgoing && (position === 'first' || position === 'single');
   const endsGroup = position === 'last' || position === 'single';
   const senderName = (!sender.deleted && authorName(sender)) || t('app.accountDeleted');
 
@@ -56,20 +55,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
     });
 
   return (
-    <ChatMessageRow
-      align={outgoing ? 'end' : 'start'}
-      position={position}
-      avatar={
-        endsGroup ? (
-          <UIAvatar
-            size="sm"
-            imgSrc={sender.avatarUrl ?? undefined}
-            avatarSymbols={initials(authorName(sender))}
-            aria-hidden="true"
-          />
-        ) : null
-      }
-    >
+    <ChatMessageRow align={outgoing ? 'end' : 'start'} position={position}>
       <UIContextMenu
         options={options}
         onSelect={selectAction}
@@ -85,7 +71,6 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
-          sender={showsSender ? <MessageSender id={sender.id} name={senderName} /> : null}
           meta={isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} />}
         >
           {isDeleted ? (
@@ -95,10 +80,14 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             </p>
           ) : null}
           {images.length > 0 ? <ChatMessageImages images={images} onOpen={openImage} /> : null}
-          {body ? <p>{body}</p> : null}
+          {body ? (
+            <p>
+              <ChatMessageText body={body} />
+            </p>
+          ) : null}
         </ChatBubble>
       </UIContextMenu>
-      {/* on a phone, a group names the sender under the last message of a run, as in the app */}
+      {/* a group names the sender under the last message of a run, as in the app */}
       {isGroup && !outgoing && endsGroup ? (
         <Link
           to="/connections/students/$profileId"
@@ -106,7 +95,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           search={{ studentSearch: undefined }}
           disabled={!sender.id}
           data-ph-capture-attribute-label="Open message sender profile"
-          className="mt-1 flex max-w-full min-w-0 items-center gap-1.5 text-micro font-semibold text-secondary focus-visible:outline-2 focus-visible:outline-blue lg:hidden"
+          className="mt-1 flex max-w-full min-w-0 items-center gap-1.5 text-micro font-semibold text-secondary focus-visible:outline-2 focus-visible:outline-blue"
         >
           <UIAvatar
             size="sm"
@@ -121,11 +110,6 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
     </ChatMessageRow>
   );
 });
-
-/** The author name above the first bubble of a group. */
-function MessageSender({ id, name }: { id: ChatMessageView['sender']['id']; name: string }) {
-  return <span className={senderColor(id)}>{name}</span>;
-}
 
 /** The time, and for your own messages the sending or sent status. */
 function MessageMeta({ message, outgoing }: { message: ChatMessageView; outgoing: boolean }) {
