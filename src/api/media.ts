@@ -1,15 +1,17 @@
 import type { MediaContentType, MediaKind } from '@/@types';
 import { studyMaterialFileSchema } from '@/schemas';
+import { compressImage } from '@/utils';
 import { api } from './client';
 
 type UploadProgress = (percent: number) => void;
 
-export async function uploadImage(file: File, kind: MediaKind, onProgress?: UploadProgress) {
-  if (
-    !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-    file.size === 0 ||
-    file.size > (kind === 'avatar' ? 5 : 10) * 1024 * 1024
-  ) {
+export async function uploadImage(picked: File, kind: MediaKind, onProgress?: UploadProgress) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(picked.type)) {
+    throw new Error('Invalid image');
+  }
+  // an avatar is only ever shown small
+  const file = await compressImage(picked, kind === 'avatar' ? 1024 : 2048);
+  if (file.size === 0 || file.size > (kind === 'avatar' ? 5 : 10) * 1024 * 1024) {
     throw new Error('Invalid image');
   }
   return uploadFile(file, kind, onProgress);
