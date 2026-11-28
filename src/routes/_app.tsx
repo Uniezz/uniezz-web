@@ -81,7 +81,7 @@ function AppLayout() {
             avatar: profile?.avatarUrl ?? '/app/avatar.png',
             coins: profile?.coins,
           }}
-          counts={{ '/chat': 2, '/connections': 2 }}
+          counts={{ '/connections': 2 }}
         />
         {/* on a phone, the mobile app's 16px sides at every width, and room for the floating tab bar */}
         <main className="min-w-0 flex-1 px-4 py-6 pb-[calc(var(--bottom-tabs-height)+16px)] lg:px-10 lg:py-7 lg:pb-7">

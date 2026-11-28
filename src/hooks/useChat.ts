@@ -150,6 +150,8 @@ export function useMarkChatRead() {
       patchCachedItem(queryClient, chatKeys.conversations(), conversationId, read);
       patchCachedItem(queryClient, chatKeys.requests(), conversationId, read);
       patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, read);
+      // the sidebar and tab bar totals
+      void queryClient.invalidateQueries({ queryKey: chatKeys.unread() });
     },
   });
 }
