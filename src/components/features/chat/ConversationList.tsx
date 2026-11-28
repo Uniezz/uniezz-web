@@ -4,7 +4,6 @@ import { useForm, useWatch } from 'react-hook-form';
 import { Virtuoso } from 'react-virtuoso';
 import { useConversations } from '@/hooks';
 import {
-  UIAvatar,
   UIButton,
   UIEmpty,
   UIPanel,
@@ -14,17 +13,9 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import {
-  chatAvatar,
-  chatPreview,
-  chatTime,
-  chatTitle,
-  initials,
-  matchesSearch,
-  selectedConversationId,
-} from '@/utils';
-import { ChatDraftPreview } from './ChatDraftPreview';
+import { chatPreview, chatTitle, matchesSearch, selectedConversationId } from '@/utils';
 import { ConnectionsList } from './ConnectionsList';
+import { ConversationRow } from './ConversationRow';
 
 export function ConversationList({
   selected,
@@ -44,7 +35,7 @@ export function ConversationList({
   onFilterChange: (filter: 'all' | 'groups' | 'connections') => void;
   onNewGroup: () => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { data, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useConversations();
   const form = useForm<{ search: string }>({ defaultValues: { search: '' } });
@@ -115,39 +106,7 @@ export function ConversationList({
           className="min-h-0 flex-1"
           itemContent={(_, c) => (
             <div role="listitem" className="pb-0.5">
-              <button
-                data-ph-capture-attribute-label="Open conversation"
-                onClick={() => onOpen(c.id)}
-                aria-current={selectedId === c.id ? 'true' : undefined}
-                className={`flex w-full items-center gap-3 rounded-2xl border border-transparent p-2.5 text-left transition-colors hover:bg-white-5 max-lg:rounded-none max-lg:px-0 ${selectedId === c.id ? 'border-white-10 bg-white-10 max-lg:border-transparent max-lg:bg-transparent' : ''}`}
-              >
-                <UIAvatar
-                  imgSrc={chatAvatar(c)}
-                  avatarSymbols={initials(c.title)}
-                  className="max-lg:*:size-12"
-                />
-                <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.75">
-                  <strong className="truncate text-body font-semibold max-lg:text-base">
-                    {c.title}
-                  </strong>
-                  <span className="justify-self-end text-detail text-secondary">
-                    {c.lastMessage ? chatTime(c.lastMessage.createdAt, i18n.language) : ''}
-                  </span>
-                  <span className="block min-h-5 truncate text-label text-secondary">
-                    {/* the open chat's draft is in its message field */}
-                    {selectedId === c.id ? (
-                      c.preview
-                    ) : (
-                      <ChatDraftPreview conversationId={c.id}>{c.preview}</ChatDraftPreview>
-                    )}
-                  </span>
-                  {c.unreadCount > 0 && (
-                    <span className="justify-self-end rounded-full bg-blue px-1.75 py-0.25 text-micro font-bold">
-                      {c.unreadCount}
-                    </span>
-                  )}
-                </span>
-              </button>
+              <ConversationRow conversation={c} isSelected={selectedId === c.id} onOpen={onOpen} />
             </div>
           )}
         />
