@@ -16,7 +16,7 @@ import {
 import type { PublicProfile } from '@/@types';
 import type { components } from '@/@types/schema';
 import i18n from '@/i18n';
-import { profileSearchQuery, retryUnlessNotFound } from '@/utils';
+import { clearChatDrafts, profileSearchQuery, retryUnlessNotFound } from '@/utils';
 
 export function useProfileSearch(name: string) {
   const q = profileSearchQuery(name);
@@ -135,6 +135,7 @@ export function useSignOut() {
     mutationFn: signOut,
     onSuccess: () => {
       queryClient.clear();
+      clearChatDrafts();
       try {
         posthog.reset();
       } catch {
