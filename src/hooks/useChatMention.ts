@@ -11,6 +11,9 @@ import {
 import { useChatMembers } from './useChat';
 import { useMyProfile } from './useMyProfile';
 
+// A group has at most 50 members; typing more letters narrows the list.
+const MENTION_LIST_SIZE = 6;
+
 /**
  * `@` mentions in a group's message field. Spread `fieldProps` on the textarea and call
  * `handleKeyDown` first in its key handler. `onInsert` gets the text with the picked name.
@@ -35,7 +38,7 @@ export function useChatMention(
             student.id !== me?.id &&
             matchesMention(authorName(student), mention.query.query),
         )
-        .slice(0, 6)
+        .slice(0, MENTION_LIST_SIZE)
     : [];
   const isOpen = options.length > 0;
 
