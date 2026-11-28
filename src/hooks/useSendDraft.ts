@@ -1,0 +1,39 @@
+import { setChatDraft } from '@/utils';
+import { attachmentIds, useChatAttachments } from './useChatAttachments';
+import { useSendMessage } from './useChat';
+
+/**
+ * The text and images of an unsent message, and their send. The field clears at once; a failed send
+ * puts the text back when nothing new was typed, and the images unless new ones were added.
+ */
+export function useSendDraft(
+  conversationId: string,
+  text: { get: () => string; set: (text: string) => void },
+) {
+  const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
+  const { mutate } = useSendMessage();
+
+  function send(body: string) {
+    const sent = take();
+    text.set('');
+    setChatDraft(conversationId, '');
+    mutate(
+      {
+        conversationId,
+        body: body || undefined,
+        attachmentIds: sent.length ? attachmentIds(sent) : undefined,
+        clientId: crypto.randomUUID(),
+      },
+      {
+        onSuccess: () => release(sent),
+        // The toast and the saved draft come from useSendMessage.
+        onError: () => {
+          if (!text.get().trim()) text.set(body);
+          restore(sent);
+        },
+      },
+    );
+  }
+
+  return { attachments, isReady, add, remove, retry, send };
+}

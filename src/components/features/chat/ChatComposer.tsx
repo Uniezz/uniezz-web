@@ -1,14 +1,7 @@
 import { captureAnalytics, getChatDraft, setChatDraft, toast } from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
-import {
-  type ChangeEvent,
-  type FormEvent,
-  type KeyboardEvent,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { type ChangeEvent, type FormEvent, type KeyboardEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useController, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +15,7 @@ import {
   textFormSchema,
   type TextFormSchema,
 } from '@/schemas';
-import { attachmentIds, useChatAttachments, useChatMention, useSendMessage } from '@/hooks';
+import { useChatMention, useSendDraft } from '@/hooks';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
 import { ChatMentionList } from './ChatMentionList';
 import type { ChatPreviewState } from './ChatImagePreview';
@@ -44,19 +37,19 @@ export function ChatComposer({
   });
   const [isMultiline, setIsMultiline] = useState(() => getChatDraft(conversationId).includes('\n'));
   const fileInput = useRef<HTMLInputElement>(null);
-  const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
-  const { mutate: send } = useSendMessage();
+  const { attachments, isReady, add, remove, retry, send } = useSendDraft(conversationId, {
+    get: () => getValues('text'),
+    set: (text) => reset({ text }),
+  });
   // a controlled field: React Compiler keeps `register`'s ref, so a `reset` would leave it behind
   const {
     field: { ref: textRef, value: messageDraft, onChange: onTextChange, onBlur: onTextBlur },
   } = useController({ control, name: 'text' });
-  const mention = useChatMention(conversationId, isGroup, (text) =>
-    setValue('text', text, { shouldValidate: true }),
-  );
+  const mention = useChatMention(conversationId, isGroup, (text) => {
+    setValue('text', text, { shouldValidate: true });
+    setChatDraft(conversationId, text);
+  });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
-
-  // Typed text stays when the student opens another chat and comes back.
-  useEffect(() => setChatDraft(conversationId, messageDraft ?? ''), [conversationId, messageDraft]);
 
   function sendMessage(text: string) {
     // Offline, TanStack Query would pause the send without an error. The text and images stay here instead.
@@ -65,25 +58,8 @@ export function ChatComposer({
       toast.error(t('chat.offline'));
       return;
     }
-    const sent = take();
     // The message shows at once. When the send fails, the text and images come back to the composer.
-    send(
-      {
-        conversationId,
-        body: text || undefined,
-        attachmentIds: attachmentIds(sent),
-        clientId: crypto.randomUUID(),
-      },
-      {
-        onSuccess: () => release(sent),
-        // The toast comes from useSendMessage. Text typed since then is kept.
-        onError: () => {
-          if (!getValues('text').trim()) reset({ text });
-          restore(sent);
-        },
-      },
-    );
-    reset({ text: '' });
+    send(text);
     setIsMultiline(false);
   }
 
@@ -122,6 +98,12 @@ export function ChatComposer({
   // past one line, the field gets square corners
   const handleInput = (event: FormEvent<HTMLTextAreaElement>) =>
     setIsMultiline(event.currentTarget.scrollHeight > 48);
+
+  // Typed text stays when the student opens another chat and comes back.
+  function handleTextChange(event: ChangeEvent<HTMLTextAreaElement>) {
+    onTextChange(event);
+    setChatDraft(conversationId, event.target.value);
+  }
 
   function handleBlur() {
     onTextBlur();
@@ -187,7 +169,7 @@ export function ChatComposer({
           ref={textRef}
           name="text"
           value={messageDraft}
-          onChange={onTextChange}
+          onChange={handleTextChange}
           {...mention.fieldProps}
           onBlur={handleBlur}
           onInput={handleInput}

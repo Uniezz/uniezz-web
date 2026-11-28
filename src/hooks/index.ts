@@ -10,6 +10,7 @@ export * from './useChat';
 export * from './useChatAttachments';
 export * from './useChatDraft';
 export * from './useChatMention';
+export * from './useSendDraft';
 export * from './useChatMessageDialogs';
 export * from './useChatMessageList';
 export * from './useChatMessageMenu';

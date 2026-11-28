@@ -7,8 +7,6 @@ import { Virtuoso } from 'react-virtuoso';
 
 import type { ChatConversation, ChatMessageView } from '@/@types';
 import {
-  attachmentIds,
-  useChatAttachments,
   useChatMembers,
   useChatMessageList,
   useCreateChatRequest,
@@ -17,7 +15,7 @@ import {
   useMyProfile,
   usePublicProfile,
   useRefreshChatPhotos,
-  useSendMessage,
+  useSendDraft,
 } from '@/hooks';
 import { UIAvatar, UIButton, UIEmpty, UIQueryError } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
@@ -87,8 +85,6 @@ export function ConversationScreen({
   const [composerHeight, setComposerHeight] = useState(0);
   const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
-  const { mutate: send } = useSendMessage();
-  const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutateAsync: createRequest, isPending: isCreatingRequest } = useCreateChatRequest();
   const { mutate: deleteMessage, isPending: isDeleting } = useDeleteChatMessage(id);
   const refreshPhotos = useRefreshChatPhotos();
@@ -98,10 +94,10 @@ export function ConversationScreen({
     defaultValues: { text: getChatDraft(id) },
   });
   const text = useWatch({ control, name: 'text' });
-  // Typed text stays when the student opens another chat and comes back.
-  useEffect(() => {
-    if (id) setChatDraft(id, text);
-  }, [id, text]);
+  const { attachments, isReady, add, remove, retry, send } = useSendDraft(id, {
+    get: () => getValues('text'),
+    set: (next) => reset({ text: next }),
+  });
   const isValid =
     (text.trim().length > 0 || attachments.length > 0) &&
     text.length <= CHAT_MESSAGE_MAX_LENGTH &&
@@ -152,8 +148,7 @@ export function ConversationScreen({
   };
 
   const handleSend = async () => {
-    const values = getValues();
-    const body = values.text.trim();
+    const body = getValues('text').trim();
     if (userId && !conversation) {
       try {
         const { id: createdId } = await createRequest({ userId, body });
@@ -164,25 +159,7 @@ export function ConversationScreen({
       }
       return;
     }
-    // the field clears at once; a failed send puts the text and photos back, unless new ones were added
-    reset({ text: '' });
-    const sent = take();
-    send(
-      {
-        conversationId: id,
-        body: body || undefined,
-        attachmentIds: sent.length ? attachmentIds(sent) : undefined,
-        clientId: crypto.randomUUID(),
-      },
-      {
-        onSuccess: () => release(sent),
-        // the toast comes from useSendMessage
-        onError: () => {
-          if (!getValues('text').trim()) reset(values);
-          restore(sent);
-        },
-      },
-    );
+    send(body);
   };
 
   const handleDeleteConfirm = () => {
@@ -309,7 +286,11 @@ export function ConversationScreen({
                 conversationId={id}
                 isGroup={isGroup}
                 text={text}
-                onTextChange={(next) => setValue('text', next)}
+                onTextChange={(next) => {
+                  setValue('text', next);
+                  // Typed text stays when the student opens another chat and comes back.
+                  if (id) setChatDraft(id, next);
+                }}
                 photos={attachments}
                 onAddPhotos={add}
                 onRetryPhoto={retry}
