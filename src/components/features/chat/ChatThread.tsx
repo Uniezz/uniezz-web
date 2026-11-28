@@ -36,7 +36,11 @@ export function ChatThread({
         unreadAtOpen={unreadAtOpen}
         onPreview={setPreview}
       />
-      <ChatComposer conversationId={conversation.id} onPreview={setPreview} />
+      <ChatComposer
+        conversationId={conversation.id}
+        isGroup={conversation.kind === 'group'}
+        onPreview={setPreview}
+      />
       <ChatImagePreview
         preview={preview}
         onIndexChange={(index) => setPreview((previous) => previous && { ...previous, index })}

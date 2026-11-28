@@ -1,11 +1,13 @@
 import { ArrowUp, Plus } from 'lucide-react';
-import { useRef, type ChangeEvent } from 'react';
+import { useRef, type ChangeEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
+import { useChatMention } from '@/hooks';
 import type { ChatAttachment } from '@/hooks/useChatAttachments';
 import { chatAttachmentAccept } from '@/schemas';
 import { CHAT_MESSAGE_MAX_LENGTH, MAX_CHAT_PHOTOS } from '@/utils';
+import { ChatMentionList } from './ChatMentionList';
 import { DraftPhotos } from './DraftPhotos';
 
 /**
@@ -13,6 +15,8 @@ import { DraftPhotos } from './DraftPhotos';
  * white send circle. Return adds a line; only Send sends.
  */
 export function MessageComposer({
+  conversationId,
+  isGroup,
   text,
   onTextChange,
   photos,
@@ -24,6 +28,8 @@ export function MessageComposer({
   onSend,
   onOpenPhoto,
 }: {
+  conversationId: string;
+  isGroup: boolean;
   text: string;
   onTextChange: (text: string) => void;
   photos: ChatAttachment[];
@@ -38,6 +44,7 @@ export function MessageComposer({
 }) {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
+  const mention = useChatMention(conversationId, isGroup, onTextChange);
   const isAttachDisabled = photos.length >= MAX_CHAT_PHOTOS;
 
   const handlePick = (event: ChangeEvent<HTMLInputElement>) => {
@@ -46,9 +53,20 @@ export function MessageComposer({
     onAddPhotos(files);
   };
   const handleAttach = () => fileInput.current?.click();
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!event.nativeEvent.isComposing) mention.handleKeyDown(event);
+  };
 
   return (
-    <div>
+    <div className="relative">
+      {mention.isOpen && (
+        <ChatMentionList
+          id={mention.listId}
+          options={mention.options}
+          activeIndex={mention.activeIndex}
+          onPick={mention.pick}
+        />
+      )}
       {photos.length > 0 && (
         <DraftPhotos
           photos={photos}
@@ -90,6 +108,8 @@ export function MessageComposer({
             enterKeyHint="enter"
             value={text}
             onChange={(event) => onTextChange(event.target.value)}
+            {...mention.fieldProps}
+            onKeyDown={handleKeyDown}
             rows={1}
             maxLength={CHAT_MESSAGE_MAX_LENGTH}
             className="field-sizing-content max-h-29.5 min-w-0 flex-1 resize-none bg-transparent py-2.5 text-base leading-[22px] text-white outline-none placeholder:text-white-60"

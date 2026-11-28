@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useState } from 'react';
+import { type KeyboardEvent, type SyntheticEvent, useId, useRef, useState } from 'react';
 
 import type { ChatMember } from '@/@types/chat';
 import { authorName } from '@/utils/feed';
@@ -11,17 +11,17 @@ import {
 import { useChatMembers } from './useChat';
 import { useMyProfile } from './useMyProfile';
 
-type Field = { value: string; selectionStart: number | null };
-
 /**
- * `@` mentions in a group's message field. Call `track` on input and caret moves.
- * `onInsert` gets the new text and caret position.
+ * `@` mentions in a group's message field. Spread `fieldProps` on the textarea and call
+ * `handleKeyDown` first in its key handler. `onInsert` gets the text with the picked name.
  */
 export function useChatMention(
   conversationId: string,
   isGroup: boolean,
-  onInsert: (text: string, caret: number) => void,
+  onInsert: (text: string) => void,
 ) {
+  const listId = useId();
+  const field = useRef<HTMLTextAreaElement | null>(null);
   const [mention, setMention] = useState<{ text: string; query: MentionQuery } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const { data: me } = useMyProfile();
@@ -39,8 +39,11 @@ export function useChatMention(
     : [];
   const isOpen = options.length > 0;
 
-  function track({ value, selectionStart }: Field) {
-    const query = isGroup ? findMentionQuery(value, selectionStart ?? value.length) : null;
+  // React fires `select` on each caret move, typing included
+  function track({ currentTarget }: SyntheticEvent<HTMLTextAreaElement>) {
+    field.current = currentTarget;
+    const { value, selectionStart } = currentTarget;
+    const query = isGroup ? findMentionQuery(value, selectionStart) : null;
     setMention(query && { text: value, query });
     setActiveIndex(0);
   }
@@ -51,7 +54,12 @@ export function useChatMention(
     if (!mention) return;
     const next = insertMention(mention.text, mention.query, authorName(student));
     close();
-    onInsert(next.text, next.caret);
+    onInsert(next.text);
+    // after React writes the new text, the caret goes after the name
+    requestAnimationFrame(() => {
+      field.current?.focus();
+      field.current?.setSelectionRange(next.caret, next.caret);
+    });
   }
 
   /** Arrows, Enter, Tab and Escape while the list is open; `true` when the key was used. */
@@ -66,5 +74,13 @@ export function useChatMention(
     return true;
   }
 
-  return { options, activeIndex, isOpen, track, pick, close, handleKeyDown };
+  const fieldProps = {
+    'aria-autocomplete': 'list' as const,
+    'aria-controls': isOpen ? listId : undefined,
+    'aria-activedescendant': isOpen ? `${listId}-${activeIndex}` : undefined,
+    onSelect: track,
+    onBlur: close,
+  };
+
+  return { listId, options, activeIndex, isOpen, fieldProps, pick, handleKeyDown };
 }

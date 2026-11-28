@@ -1,7 +1,7 @@
 import { captureAnalytics, getChatDraft, setChatDraft, toast } from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { type FocusEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,19 +15,22 @@ import {
   textFormSchema,
   type TextFormSchema,
 } from '@/schemas';
-import { attachmentIds, useChatAttachments, useSendMessage } from '@/hooks';
+import { attachmentIds, useChatAttachments, useChatMention, useSendMessage } from '@/hooks';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
+import { ChatMentionList } from './ChatMentionList';
 import type { ChatPreviewState } from './ChatImagePreview';
 
 export function ChatComposer({
   conversationId,
+  isGroup,
   onPreview,
 }: {
   conversationId: string;
+  isGroup: boolean;
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t } = useTranslation();
-  const { register, control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
+  const { register, control, handleSubmit, reset, getValues, setValue } = useForm<TextFormSchema>({
     resolver: zodResolver(textFormSchema),
     defaultValues: { text: getChatDraft(conversationId) },
     mode: 'onChange',
@@ -36,6 +39,10 @@ export function ChatComposer({
   const fileInput = useRef<HTMLInputElement>(null);
   const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutate: send } = useSendMessage();
+  const textField = register('text');
+  const mention = useChatMention(conversationId, isGroup, (text) =>
+    setValue('text', text, { shouldValidate: true }),
+  );
   const messageDraft = useWatch({ control, name: 'text' });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
 
@@ -86,14 +93,36 @@ export function ChatComposer({
     void submitText();
   }
 
+  function handleBlur(event: FocusEvent<HTMLTextAreaElement>) {
+    void textField.onBlur(event);
+    mention.fieldProps.onBlur();
+  }
+
+  // an open mention list takes the arrows, Enter and Escape; otherwise Enter sends
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.nativeEvent.isComposing || mention.handleKeyDown(event)) return;
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      submit();
+    }
+  }
+
   return (
     <form
       className={cn(
-        'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
+        'relative mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
         isMultiline || attachments.length > 0 ? 'rounded-2xl' : 'rounded-full',
       )}
       onSubmit={submit}
     >
+      {mention.isOpen && (
+        <ChatMentionList
+          id={mention.listId}
+          options={mention.options}
+          activeIndex={mention.activeIndex}
+          onPick={mention.pick}
+        />
+      )}
       <ChatDraftAttachments
         drafts={attachments}
         onOpenImage={(id) => {
@@ -135,14 +164,11 @@ export function ChatComposer({
         <textarea
           autoComplete="off"
           aria-label={t('app.message')}
-          {...register('text')}
+          {...textField}
+          {...mention.fieldProps}
+          onBlur={handleBlur}
           onInput={(event) => setIsMultiline(event.currentTarget.scrollHeight > 48)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              submit();
-            }
-          }}
+          onKeyDown={handleKeyDown}
           rows={1}
           maxLength={4000}
           placeholder={t('app.writeMessage')}

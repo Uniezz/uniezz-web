@@ -223,6 +223,7 @@
     "draftLabel": "Szkic:",
     "emptyThread": "Brak wiadomości. Przywitaj się!",
     "jumpToLatest": "Przejdź do najnowszej wiadomości",
+    "mentionList": "Członkowie grupy",
     "messageActions": "Akcje wiadomości",
     "messageDeleted": "Wiadomość usunięta",
     "newMessages_few": "{{count}} nowe wiadomości",

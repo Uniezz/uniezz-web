@@ -223,6 +223,7 @@
     "draftLabel": "Borrador:",
     "emptyThread": "Aún no hay mensajes. ¡Saluda!",
     "jumpToLatest": "Ir al último mensaje",
+    "mentionList": "Miembros del grupo",
     "messageActions": "Acciones del mensaje",
     "messageDeleted": "Mensaje eliminado",
     "newMessages_many": "{{count}} mensajes nuevos",
