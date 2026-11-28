@@ -21,6 +21,7 @@ export * from './CreateGroup';
 export * from './ChatActionSheet';
 export * from './ChatConfirm';
 export * from './ChatListScreen';
+export * from './ChatRowSkeletons';
 export * from './ChatPickerRow';
 export * from './ChatRequestBar';
 export * from './ChatSettingsSheet';
