@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { isChatImage } from '@/schemas';
 import { UIButton } from '@/ui/components';
-import type { ChatAttachment } from '@/hooks/useChatAttachments';
+import type { ChatAttachment } from '@/hooks';
 import { ChatFileChip } from './ChatFileChip';
 import { ChatUploadState } from './ChatUploadState';
 

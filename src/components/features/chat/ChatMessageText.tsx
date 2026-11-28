@@ -1,7 +1,6 @@
 import { useChatMembers } from '@/hooks';
 import { cn } from '@/ui/cn';
-import { splitChatText } from '@/utils/chatText';
-import { authorName } from '@/utils/feed';
+import { authorName, splitChatText } from '@/utils';
 
 /** A message body with its links and `@` mentions of group members. */
 export function ChatMessageText({

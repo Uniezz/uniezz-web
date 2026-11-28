@@ -3,8 +3,7 @@ import { useRef, type ChangeEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
-import { useChatMention } from '@/hooks';
-import type { ChatAttachment } from '@/hooks/useChatAttachments';
+import { type ChatAttachment, useChatMention } from '@/hooks';
 import { chatAttachmentAccept } from '@/schemas';
 import { CHAT_MESSAGE_MAX_LENGTH, MAX_CHAT_PHOTOS } from '@/utils';
 import { ChatMentionList } from './ChatMentionList';

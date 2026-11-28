@@ -1,7 +1,7 @@
 import { RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatAttachment } from '@/hooks/useChatAttachments';
+import type { ChatAttachment } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIButton } from '@/ui/components';
 

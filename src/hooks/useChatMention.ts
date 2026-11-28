@@ -1,13 +1,13 @@
 import { type KeyboardEvent, type SyntheticEvent, useId, useRef, useState } from 'react';
 
 import type { ChatMember } from '@/@types/chat';
-import { authorName } from '@/utils/feed';
 import {
   type MentionQuery,
+  authorName,
   findMentionQuery,
   insertMention,
   matchesMention,
-} from '@/utils/chatMentions';
+} from '@/utils';
 import { useChatMembers } from './useChat';
 import { useMyProfile } from './useMyProfile';
 

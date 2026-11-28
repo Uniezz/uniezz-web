@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatAttachment } from '@/hooks/useChatAttachments';
+import type { ChatAttachment } from '@/hooks';
 import { ChatUploadState } from './ChatUploadState';
 
 /** Phone-only: the mobile app's DraftPhotos, a fading row of 72px thumbs above the composer. */

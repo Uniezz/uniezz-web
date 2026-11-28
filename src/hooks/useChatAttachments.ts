@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { uploadImage } from '@/api';
 import i18n from '@/i18n';
 import { MAX_CHAT_ATTACHMENTS, chatAttachmentSchema } from '@/schemas';
-import { toast } from '@/utils/mutationProgress';
+import { toast } from '@/utils';
 
 export type ChatAttachment = {
   id: string;

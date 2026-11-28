@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useChatDraft } from '@/hooks/useChatDraft';
+import { useChatDraft } from '@/hooks';
 
 /** A chat row's preview: the unsent text with a red "Draft:", or the last message when there is none. */
 export function ChatDraftPreview({

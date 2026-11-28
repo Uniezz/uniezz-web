@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { ChatMember } from '@/@types/chat';
 import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
-import { initials } from '@/utils';
-import { authorName } from '@/utils/feed';
+import { authorName, initials } from '@/utils';
 
 // the field keeps focus (and the phone keyboard stays open) while a name is picked
 const keepFieldFocus = (event: MouseEvent) => event.preventDefault();
