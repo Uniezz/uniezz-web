@@ -62,7 +62,12 @@ export const UIEmojiPicker = ({ align, disabled, onPick, className }: UIEmojiPic
   }
 
   return (
-    <div ref={ref} className={cn('relative flex', className)} onKeyDown={closeOnEscape}>
+    <div
+      ref={ref}
+      data-dropdown-open={isOpen || undefined}
+      className={cn('relative flex', className)}
+      onKeyDown={closeOnEscape}
+    >
       <UIButton
         size="icon"
         bg="transparent"

@@ -10,10 +10,13 @@ export function useDropdown() {
   useEffect(() => {
     if (!isOpen) return;
 
+    // the tap's click can't reach what is under the menu: globals.css makes the page ignore
+    // taps while a [data-dropdown-open] wrapper is open, so it lands on the page itself
     const handleClick = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        close();
-      }
+      const target = event.target as Element;
+      // a dialog opened from the menu (staff tools) is part of it, not "outside"
+      if (!ref.current || ref.current.contains(target) || target.closest?.('[role=dialog]')) return;
+      close();
     };
     document.addEventListener('mousedown', handleClick);
 

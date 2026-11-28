@@ -1,7 +1,7 @@
 import type { ConnectionPreferencesFormProps, ConnectionPreferencesProps } from '@/@types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from '@/utils';
+import { apiErrorKey, toast } from '@/utils';
 import { apiErrorCode } from '@/api';
 import { useMyConnectionPreferences, useUpdateMyConnectionPreferences } from '@/hooks';
 import { UIField, UIQueryError } from '@/ui/components';
@@ -41,8 +41,16 @@ function ConnectionPreferencesForm({
       onSaved();
       toast.success(t('connections.preferencesSaved'));
     } catch (error) {
-      const needsAdult = apiErrorCode(error) === 'dating_requires_adult';
-      toast.error(t(needsAdult ? 'connections.datingRequiresAdult' : 'apiState.error'));
+      const code = apiErrorCode(error);
+      toast.error(
+        t(
+          code === 'dating_requires_adult'
+            ? 'connections.datingRequiresAdult'
+            : code === 'dating_requires_profile'
+              ? 'connections.datingRequiresProfile'
+              : apiErrorKey(error),
+        ),
+      );
     }
   }
 

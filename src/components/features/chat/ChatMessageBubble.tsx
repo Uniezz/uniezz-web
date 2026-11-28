@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { Ban, Check, Clock } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,6 +47,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
 
   const showsSender = isGroup && !outgoing && (position === 'first' || position === 'single');
   const endsGroup = position === 'last' || position === 'single';
+  const senderName = (!sender.deleted && authorName(sender)) || t('app.accountDeleted');
 
   const openImage = (index: number) =>
     onPreview({
@@ -84,7 +86,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
-          sender={showsSender ? <MessageSender sender={sender} /> : null}
+          sender={showsSender ? <MessageSender id={sender.id} name={senderName} /> : null}
           meta={isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} />}
         >
           {isDeleted ? (
@@ -97,18 +99,33 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           {body ? <p>{body}</p> : null}
         </ChatBubble>
       </UIContextMenu>
+      {/* on a phone, a group names the sender under the last message of a run, as in the app */}
+      {isGroup && !outgoing && endsGroup ? (
+        <Link
+          to="/connections/students/$profileId"
+          params={{ profileId: sender.id ?? '' }}
+          search={{ studentSearch: undefined }}
+          disabled={!sender.id}
+          data-ph-capture-attribute-label="Open message sender profile"
+          className="mt-1 flex max-w-full min-w-0 items-center gap-1.5 text-micro font-semibold text-secondary focus-visible:outline-2 focus-visible:outline-blue lg:hidden"
+        >
+          <UIAvatar
+            size="sm"
+            imgSrc={sender.avatarUrl ?? undefined}
+            avatarSymbols={initials(authorName(sender))}
+            className="shrink-0 *:size-6"
+            aria-hidden="true"
+          />
+          <span className="truncate">{senderName}</span>
+        </Link>
+      ) : null}
     </ChatMessageRow>
   );
 });
 
 /** The author name above the first bubble of a group. */
-function MessageSender({ sender }: { sender: ChatMessageView['sender'] }) {
-  const { t } = useTranslation();
-  return (
-    <span className={senderColor(sender.id)}>
-      {(!sender.deleted && authorName(sender)) || t('app.accountDeleted')}
-    </span>
-  );
+function MessageSender({ id, name }: { id: ChatMessageView['sender']['id']; name: string }) {
+  return <span className={senderColor(id)}>{name}</span>;
 }
 
 /** The time, and for your own messages the sending or sent status. */

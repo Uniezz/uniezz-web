@@ -2,17 +2,32 @@ import type { ProfessorReviewsDialogProps } from '@/@types';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
-import { toast, dateFormatter } from '@/utils';
-import { useDeleteProfessorReview, useProfessorReviews, useReviewProfessor } from '@/hooks';
+import { apiErrorKey, dateFormatter, professorUrl, toast } from '@/utils';
+import {
+  useDeleteProfessorReview,
+  useLeaveWhenGone,
+  useProfessor,
+  useProfessorReviews,
+  useReviewProfessor,
+} from '@/hooks';
 import { courseCommentSchema } from '@/schemas';
-import { UIButton, UIDialog, UIDialogFooter, UIField, UIQueryError } from '@/ui/components';
+import {
+  UIButton,
+  UICopyLink,
+  UIDialog,
+  UIDialogFooter,
+  UIField,
+  UIQueryError,
+} from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { ReportButton } from '@/components/features/reports';
 
-export function ProfessorReviewsDialog({ professor, onClose }: ProfessorReviewsDialogProps) {
+export function ProfessorReviewsDialog({ professorId, onClose }: ProfessorReviewsDialogProps) {
   const { t, i18n } = useTranslation();
+  const { data: professor, error: professorError } = useProfessor(professorId);
+  useLeaveWhenGone(professorError, t('share.professorGone'), onClose);
   const { data, isPending, isError, refetch, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useProfessorReviews(professor.id);
+    useProfessorReviews(professorId);
   const { mutateAsync: saveReview, isPending: isSaving } = useReviewProfessor();
   const { mutateAsync: deleteReview, isPending: isDeleting } = useDeleteProfessorReview();
   const [content, setContent] = useState('');
@@ -32,18 +47,18 @@ export function ProfessorReviewsDialog({ professor, onClose }: ProfessorReviewsD
     const result = courseCommentSchema.safeParse({ content });
     if (!result.success || isSaving) return;
     try {
-      await saveReview({ id: professor.id, content: result.data.content });
+      await saveReview({ id: professorId, content: result.data.content });
       setContent('');
       setIsEditing(false);
       toast.success(t('professors.reviewSaved'));
-    } catch {
-      toast.error(t('apiState.error'));
+    } catch (error) {
+      toast.error(t(apiErrorKey(error)));
     }
   }
 
   async function confirmDelete() {
     try {
-      await deleteReview(professor.id);
+      await deleteReview(professorId);
       setIsDeleteOpen(false);
       setIsEditing(false);
       setContent('');
@@ -53,20 +68,29 @@ export function ProfessorReviewsDialog({ professor, onClose }: ProfessorReviewsD
     }
   }
 
+  const copyLink = (
+    <UICopyLink url={professorUrl(professorId)} analyticsLabel="Copy professor link" />
+  );
+
   return (
     <>
       <UIDialog
         placement="right"
+        className="max-lg:p-4"
         open
         onOpenChange={(open) => {
           if (!open) onClose();
         }}
         title={t('professors.reviews')}
-        description={[professor.degree, professor.name].filter(Boolean).join(' ')}
+        description={
+          professor
+            ? [professor.degree, professor.name].filter(Boolean).join(' ')
+            : t('apiState.loading')
+        }
         footer={
-          showForm && (
-            // Pinned below the list so the form stays visible however long the list is.
-            <UIDialogFooter className="block">
+          // Pinned below the list so the form stays visible however long the list is.
+          <UIDialogFooter className="block">
+            {showForm ? (
               <form onSubmit={submit} className="space-y-3">
                 <UIField
                   label={t('professors.yourReview')}
@@ -82,26 +106,31 @@ export function ProfessorReviewsDialog({ professor, onClose }: ProfessorReviewsD
                     onChange={(event) => setContent(event.target.value)}
                   />
                 </UIField>
-                <div className="flex justify-end gap-3">
-                  {isEditing && (
-                    <UIButton
-                      bg="secondary"
-                      disabled={isSaving}
-                      onClick={() => {
-                        setIsEditing(false);
-                        setContent('');
-                      }}
-                    >
-                      {t('app.cancel')}
+                <div className="flex items-center justify-between gap-3">
+                  {copyLink}
+                  <div className="flex gap-3">
+                    {isEditing && (
+                      <UIButton
+                        bg="secondary"
+                        disabled={isSaving}
+                        onClick={() => {
+                          setIsEditing(false);
+                          setContent('');
+                        }}
+                      >
+                        {t('app.cancel')}
+                      </UIButton>
+                    )}
+                    <UIButton type="submit" disabled={isSaving || !isValid}>
+                      {t('app.submit')}
                     </UIButton>
-                  )}
-                  <UIButton type="submit" disabled={isSaving || !isValid}>
-                    {t('app.submit')}
-                  </UIButton>
+                  </div>
                 </div>
               </form>
-            </UIDialogFooter>
-          )
+            ) : (
+              copyLink
+            )}
+          </UIDialogFooter>
         }
       >
         <div

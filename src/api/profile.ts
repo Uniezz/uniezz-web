@@ -1,6 +1,6 @@
 import type { components } from '@/@types/schema';
 import type { UpdateMeBody } from '@/@types';
-import { identifyAnalytics } from '@/utils/analytics';
+import { takeReturnPath } from '@/utils/shareLinks';
 import { api } from './client';
 
 export async function getMyProfile() {
@@ -76,14 +76,44 @@ export async function getPublicProfile(id: string) {
   return data!;
 }
 
-/** Where a just-signed-in student lands: onboarding until it is finished or skipped, otherwise the feed. */
-export async function homeAfterSignIn(
-  authMethod: 'usos' | 'otp',
-): Promise<'/onboarding' | '/feed'> {
+export async function followProfile(id: string) {
+  await api.PUT('/profiles/{id}/follow', { params: { path: { id } } });
+}
+
+export async function unfollowProfile(id: string) {
+  await api.DELETE('/profiles/{id}/follow', { params: { path: { id } } });
+}
+
+export async function getProfileFollowers(id: string, cursor?: string) {
+  const { data } = await api.GET('/profiles/{id}/followers', {
+    params: { path: { id }, query: { cursor } },
+  });
+  return data!;
+}
+
+export async function getProfileFollowing(id: string, cursor?: string) {
+  const { data } = await api.GET('/profiles/{id}/following', {
+    params: { path: { id }, query: { cursor } },
+  });
+  return data!;
+}
+
+export async function getMyFollowers(cursor?: string) {
+  const { data } = await api.GET('/profile/me/followers', { params: { query: { cursor } } });
+  return data!;
+}
+
+export async function getMyFollowing(cursor?: string) {
+  const { data } = await api.GET('/profile/me/following', { params: { query: { cursor } } });
+  return data!;
+}
+
+/** Where a just-signed-in student lands: onboarding until it is finished or skipped, otherwise the page they opened as a guest, or the feed. */
+export async function homeAfterSignIn(): Promise<string> {
   try {
-    const profile = await getMyProfile();
-    identifyAnalytics(profile, authMethod);
-    return profile.onboardedAt ? '/feed' : '/onboarding';
+    const { onboardedAt } = await getMyProfile();
+    // Onboarding keeps the page a guest opened from a link and goes there when it ends.
+    return onboardedAt ? (takeReturnPath() ?? '/feed') : '/onboarding';
   } catch {
     return '/feed';
   }

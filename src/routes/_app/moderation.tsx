@@ -51,11 +51,11 @@ function ModerationPage() {
         tabs={tabIds.map((id) => ({ id, label: tabLabels[id] }))}
         value={tab}
         onChange={(next) =>
-          void navigate({ search: { tab: next === 'reports' ? undefined : next } })
+          void navigate({ search: { tab: next === 'reports' ? undefined : next }, replace: true })
         }
         label={t('moderation.title')}
         idPrefix="moderation"
-        className="mb-4 shrink-0"
+        className="mb-4 shrink-0 max-lg:scrollbar-hidden max-lg:gap-4 max-lg:overflow-x-auto max-lg:[&>button]:whitespace-nowrap"
       />
       <div
         id="moderation-tab-panel"

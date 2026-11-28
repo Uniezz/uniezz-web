@@ -1,18 +1,14 @@
-import { BrandBackground, UIBottomTabs, UIDialog, UISidebar } from '@/ui/components';
-import {
-  Outlet,
-  createFileRoute,
-  Link,
-  redirect,
-  retainSearchParams,
-} from '@tanstack/react-router';
+import { BrandBackground, UIDialog, UISidebar } from '@/ui/components';
+import { MeetTabGate } from '@/components/features/connections';
+import { Outlet, createFileRoute, redirect, retainSearchParams } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMyProfile } from '@/hooks';
 import { myProfileQueryOptions } from '@/hooks';
 import { ApiRequestError } from '@/api';
-import { authorName, identifyAnalytics } from '@/utils';
+import { authorName } from '@/utils';
 import { useNarrowViewport } from '@/hooks';
-import { isMobileDevice, shouldBlockMobile } from '@/utils';
+import { isMobileDevice, saveReturnPath, shouldBlockMobile } from '@/utils';
 import { optionalSearchStringSchema, returnPathSchema } from '@/schemas';
 import { AppStoreLinks } from '@/components';
 import { privateRouteHead } from '@/utils/routeHead';
@@ -21,12 +17,12 @@ export const Route = createFileRoute('/_app')({
   head: ({ matches }) => privateRouteHead(matches[matches.length - 1]!.pathname),
   // Runs on every visit to a closed page, including Back. A guest goes to sign-in
   // with `replace`, so the closed page is not kept in history.
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
     try {
-      // Also identifies a student who was already signed in when the app opened.
-      identifyAnalytics(await context.queryClient.ensureQueryData(myProfileQueryOptions()));
+      await context.queryClient.ensureQueryData(myProfileQueryOptions());
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
+        saveReturnPath(location.href);
         throw redirect({ to: '/login', replace: true });
       }
       throw error;
@@ -36,14 +32,16 @@ export const Route = createFileRoute('/_app')({
     search: Record<string, unknown>,
   ): {
     conversationId?: string;
-    chatType?: 'groups' | 'connections' | undefined;
+    chatType?: 'groups' | 'connections' | 'requests' | undefined;
     /** Where the open post was opened from, so returning from it keeps its Back. */
     postFrom?: string;
   } => {
     const conversationId = optionalSearchStringSchema.parse(search.conversationId);
     const postFrom = returnPathSchema.parse(search.postFrom);
     const chatType =
-      search.chatType === 'groups' || search.chatType === 'connections'
+      search.chatType === 'groups' ||
+      search.chatType === 'connections' ||
+      search.chatType === 'requests'
         ? search.chatType
         : undefined;
     return {
@@ -62,10 +60,15 @@ function AppLayout() {
   const { t } = useTranslation();
   const narrow = useNarrowViewport();
   const { data: profile } = useMyProfile();
-  const blocked = shouldBlockMobile(
-    isMobileDevice(navigator.userAgent, navigator.platform, navigator.maxTouchPoints),
-    narrow,
-  );
+  // a phone is offered the app after onboarding; closing the offer keeps using the site here
+  const [isAppOfferClosed, setIsAppOfferClosed] = useState(false);
+  const isAppOfferOpen =
+    !isAppOfferClosed &&
+    shouldBlockMobile(
+      isMobileDevice(navigator.userAgent, navigator.platform, navigator.maxTouchPoints),
+      narrow,
+    );
+  const handleAppOfferOpenChange = (open: boolean) => setIsAppOfferClosed(!open);
   return (
     <>
       <BrandBackground variant="app" className="app-shell-background flex min-h-svh">
@@ -80,25 +83,21 @@ function AppLayout() {
           }}
           counts={{ '/chat': 2, '/connections': 2 }}
         />
-        <main className="min-w-0 flex-1 px-4 py-6 pb-28 sm:px-7 lg:px-10 lg:py-7 lg:pb-7">
-          {blocked ? null : <Outlet />}
-          <UIBottomTabs />
+        {/* on a phone, the mobile app's 16px sides at every width, and room for the floating tab bar */}
+        <main className="min-w-0 flex-1 px-4 py-6 pb-[calc(var(--bottom-tabs-height)+16px)] lg:px-10 lg:py-7 lg:pb-7">
+          <Outlet />
+          {/* the tab bar, with the Meet tab locked until the birth date is set */}
+          <MeetTabGate />
         </main>
         <UIDialog
-          open={blocked}
-          dismissible={false}
+          open={isAppOfferOpen}
+          onOpenChange={handleAppOfferOpenChange}
           title={t('app.mobileTitle')}
           description={t('app.mobileDescription')}
-          className="bg-blue"
+          // only phones get it: the mobile app's bottom sheet
+          placement="bottom"
         >
           <AppStoreLinks />
-          <Link
-            to="/"
-            data-ph-capture-attribute-label={t('app.home')}
-            className="mt-6 inline-block text-sm underline"
-          >
-            {t('app.home')}
-          </Link>
         </UIDialog>
       </BrandBackground>
     </>
