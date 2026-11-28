@@ -1,7 +1,15 @@
 import { captureAnalytics, getChatDraft, setChatDraft, toast } from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
-import { type FocusEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type FocusEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -93,6 +101,27 @@ export function ChatComposer({
     void submitText();
   }
 
+  function handleOpenImage(id: string) {
+    const images = attachments.filter(({ file }) => isChatImage(file));
+    onPreview({
+      images: images.map(({ file, url }) => ({ url, name: file.name })),
+      index: images.findIndex((draft) => draft.id === id),
+    });
+  }
+
+  function handlePickFiles(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    // the same file can be picked again
+    event.target.value = '';
+    add(files);
+  }
+
+  const handleAttach = () => fileInput.current?.click();
+
+  // past one line, the field gets square corners
+  const handleInput = (event: FormEvent<HTMLTextAreaElement>) =>
+    setIsMultiline(event.currentTarget.scrollHeight > 48);
+
   function handleBlur(event: FocusEvent<HTMLTextAreaElement>) {
     void textField.onBlur(event);
     mention.fieldProps.onBlur();
@@ -125,13 +154,7 @@ export function ChatComposer({
       )}
       <ChatDraftAttachments
         drafts={attachments}
-        onOpenImage={(id) => {
-          const images = attachments.filter(({ file }) => isChatImage(file));
-          onPreview({
-            images: images.map(({ file, url }) => ({ url, name: file.name })),
-            index: images.findIndex((draft) => draft.id === id),
-          });
-        }}
+        onOpenImage={handleOpenImage}
         onRetry={retry}
         onRemove={remove}
       />
@@ -144,11 +167,7 @@ export function ChatComposer({
           className="sr-only"
           tabIndex={-1}
           aria-hidden="true"
-          onChange={(event) => {
-            const files = Array.from(event.target.files ?? []);
-            event.target.value = '';
-            add(files);
-          }}
+          onChange={handlePickFiles}
         />
         <UIButton
           type="button"
@@ -157,7 +176,7 @@ export function ChatComposer({
           aria-label={t('app.attachFile')}
           disabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
           className="shrink-0 text-secondary enabled:hover:bg-transparent enabled:hover:text-white"
-          onClick={() => fileInput.current?.click()}
+          onClick={handleAttach}
         >
           <Paperclip size={20} aria-hidden="true" />
         </UIButton>
@@ -167,7 +186,7 @@ export function ChatComposer({
           {...textField}
           {...mention.fieldProps}
           onBlur={handleBlur}
-          onInput={(event) => setIsMultiline(event.currentTarget.scrollHeight > 48)}
+          onInput={handleInput}
           onKeyDown={handleKeyDown}
           rows={1}
           maxLength={4000}
