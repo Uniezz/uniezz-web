@@ -157,7 +157,7 @@ export function ConversationScreen({
     if (userId && !conversation) {
       try {
         const { id: createdId } = await createRequest({ userId, body });
-        reset();
+        reset({ text: '' });
         onCreated(createdId);
       } catch (error) {
         toast.error(t(apiErrorKey(error)));
@@ -165,7 +165,7 @@ export function ConversationScreen({
       return;
     }
     // the field clears at once; a failed send puts the text and photos back, unless new ones were added
-    reset();
+    reset({ text: '' });
     const sent = take();
     send(
       {

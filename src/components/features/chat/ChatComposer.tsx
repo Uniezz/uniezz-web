@@ -3,7 +3,6 @@ import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
 import {
   type ChangeEvent,
-  type FocusEvent,
   type FormEvent,
   type KeyboardEvent,
   useEffect,
@@ -11,7 +10,7 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useForm, useWatch } from 'react-hook-form';
+import { useController, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { cn } from '@/ui/cn';
@@ -38,7 +37,7 @@ export function ChatComposer({
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t } = useTranslation();
-  const { register, control, handleSubmit, reset, getValues, setValue } = useForm<TextFormSchema>({
+  const { control, handleSubmit, reset, getValues, setValue } = useForm<TextFormSchema>({
     resolver: zodResolver(textFormSchema),
     defaultValues: { text: getChatDraft(conversationId) },
     mode: 'onChange',
@@ -47,11 +46,13 @@ export function ChatComposer({
   const fileInput = useRef<HTMLInputElement>(null);
   const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutate: send } = useSendMessage();
-  const textField = register('text');
+  // a controlled field: React Compiler keeps `register`'s ref, so a `reset` would leave it behind
+  const {
+    field: { ref: textRef, value: messageDraft, onChange: onTextChange, onBlur: onTextBlur },
+  } = useController({ control, name: 'text' });
   const mention = useChatMention(conversationId, isGroup, (text) =>
     setValue('text', text, { shouldValidate: true }),
   );
-  const messageDraft = useWatch({ control, name: 'text' });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
 
   // Typed text stays when the student opens another chat and comes back.
@@ -122,8 +123,8 @@ export function ChatComposer({
   const handleInput = (event: FormEvent<HTMLTextAreaElement>) =>
     setIsMultiline(event.currentTarget.scrollHeight > 48);
 
-  function handleBlur(event: FocusEvent<HTMLTextAreaElement>) {
-    void textField.onBlur(event);
+  function handleBlur() {
+    onTextBlur();
     mention.fieldProps.onBlur();
   }
 
@@ -183,7 +184,10 @@ export function ChatComposer({
         <textarea
           autoComplete="off"
           aria-label={t('app.message')}
-          {...textField}
+          ref={textRef}
+          name="text"
+          value={messageDraft}
+          onChange={onTextChange}
           {...mention.fieldProps}
           onBlur={handleBlur}
           onInput={handleInput}
