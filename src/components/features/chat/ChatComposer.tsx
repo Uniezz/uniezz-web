@@ -28,7 +28,7 @@ export function ChatComposer({
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t } = useTranslation();
-  const { register, control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
+  const { register, control, handleSubmit, reset } = useForm<TextFormSchema>({
     resolver: zodResolver(textFormSchema),
     defaultValues: { text: getChatDraft(conversationId) },
     mode: 'onChange',
@@ -91,10 +91,8 @@ export function ChatComposer({
         {
           onSuccess: () => sent.forEach(({ url }) => URL.revokeObjectURL(url)),
           onError: () => {
-            // a message typed while this one was sending stays; the failed one returns only to an empty composer
-            if (getValues('text')) return;
-            reset({ text }, { keepDefaultValues: true });
-            setDrafts((current) => (current.length > 0 ? current : sent));
+            reset({ text });
+            setDrafts(sent);
           },
         },
       );
