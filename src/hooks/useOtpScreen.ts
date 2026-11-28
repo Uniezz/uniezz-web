@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { captureAnalytics, clearInviteCode, getInviteCode } from '@/utils';
+import { captureAnalytics, clearChatDrafts, clearInviteCode, getInviteCode } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -81,6 +81,7 @@ export const useOtpScreen = (university: string) => {
           captureAnalytics('sign_in_succeeded', { method: 'OTP' });
           clearInviteCode();
           queryClient.clear();
+          clearChatDrafts();
           navigate({ href: await homeAfterSignIn(), replace: true });
         }
       } catch (error) {
