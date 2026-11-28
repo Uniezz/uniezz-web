@@ -156,8 +156,12 @@ export const CHAT_SKELETON_BUBBLES = [
   { isMine: true, width: 170 },
 ];
 
-// the phone chat list's tabs, as in the app
+// the chat list's tabs, as in the app
 export const CHAT_LIST_TABS = ['all', 'groups', 'requests'] as const;
+
+/** The Requests tab's label with the count of loaded requests, and "+" when more are left to load. */
+export const chatRequestsLabel = (label: string, count: number, hasMore: boolean) =>
+  count > 0 ? `${label} (${count}${hasMore ? '+' : ''})` : label;
 
 /** A message request: the recipient answers first; the sender has one text message, then waits. */
 export const isChatRequestBlocking = (conversation: ChatConversation) =>

@@ -2,7 +2,7 @@ import { SquarePen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { Virtuoso } from 'react-virtuoso';
-import { useConversations } from '@/hooks';
+import { useChatRequests, useConversations } from '@/hooks';
 import {
   UIButton,
   UIEmpty,
@@ -13,8 +13,17 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { chatPreview, chatTitle, matchesSearch, selectedConversationId } from '@/utils';
-import { ConnectionsList } from './ConnectionsList';
+import {
+  CHAT_LIST_TABS,
+  chatMessageText,
+  chatRequestsLabel,
+  chatTitle,
+  matchesSearch,
+  selectedConversationId,
+} from '@/utils';
+import { ChatListEmpty } from './ChatListEmpty';
+import type { ChatListTab } from './ChatListScreen';
+import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ConversationRow } from './ConversationRow';
 
 export function ConversationList({
@@ -22,35 +31,59 @@ export function ConversationList({
   filter,
   hidden,
   onOpen,
-  onOpenConnection,
   onFilterChange,
   onNewGroup,
 }: {
   /** The open chat from the URL. Without one, the newest chat counts as open. */
   selected: string | undefined;
-  filter: 'all' | 'groups' | 'connections';
+  filter: ChatListTab;
   hidden: boolean;
   onOpen: (id: string) => void;
-  onOpenConnection: (userId: string) => void;
-  onFilterChange: (filter: 'all' | 'groups' | 'connections') => void;
+  onFilterChange: (filter: ChatListTab) => void;
   onNewGroup: () => void;
 }) {
   const { t } = useTranslation();
-  const { data, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useConversations();
+  const conversationsQuery = useConversations();
+  const requestsQuery = useChatRequests();
+  const isRequests = filter === 'requests';
+  const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
+    isRequests ? requestsQuery : conversationsQuery;
   const form = useForm<{ search: string }>({ defaultValues: { search: '' } });
   const { search = '' } = useWatch({ control: form.control });
   const changeSearch = (value: string) => form.setValue('search', value);
-  const conversations = (data?.pages.flatMap((page) => page.items ?? []) ?? []).map((c) => ({
-    ...c,
-    title: chatTitle(c, t('app.accountDeleted')),
-    preview: chatPreview(c, t('app.attachedImage'), t('chat.messageDeleted')),
+  const requestCount =
+    requestsQuery.data?.pages.reduce((sum, page) => sum + (page.items?.length ?? 0), 0) ?? 0;
+  const tabs = CHAT_LIST_TABS.map((id) => ({
+    id,
+    label:
+      id === 'requests'
+        ? chatRequestsLabel(t('chat.requestsTab'), requestCount, requestsQuery.hasNextPage)
+        : t(id === 'all' ? 'app.all' : 'app.groups'),
   }));
-  const selectedId = selectedConversationId(conversations, selected);
-  const visible = conversations.filter(
-    ({ title, preview, kind }) =>
-      matchesSearch(search, title, preview) && (filter !== 'groups' || kind === 'group'),
+  const conversations = data?.pages.flatMap((page) => page.items ?? []) ?? [];
+  const selectedId = selectedConversationId(
+    conversationsQuery.data?.pages.flatMap((page) => page.items ?? []) ?? [],
+    selected,
   );
+  const visible = conversations.filter(
+    (c) =>
+      matchesSearch(
+        search,
+        chatTitle(c, t('app.accountDeleted')),
+        c.lastMessage ? chatMessageText(c.lastMessage, t) : '',
+      ) &&
+      (filter !== 'groups' || c.kind === 'group'),
+  );
+
+  const handleFilterChange = (label: string) => {
+    const tab = tabs.find((item) => item.label === label);
+    if (tab) onFilterChange(tab.id);
+  };
+  const handleEndReached = () => {
+    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
+  };
+  const handleRetry = () => void refetch();
+
   return (
     <UIPanel
       className={`${hidden ? 'hidden lg:flex' : 'flex'} min-h-0 flex-col px-3 py-5 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:before:hidden`}
@@ -74,33 +107,30 @@ export function ConversationList({
       <div className="my-3.5 px-2 max-lg:px-0 [&_button]:min-h-8 [&_button]:px-3.5 [&_button]:py-1.5 [&_button]:text-detail">
         <UISegmented
           label={t('chat.title')}
-          options={[t('app.all'), t('app.groups'), t('connections.title')]}
-          value={t(
-            filter === 'all' ? 'app.all' : filter === 'groups' ? 'app.groups' : 'connections.title',
-          )}
-          onChange={(value) =>
-            onFilterChange(
-              value === t('app.all') ? 'all' : value === t('app.groups') ? 'groups' : 'connections',
-            )
-          }
+          options={tabs.map((tab) => tab.label)}
+          value={tabs.find((tab) => tab.id === filter)?.label ?? ''}
+          onChange={handleFilterChange}
         />
       </div>
-      {filter === 'connections' ? (
-        <ConnectionsList
-          selected={conversations.find((c) => c.id === selectedId)?.peer?.id ?? ''}
-          onOpen={onOpenConnection}
-        />
+      {isPending ? (
+        <div className="px-2.5 max-lg:px-0">
+          <ChatRowSkeletons />
+        </div>
       ) : isError ? (
-        <UIQueryError retry={() => void refetch()} />
+        <UIQueryError retry={handleRetry} />
       ) : visible.length === 0 ? (
-        <UIEmpty />
+        isRequests && !search ? (
+          <UIEmpty>
+            <p>{t('chat.noRequests')}</p>
+          </UIEmpty>
+        ) : (
+          <ChatListEmpty isSearching={search !== ''} />
+        )
       ) : (
         <Virtuoso
           data={visible}
           computeItemKey={(_, c) => c.id}
-          endReached={() => {
-            if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
-          }}
+          endReached={handleEndReached}
           components={listComponents}
           aria-label={t('chat.title')}
           className="min-h-0 flex-1"

@@ -13,7 +13,7 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { CHAT_LIST_TABS, chatTitle } from '@/utils';
+import { CHAT_LIST_TABS, chatRequestsLabel, chatTitle } from '@/utils';
 import { ChatListEmpty } from './ChatListEmpty';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ChatSettingsSheet } from './ChatSettingsSheet';
@@ -50,10 +50,11 @@ export function ChatListScreen({
     active;
   const requestCount =
     requestsQuery.data?.pages.reduce((sum, page) => sum + (page.items?.length ?? 0), 0) ?? 0;
-  const requestsLabel =
-    requestCount > 0
-      ? `${t('chat.requestsTab')} (${requestCount}${requestsQuery.hasNextPage ? '+' : ''})`
-      : t('chat.requestsTab');
+  const requestsLabel = chatRequestsLabel(
+    t('chat.requestsTab'),
+    requestCount,
+    requestsQuery.hasNextPage,
+  );
   // shortcut: search filters only the loaded pages; the API has no conversation search yet
   const visible = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter(
     (item) =>
