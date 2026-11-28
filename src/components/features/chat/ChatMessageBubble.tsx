@@ -73,7 +73,6 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
       <UIContextMenu
         options={options}
         onSelect={selectAction}
-        label={t('chat.messageActions')}
         align={outgoing ? 'end' : 'start'}
         className="group/message w-fit max-w-[80%] min-w-0"
       >

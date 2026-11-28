@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 
 import type { ChatMessageView } from '@/@types';
 import { ReportButton } from '@/components/features/reports';
-import { useLongPress } from '@/hooks';
+import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
-import { appChatDay, authorName, chatClock, chatMessageText, toast } from '@/utils';
-import { ChatActionSheet, type ChatAction } from './ChatActionSheet';
+import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
+import { ChatActionSheet } from './ChatActionSheet';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { MessagePhotos } from './MessagePhotos';
 
@@ -132,7 +132,7 @@ type BubbleProps = {
   onPreview: (preview: ChatPreviewState) => void;
 };
 
-/** Long press opens the menu: Copy for text, then Delete on your own message or Report on another's. */
+/** Long press opens the shared message menu (see useChatMessageMenu) as a bottom sheet. */
 function BubbleWithMenu({
   onDelete,
   onReport,
@@ -143,24 +143,14 @@ function BubbleWithMenu({
 }) {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const longPress = useLongPress(() => setIsMenuOpen(true));
-  const { message } = props;
-  const handleCopy = () =>
-    void navigator.clipboard
-      .writeText(message.body ?? '')
-      .then(() => toast.success(t('chat.copied')))
-      .catch(() => toast.error(t('apiState.error')));
-  const actions: ChatAction[] = [
-    ...(message.body ? [{ id: 'copy', label: t('chat.copy'), onSelect: handleCopy }] : []),
-    props.isMine
-      ? {
-          id: 'delete',
-          label: t('chat.delete'),
-          destructive: true,
-          onSelect: () => onDelete?.(message),
-        }
-      : { id: 'report', label: t('chat.report'), destructive: true, onSelect: () => onReport?.() },
-  ];
+  const { message, isMine } = props;
+  const { options, selectAction } = useChatMessageMenu(
+    message,
+    isMine,
+    () => onReport?.(),
+    (deleted) => onDelete?.(deleted),
+  );
+  const longPress = useLongPress(() => setIsMenuOpen(options.length > 0));
   return (
     <>
       <div
@@ -176,7 +166,8 @@ function BubbleWithMenu({
         open={isMenuOpen}
         onOpenChange={setIsMenuOpen}
         title={t('app.moreOptions')}
-        actions={actions}
+        options={options}
+        onSelect={selectAction}
       />
     </>
   );

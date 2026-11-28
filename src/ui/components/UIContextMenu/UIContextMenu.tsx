@@ -1,5 +1,4 @@
-import { Ellipsis } from 'lucide-react';
-import { useId, type MouseEvent, type ReactNode } from 'react';
+import { useId, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
 import type { Option } from '@/@types';
 import { cn } from '../../cn';
@@ -8,22 +7,21 @@ import { UIMenu } from '../UIMenu';
 export type UIContextMenuProps = {
   options: Option[];
   onSelect: (value: string) => void;
-  /** Accessible name of the "…" button, for touch and keyboard users. */
-  label: string;
   /** Which edge of the content the menu lines up with. */
   align?: 'start' | 'end';
   children: ReactNode;
   className?: string;
 };
 
+const LONG_PRESS_MS = 500;
+
 /**
- * Right-clicking the content, or its "…" button, opens a menu of actions under it. Without options
- * there is no menu. The menu is a native popover, like the one in `UISelect`.
+ * Right-clicking the content, or a long press on a touch screen, opens a menu of actions under it.
+ * Without options there is no menu. The menu is a native popover, like the one in `UISelect`.
  */
 export const UIContextMenu = ({
   options,
   onSelect,
-  label,
   align = 'start',
   children,
   className,
@@ -32,20 +30,51 @@ export const UIContextMenu = ({
   const menuId = `context-menu-${id}`;
   const anchor = `--context-${id.replace(/[^\w-]/g, '')}`;
   const hasOptions = options.length > 0;
+  const pressTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const isPressed = useRef(false);
+
+  const open = () => document.getElementById(menuId)?.togglePopover(true);
 
   function openMenu(event: MouseEvent) {
     const { nativeEvent } = event;
-    // No long press on touch screens; they use the "…" button.
-    if (nativeEvent instanceof PointerEvent && nativeEvent.pointerType === 'touch') return;
+    // A touch opens the menu with its own long press below, not the browser's menu.
+    if (nativeEvent instanceof PointerEvent && nativeEvent.pointerType !== 'mouse') {
+      event.preventDefault();
+      return;
+    }
     // With selected text, the browser menu stays, so the student can copy part of a message.
     if (window.getSelection()?.toString()) return;
     event.preventDefault();
-    const open = () => document.getElementById(menuId)?.togglePopover(true);
     // On a Mac this event comes before the mouse button is released, and the release closes popovers.
     // A release outside the window never reaches here, so a later left click must not open the menu.
     if (event.buttons > 0)
       window.addEventListener('mouseup', (up) => up.button === 2 && open(), { once: true });
     else open();
+  }
+
+  function startPress(event: PointerEvent) {
+    if (event.pointerType === 'mouse') return;
+    isPressed.current = false;
+    pressTimer.current = setTimeout(() => (isPressed.current = true), LONG_PRESS_MS);
+  }
+
+  function endPress() {
+    clearTimeout(pressTimer.current);
+    // Open after the lift, so the lift does not close the new popover again.
+    if (isPressed.current) setTimeout(open);
+  }
+
+  function cancelPress() {
+    clearTimeout(pressTimer.current);
+    isPressed.current = false;
+  }
+
+  /** The click after a long press only opens the menu, so it does not open a photo too. */
+  function skipClickAfterPress(event: MouseEvent) {
+    if (!isPressed.current) return;
+    isPressed.current = false;
+    event.preventDefault();
+    event.stopPropagation();
   }
 
   function selectOption(value: string) {
@@ -57,25 +86,20 @@ export const UIContextMenu = ({
     <>
       <div
         className={cn(
-          'group/context flex items-center gap-1',
-          align === 'end' && 'flex-row-reverse',
+          'flex',
+          hasOptions && 'pointer-coarse:select-none pointer-coarse:[-webkit-touch-callout:none]',
           className,
         )}
         style={{ anchorName: anchor }}
-        onContextMenu={hasOptions ? openMenu : undefined}
+        {...(hasOptions && {
+          onContextMenu: openMenu,
+          onPointerDown: startPress,
+          onPointerUp: endPress,
+          onPointerCancel: cancelPress,
+          onClickCapture: skipClickAfterPress,
+        })}
       >
         {children}
-        {hasOptions ? (
-          <button
-            type="button"
-            popoverTarget={menuId}
-            aria-label={label}
-            data-ph-capture-attribute-label={label}
-            className="grid size-8 shrink-0 place-items-center rounded-full text-white-60 opacity-0 outline-none group-hover/context:opacity-100 group-has-[+:popover-open]/context:opacity-100 hover:bg-white-10 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-blue pointer-coarse:opacity-100"
-          >
-            <Ellipsis size={16} aria-hidden="true" />
-          </button>
-        ) : null}
       </div>
       {hasOptions ? (
         <UIMenu
