@@ -16,7 +16,7 @@ import { ChatDraftPreview } from './ChatDraftPreview';
 
 /**
  * One chat in the list, on a desktop and a phone: the avatar, the name and time, then the preview and
- * unread badge. Right-click, a long press or the More button opens its menu.
+ * unread badge. Right-click or a long press opens its menu.
  */
 export function ConversationRow({
   conversation,
@@ -35,12 +35,7 @@ export function ConversationRow({
   const preview = lastMessage ? chatMessageText(lastMessage, t) : '';
   const handleClick = () => onOpen(conversation.id);
   return (
-    <UIContextMenu
-      options={options}
-      onSelect={selectAction}
-      align="end"
-      moreLabel={t('app.moreOptions')}
-    >
+    <UIContextMenu options={options} onSelect={selectAction} align="end">
       <button
         type="button"
         data-ph-capture-attribute-label="Open conversation"
