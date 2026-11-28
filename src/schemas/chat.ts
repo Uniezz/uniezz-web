@@ -19,11 +19,11 @@ export const chatAttachmentAccept = chatImageTypes.join(',');
 
 export const isChatImage = (file: { type: string }) => chatImageTypes.includes(file.type);
 
-// The chat backend accepts images only, up to 10 MB each.
+// The chat backend accepts images only, up to 10 MB each; a bigger photo is compressed before upload.
 export const chatAttachmentSchema = z
   .instanceof(File)
   .refine(isChatImage)
-  .refine((file) => file.size > 0 && file.size <= 10 * MB);
+  .refine((file) => file.size > 0 && file.size <= 25 * MB);
 
 /** Renaming a group in its settings, as the app's renameGroupSchema. */
 export const renameGroupSchema = z.object({ groupName: z.string().trim().min(1).max(80) });

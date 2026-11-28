@@ -25,7 +25,8 @@ export const postImagesSchema = z
     z
       .file()
       .min(1)
-      .max(10 * 1024 * 1024)
+      // compressed before upload, under the server's 10 MB
+      .max(25 * 1024 * 1024)
       .mime(['image/jpeg', 'image/png', 'image/webp']),
   )
   .max(10);
