@@ -2,16 +2,9 @@ import { useMutation } from '@tanstack/react-query';
 import { uploadImage } from '@/api';
 import i18n from '@/i18n';
 
-/** `showProgress: false` hides the loading toast, for a screen that shows the upload itself. */
-export function useUploadImage(
-  kind: Parameters<typeof uploadImage>[1],
-  { showProgress = true }: { showProgress?: boolean } = {},
-) {
+export function useUploadImage(kind: Parameters<typeof uploadImage>[1]) {
   return useMutation({
-    meta: {
-      analyticsAction: 'image_upload',
-      progress: showProgress ? () => i18n.t('progress.imageUpload') : undefined,
-    },
+    meta: { analyticsAction: 'image_upload', progress: () => i18n.t('progress.imageUpload') },
     mutationKey: ['media', 'upload', kind],
     mutationFn: async (file: File) => ({ file, mediaId: await uploadImage(file, kind) }),
   });

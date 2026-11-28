@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/ui/cn';
 import { formatFileSize } from '@/utils/files';
+import { ChatUploadBar } from './ChatUploadState';
 import { attachmentCardStyles } from './variants';
 
 type ChatAttachmentState =
@@ -40,20 +41,11 @@ export function ChatAttachmentCard({
       <div className="min-w-0 flex-1">
         <span className="block truncate text-label font-semibold">{name}</span>
         {status.state === 'uploading' ? (
-          <div
-            role="progressbar"
-            aria-label={status.progressLabel}
-            aria-valuenow={status.progress}
-            className="mt-1.5 h-1 overflow-hidden rounded-full bg-white-20"
-          >
-            <div
-              className={cn(
-                'h-full rounded-full bg-blue',
-                status.progress === undefined && 'w-1/3 motion-safe:animate-pulse',
-              )}
-              style={status.progress === undefined ? undefined : { width: `${status.progress}%` }}
-            />
-          </div>
+          <ChatUploadBar
+            label={status.progressLabel}
+            progress={status.progress}
+            className="mt-1.5"
+          />
         ) : (
           <span
             className={cn(

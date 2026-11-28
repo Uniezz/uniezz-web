@@ -17,6 +17,7 @@ export function MessageComposer({
   onTextChange,
   photos,
   onAddPhotos,
+  onRetryPhoto,
   onRemovePhoto,
   isAttachHidden,
   isSendDisabled,
@@ -27,6 +28,7 @@ export function MessageComposer({
   onTextChange: (text: string) => void;
   photos: ChatAttachment[];
   onAddPhotos: (files: File[]) => void;
+  onRetryPhoto: (id: string) => void;
   onRemovePhoto: (id: string) => void;
   /** a request's first message is text only */
   isAttachHidden: boolean;
@@ -48,7 +50,12 @@ export function MessageComposer({
   return (
     <div>
       {photos.length > 0 && (
-        <DraftPhotos photos={photos} onOpen={onOpenPhoto} onRemove={onRemovePhoto} />
+        <DraftPhotos
+          photos={photos}
+          onOpen={onOpenPhoto}
+          onRetry={onRetryPhoto}
+          onRemove={onRemovePhoto}
+        />
       )}
       <div className="flex items-end gap-2">
         {!isAttachHidden && (

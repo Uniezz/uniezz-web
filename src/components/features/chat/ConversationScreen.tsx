@@ -88,7 +88,7 @@ export function ConversationScreen({
   const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
   const { mutate: send } = useSendMessage();
-  const { attachments, isReady, add, remove, take, restore, release } = useChatAttachments();
+  const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutateAsync: createRequest, isPending: isCreatingRequest } = useCreateChatRequest();
   const { mutate: deleteMessage, isPending: isDeleting } = useDeleteChatMessage(id);
   const refreshPhotos = useRefreshChatPhotos();
@@ -310,6 +310,7 @@ export function ConversationScreen({
                 onTextChange={(next) => setValue('text', next)}
                 photos={attachments}
                 onAddPhotos={add}
+                onRetryPhoto={retry}
                 onRemovePhoto={remove}
                 isAttachHidden={isDraft}
                 isSendDisabled={!isValid || isCreatingRequest}

@@ -5,14 +5,17 @@ import { isChatImage } from '@/schemas';
 import { UIButton } from '@/ui/components';
 import type { ChatAttachment } from '@/hooks/useChatAttachments';
 import { ChatFileChip } from './ChatFileChip';
+import { ChatUploadState } from './ChatUploadState';
 
 export function ChatDraftAttachments({
   drafts,
   onOpenImage,
+  onRetry,
   onRemove,
 }: {
   drafts: ChatAttachment[];
   onOpenImage: (id: string) => void;
+  onRetry: (id: string) => void;
   onRemove: (id: string) => void;
 }) {
   const { t } = useTranslation();
@@ -22,7 +25,7 @@ export function ChatDraftAttachments({
       className="scrollbar-hidden flex gap-3 overflow-x-auto px-4 pt-3"
       aria-label={t('app.attachmentsToSend')}
     >
-      {drafts.map(({ id, file, url }) => (
+      {drafts.map(({ id, file, url, state, progress }) => (
         <li
           key={id}
           className={isChatImage(file) ? 'relative size-20 shrink-0' : 'relative w-52 shrink-0'}
@@ -40,6 +43,7 @@ export function ChatDraftAttachments({
           ) : (
             <ChatFileChip name={file.name} size={file.size} className="h-full pr-8" />
           )}
+          <ChatUploadState state={state} progress={progress} onRetry={() => onRetry(id)} />
           <UIButton
             type="button"
             size="icon"

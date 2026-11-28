@@ -2,7 +2,9 @@ import type { MediaContentType, MediaKind } from '@/@types';
 import { studyMaterialFileSchema } from '@/schemas';
 import { api } from './client';
 
-export async function uploadImage(file: File, kind: MediaKind) {
+type UploadProgress = (percent: number) => void;
+
+export async function uploadImage(file: File, kind: MediaKind, onProgress?: UploadProgress) {
   if (
     !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
     file.size === 0 ||
@@ -10,7 +12,7 @@ export async function uploadImage(file: File, kind: MediaKind) {
   ) {
     throw new Error('Invalid image');
   }
-  return uploadFile(file, kind);
+  return uploadFile(file, kind, onProgress);
 }
 
 export async function uploadStudyMaterial(file: File) {
@@ -18,7 +20,7 @@ export async function uploadStudyMaterial(file: File) {
   return uploadFile(file, 'exam');
 }
 
-async function uploadFile(file: File, kind: MediaKind) {
+async function uploadFile(file: File, kind: MediaKind, onProgress?: UploadProgress) {
   const { data } = await api.POST('/media/uploads', {
     body: {
       kind,
@@ -26,12 +28,29 @@ async function uploadFile(file: File, kind: MediaKind) {
       contentType: file.type as MediaContentType,
     },
   });
-  const response = await fetch(data!.uploadUrl, {
-    method: 'PUT',
-    headers: data!.headers,
-    body: file,
-    credentials: 'omit',
-  });
-  if (!response.ok) throw new Error('Media upload failed');
+  await putFile(data!.uploadUrl, data!.headers, file, onProgress);
   return data!.mediaId;
+}
+
+/** XHR and not fetch, because only XHR reports how much of the file is sent. It sends no cookies. */
+function putFile(
+  url: string,
+  headers: Record<string, string>,
+  file: File,
+  onProgress?: UploadProgress,
+) {
+  return new Promise<void>((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open('PUT', url);
+    Object.entries(headers).forEach(([name, value]) => request.setRequestHeader(name, value));
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(Math.round((event.loaded / event.total) * 100));
+    };
+    request.onload = () =>
+      request.status >= 200 && request.status < 300
+        ? resolve()
+        : reject(new Error('Media upload failed'));
+    request.onerror = () => reject(new Error('Media upload failed'));
+    request.send(file);
+  });
 }

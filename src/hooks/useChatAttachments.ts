@@ -1,31 +1,41 @@
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 
+import { uploadImage } from '@/api';
 import i18n from '@/i18n';
 import { MAX_CHAT_ATTACHMENTS, chatAttachmentSchema } from '@/schemas';
 import { toast } from '@/utils/mutationProgress';
-import { useUploadImage } from './useUploadImage';
 
 export type ChatAttachment = {
   id: string;
   file: File;
   url: string;
   state: 'uploading' | 'done' | 'error';
+  /** 0–100 while it uploads */
+  progress?: number;
   mediaId?: string;
 };
 
 /** The images of an unsent message. Each one uploads as soon as it is picked. */
 export function useChatAttachments() {
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
-  const { mutateAsync: uploadImage } = useUploadImage('chat', { showProgress: false });
+  // The strip shows each upload, so there is no loading toast here.
+  const { mutateAsync: upload } = useMutation({
+    meta: { analyticsAction: 'image_upload' },
+    mutationKey: ['media', 'upload', 'chat'],
+    mutationFn: ({ id, file }: ChatAttachment) =>
+      uploadImage(file, 'chat', (progress) => update(id, { progress })),
+  });
 
   // An image removed during its upload is no longer in the list, so its result is dropped.
   const update = (id: string, patch: Partial<ChatAttachment>) =>
     setAttachments((list) => list.map((item) => (item.id === id ? { ...item, ...patch } : item)));
 
-  function upload({ id, file }: ChatAttachment) {
-    update(id, { state: 'uploading' });
-    uploadImage(file).then(
-      ({ mediaId }) => update(id, { state: 'done', mediaId }),
+  function start(attachment: ChatAttachment) {
+    const { id } = attachment;
+    update(id, { state: 'uploading', progress: 0 });
+    upload(attachment).then(
+      (mediaId) => update(id, { state: 'done', mediaId }),
       () => update(id, { state: 'error' }),
     );
   }
@@ -52,7 +62,7 @@ export function useChatAttachments() {
       state: 'uploading' as const,
     }));
     setAttachments((list) => [...list, ...added]);
-    added.forEach(upload);
+    added.forEach(start);
   }
 
   function remove(id: string) {
@@ -63,7 +73,7 @@ export function useChatAttachments() {
 
   function retry(id: string) {
     const failed = attachments.find((item) => item.id === id);
-    if (failed) upload(failed);
+    if (failed) start(failed);
   }
 
   /** Empties the strip for a send. A failed send gives the images back with `restore`. */

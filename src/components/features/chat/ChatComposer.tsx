@@ -34,7 +34,7 @@ export function ChatComposer({
   });
   const [isMultiline, setIsMultiline] = useState(() => getChatDraft(conversationId).includes('\n'));
   const fileInput = useRef<HTMLInputElement>(null);
-  const { attachments, isReady, add, remove, take, restore, release } = useChatAttachments();
+  const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutate: send } = useSendMessage();
   const messageDraft = useWatch({ control, name: 'text' });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
@@ -103,6 +103,7 @@ export function ChatComposer({
             index: images.findIndex((draft) => draft.id === id),
           });
         }}
+        onRetry={retry}
         onRemove={remove}
       />
       <div className="flex items-end gap-2 p-2 pl-4">
