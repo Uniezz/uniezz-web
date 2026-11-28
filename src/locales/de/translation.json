@@ -274,7 +274,13 @@
     "leaveGroupDescription": "Du bekommst keine Nachrichten mehr. Leitest du die Gruppe, übernimmt das älteste Mitglied.",
     "leaveGroup": "Verlassen",
     "copy": "Kopieren",
-    "cannotMessage": "Du kannst dieser Person nicht schreiben."
+    "cannotMessage": "Du kannst dieser Person nicht schreiben.",
+    "markAsRead": "Als gelesen markieren",
+    "noChatsFound": "Keine Chats gefunden",
+    "noChatsFoundHint": "Versuche einen anderen Namen oder leere die Suche.",
+    "noChatsYet": "Noch keine Chats",
+    "noChatsYetHint": "Vernetze dich mit jemandem oder öffne einen Beitrag, um ein Gespräch zu beginnen.",
+    "findPeople": "Leute finden"
   },
   "common": {
     "appName": "uniezz"

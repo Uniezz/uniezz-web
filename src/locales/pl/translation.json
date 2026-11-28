@@ -280,7 +280,13 @@
     "leaveGroupDescription": "Nie będziesz dostawać jej wiadomości. Jeśli jesteś właścicielem, grupę przejmie najstarszy członek.",
     "leaveGroup": "Opuść grupę",
     "copy": "Kopiuj",
-    "cannotMessage": "Ta osoba nie przyjmuje od Ciebie wiadomości."
+    "cannotMessage": "Ta osoba nie przyjmuje od Ciebie wiadomości.",
+    "markAsRead": "Oznacz jako przeczytane",
+    "noChatsFound": "Nie znaleziono czatów",
+    "noChatsFoundHint": "Spróbuj innej nazwy lub wyczyść wyszukiwanie.",
+    "noChatsYet": "Nie masz jeszcze czatów",
+    "noChatsYetHint": "Połącz się z kimś lub otwórz post, aby zacząć rozmowę.",
+    "findPeople": "Znajdź ludzi"
   },
   "common": {
     "appName": "uniezz"

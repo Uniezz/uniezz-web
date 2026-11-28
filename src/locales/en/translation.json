@@ -274,7 +274,13 @@
     "leaveGroupDescription": "You'll stop getting messages. If you're the owner, the longest-standing member takes over.",
     "leaveGroup": "Leave group",
     "copy": "Copy",
-    "cannotMessage": "This student doesn't accept your messages."
+    "cannotMessage": "This student doesn't accept your messages.",
+    "markAsRead": "Mark as read",
+    "noChatsFound": "No chats found",
+    "noChatsFoundHint": "Try another name or clear the search.",
+    "noChatsYet": "No chats yet",
+    "noChatsYetHint": "Connect with someone or open a post to start a conversation.",
+    "findPeople": "Find people"
   },
   "common": {
     "appName": "uniezz"

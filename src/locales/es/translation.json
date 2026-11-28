@@ -275,7 +275,13 @@
     "leaveGroupDescription": "Dejarás de recibir sus mensajes. Si eres el propietario, pasará al miembro más antiguo.",
     "leaveGroup": "Salir del grupo",
     "copy": "Copiar",
-    "cannotMessage": "Esta persona no acepta tus mensajes."
+    "cannotMessage": "Esta persona no acepta tus mensajes.",
+    "markAsRead": "Marcar como leído",
+    "noChatsFound": "No se encontraron chats",
+    "noChatsFoundHint": "Prueba otro nombre o borra la búsqueda.",
+    "noChatsYet": "Aún no hay chats",
+    "noChatsYetHint": "Conecta con alguien o abre una publicación para empezar una conversación.",
+    "findPeople": "Buscar personas"
   },
   "common": {
     "appName": "uniezz"
