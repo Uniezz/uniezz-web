@@ -3,18 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 import { isChatImage } from '@/schemas';
 import { UIButton } from '@/ui/components';
+import type { ChatAttachment } from '@/hooks/useChatAttachments';
 import { ChatFileChip } from './ChatFileChip';
-
-export type ChatDraftAttachment = { id: string; file: File; url: string };
 
 export function ChatDraftAttachments({
   drafts,
-  disabled,
   onOpenImage,
   onRemove,
 }: {
-  drafts: ChatDraftAttachment[];
-  disabled: boolean;
+  drafts: ChatAttachment[];
   onOpenImage: (id: string) => void;
   onRemove: (id: string) => void;
 }) {
@@ -48,7 +45,6 @@ export function ChatDraftAttachments({
             size="icon"
             bg="secondary"
             aria-label={t('app.removeAttachment')}
-            disabled={disabled}
             className="absolute top-1 right-1 size-5 min-h-0 bg-surface p-0"
             onClick={() => onRemove(id)}
           >

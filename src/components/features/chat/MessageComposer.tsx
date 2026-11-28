@@ -3,9 +3,10 @@ import { useRef, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
-import { chatAttachmentAccept, chatAttachmentSchema } from '@/schemas';
+import type { ChatAttachment } from '@/hooks/useChatAttachments';
+import { chatAttachmentAccept } from '@/schemas';
 import { CHAT_MESSAGE_MAX_LENGTH, MAX_CHAT_PHOTOS } from '@/utils';
-import { DraftPhotos, type DraftPhoto } from './DraftPhotos';
+import { DraftPhotos } from './DraftPhotos';
 
 /**
  * Phone-only: the mobile app's MessageComposer — a glass attach button, a growing glass field and a
@@ -15,7 +16,8 @@ export function MessageComposer({
   text,
   onTextChange,
   photos,
-  onPhotosChange,
+  onAddPhotos,
+  onRemovePhoto,
   isAttachHidden,
   isSendDisabled,
   onSend,
@@ -23,8 +25,9 @@ export function MessageComposer({
 }: {
   text: string;
   onTextChange: (text: string) => void;
-  photos: DraftPhoto[];
-  onPhotosChange: (photos: DraftPhoto[]) => void;
+  photos: ChatAttachment[];
+  onAddPhotos: (files: File[]) => void;
+  onRemovePhoto: (id: string) => void;
   /** a request's first message is text only */
   isAttachHidden: boolean;
   isSendDisabled: boolean;
@@ -36,40 +39,16 @@ export function MessageComposer({
   const isAttachDisabled = photos.length >= MAX_CHAT_PHOTOS;
 
   const handlePick = (event: ChangeEvent<HTMLInputElement>) => {
-    const picked = Array.from(event.target.files ?? []).filter(
-      (file) =>
-        chatAttachmentSchema.safeParse(file).success &&
-        // a photo picked twice is skipped
-        !photos.some(({ file: other }) => other.name === file.name && other.size === file.size),
-    );
+    const files = Array.from(event.target.files ?? []);
     event.target.value = '';
-    onPhotosChange(
-      [
-        ...photos,
-        ...picked.map((file) => ({
-          id: crypto.randomUUID(),
-          file,
-          url: URL.createObjectURL(file),
-        })),
-      ].slice(0, MAX_CHAT_PHOTOS),
-    );
-  };
-  const handleRemove = (id: string) => {
-    const removed = photos.find((photo) => photo.id === id);
-    if (removed) URL.revokeObjectURL(removed.url);
-    onPhotosChange(photos.filter((photo) => photo.id !== id));
+    onAddPhotos(files);
   };
   const handleAttach = () => fileInput.current?.click();
 
   return (
     <div>
       {photos.length > 0 && (
-        <DraftPhotos
-          photos={photos}
-          disabled={false}
-          onOpen={onOpenPhoto}
-          onRemove={handleRemove}
-        />
+        <DraftPhotos photos={photos} onOpen={onOpenPhoto} onRemove={onRemovePhoto} />
       )}
       <div className="flex items-end gap-2">
         {!isAttachHidden && (
