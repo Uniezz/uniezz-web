@@ -15,7 +15,6 @@ export * from './ChatOfflineBanner';
 export * from './ChatReaction';
 export * from './ChatThread';
 export * from './ChatThreadSkeleton';
-export * from './ConnectionsList';
 export * from './ConversationList';
 export * from './CreateGroup';
 export * from './ChatActionSheet';
