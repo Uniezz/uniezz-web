@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 import type { ChatConversation } from '@/@types';
 import { useMarkChatRead } from '@/hooks';
 import { UIPanel } from '@/ui/components';
+import { isChatRequestBlocking } from '@/utils';
 import { ChatComposer } from './ChatComposer';
 import { ChatHeader } from './ChatHeader';
 import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageList } from './ChatMessageList';
 import { ChatOfflineBanner } from './ChatOfflineBanner';
+import { ChatRequestBar } from './ChatRequestBar';
 
 export function ChatThread({
   conversation,
@@ -36,7 +38,13 @@ export function ChatThread({
         unreadAtOpen={unreadAtOpen}
         onPreview={setPreview}
       />
-      <ChatComposer conversationId={conversation.id} onPreview={setPreview} />
+      {isChatRequestBlocking(conversation) ? (
+        <div className="p-4">
+          <ChatRequestBar conversation={conversation} onDeclined={onBack} />
+        </div>
+      ) : (
+        <ChatComposer conversationId={conversation.id} onPreview={setPreview} />
+      )}
       <ChatImagePreview
         preview={preview}
         onIndexChange={(index) => setPreview((previous) => previous && { ...previous, index })}

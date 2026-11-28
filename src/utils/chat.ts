@@ -159,6 +159,10 @@ export const CHAT_SKELETON_BUBBLES = [
 // the phone chat list's tabs, as in the app
 export const CHAT_LIST_TABS = ['all', 'groups', 'requests'] as const;
 
+/** A message request: the recipient answers first; the sender has one text message, then waits. */
+export const isChatRequestBlocking = (conversation: ChatConversation) =>
+  conversation.status === 'pending' && (conversation.incoming === true || conversation.lastSeq > 0);
+
 /**
  * A message as one line, as the app shows it: the body, "Message deleted", "Photo", or the system
  * sentence naming who did what. `names` resolves member ids; an unknown id reads as "someone".
