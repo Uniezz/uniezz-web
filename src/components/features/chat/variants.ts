@@ -6,10 +6,10 @@ export const messageRowStyles = cva('flex w-full min-w-0 flex-col', {
     align: { start: 'items-start', end: 'items-end' },
     // On a phone, every message is 6px apart, as in the app.
     position: {
-      single: 'pb-3 max-lg:pb-1.5',
-      first: 'pb-0.5 max-lg:pb-1.5',
-      middle: 'pb-0.5 max-lg:pb-1.5',
-      last: 'pb-3 max-lg:pb-1.5',
+      single: 'pb-4 max-lg:pb-1.5',
+      first: 'pb-1 max-lg:pb-1.5',
+      middle: 'pb-1 max-lg:pb-1.5',
+      last: 'pb-4 max-lg:pb-1.5',
     },
   },
 });
@@ -59,9 +59,9 @@ export const reactionStyles = cva(
 export const markerStyles = cva('flex w-full min-w-0 items-center justify-center text-micro', {
   variants: {
     variant: {
-      chip: 'pt-3 pb-6 font-semibold text-white-80 max-lg:pt-1 max-lg:pb-2 max-lg:font-medium max-lg:text-secondary',
+      chip: 'pt-2 pb-6 font-semibold text-white-80 max-lg:pt-1 max-lg:pb-2 max-lg:font-medium max-lg:text-secondary',
       divider:
-        'gap-3 pb-3 font-semibold text-sky before:h-px before:flex-1 before:bg-blue-40 after:h-px after:flex-1 after:bg-blue-40',
+        'gap-3 pb-4 font-semibold text-sky before:h-px before:flex-1 before:bg-blue-40 after:h-px after:flex-1 after:bg-blue-40',
       note: 'pb-3 text-center text-secondary',
     },
   },

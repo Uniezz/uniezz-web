@@ -2,7 +2,7 @@ import type { ProfessorReviewsDialogProps } from '@/@types';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
-import { apiErrorKey, professorUrl, toast } from '@/utils';
+import { apiErrorKey, dateFormatter, professorUrl, toast } from '@/utils';
 import {
   useDeleteProfessorReview,
   useLeaveWhenGone,
@@ -159,7 +159,7 @@ export function ProfessorReviewsDialog({ professorId, onClose }: ProfessorReview
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <time dateTime={review.updatedAt} className="text-detail text-secondary">
-                        {new Intl.DateTimeFormat(i18n.language, {
+                        {dateFormatter(i18n.language, {
                           dateStyle: 'medium',
                           timeStyle: 'short',
                         }).format(new Date(review.updatedAt))}

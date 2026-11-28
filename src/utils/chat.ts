@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { ChatConversation, ChatMessage } from '@/@types';
+import { dateFormatter } from './dateFormat';
 import { authorName } from './feed';
 
 /** The name shown for a chat: the group name, or the other student. */
@@ -23,10 +24,15 @@ export const initials = (name: string) =>
     .join('')
     .toUpperCase();
 
-/** The text under the name in the chat list: the last message, or a label for an image-only one. */
-export function chatPreview(conversation: ChatConversation, imageLabel: string) {
+/** The text under the name in the chat list: the last message, or a label for an image-only or deleted one. */
+export function chatPreview(
+  conversation: ChatConversation,
+  imageLabel: string,
+  deletedLabel: string,
+) {
   const message = conversation.lastMessage;
-  if (!message || message.deletedAt || message.kind === 'system') return '';
+  if (!message || message.kind === 'system') return '';
+  if (message.deletedAt) return deletedLabel;
   return message.body || (message.attachments?.length ? imageLabel : '');
 }
 
@@ -35,7 +41,7 @@ export function chatTime(iso: string, locale: string, now = new Date()) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
   const sameDay = date.toDateString() === now.toDateString();
-  return new Intl.DateTimeFormat(
+  return dateFormatter(
     locale,
     sameDay ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' },
   ).format(date);
@@ -90,7 +96,7 @@ export function appChatTime(iso: string, locale: string, now = new Date()) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
   const today = date.toDateString() === now.toDateString();
-  return new Intl.DateTimeFormat(
+  return dateFormatter(
     locale,
     today
       ? { hour: '2-digit', minute: '2-digit' }
@@ -106,9 +112,7 @@ export function appChatDay(iso: string, locale: string, todayLabel: string, now 
   if (Number.isNaN(date.getTime())) return '';
   return date.toDateString() === now.toDateString()
     ? todayLabel
-    : new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(
-        date,
-      );
+    : dateFormatter(locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(date);
 }
 
 /** The Chat tab badge's text, capped. */

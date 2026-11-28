@@ -11,7 +11,7 @@ import {
 } from '@/hooks';
 import { courseCommentSchema } from '@/schemas';
 import { UIButton, UICollapsingHeader, UIDialog, UIQueryError } from '@/ui/components';
-import { apiErrorKey, toast } from '@/utils';
+import { apiErrorKey, dateFormatter, toast } from '@/utils';
 import { ReportButton } from '@/components/features/reports';
 import { ProfessorPhoneRow } from './ProfessorPhoneRow';
 import { StudyRowSkeleton } from './StudyRowSkeleton';
@@ -40,7 +40,7 @@ export function ProfessorPhoneScreen({ professorId, onClose }: ProfessorReviewsD
   const endRef = useEndReached<HTMLDivElement>(() => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
   });
-  const date = new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+  const date = dateFormatter(i18n.resolvedLanguage, {
     dateStyle: 'medium',
     timeStyle: 'short',
   });

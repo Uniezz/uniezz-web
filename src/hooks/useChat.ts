@@ -36,6 +36,7 @@ import {
   chatKeys,
   createPendingMessage,
   DRAFT_CHAT_ID,
+  markMessageDeleted,
   mergeFetchedMessages,
   newestChangeSeq,
   patchCachedItem,
@@ -105,6 +106,22 @@ export function useSendMessage() {
     // changedAfter cursor past a message someone else sent a moment earlier, which is then skipped.
     onSuccess: (_message, { conversationId }) =>
       refetchChatConversation(queryClient, conversationId),
+  });
+}
+
+/** Deletes my message for everyone. The message changes only after the server accepts it. */
+export function useDeleteMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'message_delete' },
+    mutationFn: ({ id }: ChatMessage) => deleteChatMessage(id),
+    onSuccess: (_, { id, conversationId }) => {
+      queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(conversationId), (data) =>
+        markMessageDeleted(data, id),
+      );
+      void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
+    },
+    onError: () => toast.error(i18n.t('apiState.error')),
   });
 }
 

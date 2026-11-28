@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useMyChallenges, usePhoneViewport } from '@/hooks';
 import { UICoin, UIPanel, UIQueryError } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { challengeText, formatCompactNumber } from '@/utils';
+import { challengeText, formatCompactNumber, dateFormatter } from '@/utils';
 import { ProgressTrack } from './QuestCard';
 
 const periodLabels = {
@@ -19,14 +19,14 @@ export function ChallengeCard() {
   const isPhone = usePhoneViewport();
   const challenges = data?.items ?? [];
   const language = i18n.resolvedLanguage;
-  const formatDate = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' });
+  const formatDate = dateFormatter(language, { dateStyle: 'medium', timeStyle: 'short' });
 
   // on a phone the app offers a retry when they fail
   if (isPhone && isError) return <UIQueryError retry={() => void refetch()} />;
   // Loading and errors stay silent: challenges are optional extras next to the quests.
   if (challenges.length === 0) return null;
   if (isPhone) {
-    const formatDay = new Intl.DateTimeFormat(language, { dateStyle: 'medium' });
+    const formatDay = dateFormatter(language, { dateStyle: 'medium' });
     // the mobile app's ChallengesCard: icon, title and reward on one row, the bar beside its count
     return (
       <section className="flex flex-col gap-4 rounded-2xl p-4 glass">
