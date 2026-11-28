@@ -98,11 +98,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           {images.length > 0 ? <ChatMessageImages images={images} onOpen={openImage} /> : null}
           {body ? (
             <p>
-              <ChatMessageText
-                body={body}
-                conversationId={message.conversationId}
-                outgoing={outgoing}
-              />
+              <ChatMessageText body={body} />
             </p>
           ) : null}
         </ChatBubble>

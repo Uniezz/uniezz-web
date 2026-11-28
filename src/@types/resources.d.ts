@@ -240,7 +240,6 @@ export default interface Resources {
       "leaveGroupTitle": "Leave group?",
       "members_one": "{{count}} member",
       "members_other": "{{count}} members",
-      "mentionList": "Group members",
       "messageActions": "Message actions",
       "messageDeleted": "Message deleted",
       "newMessages_one": "{{count}} new message",

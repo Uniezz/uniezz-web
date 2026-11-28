@@ -13,7 +13,6 @@ export * from './chatColors';
 export * from './chatDrafts';
 export * from './chatGroups';
 export * from './chatKeys';
-export * from './chatMentions';
 export * from './chatMessages';
 export * from './chatSkeletonData';
 export * from './chatText';

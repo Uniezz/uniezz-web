@@ -215,11 +215,7 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
         >
           <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>
             {message.body && !message.deletedAt ? (
-              <ChatMessageText
-                body={message.body}
-                conversationId={message.conversationId}
-                outgoing={isMine}
-              />
+              <ChatMessageText body={message.body} />
             ) : (
               chatMessageText(message, t)
             )}

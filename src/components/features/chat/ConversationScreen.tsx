@@ -283,8 +283,6 @@ export function ConversationScreen({
               <ChatRequestBar conversation={conversation} onDeclined={onBack} />
             ) : (
               <MessageComposer
-                conversationId={id}
-                isGroup={isGroup}
                 text={text}
                 onTextChange={(next) => {
                   setValue('text', next);

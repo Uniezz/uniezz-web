@@ -15,22 +15,19 @@ import {
   textFormSchema,
   type TextFormSchema,
 } from '@/schemas';
-import { useChatMention, useSendDraft } from '@/hooks';
+import { useSendDraft } from '@/hooks';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
-import { ChatMentionList } from './ChatMentionList';
 import type { ChatPreviewState } from './ChatImagePreview';
 
 export function ChatComposer({
   conversationId,
-  isGroup,
   onPreview,
 }: {
   conversationId: string;
-  isGroup: boolean;
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t } = useTranslation();
-  const { control, handleSubmit, reset, getValues, setValue } = useForm<TextFormSchema>({
+  const { control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
     resolver: zodResolver(textFormSchema),
     defaultValues: { text: getChatDraft(conversationId) },
     mode: 'onChange',
@@ -45,10 +42,6 @@ export function ChatComposer({
   const {
     field: { ref: textRef, value: messageDraft, onChange: onTextChange, onBlur: onTextBlur },
   } = useController({ control, name: 'text' });
-  const mention = useChatMention(conversationId, isGroup, (text) => {
-    setValue('text', text, { shouldValidate: true });
-    setChatDraft(conversationId, text);
-  });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
 
   function sendMessage(text: string) {
@@ -105,15 +98,9 @@ export function ChatComposer({
     setChatDraft(conversationId, event.target.value);
   }
 
-  function handleBlur() {
-    onTextBlur();
-    mention.fieldProps.onBlur();
-  }
-
-  // an open mention list takes the arrows, Enter and Escape; otherwise Enter sends
+  // Enter sends; Shift+Enter adds a line
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.nativeEvent.isComposing || mention.handleKeyDown(event)) return;
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault();
       submit();
     }
@@ -122,19 +109,11 @@ export function ChatComposer({
   return (
     <form
       className={cn(
-        'relative mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
+        'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
         isMultiline || attachments.length > 0 ? 'rounded-2xl' : 'rounded-full',
       )}
       onSubmit={submit}
     >
-      {mention.isOpen && (
-        <ChatMentionList
-          id={mention.listId}
-          options={mention.options}
-          activeIndex={mention.activeIndex}
-          onPick={mention.pick}
-        />
-      )}
       <ChatDraftAttachments
         drafts={attachments}
         onOpenImage={handleOpenImage}
@@ -170,8 +149,7 @@ export function ChatComposer({
           name="text"
           value={messageDraft}
           onChange={handleTextChange}
-          {...mention.fieldProps}
-          onBlur={handleBlur}
+          onBlur={onTextBlur}
           onInput={handleInput}
           onKeyDown={handleKeyDown}
           rows={1}
