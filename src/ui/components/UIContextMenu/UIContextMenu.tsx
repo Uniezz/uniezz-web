@@ -1,3 +1,4 @@
+import { Ellipsis } from 'lucide-react';
 import { useId, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
 import type { Option } from '@/@types';
@@ -9,6 +10,8 @@ export type UIContextMenuProps = {
   onSelect: (value: string) => void;
   /** Which edge of the content the menu lines up with. */
   align?: 'start' | 'end';
+  /** Adds a More button that opens the same menu on hover or keyboard focus; this is its accessible name. */
+  moreLabel?: string;
   children: ReactNode;
   className?: string;
 };
@@ -23,6 +26,7 @@ export const UIContextMenu = ({
   options,
   onSelect,
   align = 'start',
+  moreLabel,
   children,
   className,
 }: UIContextMenuProps) => {
@@ -86,7 +90,8 @@ export const UIContextMenu = ({
     <>
       <div
         className={cn(
-          'flex',
+          'group/context flex',
+          moreLabel && 'relative',
           hasOptions && 'pointer-coarse:select-none pointer-coarse:[-webkit-touch-callout:none]',
           className,
         )}
@@ -100,6 +105,19 @@ export const UIContextMenu = ({
         })}
       >
         {children}
+        {hasOptions && moreLabel ? (
+          // touch screens open the menu with a long press instead
+          <button
+            type="button"
+            popoverTarget={menuId}
+            aria-label={moreLabel}
+            aria-haspopup="menu"
+            data-ph-capture-attribute-label="Open more options"
+            className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-secondary opacity-0 transition-opacity group-hover/context:opacity-100 group-has-[+:popover-open]/context:opacity-100 hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-blue pointer-coarse:hidden"
+          >
+            <Ellipsis size={16} aria-hidden="true" />
+          </button>
+        ) : null}
       </div>
       {hasOptions ? (
         <UIMenu
