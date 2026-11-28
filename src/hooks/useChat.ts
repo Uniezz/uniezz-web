@@ -159,6 +159,7 @@ export function useMarkChatRead() {
       markChatRead(conversationId, seq),
     onSuccess: (read, { conversationId }) => {
       patchCachedItem(queryClient, chatKeys.conversations(), conversationId, read);
+      patchCachedItem(queryClient, chatKeys.requests(), conversationId, read);
       patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, read);
     },
   });
