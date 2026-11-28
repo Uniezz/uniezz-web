@@ -14,6 +14,7 @@ import {
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { CHAT_LIST_TABS, chatTitle } from '@/utils';
+import { ChatListEmpty } from './ChatListEmpty';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ChatSettingsSheet } from './ChatSettingsSheet';
 import { ConnectionAvatarList } from './ConnectionAvatarList';
@@ -139,9 +140,13 @@ export function ChatListScreen({
       {/* beside the list, so the cat centres on the screen as every empty state in the app */}
       {!isPending && !isError && visible.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <UIEmpty>
-            <p>{t(isRequests ? 'chat.noRequests' : 'app.empty')}</p>
-          </UIEmpty>
+          {isRequests && !query ? (
+            <UIEmpty>
+              <p>{t('chat.noRequests')}</p>
+            </UIEmpty>
+          ) : (
+            <ChatListEmpty isSearching={query !== ''} />
+          )}
         </div>
       )}
       <ChatSettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
