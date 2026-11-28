@@ -48,6 +48,7 @@
     "attachFile": "Додати зображення",
     "attachmentError": "Обери зображення (JPG, PNG або WebP, до 10 МБ).",
     "attachmentLimit": "Можна додати до {{max}} файлів.",
+    "attachmentDuplicate": "Цей файл уже додано.",
     "attachmentsToSend": "Вкладення для надсилання",
     "attachmentUploadError": "Не вдалося завантажити зображення. Спробуй ще раз.",
     "back": "Назад",

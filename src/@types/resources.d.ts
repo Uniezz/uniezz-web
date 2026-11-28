@@ -48,6 +48,7 @@ export default interface Resources {
       "allUniversitiesHint": "Visible to students of every university",
       "attachFile": "Attach an image",
       "attachedImage": "Attached image",
+      "attachmentDuplicate": "This file is already added.",
       "attachmentError": "Choose an image (JPG, PNG or WebP, up to 10 MB).",
       "attachmentLimit": "You can attach up to {{max}} files.",
       "attachmentUploadError": "Couldn’t upload the image. Try again.",

@@ -48,6 +48,7 @@
     "attachFile": "Dołącz obraz",
     "attachmentError": "Wybierz obraz (JPG, PNG lub WebP, do 10 MB).",
     "attachmentLimit": "Możesz dołączyć maksymalnie {{max}} plików.",
+    "attachmentDuplicate": "Ten plik jest już dodany.",
     "attachmentsToSend": "Załączniki do wysłania",
     "attachmentUploadError": "Nie udało się przesłać obrazu. Spróbuj ponownie.",
     "back": "Wstecz",

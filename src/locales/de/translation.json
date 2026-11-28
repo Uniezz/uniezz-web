@@ -48,6 +48,7 @@
     "attachFile": "Bild anhängen",
     "attachmentError": "Wähle ein Bild (JPG, PNG oder WebP, bis 10 MB).",
     "attachmentLimit": "Du kannst bis zu {{max}} Dateien anhängen.",
+    "attachmentDuplicate": "Diese Datei ist schon angehängt.",
     "attachmentsToSend": "Anhänge zum Senden",
     "attachmentUploadError": "Das Bild konnte nicht hochgeladen werden. Versuche es erneut.",
     "back": "Zurück",

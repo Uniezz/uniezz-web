@@ -46,6 +46,7 @@ export function useChatAttachments() {
       (file) =>
         !attachments.some((item) => item.file.name === file.name && item.file.size === file.size),
     );
+    if (files.length < picked.length) toast.error(i18n.t('app.attachmentDuplicate'));
     if (!files.length) return;
     if (files.some((file) => !chatAttachmentSchema.safeParse(file).success)) {
       toast.error(i18n.t('app.attachmentError'));

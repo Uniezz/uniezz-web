@@ -48,6 +48,7 @@
     "attachFile": "Прикрепить изображение",
     "attachmentError": "Выбери изображение (JPG, PNG или WebP, до 10 МБ).",
     "attachmentLimit": "Можно прикрепить до {{max}} файлов.",
+    "attachmentDuplicate": "Этот файл уже добавлен.",
     "attachmentsToSend": "Вложения для отправки",
     "attachmentUploadError": "Не удалось загрузить изображение. Попробуй ещё раз.",
     "back": "Назад",
