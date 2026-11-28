@@ -10,6 +10,7 @@ import { UIAvatar } from '@/ui/components';
 import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
 import type { ChatPreviewState } from './ChatImagePreview';
+import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
 
 export type MessageProps = {
@@ -213,7 +214,15 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           )}
         >
           <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>
-            {chatMessageText(message, t)}
+            {message.body && !message.deletedAt ? (
+              <ChatMessageText
+                body={message.body}
+                conversationId={message.conversationId}
+                outgoing={isMine}
+              />
+            ) : (
+              chatMessageText(message, t)
+            )}
           </p>
           <span className={cn('self-end text-micro', isMine ? 'text-white-60' : 'text-white-40')}>
             {time}

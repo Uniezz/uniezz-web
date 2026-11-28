@@ -15,6 +15,7 @@ import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
+import { ChatMessageText } from './ChatMessageText';
 import { ChatMessageRow } from './ChatMessageRow';
 
 export type ChatMessageBubbleProps = {
@@ -95,7 +96,15 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             </p>
           ) : null}
           {images.length > 0 ? <ChatMessageImages images={images} onOpen={openImage} /> : null}
-          {body ? <p>{body}</p> : null}
+          {body ? (
+            <p>
+              <ChatMessageText
+                body={body}
+                conversationId={message.conversationId}
+                outgoing={outgoing}
+              />
+            </p>
+          ) : null}
         </ChatBubble>
       </UIContextMenu>
       {/* on a phone, a group names the sender under the last message of a run, as in the app */}
