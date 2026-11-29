@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { ChatThread, ConversationScreen } from '@/components/features/chat';
 import { useConversation, useConversations, useGoBack, usePhoneViewport } from '@/hooks';
 import { UIEmpty, UIPanel } from '@/ui/components';
-import { DRAFT_CHAT_ID, selectedConversationId } from '@/utils';
+import { DRAFT_CHAT_ID, isChatListed, selectedConversationId } from '@/utils';
 
 export const Route = createFileRoute('/_app/chat/')({ component: ChatPage });
 
@@ -14,7 +14,9 @@ function ChatPage() {
   const isPhone = usePhoneViewport();
   const isDraft = conversationId === DRAFT_CHAT_ID;
   const { data, isPending } = useConversations();
-  const conversations = data?.pages.flatMap((page) => page.items ?? []) ?? [];
+  const conversations = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter(
+    (conversation) => isChatListed(conversation, conversationId),
+  );
   const id = isDraft ? undefined : selectedConversationId(conversations, conversationId);
   const listed = conversations.find((conversation) => conversation.id === id);
   // A link can point at a chat that is not in the pages loaded so far.

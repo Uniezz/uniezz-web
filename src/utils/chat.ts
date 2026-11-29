@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { ChatConversation, ChatMessage } from '@/@types';
+import { getChatDraft } from './chatDrafts';
 import { dateFormatter } from './dateFormat';
 import { authorName } from './feed';
 
@@ -37,6 +38,16 @@ export function chatTime(iso: string, locale: string, now = new Date()) {
 
 export const isOwnMessage = (message: ChatMessage, myId: string | undefined) =>
   myId !== undefined && message.sender.id === myId;
+
+/**
+ * A direct chat opened from a connection but never written in stays out of the list until it has a
+ * message or a draft. The open chat always stays, so the student sees where they are.
+ */
+export const isChatListed = (conversation: ChatConversation, openId: string | undefined) =>
+  conversation.kind === 'group' ||
+  conversation.lastMessage !== undefined ||
+  conversation.id === openId ||
+  getChatDraft(conversation.id) !== '';
 
 /** The open chat comes from the URL. Without one, the newest chat is shown. */
 export const selectedConversationId = (

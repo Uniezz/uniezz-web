@@ -18,6 +18,7 @@ import {
   chatMessageText,
   chatRequestsLabel,
   chatTitle,
+  isChatListed,
   matchesSearch,
   selectedConversationId,
 } from '@/utils';
@@ -61,9 +62,13 @@ export function ConversationList({
         ? chatRequestsLabel(t('chat.requestsTab'), requestCount, requestsQuery.hasNextPage)
         : t(id === 'all' ? 'app.all' : 'app.groups'),
   }));
-  const conversations = data?.pages.flatMap((page) => page.items ?? []) ?? [];
+  const conversations = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter((c) =>
+    isChatListed(c, selected),
+  );
   const selectedId = selectedConversationId(
-    conversationsQuery.data?.pages.flatMap((page) => page.items ?? []) ?? [],
+    (conversationsQuery.data?.pages.flatMap((page) => page.items ?? []) ?? []).filter((c) =>
+      isChatListed(c, selected),
+    ),
     selected,
   );
   const visible = conversations.filter(

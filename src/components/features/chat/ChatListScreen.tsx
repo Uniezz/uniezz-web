@@ -13,7 +13,7 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { CHAT_LIST_TABS, chatRequestsLabel, chatTitle } from '@/utils';
+import { CHAT_LIST_TABS, chatRequestsLabel, chatTitle, isChatListed } from '@/utils';
 import { ChatListEmpty } from './ChatListEmpty';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ChatSettingsSheet } from './ChatSettingsSheet';
@@ -58,6 +58,7 @@ export function ChatListScreen({
   // shortcut: search filters only the loaded pages; the API has no conversation search yet
   const visible = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter(
     (item) =>
+      isChatListed(item, undefined) &&
       chatTitle(item, t('app.accountDeleted')).toLowerCase().includes(query.toLowerCase()) &&
       (filter !== 'groups' || item.kind === 'group'),
   );
