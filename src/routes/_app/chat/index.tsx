@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ChatStudent } from '@/@types';
 import { ApiRequestError } from '@/api';
-import { ChatThread, ConversationScreen } from '@/components/features/chat';
+import { ChatDraftThread, ChatThread, ConversationScreen } from '@/components/features/chat';
 import {
   useConversation,
   useConversations,
@@ -80,7 +80,12 @@ function ChatPage() {
         </div>
       </UIPanel>
     );
-  if (isPhone || isDraft) {
+  const handleCreated = (createdId: string) =>
+    void navigate({
+      search: (previous) => ({ ...previous, conversationId: createdId, userId: undefined }),
+      replace: true,
+    });
+  if (isPhone) {
     return (
       <ConversationScreen
         // a new chat starts with its own draft
@@ -91,15 +96,15 @@ function ChatPage() {
         onRetry={() => void refetch()}
         onBack={handleBack}
         // the same screen turns into the conversation, without a transition
-        onCreated={(createdId) =>
-          void navigate({
-            search: (previous) => ({ ...previous, conversationId: createdId, userId: undefined }),
-            replace: true,
-          })
-        }
+        onCreated={handleCreated}
       />
     );
   }
+  // as the app, a first message looks like any chat: it becomes one once sent
+  if (isDraft && userId)
+    return (
+      <ChatDraftThread key={userId} userId={userId} onBack={handleBack} onCreated={handleCreated} />
+    );
   if (!conversation) {
     return (
       <UIPanel className="h-full">

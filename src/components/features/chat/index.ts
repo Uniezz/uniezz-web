@@ -3,6 +3,7 @@ export * from './ChatBubble';
 export * from './ChatComposer';
 export * from './ChatDeleteDialog';
 export * from './ChatDraftAttachments';
+export * from './ChatDraftThread';
 export * from './ChatFileChip';
 export * from './ChatHeader';
 export * from './ChatImagePreview';

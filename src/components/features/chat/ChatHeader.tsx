@@ -1,21 +1,21 @@
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatConversation } from '@/@types';
 import { UIAvatar, UIButton } from '@/ui/components';
-import { chatAvatar, chatTitle, initials } from '@/utils';
+import { initials } from '@/utils';
 
 export function ChatHeader({
-  conversation,
+  title,
+  avatarUrl,
   onBack,
   children,
 }: {
-  conversation: ChatConversation;
+  title: string;
+  avatarUrl?: string;
   onBack: () => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const { t } = useTranslation();
-  const title = chatTitle(conversation, t('app.accountDeleted'));
   return (
     <div className="flex items-center gap-3 border-b border-white-5 px-5 py-4 max-lg:gap-2.5 max-lg:border-b-0 max-lg:px-4 max-lg:py-2">
       <UIButton
@@ -27,11 +27,7 @@ export function ChatHeader({
       >
         <ArrowLeft size={18} />
       </UIButton>
-      <UIAvatar
-        imgSrc={chatAvatar(conversation)}
-        avatarSymbols={initials(title)}
-        className="max-lg:*:size-8"
-      />
+      <UIAvatar imgSrc={avatarUrl} avatarSymbols={initials(title)} className="max-lg:*:size-8" />
       <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
         {title}
       </h2>

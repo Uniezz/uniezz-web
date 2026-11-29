@@ -9,6 +9,7 @@ export * from './useFaq';
 export * from './useChat';
 export * from './useChatAttachments';
 export * from './useChatDraft';
+export * from './useSendChatRequest';
 export * from './useSendDraft';
 export * from './useChatMessageDialogs';
 export * from './useChatMessageList';

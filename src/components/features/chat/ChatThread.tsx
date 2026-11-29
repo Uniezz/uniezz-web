@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { ChatConversation } from '@/@types';
 import { useMarkChatRead } from '@/hooks';
 import { UIButton, UIPanel } from '@/ui/components';
-import { isChatRequestBlocking } from '@/utils';
+import { chatAvatar, chatTitle, isChatRequestBlocking } from '@/utils';
 import { ChatComposer } from './ChatComposer';
 import { ChatHeader } from './ChatHeader';
 import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
@@ -41,7 +41,11 @@ export function ChatThread({
     <UIPanel className="flex h-full min-h-0 flex-col p-0 max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:rounded-none max-lg:border-0 max-lg:bg-ink max-lg:pt-[env(safe-area-inset-top)] max-lg:pb-[env(safe-area-inset-bottom)] max-lg:before:hidden">
       {/* the open search floats under the header, over the messages */}
       <div className="relative">
-        <ChatHeader conversation={conversation} onBack={onBack}>
+        <ChatHeader
+          title={chatTitle(conversation, t('app.accountDeleted'))}
+          avatarUrl={chatAvatar(conversation)}
+          onBack={onBack}
+        >
           <UIButton
             ref={searchButton}
             size="icon"

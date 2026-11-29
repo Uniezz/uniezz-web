@@ -23,10 +23,14 @@ export function ChatComposer({
   conversationId,
   onPreview,
   onSend,
+  onSendText,
 }: {
+  /** The conversation, or the draft key of a first message. */
   conversationId: string;
   onPreview: (preview: ChatPreviewState) => void;
-  onSend: () => void;
+  onSend?: () => void;
+  /** A first message goes out as a request instead, text only; resolves true once sent. */
+  onSendText?: (text: string) => Promise<boolean>;
 }) {
   const { t } = useTranslation();
   const { control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
@@ -53,8 +57,12 @@ export function ChatComposer({
       toast.error(t('chat.offline'));
       return;
     }
+    if (onSendText) {
+      void onSendText(text).then((sent) => sent && reset({ text: '' }));
+      return;
+    }
     // The message shows at once. When the send fails, the text and images come back to the composer.
-    onSend();
+    onSend?.();
     send(text);
     setIsMultiline(false);
   }
@@ -134,17 +142,19 @@ export function ChatComposer({
           aria-hidden="true"
           onChange={handlePickFiles}
         />
-        <UIButton
-          type="button"
-          size="icon"
-          bg="transparent"
-          aria-label={t('app.attachFile')}
-          disabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
-          className="shrink-0 text-secondary enabled:hover:bg-transparent enabled:hover:text-white"
-          onClick={handleAttach}
-        >
-          <Paperclip size={20} aria-hidden="true" />
-        </UIButton>
+        {!onSendText && (
+          <UIButton
+            type="button"
+            size="icon"
+            bg="transparent"
+            aria-label={t('app.attachFile')}
+            disabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
+            className="shrink-0 text-secondary enabled:hover:bg-transparent enabled:hover:text-white"
+            onClick={handleAttach}
+          >
+            <Paperclip size={20} aria-hidden="true" />
+          </UIButton>
+        )}
         <textarea
           autoComplete="off"
           aria-label={t('app.message')}

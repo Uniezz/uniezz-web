@@ -8,17 +8,17 @@ import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 import { useThreadSearch } from '@/hooks/useThreadSearch';
 import { ChatHighlight } from './ChatMessageText';
 import { ChatThreadSearch } from './ChatThreadSearch';
-import { ApiRequestError, apiErrorCode } from '@/api';
 import type { ChatConversation, ChatMessageView } from '@/@types';
 import {
   useChatMembers,
   useChatMessageList,
-  useCreateChatRequest,
   useDeleteChatMessage,
   useMarkChatRead,
   useMyProfile,
   usePublicProfile,
   useRefreshChatPhotos,
+  useSendChatRequest,
+  chatRequestDraftKey,
   useSendDraft,
 } from '@/hooks';
 import { UIAvatar, UIButton, UIEmpty, UIQueryError, UISearchOverlay } from '@/ui/components';
@@ -107,7 +107,6 @@ export function ConversationScreen({
   const [composerHeight, setComposerHeight] = useState(0);
   const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
-  const { mutateAsync: createRequest, isPending: isCreatingRequest } = useCreateChatRequest();
   const { mutate: deleteMessage, isPending: isDeleting } = useDeleteChatMessage(id);
   const refreshPhotos = useRefreshChatPhotos();
   const {
@@ -128,9 +127,7 @@ export function ConversationScreen({
     if (search.target && targetIndex >= 0)
       list.current?.scrollToIndex({ index: targetIndex, align: 'center' });
   }, [search.target, targetIndex, search.jump]);
-  const [draftUnavailable, setDraftUnavailable] = useState(false);
-  const draftKey = isDraft ? `request:${userId}` : id;
-  const request = useRef<{ body: string; key: string } | null>(null);
+  const draftKey = isDraft && userId ? chatRequestDraftKey(userId) : id;
   const { control, setValue, reset, getValues } = useForm<ComposerValues>({
     defaultValues: { text: getChatDraft(draftKey) },
   });
@@ -166,6 +163,11 @@ export function ConversationScreen({
   const title = conversation
     ? chatTitle(conversation, t('app.accountDeleted'))
     : authorName(student) || t('apiState.student');
+  const {
+    sendRequest,
+    isPending: isCreatingRequest,
+    isUnavailable: draftUnavailable,
+  } = useSendChatRequest(userId ?? '', title, onCreated);
   const avatar = conversation?.peer?.avatarUrl ?? student?.avatarUrl ?? '/app/avatar.png';
 
   // a group opens its members and settings; a direct chat opens the other student's profile
@@ -186,40 +188,12 @@ export function ConversationScreen({
   };
 
   const handleSend = async () => {
-    const body = getValues('text').trim();
-    if (userId && !conversation) {
-      if (!body || [...body].length > CHAT_MESSAGE_MAX_LENGTH || /https?:\/\/|www\./i.test(body)) {
-        toast.error(t('chat.requestRules'));
-        return;
-      }
-      if (request.current?.body !== body) request.current = { body, key: crypto.randomUUID() };
-      try {
-        const { id: createdId } = await createRequest({ userId, body, key: request.current.key });
-        setChatDraft(draftKey, '');
-        reset({ text: '' });
-        onCreated(createdId);
-      } catch (error) {
-        const status = error instanceof ApiRequestError ? error.status : undefined;
-        if (status === 404) setDraftUnavailable(true);
-        toast.error(
-          t(
-            status === 404
-              ? 'chat.unavailable'
-              : status === 429
-                ? 'chat.limitReached'
-                : apiErrorCode(error) === 'request_pending'
-                  ? 'chat.requestWaiting'
-                  : status === 422 || apiErrorCode(error) === 'invalid_input'
-                    ? 'chat.requestRules'
-                    : apiErrorKey(error),
-            { name: title },
-          ),
-        );
-      }
+    if (isDraft) {
+      if (await sendRequest(getValues('text'))) reset({ text: '' });
       return;
     }
     search.leaveMatch();
-    send(body);
+    send(getValues('text').trim());
   };
 
   const handleDeleteConfirm = () => {
