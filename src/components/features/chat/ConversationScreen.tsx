@@ -185,11 +185,12 @@ export function ConversationScreen({
               ? 'chat.unavailable'
               : status === 429
                 ? 'chat.limitReached'
-                : status === 422 ||
-                    apiErrorCode(error) === 'request_pending' ||
-                    apiErrorCode(error) === 'invalid_input'
-                  ? 'chat.requestRules'
-                  : apiErrorKey(error),
+                : apiErrorCode(error) === 'request_pending'
+                  ? 'chat.requestWaiting'
+                  : status === 422 || apiErrorCode(error) === 'invalid_input'
+                    ? 'chat.requestRules'
+                    : apiErrorKey(error),
+            { name: title },
           ),
         );
       }
