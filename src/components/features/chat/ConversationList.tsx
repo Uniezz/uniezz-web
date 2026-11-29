@@ -113,10 +113,12 @@ export function ConversationList({
           onChange={handleFilterChange}
         />
       </div>
-      {/* the phone's connections strip: a chat with a connection one click away */}
-      <div className="mb-3 overflow-hidden px-2 empty:hidden">
-        <ConnectionAvatarList />
-      </div>
+      {/* the phone's connections strip, on All only: a chat with a connection one click away */}
+      {filter === 'all' ? (
+        <div className="mb-3 overflow-hidden px-2 empty:hidden">
+          <ConnectionAvatarList />
+        </div>
+      ) : null}
       {isPending ? (
         <div className="px-2.5 max-lg:px-0">
           <ChatRowSkeletons />

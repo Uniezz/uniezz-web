@@ -116,7 +116,8 @@ export function ChatListScreen({
         idPrefix="chat"
         className="-mx-4 -mt-4 shrink-0 gap-0 border-b-0 px-4 pb-1.5"
       />
-      <ConnectionAvatarList />
+      {/* new chats start from All, so Groups and Requests show only their own items */}
+      {filter === 'all' ? <ConnectionAvatarList /> : null}
       <div id="chat-tab-panel" role="tabpanel" className="min-h-0 flex-1">
         {isPending ? (
           <ChatRowSkeletons />
