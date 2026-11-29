@@ -62,6 +62,8 @@ export async function proxyApi(
       headers,
       body: request.body,
       redirect: 'manual',
+      // a closed tab ends the upstream request too, so the endless chat stream does not linger
+      signal: request.signal,
       ...(request.body ? { duplex: 'half' } : {}),
     } as RequestInit),
   );
