@@ -392,7 +392,6 @@
   },
   "exams": {
     "action": "Додати матеріал",
-    "anySemester": "Будь-який семестр",
     "deleteFile": "Видалити файл",
     "deleteFileDescription": "Файл буде видалено для всіх.",
     "deleteFileTitle": "Видалити файл?",
@@ -945,7 +944,6 @@
   "study": {
     "filters": "Фільтри",
     "create": "Додати",
-    "semesterShort": "Семестр {{semester}}",
     "averageRating": "Середня оцінка",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Оцінок ще немає",

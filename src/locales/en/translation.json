@@ -386,7 +386,6 @@
   },
   "exams": {
     "action": "Upload material",
-    "anySemester": "Any semester",
     "deleteFile": "Delete file",
     "deleteFileDescription": "The file will be removed for everyone.",
     "deleteFileTitle": "Delete file?",
@@ -939,7 +938,6 @@
   "study": {
     "filters": "Filters",
     "create": "Add",
-    "semesterShort": "Semester {{semester}}",
     "averageRating": "Average rating",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "No ratings yet",

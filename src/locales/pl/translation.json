@@ -392,7 +392,6 @@
   },
   "exams": {
     "action": "Dodaj materiał",
-    "anySemester": "Każdy semestr",
     "deleteFile": "Usuń plik",
     "deleteFileDescription": "Plik zostanie usunięty dla wszystkich.",
     "deleteFileTitle": "Usunąć plik?",
@@ -945,7 +944,6 @@
   "study": {
     "filters": "Filtry",
     "create": "Dodaj",
-    "semesterShort": "Semestr {{semester}}",
     "averageRating": "Średnia ocena",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Brak ocen",

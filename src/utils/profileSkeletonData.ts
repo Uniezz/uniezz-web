@@ -27,6 +27,7 @@ export const sampleProfile: components['schemas']['Profile'] = {
   programmes: [
     {
       id: 'skeleton',
+      programmeId: null,
       faculty: 'Faculty',
       programme: 'Study programme',
       isPrimary: true,

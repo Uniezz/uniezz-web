@@ -386,7 +386,6 @@
   },
   "exams": {
     "action": "Material hochladen",
-    "anySemester": "Jedes Semester",
     "deleteFile": "Datei löschen",
     "deleteFileDescription": "Die Datei wird für alle entfernt.",
     "deleteFileTitle": "Datei löschen?",
@@ -939,7 +938,6 @@
   "study": {
     "filters": "Filter",
     "create": "Hinzufügen",
-    "semesterShort": "Semester {{semester}}",
     "averageRating": "Ø Bewertung",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Noch keine Bewertungen",

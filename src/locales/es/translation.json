@@ -387,7 +387,6 @@
   },
   "exams": {
     "action": "Subir material",
-    "anySemester": "cualquier semestre",
     "deleteFile": "Eliminar archivo",
     "deleteFileDescription": "El archivo se eliminará para todos.",
     "deleteFileTitle": "¿Eliminar archivo?",
@@ -940,7 +939,6 @@
   "study": {
     "filters": "Filtros",
     "create": "Añadir",
-    "semesterShort": "Semestre {{semester}}",
     "averageRating": "Valoración media",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Aún no hay valoraciones",

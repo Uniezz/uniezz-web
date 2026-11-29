@@ -6,10 +6,7 @@ import { ProfessorPhoneRow } from './ProfessorPhoneRow';
 import { StudyPhoneList } from './StudyPhoneList';
 
 /** The mobile app's Professors page; a card opens the professor's screen. */
-export function ProfessorsPhonePage({
-  query,
-  universityId,
-}: Omit<StudyPhonePageProps, 'semester'>) {
+export function ProfessorsPhonePage({ query, universityId }: StudyPhonePageProps) {
   const { t } = useTranslation();
   const navigate = useNavigate({ from: '/exams' });
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =

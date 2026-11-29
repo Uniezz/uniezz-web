@@ -137,10 +137,7 @@ export function CoursePhoneScreen({ courseId, onClose }: CourseDetailsDialogProp
           <div className="flex flex-col gap-4 pb-3">
             <section className="flex flex-col gap-3.5 rounded-2xl p-4 glass">
               <div className="flex flex-col gap-1">
-                <p className="text-body font-semibold wrap-anywhere">{course.subject}</p>
-                <p className="text-detail wrap-anywhere text-secondary">
-                  {course.faculty} · {t('study.semesterShort', { semester: course.semester })}
-                </p>
+                <p className="text-body font-semibold wrap-anywhere">{course.faculty}</p>
               </div>
               {course.description && (
                 <p className="text-body leading-5.5 wrap-anywhere whitespace-pre-wrap text-white-80">

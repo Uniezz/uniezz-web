@@ -8,14 +8,14 @@ import { CourseRow } from './CourseRow';
 import { phoneTableClass } from './phoneTable';
 
 // Name columns share the spare width; the rest fit their longest label in every language.
-const columnWidths = ['', '', '7.5rem', '9rem', '13rem'];
+const columnWidths = ['', '', '9rem', '13rem'];
 const tableComponents = fixedTable(columnWidths);
 
 export function CourseList() {
   const { t } = useTranslation();
-  const { university, semester, q = '' } = useSearch({ from: '/_app/exams' });
+  const { university, q = '' } = useSearch({ from: '/_app/exams' });
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useCourses({ universityId: university, semester, q });
+    useCourses({ universityId: university, q });
   const { data: universities = [] } = useUniversities();
   const courses = data?.pages.flatMap((page) => page.items ?? []) ?? [];
 
@@ -36,8 +36,7 @@ export function CourseList() {
                 <tr>
                   {[
                     t('courses.name'),
-                    t('app.programme'),
-                    t('app.semester'),
+                    t('app.faculty'),
                     t('courses.difficulty'),
                     t('app.rating'),
                   ].map((label) => (

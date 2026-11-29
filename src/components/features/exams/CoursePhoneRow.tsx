@@ -34,7 +34,7 @@ export const CoursePhoneRow = memo(function CoursePhoneRow({
         </span>
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="min-w-0 flex-1 truncate text-micro text-secondary">
-            {course.subject} · {t('study.semesterShort', { semester: course.semester })}
+            {course.faculty}
           </span>
           <DifficultyFlames difficulty={course.difficulty} />
         </span>

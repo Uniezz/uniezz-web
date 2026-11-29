@@ -388,7 +388,6 @@ export default interface Resources {
     },
     "exams": {
       "action": "Upload material",
-      "anySemester": "Any semester",
       "deleteFile": "Delete file",
       "deleteFileDescription": "The file will be removed for everyone.",
       "deleteFileTitle": "Delete file?",
@@ -963,7 +962,6 @@ export default interface Resources {
       "reviews": "Reviews",
       "saveReview": "Save",
       "searchMyMaterials": "Search my materials",
-      "semesterShort": "Semester {{semester}}",
       "tabCourses": "Courses",
       "tabMyMaterials": "My materials",
       "tabProfessors": "Professors",
