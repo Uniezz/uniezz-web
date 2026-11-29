@@ -119,12 +119,16 @@ export function ConversationList({
       ) : isError ? (
         <UIQueryError retry={handleRetry} />
       ) : visible.length === 0 ? (
-        isRequests && !search ? (
+        isRequests && !search.trim() ? (
           <UIEmpty>
             <p>{t('chat.noRequests')}</p>
           </UIEmpty>
+        ) : filter === 'groups' && !search.trim() ? (
+          <UIEmpty>
+            <p>{t('chat.noGroups')}</p>
+          </UIEmpty>
         ) : (
-          <ChatListEmpty isSearching={search !== ''} />
+          <ChatListEmpty isSearching={search.trim() !== ''} />
         )
       ) : (
         <Virtuoso

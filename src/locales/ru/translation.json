@@ -286,7 +286,8 @@
     "noChatsFoundHint": "Попробуйте другое имя или очистите поиск.",
     "noChatsYet": "Пока нет чатов",
     "noChatsYetHint": "Найдите контакт или откройте пост, чтобы начать разговор.",
-    "findPeople": "Найти людей"
+    "findPeople": "Найти людей",
+    "noGroups": "Пока нет групп"
   },
   "common": {
     "appName": "uniezz"

@@ -250,6 +250,7 @@ export default interface Resources {
       "noChatsFoundHint": "Try another name or clear the search.",
       "noChatsYet": "No chats yet",
       "noChatsYetHint": "Connect with someone or open a post to start a conversation.",
+      "noGroups": "No groups yet",
       "noRequests": "No requests",
       "offline": "You are offline. Check your connection.",
       "owner": "Owner",

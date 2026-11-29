@@ -145,6 +145,10 @@ export function ChatListScreen({
             <UIEmpty>
               <p>{t('chat.noRequests')}</p>
             </UIEmpty>
+          ) : filter === 'groups' && !query ? (
+            <UIEmpty>
+              <p>{t('chat.noGroups')}</p>
+            </UIEmpty>
           ) : (
             <ChatListEmpty isSearching={query !== ''} />
           )}

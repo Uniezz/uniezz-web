@@ -280,7 +280,8 @@
     "noChatsFoundHint": "Try another name or clear the search.",
     "noChatsYet": "No chats yet",
     "noChatsYetHint": "Connect with someone or open a post to start a conversation.",
-    "findPeople": "Find people"
+    "findPeople": "Find people",
+    "noGroups": "No groups yet"
   },
   "common": {
     "appName": "uniezz"
