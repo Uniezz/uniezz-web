@@ -39,7 +39,6 @@ export function ConversationRow({
       <button
         type="button"
         data-ph-capture-attribute-label="Open conversation"
-        aria-label={title}
         aria-current={isSelected ? 'true' : undefined}
         onClick={handleClick}
         className={cn(
