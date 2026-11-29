@@ -127,8 +127,9 @@ export function useDeleteMessage() {
     meta: { analyticsAction: 'message_delete' },
     mutationFn: ({ id }: ChatMessage) => deleteChatMessage(id),
     onSuccess: (_, { id, conversationId }) => {
-      queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(conversationId), (data) =>
-        markMessageDeleted(data, id),
+      queryClient.setQueriesData<ChatMessagePages>(
+        { queryKey: chatKeys.messages(conversationId) },
+        (data) => markMessageDeleted(data, id),
       );
       void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
     },
@@ -185,6 +186,17 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
     if (cursor) return queryClient.invalidateQueries({ queryKey });
     queryClient.setQueryData<ChatMessagePages>(queryKey, (current) =>
       mergeFetchedMessages(current, fetched),
+    );
+    // the pages around an older match take only changes to messages they hold: their first page is not the newest
+    queryClient.setQueriesData<ChatMessagePages>(
+      { queryKey: [...queryKey, 'around'] },
+      (current) => {
+        const ids = new Set(current?.pages.flatMap((page) => page.items ?? []).map(({ id }) => id));
+        return mergeFetchedMessages(
+          current,
+          fetched.filter(({ id }) => ids.has(id)),
+        );
+      },
     );
   } catch {
     return queryClient.invalidateQueries({ queryKey });
@@ -365,8 +377,9 @@ export function useRefreshChatPhotos() {
       queryKey: [...chatKeys.all, 'message', message.id],
       queryFn: () => getChatMessage(message.id),
     });
-    queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(message.conversationId), (data) =>
-      mergeFetchedMessages(data, [fresh]),
+    queryClient.setQueriesData<ChatMessagePages>(
+      { queryKey: chatKeys.messages(message.conversationId) },
+      (data) => mergeFetchedMessages(data, [fresh]),
     );
   };
 }
