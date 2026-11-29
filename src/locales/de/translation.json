@@ -215,6 +215,15 @@
     "reauthenticateToDelete": "Melde dich neu an und lösche dein Konto dann noch mal."
   },
   "chat": {
+    "threadSearch": "Diesen Chat durchsuchen",
+    "olderMatch": "Älterer Treffer",
+    "newerMatch": "Neuerer Treffer",
+    "searchRules": "Gib 1–5 Wörter mit jeweils mindestens 3 Zeichen ein.",
+    "searchBroad": "Grenze deine Suche weiter ein.",
+    "unavailable": "Dieser Chat ist nicht verfügbar.",
+    "limitReached": "Limit erreicht. Versuche es später erneut.",
+    "requestRules": "Verwende 1–4.000 Zeichen ohne Links.",
+    "youBlocked": "Du hast {{name}} blockiert. Hebe die Blockierung auf, um eine Nachricht zu senden.",
     "action": "Neue Gruppe",
     "copyText": "Text kopieren",
     "delete": "Löschen",

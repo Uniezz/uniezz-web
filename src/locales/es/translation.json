@@ -215,6 +215,15 @@
     "reauthenticateToDelete": "Vuelve a entrar y prueba de nuevo a eliminar tu cuenta."
   },
   "chat": {
+    "threadSearch": "Buscar en este chat",
+    "olderMatch": "Coincidencia anterior",
+    "newerMatch": "Coincidencia más reciente",
+    "searchRules": "Introduce entre 1 y 5 palabras de al menos 3 caracteres cada una.",
+    "searchBroad": "Prueba con una búsqueda más específica.",
+    "unavailable": "Este chat no está disponible.",
+    "limitReached": "Has alcanzado el límite. Inténtalo más tarde.",
+    "requestRules": "Escribe entre 1 y 4000 caracteres sin enlaces.",
+    "youBlocked": "Has bloqueado a {{name}}. Desbloquea a esta persona para enviarle un mensaje.",
     "action": "Nuevo grupo",
     "copyText": "Copiar texto",
     "delete": "Eliminar",

@@ -215,6 +215,15 @@
     "reauthenticateToDelete": "Zaloguj się ponownie i znów spróbuj usunąć konto."
   },
   "chat": {
+    "threadSearch": "Szukaj w tym czacie",
+    "olderMatch": "Starszy wynik",
+    "newerMatch": "Nowszy wynik",
+    "searchRules": "Wpisz od 1 do 5 słów po co najmniej 3 znaki.",
+    "searchBroad": "Spróbuj dokładniej określić, czego szukasz.",
+    "unavailable": "Ten czat jest niedostępny.",
+    "limitReached": "Osiągnięto limit. Spróbuj ponownie później.",
+    "requestRules": "Wpisz od 1 do 4000 znaków bez linków.",
+    "youBlocked": "Blokujesz użytkownika {{name}}. Odblokuj tę osobę, aby wysłać wiadomość.",
     "action": "Nowa grupa",
     "copyText": "Kopiuj tekst",
     "delete": "Usuń",
