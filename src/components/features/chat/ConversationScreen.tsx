@@ -166,11 +166,7 @@ export function ConversationScreen({
   const handleSend = async () => {
     const body = getValues('text').trim();
     if (userId && !conversation) {
-      if (
-        !body ||
-        [...body].length > CHAT_MESSAGE_MAX_LENGTH ||
-        /https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}\b/i.test(body)
-      ) {
+      if (!body || [...body].length > CHAT_MESSAGE_MAX_LENGTH || /https?:\/\/|www\./i.test(body)) {
         toast.error(t('chat.requestRules'));
         return;
       }
