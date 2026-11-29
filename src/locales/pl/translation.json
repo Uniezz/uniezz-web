@@ -215,6 +215,10 @@
     "reauthenticateToDelete": "Zaloguj się ponownie i znów spróbuj usunąć konto."
   },
   "chat": {
+    "editGroup": "Edytuj grupę",
+    "groupInfo": "Informacje o grupie",
+    "groupMembers": "Członkowie",
+    "showAllMembers": "Pokaż wszystkich ({{total}})",
     "action": "Nowa grupa",
     "copyText": "Kopiuj tekst",
     "delete": "Usuń",

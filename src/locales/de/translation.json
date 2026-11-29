@@ -215,6 +215,10 @@
     "reauthenticateToDelete": "Melde dich neu an und lösche dein Konto dann noch mal."
   },
   "chat": {
+    "editGroup": "Gruppe bearbeiten",
+    "groupInfo": "Gruppeninfo",
+    "groupMembers": "Mitglieder",
+    "showAllMembers": "Alle {{total}} anzeigen",
     "action": "Neue Gruppe",
     "copyText": "Text kopieren",
     "delete": "Löschen",

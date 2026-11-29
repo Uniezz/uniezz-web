@@ -26,9 +26,8 @@ function ChatPage() {
   // the Connections filter is gone: an old link shows all chats
   const filter = chatType === 'connections' ? 'all' : chatType;
   // new group, group settings: pushed screens over the list
-  const isSubPage = useRouterState({
-    select: (state) => !['/chat', '/chat/'].includes(state.location.pathname),
-  });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isSubPage = !['/chat', '/chat/'].includes(pathname);
   // On a phone, the list shows until a chat is open, as in the app. A desktop always shows both.
   const showList = !conversationId && !isSubPage;
   function openConversation(id: string): void {
@@ -55,6 +54,12 @@ function ChatPage() {
       </>
     );
   }
+  if (pathname.startsWith('/chat/group/'))
+    return (
+      <div className="h-[calc(100svh-56px)] min-h-[540px]">
+        <Outlet />
+      </div>
+    );
   return (
     <div className="grid h-[calc(100svh-150px)] min-h-[540px] gap-5 md:h-[calc(100svh-120px)] lg:-ml-3 lg:h-[calc(100svh-56px)] lg:grid-cols-[340px_minmax(0,1fr)]">
       <ConversationList

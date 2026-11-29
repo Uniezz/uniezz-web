@@ -7,7 +7,7 @@ import { ReportDialog } from '@/components/features/reports';
 import { useChatMessageDialogs, useChatMessageList } from '@/hooks';
 import { UIEmpty, UIQueryError } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { chatDay, LATEST_MESSAGE, messageKey } from '@/utils';
+import { chatDay, chatMessageText, LATEST_MESSAGE, messageKey } from '@/utils';
 import { ChatDeleteDialog } from './ChatDeleteDialog';
 import { ChatJumpToLatest } from './ChatJumpToLatest';
 import { ChatMarker } from './ChatMarker';
@@ -55,7 +55,7 @@ export function ChatMessageList({
     isScrolledUp,
     newCount,
     getRow,
-  } = useChatMessageList(conversationId, unreadAtOpen);
+  } = useChatMessageList(conversationId, unreadAtOpen, { withRename: isGroup });
 
   const jumpLabel =
     newCount > 0
@@ -76,15 +76,21 @@ export function ChatMessageList({
             {t('chat.newMessages', { count: unreadAtOpen.count })}
           </ChatMarker>
         ) : null}
-        <ChatMessageBubble
-          message={message}
-          outgoing={outgoing}
-          position={position}
-          isGroup={isGroup}
-          onPreview={onPreview}
-          onReport={openReport}
-          onDelete={openDelete}
-        />
+        {message.kind === 'system' ? (
+          <ChatMarker variant="note" role="listitem">
+            {chatMessageText(message, t)}
+          </ChatMarker>
+        ) : (
+          <ChatMessageBubble
+            message={message}
+            outgoing={outgoing}
+            position={position}
+            isGroup={isGroup}
+            onPreview={onPreview}
+            onReport={openReport}
+            onDelete={openDelete}
+          />
+        )}
       </>
     );
   };
