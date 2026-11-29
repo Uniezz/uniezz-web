@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { ReportButton } from '@/components/features/reports';
 import type { ChatConversation } from '@/@types';
 import { useAcceptChatRequest, useDeclineChatRequest } from '@/hooks';
 import { UIButton } from '@/ui/components';
@@ -54,6 +55,13 @@ export function ChatRequestBar({
       <p className="text-center text-micro text-secondary">{t('chat.requestHint')}</p>
       <div className="mt-1.5 flex gap-2">
         <UIButton
+          disabled={isBusy}
+          onClick={() => void handleAccept()}
+          className="flex-1 rounded-[14px]"
+        >
+          {t('chat.accept')}
+        </UIButton>
+        <UIButton
           bg="secondary"
           disabled={isBusy}
           onClick={() => void handleDecline()}
@@ -61,13 +69,14 @@ export function ChatRequestBar({
         >
           {t('chat.decline')}
         </UIButton>
-        <UIButton
-          disabled={isBusy}
-          onClick={() => void handleAccept()}
-          className="flex-1 rounded-[14px]"
-        >
-          {t('chat.accept')}
-        </UIButton>
+        {conversation.lastMessage?.id && (
+          <ReportButton
+            targetType="message"
+            targetId={conversation.lastMessage.id}
+            danger
+            placement="bottom"
+          />
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,6 @@
-import { SquarePen } from 'lucide-react';
+import { useState } from 'react';
+import { ChatSettingsSheet } from './ChatSettingsSheet';
+import { Settings, SquarePen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { Virtuoso } from 'react-virtuoso';
@@ -45,6 +47,7 @@ export function ConversationList({
   onNewGroup: () => void;
 }) {
   const { t } = useTranslation();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const conversationsQuery = useConversations();
   const requestsQuery = useChatRequests();
   const isRequests = filter === 'requests';
@@ -103,6 +106,16 @@ export function ConversationList({
       </div>
       <div className="mb-3.5 flex items-center justify-between px-2 max-lg:hidden">
         <h1 className="text-panel-title font-bold tracking-[-0.8px]">{t('chat.title')}</h1>
+        <ChatSettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} />
+        <UIButton
+          size="icon"
+          bg="secondary"
+          className="mr-2 ml-auto"
+          aria-label={t('chat.whoCanMessage')}
+          onClick={() => setSettingsOpen(true)}
+        >
+          <Settings size={17} />
+        </UIButton>
         <UIButton size="icon" bg="secondary" aria-label={t('chat.action')} onClick={onNewGroup}>
           <SquarePen size={17} />
         </UIButton>
