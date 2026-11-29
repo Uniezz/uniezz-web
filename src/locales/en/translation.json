@@ -224,6 +224,7 @@
     "limitReached": "Limit reached. Try again later.",
     "requestRules": "Use 1–4,000 characters without links.",
     "youBlocked": "You blocked {{name}}. Unblock to send a message.",
+    "unblock": "Unblock",
     "action": "New group",
     "copyText": "Copy text",
     "delete": "Delete",

@@ -224,6 +224,7 @@
     "limitReached": "Limit erreicht. Versuche es später erneut.",
     "requestRules": "Verwende 1–4.000 Zeichen ohne Links.",
     "youBlocked": "Du hast {{name}} blockiert. Hebe die Blockierung auf, um eine Nachricht zu senden.",
+    "unblock": "Blockierung aufheben",
     "action": "Neue Gruppe",
     "copyText": "Text kopieren",
     "delete": "Löschen",

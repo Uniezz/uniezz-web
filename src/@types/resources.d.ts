@@ -287,6 +287,7 @@ export default interface Resources {
       "threadSearch": "Search this chat",
       "title": "Chat",
       "unavailable": "This chat is unavailable.",
+      "unblock": "Unblock",
       "whoCanMessage": "Who can message me",
       "whoCanMessageHint": "Only affects new requests. Existing chats stay.",
       "whoEveryone": "Everyone",

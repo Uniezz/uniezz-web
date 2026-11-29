@@ -224,6 +224,7 @@
     "limitReached": "Osiągnięto limit. Spróbuj ponownie później.",
     "requestRules": "Wpisz od 1 do 4000 znaków bez linków.",
     "youBlocked": "Blokujesz użytkownika {{name}}. Odblokuj tę osobę, aby wysłać wiadomość.",
+    "unblock": "Odblokuj",
     "action": "Nowa grupa",
     "copyText": "Kopiuj tekst",
     "delete": "Usuń",

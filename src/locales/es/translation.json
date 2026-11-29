@@ -224,6 +224,7 @@
     "limitReached": "Has alcanzado el límite. Inténtalo más tarde.",
     "requestRules": "Escribe entre 1 y 4000 caracteres sin enlaces.",
     "youBlocked": "Has bloqueado a {{name}}. Desbloquea a esta persona para enviarle un mensaje.",
+    "unblock": "Desbloquear",
     "action": "Nuevo grupo",
     "copyText": "Copiar texto",
     "delete": "Eliminar",
