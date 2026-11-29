@@ -43,6 +43,14 @@ export async function createCourse(body: CreateCourseInput) {
   return data!;
 }
 
+/** Up to 5 courses of the faculty with names like this one, asked before creating a course. */
+export async function getSimilarCourses(facultyId: string, name: string) {
+  const { data } = await api.GET('/study/courses/similar', {
+    params: { query: { facultyId, name } },
+  });
+  return data!.items ?? [];
+}
+
 export async function updateCourse(id: string, body: UpdateCourseInput) {
   const { data } = await api.PATCH('/study/courses/{id}', { params: { path: { id } }, body });
   return data!;

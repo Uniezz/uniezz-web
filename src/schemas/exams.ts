@@ -29,12 +29,7 @@ export const editCourseSchema = z.object({
   description: z.string().trim().min(1).max(5000),
   difficulty: z.number().int().min(1).max(5),
 });
-export const createCourseSchema = editCourseSchema.extend({
-  universityId: z.string().trim().min(1).max(32),
-  faculty: courseNameSchema,
-  subject: courseNameSchema,
-  semester: z.number().int().min(1).max(12),
-});
+export const createCourseSchema = editCourseSchema.extend({ facultyId: z.string().min(1) });
 export const createCourseFormSchema = createCourseSchema.extend({
   materials: studyMaterialFilesSchema,
   materialType: z.enum(['exam', 'colloquium', 'lab', 'notes']),

@@ -131,7 +131,6 @@
     "searchStudents": "Buscar estudiantes por nombre",
     "searchUniezz": "Buscar uniezz",
     "searchUploads": "Buscar archivos subidos",
-    "semester": "Semestre",
     "send": "Enviar",
     "sendError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
     "signInAgain": "Volver a iniciar sesión",
@@ -378,12 +377,13 @@
     "previewMaterial": "Vista previa del material",
     "removeMaterial": "Eliminar archivo seleccionado",
     "saved": "Curso guardado.",
-    "semesterHint": "Elija un semestre del 1 al 12.",
-    "subjectHint": "Escribe tu titulación (3–150 caracteres).",
-    "subjectPlaceholder": "p.ej. Informática",
     "uploadEligibility": "Puedes subir materiales solo para tu universidad y programa de estudios primarios.",
     "uploadingMaterials": "Subiendo materiales...",
-    "validationError": "Verifique los campos resaltados e inténtelo nuevamente."
+    "validationError": "Verifique los campos resaltados e inténtelo nuevamente.",
+    "exists": "Esta facultad ya tiene un curso con este nombre.",
+    "similarTitle": "Ya existen cursos parecidos:",
+    "createAnyway": "Crear de todos modos",
+    "pickFaculty": "Elige una facultad"
   },
   "exams": {
     "action": "Subir material",
@@ -394,7 +394,6 @@
     "fileDeleted": "Archivo eliminado",
     "rate": "Valora {{value}} sobre 5",
     "search": "Buscar",
-    "semesterNumber": "Semestre {{semester}}",
     "subtitle": "Reseñas de cursos, calificaciones de profesores y sus cargas",
     "title": "Exámenes y cursos",
     "typeColloquium": "Coloquio",

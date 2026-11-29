@@ -7,17 +7,21 @@ export const studyFileTypeLabels = {
   notes: 'exams.typeNotes',
 } as const satisfies Record<StudyFile['type'], string>;
 
-export function courseFormDefaults(profile: Profile | undefined): CreateCourseForm {
+export function courseFormDefaults(
+  profile: Profile | undefined,
+  faculties: { id: string; name: string }[],
+): CreateCourseForm {
   const programme =
     profile?.programmes?.find(({ isPrimary }) => isPrimary) ?? profile?.programmes?.[0];
+  // the primary programme's faculty, so its materials can be uploaded with the course
+  const faculty = faculties.find(
+    ({ name }) =>
+      name.trim().toLocaleLowerCase('pl') === programme?.faculty?.trim().toLocaleLowerCase('pl'),
+  );
   return {
     name: '',
     description: '',
-    universityId: profile?.universityId ?? '',
-    faculty: programme?.faculty ?? '',
-    // the course belongs to a programme; uploads need it to match the primary one
-    subject: programme?.programme ?? '',
-    semester: 1,
+    facultyId: faculty?.id ?? '',
     difficulty: 3,
     materials: [],
     materialType: 'exam',

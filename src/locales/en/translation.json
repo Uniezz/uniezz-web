@@ -131,7 +131,6 @@
     "searchStudents": "Search students by name",
     "searchUniezz": "Search uniezz",
     "searchUploads": "Search uploads",
-    "semester": "Semester",
     "send": "Send",
     "sendError": "Couldn’t send the message. Try again.",
     "signInAgain": "Sign in again",
@@ -377,12 +376,13 @@
     "previewMaterial": "Preview material",
     "removeMaterial": "Remove selected file",
     "saved": "Course saved.",
-    "semesterHint": "Choose a semester from 1 to 12.",
-    "subjectHint": "Enter your programme name (3–150 characters).",
-    "subjectPlaceholder": "e.g. Computer Science",
     "uploadEligibility": "You can upload materials only for your university and primary study programme.",
     "uploadingMaterials": "Uploading materials…",
-    "validationError": "Check the highlighted fields and try again."
+    "validationError": "Check the highlighted fields and try again.",
+    "exists": "This faculty already has a course with this name.",
+    "similarTitle": "Similar courses already exist:",
+    "createAnyway": "Create anyway",
+    "pickFaculty": "Choose a faculty"
   },
   "exams": {
     "action": "Upload material",
@@ -393,7 +393,6 @@
     "fileDeleted": "File deleted",
     "rate": "Rate {{value}} out of 5",
     "search": "Search",
-    "semesterNumber": "Semester {{semester}}",
     "subtitle": "Course reviews, professor ratings and your uploads",
     "title": "Exams & Courses",
     "typeColloquium": "Colloquium",
