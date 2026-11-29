@@ -5,6 +5,7 @@ import type { ListRange } from 'react-virtuoso';
 import type { ChatMessageView, ChatUnreadAtOpen } from '@/@types';
 import { ApiRequestError } from '@/api';
 import {
+  type ChatMessagePages,
   chatKeys,
   isOwnMessage,
   MESSAGE_START_INDEX,
@@ -33,10 +34,24 @@ export function useChatMessageList(
         exact: true,
       });
   }, [conversationId, liveError, queryClient]);
+  const holds = (data: Pick<ChatMessagePages, 'pages'> | undefined) =>
+    data?.pages.some((page) => page.items?.some((item) => item.id === target));
+  // the pages around the last match stay when the next match is in them too, so the list only scrolls
+  const [previousAnchor, setPreviousAnchor] = useState<string>();
   const anchor =
-    target && !live.data?.pages.some((page) => page.items?.some((item) => item.id === target))
-      ? target
-      : undefined;
+    !target || holds(live.data)
+      ? undefined
+      : previousAnchor &&
+          holds(
+            queryClient.getQueryData<ChatMessagePages>([
+              ...chatKeys.messages(conversationId),
+              'around',
+              previousAnchor,
+            ]),
+          )
+        ? previousAnchor
+        : target;
+  if (anchor !== previousAnchor) setPreviousAnchor(anchor);
   const around = useMessages(anchor ? conversationId : undefined, anchor);
   const {
     data,
@@ -48,6 +63,7 @@ export function useChatMessageList(
     isFetchingNextPage,
     fetchNextPage,
     hasPreviousPage,
+    isFetchingPreviousPage,
     fetchPreviousPage,
   } = anchor ? around : live;
   // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
@@ -69,10 +85,10 @@ export function useChatMessageList(
     if (startIndex - firstItemIndex <= 30 && hasNextPage && !isFetchingNextPage)
       void fetchNextPage();
     else if (
-      (anchor && isFetchingPreviousPage,
+      anchor &&
       hasPreviousPage &&
-        !isFetchingPreviousPage &&
-        endIndex >= firstItemIndex + messages.length - 5)
+      !isFetchingPreviousPage &&
+      endIndex >= firstItemIndex + messages.length - 5
     )
       void fetchPreviousPage();
   };
