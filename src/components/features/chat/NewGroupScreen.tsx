@@ -5,8 +5,14 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
 
-import { useAddChatMembers, useChatMembers, useConnectionsList, useCreateChatGroup } from '@/hooks';
-import { addGroupMembersSchema, groupSchema, type GroupSchema } from '@/schemas';
+import {
+  useAddChatMembers,
+  useChatMembers,
+  useConversation,
+  useConnectionsList,
+  useCreateChatGroup,
+} from '@/hooks';
+import { MAX_GROUP_MEMBERS, addGroupMembersSchema, groupSchema, type GroupSchema } from '@/schemas';
 import {
   UIAvatar,
   UIButton,
@@ -20,9 +26,9 @@ import {
 import { rowGroupStyles } from '@/ui/components/UIRow/variants';
 import { apiErrorKey, authorName, captureAnalytics, toast } from '@/utils';
 import { ChatPickerRow } from './ChatPickerRow';
-import { GlassRowSkeletons } from './GroupSettingsScreen';
+import { ChatRowSkeletons } from './ChatRowSkeletons';
 
-/** Phone-only: the mobile app's new group screen; with a `groupId`, it adds people to that group. */
+/** Create a group on a phone, or add connections to a group on either layout. */
 export function NewGroupScreen({
   groupId,
   onBack,
@@ -36,7 +42,12 @@ export function NewGroupScreen({
   const isAdding = Boolean(groupId);
   const { mutateAsync: createGroup, isPending: isCreating } = useCreateChatGroup();
   const { mutateAsync: addMembers, isPending: isAddingMembers } = useAddChatMembers(groupId ?? '');
-  const { data: memberPage } = useChatMembers(groupId ?? '', isAdding);
+  const { data: group, isError: groupError, refetch: retryGroup } = useConversation(groupId);
+  const {
+    data: memberPage,
+    isError: membersError,
+    refetch: retryMembers,
+  } = useChatMembers(groupId ?? '', isAdding);
   const memberIds = new Set((memberPage?.items ?? []).map(({ student }) => student.id));
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -62,6 +73,15 @@ export function NewGroupScreen({
     mode: 'onChange',
   });
   const members = useWatch({ control, name: 'members' });
+  const capacity = group?.memberCount == null ? 0 : MAX_GROUP_MEMBERS - group.memberCount;
+  const canAdd =
+    !isAdding ||
+    (group?.kind === 'group' &&
+      !!group.myRole &&
+      !!memberPage &&
+      !membersError &&
+      !groupError &&
+      members.length <= capacity);
   const isPendingSubmit = isCreating || isAddingMembers;
 
   const handleSearchOpen = () => setIsSearching(true);
@@ -78,6 +98,7 @@ export function NewGroupScreen({
     async ({ name, members: picked }) => {
       try {
         if (groupId) {
+          if (!canAdd) return;
           await addMembers(picked);
           onBack();
           return;
@@ -94,7 +115,7 @@ export function NewGroupScreen({
   return (
     <div
       data-hide-bottom-tabs
-      className="fixed inset-0 z-50 flex flex-col bg-ink px-4 pb-[max(12px,env(safe-area-inset-bottom))]"
+      className="flex h-full min-h-0 flex-col bg-ink px-4 pb-[max(12px,env(safe-area-inset-bottom))] max-lg:fixed max-lg:inset-0 max-lg:z-50 lg:rounded-2xl lg:p-5"
     >
       <UICollapsingHeader
         title={t(isAdding ? 'app.addPeople' : 'chat.action')}
@@ -143,8 +164,15 @@ export function NewGroupScreen({
         </div>
       </div>
       <div className="relative min-h-0 flex-1">
-        {isPending ? (
-          <GlassRowSkeletons count={8} />
+        {groupError || membersError ? (
+          <UIQueryError
+            retry={() => {
+              void retryGroup();
+              void retryMembers();
+            }}
+          />
+        ) : isPending || (isAdding && (!group || !memberPage)) ? (
+          <ChatRowSkeletons count={8} />
         ) : isError ? (
           <UIQueryError retry={() => void refetch()} />
         ) : students.length > 0 ? (
@@ -160,13 +188,16 @@ export function NewGroupScreen({
                 aria-label={t('app.addPeople')}
                 className={`scrollbar-hidden ${rowGroupStyles()} h-full! gap-0`}
                 components={{
-                  Footer: () => (isFetchingNextPage ? <GlassRowSkeletons count={1} /> : null),
+                  Footer: () => (isFetchingNextPage ? <ChatRowSkeletons count={1} /> : null),
                 }}
                 itemContent={(_, student) => {
                   const isSelected = field.value.includes(student.id);
                   return (
                     <ChatPickerRow
                       role="checkbox"
+                      disabled={
+                        isAdding && (!group?.myRole || (!isSelected && members.length >= capacity))
+                      }
                       label="Toggle group member"
                       selected={isSelected}
                       onClick={() =>
@@ -198,13 +229,18 @@ export function NewGroupScreen({
             )}
           />
         ) : null}
-        {!isPending && !isError && students.length === 0 && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <UIEmpty>
-              <p>{t('students.noResults')}</p>
-            </UIEmpty>
-          </div>
-        )}
+        {!isPending &&
+          !isError &&
+          !groupError &&
+          !membersError &&
+          (!isAdding || !!memberPage) &&
+          students.length === 0 && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <UIEmpty>
+                <p>{t('students.noResults')}</p>
+              </UIEmpty>
+            </div>
+          )}
       </div>
       {!isAdding && (
         <p className="shrink-0 pt-3 text-detail text-secondary">{t('app.minimumMembers')}</p>
@@ -212,7 +248,7 @@ export function NewGroupScreen({
       {/* pinned at the bottom; the open search overlay covers it */}
       <div className="shrink-0 pt-2">
         <UIButton
-          disabled={!isValid || isPendingSubmit}
+          disabled={!isValid || !canAdd || isPendingSubmit}
           leftIcon={Users}
           onClick={() => void handleCreate()}
           className="min-h-14 w-full rounded-[14px] text-base"

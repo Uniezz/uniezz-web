@@ -215,6 +215,12 @@
     "reauthenticateToDelete": "Войдите снова и повторите удаление аккаунта."
   },
   "chat": {
+    "editGroup": "Редактировать группу",
+    "groupInfo": "Информация о группе",
+    "group": "Группа",
+    "you": "Вы",
+    "groupMembers": "Участники",
+    "showAllMembers": "Показать всех ({{total}})",
     "action": "Новая группа",
     "copyText": "Копировать текст",
     "delete": "Удалить",

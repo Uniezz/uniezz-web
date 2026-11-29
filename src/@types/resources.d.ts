@@ -233,8 +233,12 @@ export default interface Resources {
       "deleteTitle": "Delete this message?",
       "deletedMessage": "Message deleted",
       "draftLabel": "Draft:",
+      "editGroup": "Edit group",
       "emptyThread": "No messages yet. Say hi!",
       "findPeople": "Find people",
+      "group": "Group",
+      "groupInfo": "Group info",
+      "groupMembers": "Members",
       "jumpToLatest": "Jump to latest message",
       "leaveGroup": "Leave group",
       "leaveGroupDescription": "You'll stop getting messages. If you're the owner, the longest-standing member takes over.",
@@ -269,6 +273,7 @@ export default interface Resources {
       "selected_other": "{{count}} selected",
       "sending": "Sending",
       "sent": "Sent",
+      "showAllMembers": "Show all {{total}}",
       "someone": "someone",
       "systemGroupCreated": "{{name}} created “{{title}}”",
       "systemMemberAdded": "{{name}} added {{names}}",
@@ -283,7 +288,8 @@ export default interface Resources {
       "whoCanMessageHint": "Only affects new requests. Existing chats stay.",
       "whoEveryone": "Everyone",
       "whoMatches": "Only matches",
-      "whoUniversity": "My university"
+      "whoUniversity": "My university",
+      "you": "You"
     },
     "common": {
       "appName": "uniezz"

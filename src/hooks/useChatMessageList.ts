@@ -17,14 +17,19 @@ export function useChatMessageList(
   conversationId: string,
   unreadAtOpen: ChatUnreadAtOpen,
   /** The phone thread shows system lines and "Message deleted" bubbles, as the app does. */
-  { withSystem = false }: { withSystem?: boolean } = {},
+  { withSystem = false, withRename = false }: { withSystem?: boolean; withRename?: boolean } = {},
 ) {
   const { data: me } = useMyProfile();
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useMessages(conversationId);
-  // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
+  // Pages are newest first, but the thread reads oldest first.
   const pages = (data?.pages ?? []).map((page) =>
-    (page.items ?? []).filter(({ kind }) => withSystem || kind === 'text'),
+    (page.items ?? []).filter(
+      (message) =>
+        withSystem ||
+        message.kind === 'text' ||
+        (withRename && message.kind === 'system' && message.payload?.event === 'renamed'),
+    ),
   );
   const messages: ChatMessageView[] = pages.flat().reverse();
   const firstItemIndex = MESSAGE_START_INDEX - pages.slice(1).flat().length;
@@ -65,9 +70,9 @@ export function useChatMessageList(
       firstUnread,
       // The new messages divider also ends a group.
       position: messagePosition(
-        firstUnread ? undefined : previous,
+        firstUnread || previous?.kind === 'system' ? undefined : previous,
         message,
-        nextFirstUnread ? undefined : next,
+        nextFirstUnread || next?.kind === 'system' ? undefined : next,
       ),
     };
   };
