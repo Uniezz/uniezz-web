@@ -24,18 +24,6 @@ export const initials = (name: string) =>
     .join('')
     .toUpperCase();
 
-/** The text under the name in the chat list: the last message, or a label for an image-only or deleted one. */
-export function chatPreview(
-  conversation: ChatConversation,
-  imageLabel: string,
-  deletedLabel: string,
-) {
-  const message = conversation.lastMessage;
-  if (!message || message.kind === 'system') return '';
-  if (message.deletedAt) return deletedLabel;
-  return message.body || (message.attachments?.length ? imageLabel : '');
-}
-
 /** The time of day for today's messages, and a short date for older ones. */
 export function chatTime(iso: string, locale: string, now = new Date()) {
   const date = new Date(iso);
