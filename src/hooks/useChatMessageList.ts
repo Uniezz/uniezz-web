@@ -55,8 +55,14 @@ export function useChatMessageList(
     (page.items ?? []).filter(({ kind }) => withSystem || kind === 'text'),
   );
   const messages: ChatMessageView[] = pages.flat().reverse();
-  const firstItemIndex =
-    MESSAGE_START_INDEX - pages.slice((data?.pageParams.indexOf(undefined) ?? 0) + 1).flat().length;
+  // Virtuoso keeps its place when the index moves by the messages added above the oldest one shown.
+  const [firstItemIndex, setFirstItemIndex] = useState(MESSAGE_START_INDEX);
+  const [oldestId, setOldestId] = useState<string>();
+  if (messages[0]?.id !== oldestId) {
+    const added = oldestId ? messages.findIndex(({ id }) => id === oldestId) : 0;
+    if (added > 0) setFirstItemIndex(firstItemIndex - added);
+    setOldestId(messages[0]?.id);
+  }
 
   // Older messages load before the student reaches the top.
   const loadOlderMessages = ({ startIndex, endIndex }: ListRange) => {
