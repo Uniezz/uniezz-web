@@ -6,7 +6,13 @@ import { useTranslation } from 'react-i18next';
 import type { ChatStudent } from '@/@types';
 import { ApiRequestError } from '@/api';
 import { ChatThread, ConversationScreen } from '@/components/features/chat';
-import { useConversation, useConversations, useGoBack, usePhoneViewport } from '@/hooks';
+import {
+  useConversation,
+  useConversations,
+  useGoBack,
+  usePhoneViewport,
+  useUnblockStudent,
+} from '@/hooks';
 import { UIButton, UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
 import { authorName, chatKeys, DRAFT_CHAT_ID, isChatListed, selectedConversationId } from '@/utils';
 
@@ -32,6 +38,10 @@ function ChatPage() {
   // A link can point at a chat that is not in the pages loaded so far.
   const { data: fetched, error, isError, refetch } = useConversation(id);
   const conversation = fetched ?? listed;
+  const { mutate: unblock, isPending: isUnblocking } = useUnblockStudent();
+  function handleUnblock() {
+    if (knownBlock?.id) unblock(knownBlock.id);
+  }
   // as the app: a chat always sits over the chat list, which Back returns to
   const handleBack = () =>
     goBack({
@@ -50,11 +60,21 @@ function ChatPage() {
           className="mt-auto flex w-full items-center gap-3 rounded-2xl bg-white-5 p-4 text-secondary"
         >
           <LockKeyhole size={18} className="shrink-0" />
-          <p>
+          <p className="flex-1">
             {knownBlock
               ? t('chat.youBlocked', { name: authorName(knownBlock) || t('apiState.student') })
               : t('chat.unavailable')}
           </p>
+          {knownBlock?.id && (
+            <UIButton
+              className="shrink-0"
+              bg="glass"
+              disabled={isUnblocking}
+              onClick={handleUnblock}
+            >
+              {t('chat.unblock')}
+            </UIButton>
+          )}
         </div>
       </UIPanel>
     );

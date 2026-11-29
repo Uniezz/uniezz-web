@@ -130,7 +130,8 @@ export function useUnblockStudent() {
     },
     mutationFn: unblockStudent,
     onSuccess: (_, peerId) => {
-      queryClient.removeQueries({
+      // reset, not remove: an open blocked chat must see the block go away
+      void queryClient.resetQueries({
         predicate: (q) =>
           q.queryKey[0] === 'chat' &&
           q.queryKey[1] === 'knownBlock' &&
