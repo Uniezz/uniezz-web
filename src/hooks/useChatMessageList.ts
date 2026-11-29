@@ -45,7 +45,7 @@ export function useChatMessageList(
     error,
     refetch,
     hasNextPage,
-    isFetching,
+    isFetchingNextPage,
     fetchNextPage,
     hasPreviousPage,
     fetchPreviousPage,
@@ -60,12 +60,13 @@ export function useChatMessageList(
 
   // Older messages load before the student reaches the top.
   const loadOlderMessages = ({ startIndex, endIndex }: ListRange) => {
-    if (startIndex - firstItemIndex <= 30 && hasNextPage && !isFetching) void fetchNextPage();
+    if (startIndex - firstItemIndex <= 30 && hasNextPage && !isFetchingNextPage)
+      void fetchNextPage();
     else if (
-      anchor &&
+      (anchor && isFetchingPreviousPage,
       hasPreviousPage &&
-      !isFetching &&
-      endIndex >= firstItemIndex + messages.length - 5
+        !isFetchingPreviousPage &&
+        endIndex >= firstItemIndex + messages.length - 5)
     )
       void fetchPreviousPage();
   };
