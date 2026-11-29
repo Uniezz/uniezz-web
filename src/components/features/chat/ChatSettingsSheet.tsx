@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 
 import type { ChatSettings } from '@/@types';
 import { useMyChatSettings, useUpdateMyChatSettings } from '@/hooks';
-import { UIButton, UIDialog, UIRowGroup } from '@/ui/components';
+import { ProfileFormSheet } from '@/components/features/profile/ProfileFormSheet';
+import { UIRowGroup } from '@/ui/components';
 import { apiErrorKey, toast, WHO_CAN_MESSAGE } from '@/utils';
 import { ChatPickerRow } from './ChatPickerRow';
 
-/** The mobile app's chat settings sheet: who may send the student a message request. */
+/** Phone-only: the mobile app's chat settings sheet: who may send the student a message request. */
 export function ChatSettingsSheet({
   open,
   onOpenChange,
@@ -35,27 +36,21 @@ export function ChatSettingsSheet({
     }
   });
   // a closed sheet drops unsaved changes
-  const handleOpenChange = (next: boolean) => {
-    if (!next) reset();
-    onOpenChange(next);
+  const handleClose = () => {
+    reset();
+    onOpenChange(false);
   };
 
   return (
-    <UIDialog
+    <ProfileFormSheet
       open={open}
-      onOpenChange={handleOpenChange}
-      placement="bottom"
+      onClose={handleClose}
       title={t('chat.whoCanMessage')}
-      className="max-lg:rounded-t-feature max-lg:bg-surface/85 max-lg:px-4 max-lg:backdrop-blur-xl"
+      isDirty={isDirty}
+      actionLabel={t('apiState.save')}
+      isActionDisabled={!isDirty || isPending}
+      onAction={() => void handleSave()}
     >
-      <UIButton
-        size="pill"
-        disabled={!isDirty || isPending}
-        onClick={() => void handleSave()}
-        className="absolute top-3.5 right-14"
-      >
-        {t('apiState.save')}
-      </UIButton>
       <div className="mt-3 flex flex-col gap-4">
         <p className="text-detail text-secondary">{t('chat.whoCanMessageHint')}</p>
         <Controller
@@ -77,6 +72,6 @@ export function ChatSettingsSheet({
           )}
         />
       </div>
-    </UIDialog>
+    </ProfileFormSheet>
   );
 }

@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { ChatSettingsSheet } from './ChatSettingsSheet';
-import { Settings, SquarePen } from 'lucide-react';
+import { ChatSettingsMenu } from './ChatSettingsMenu';
+import { SquarePen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { Virtuoso } from 'react-virtuoso';
@@ -11,7 +10,7 @@ import {
   UIPanel,
   UIQueryError,
   UISearch,
-  UISegmented,
+  UISubTabs,
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
@@ -47,7 +46,6 @@ export function ConversationList({
   onNewGroup: () => void;
 }) {
   const { t } = useTranslation();
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const conversationsQuery = useConversations();
   const requestsQuery = useChatRequests();
   const isRequests = filter === 'requests';
@@ -84,10 +82,6 @@ export function ConversationList({
       (filter !== 'groups' || c.kind === 'group'),
   );
 
-  const handleFilterChange = (label: string) => {
-    const tab = tabs.find((item) => item.label === label);
-    if (tab) onFilterChange(tab.id);
-  };
   const handleEndReached = () => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
   };
@@ -106,16 +100,7 @@ export function ConversationList({
       </div>
       <div className="mb-3.5 flex items-center justify-between px-2 max-lg:hidden">
         <h1 className="text-panel-title font-bold tracking-[-0.8px]">{t('chat.title')}</h1>
-        <ChatSettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} />
-        <UIButton
-          size="icon"
-          bg="secondary"
-          className="mr-2 ml-auto"
-          aria-label={t('chat.whoCanMessage')}
-          onClick={() => setSettingsOpen(true)}
-        >
-          <Settings size={17} />
-        </UIButton>
+        <ChatSettingsMenu />
         <UIButton size="icon" bg="secondary" aria-label={t('chat.action')} onClick={onNewGroup}>
           <SquarePen size={17} />
         </UIButton>
@@ -123,53 +108,59 @@ export function ConversationList({
       <div className="px-2 max-lg:px-0">
         <UISearch value={search} onChange={changeSearch} label={t('app.searchConversations')} />
       </div>
-      <div className="my-3.5 px-2 max-lg:px-0 [&_button]:min-h-8 [&_button]:px-3.5 [&_button]:py-1.5 [&_button]:text-detail">
-        <UISegmented
-          label={t('chat.title')}
-          options={tabs.map((tab) => tab.label)}
-          value={tabs.find((tab) => tab.id === filter)?.label ?? ''}
-          onChange={handleFilterChange}
-        />
-      </div>
+      <UISubTabs
+        tabs={tabs}
+        value={filter}
+        onChange={onFilterChange}
+        label={t('chat.title')}
+        idPrefix="chat"
+        className="mt-3.5 mb-1.5 shrink-0 gap-0 border-b-0 px-2 max-lg:px-0"
+      />
       {/* the phone's connections strip, on All only: a chat with a connection one click away */}
       {filter === 'all' ? (
         <div className="mb-3 overflow-hidden px-2 empty:hidden">
           <ConnectionAvatarList />
         </div>
       ) : null}
-      {isPending ? (
-        <div className="px-2.5 max-lg:px-0">
-          <ChatRowSkeletons />
-        </div>
-      ) : isError ? (
-        <UIQueryError retry={handleRetry} />
-      ) : visible.length === 0 ? (
-        isRequests && !search.trim() ? (
-          <UIEmpty>
-            <p>{t('chat.noRequests')}</p>
-          </UIEmpty>
-        ) : filter === 'groups' && !search.trim() ? (
-          <UIEmpty>
-            <p>{t('chat.noGroups')}</p>
-          </UIEmpty>
+      <div id="chat-tab-panel" role="tabpanel" className="flex min-h-0 flex-1 flex-col">
+        {isPending ? (
+          <div className="px-2.5 max-lg:px-0">
+            <ChatRowSkeletons />
+          </div>
+        ) : isError ? (
+          <UIQueryError retry={handleRetry} />
+        ) : visible.length === 0 ? (
+          isRequests && !search.trim() ? (
+            <UIEmpty>
+              <p>{t('chat.noRequests')}</p>
+            </UIEmpty>
+          ) : filter === 'groups' && !search.trim() ? (
+            <UIEmpty>
+              <p>{t('chat.noGroups')}</p>
+            </UIEmpty>
+          ) : (
+            <ChatListEmpty isSearching={search.trim() !== ''} />
+          )
         ) : (
-          <ChatListEmpty isSearching={search.trim() !== ''} />
-        )
-      ) : (
-        <Virtuoso
-          data={visible}
-          computeItemKey={(_, c) => c.id}
-          endReached={handleEndReached}
-          components={listComponents}
-          aria-label={t('chat.title')}
-          className="min-h-0 flex-1"
-          itemContent={(_, c) => (
-            <div role="listitem" className="pb-0.5">
-              <ConversationRow conversation={c} isSelected={selectedId === c.id} onOpen={onOpen} />
-            </div>
-          )}
-        />
-      )}
+          <Virtuoso
+            data={visible}
+            computeItemKey={(_, c) => c.id}
+            endReached={handleEndReached}
+            components={listComponents}
+            aria-label={t('chat.title')}
+            className="min-h-0 flex-1"
+            itemContent={(_, c) => (
+              <div role="listitem" className="pb-0.5">
+                <ConversationRow
+                  conversation={c}
+                  isSelected={selectedId === c.id}
+                  onOpen={onOpen}
+                />
+              </div>
+            )}
+          />
+        )}
+      </div>
     </UIPanel>
   );
 }

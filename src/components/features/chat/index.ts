@@ -24,6 +24,7 @@ export * from './ChatListScreen';
 export * from './ChatRowSkeletons';
 export * from './ChatPickerRow';
 export * from './ChatRequestBar';
+export * from './ChatSettingsMenu';
 export * from './ChatSettingsSheet';
 export * from './ConnectionAvatarList';
 export * from './ConversationRow';
