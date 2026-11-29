@@ -1,92 +1,91 @@
-import { ArrowDown, ArrowUp, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowDown, ArrowUp, X } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ApiRequestError, apiErrorCode } from '@/api';
 import type { useThreadSearch } from '@/hooks/useThreadSearch';
 import { UIButton, UISearch, UIQueryError } from '@/ui/components';
+import { isThreadSearchValid } from '@/utils';
 
-export function ChatThreadSearch({ search }: { search: ReturnType<typeof useThreadSearch> }) {
+/**
+ * The open search bar, under the chat header; the header's search button opens it. On a phone the
+ * text is typed in the app's search overlay, so the bar keeps only the matches' count and arrows.
+ */
+export function ChatThreadSearch({
+  search,
+  withField = true,
+}: {
+  search: ReturnType<typeof useThreadSearch>;
+  withField?: boolean;
+}) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
-  const words = input.trim().split(/\s+/);
-  const valid = words.length <= 5 && words.every((w) => [...w].length >= 3);
-  if (!search.open)
-    return (
-      <UIButton
-        size="icon"
-        bg="transparent"
-        className="ml-auto"
-        aria-label={t('chat.threadSearch')}
-        onClick={search.toggle}
-      >
-        <Search size={18} />
-      </UIButton>
-    );
+  const valid = isThreadSearchValid(input);
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (valid) search.selectQuery(input.trim());
+  };
+  const handleClose = () => {
+    setInput('');
+    search.toggle();
+  };
+  // Enter searches: the form has one field, so it submits without a button
   return (
-    <form
-      className="flex min-w-0 flex-1 flex-wrap items-center gap-1"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (valid) search.selectQuery(input.trim());
-      }}
-    >
-      <UISearch
-        value={input}
-        onChange={setInput}
-        label={t('chat.threadSearch')}
-        className="min-w-24 flex-1"
-      />
-      <UIButton
-        type="submit"
-        bg="transparent"
-        size="icon"
-        disabled={!valid}
-        aria-label={t('chat.threadSearch')}
-      >
-        <Search size={16} />
-      </UIButton>
-      <span role="status" className="text-micro">
-        {search.busy
-          ? t('apiState.loading')
-          : search.query &&
+    <form className="flex min-w-0 shrink-0 flex-col gap-1" onSubmit={handleSubmit}>
+      <div className="flex min-w-0 items-center gap-1">
+        {withField ? (
+          <UISearch
+            value={input}
+            onChange={setInput}
+            label={t('chat.threadSearch')}
+            hideClearButton
+            className="min-w-0 flex-1"
+          />
+        ) : (
+          <span className="min-w-0 flex-1 truncate px-1 text-detail font-semibold">
+            {search.query}
+          </span>
+        )}
+        <span
+          role="status"
+          className="shrink-0 px-1 text-detail text-secondary tabular-nums empty:hidden"
+        >
+          {!search.busy &&
+            search.query &&
             `${search.count ? search.index + 1 : 0}/${search.count}${search.hasMore ? '+' : ''}`}
-      </span>
-      <UIButton
-        size="icon"
-        bg="transparent"
-        disabled={search.busy || !(search.index + 1 < search.count || search.hasMore)}
-        aria-label={t('chat.olderMatch')}
-        onClick={() => void search.older()}
-      >
-        <ArrowUp size={16} />
-      </UIButton>
-      <UIButton
-        size="icon"
-        bg="transparent"
-        disabled={search.busy || !search.index}
-        aria-label={t('chat.newerMatch')}
-        onClick={search.newer}
-      >
-        <ArrowDown size={16} />
-      </UIButton>
-      <UIButton
-        size="icon"
-        bg="transparent"
-        aria-label={t('app.close')}
-        onClick={() => {
-          setInput('');
-          search.toggle();
-        }}
-      >
-        <X size={16} />
-      </UIButton>
-      {input && !valid && <p className="w-full text-micro">{t('chat.searchRules')}</p>}
+        </span>
+        <UIButton
+          size="icon"
+          bg="transparent"
+          disabled={search.busy || !search.count}
+          aria-label={t('chat.olderMatch')}
+          onClick={() => void search.older()}
+        >
+          <ArrowUp size={16} />
+        </UIButton>
+        <UIButton
+          size="icon"
+          bg="transparent"
+          disabled={search.busy || !search.count}
+          aria-label={t('chat.newerMatch')}
+          onClick={search.newer}
+        >
+          <ArrowDown size={16} />
+        </UIButton>
+        <UIButton size="icon" bg="transparent" aria-label={t('app.close')} onClick={handleClose}>
+          <X size={16} />
+        </UIButton>
+      </div>
+      {input && !valid && <p className="px-3 text-micro text-secondary">{t('chat.searchRules')}</p>}
       {search.error &&
         (apiErrorCode(search.error) === 'search_too_broad' ? (
-          <p role="alert">{t('chat.searchBroad')}</p>
+          <p role="alert" className="px-3 text-micro text-secondary">
+            {t('chat.searchBroad')}
+          </p>
         ) : search.error instanceof ApiRequestError && search.error.status === 429 ? (
-          <p role="alert">{t('chat.limitReached')}</p>
+          <p role="alert" className="px-3 text-micro text-secondary">
+            {t('chat.limitReached')}
+          </p>
         ) : (
           <UIQueryError retry={() => void search.retry()} />
         ))}

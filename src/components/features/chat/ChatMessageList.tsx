@@ -31,12 +31,15 @@ export function ChatMessageList({
   isGroup,
   unreadAtOpen,
   target,
+  jump,
   onPreview,
 }: {
   conversationId: string;
   isGroup: boolean;
   unreadAtOpen: ChatUnreadAtOpen;
   target?: string;
+  /** Changes on each arrow press, so the list scrolls back to the match it already shows. */
+  jump?: number;
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -66,7 +69,7 @@ export function ChatMessageList({
   useEffect(() => {
     if (target && targetIndex >= 0)
       list.current?.scrollToIndex({ index: targetIndex, align: 'center' });
-  }, [target, targetIndex]);
+  }, [target, targetIndex, jump]);
 
   const jumpLabel =
     newCount > 0

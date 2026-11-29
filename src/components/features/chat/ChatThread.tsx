@@ -1,11 +1,13 @@
 import { useThreadSearch } from '@/hooks/useThreadSearch';
 import { ChatHighlight } from './ChatMessageText';
 import { ChatThreadSearch } from './ChatThreadSearch';
+import { Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { ChatConversation } from '@/@types';
 import { useMarkChatRead } from '@/hooks';
-import { UIPanel } from '@/ui/components';
+import { UIButton, UIPanel } from '@/ui/components';
 import { isChatRequestBlocking } from '@/utils';
 import { ChatComposer } from './ChatComposer';
 import { ChatHeader } from './ChatHeader';
@@ -21,6 +23,7 @@ export function ChatThread({
   conversation: ChatConversation;
   onBack: () => void;
 }) {
+  const { t } = useTranslation();
   const search = useThreadSearch(conversation.id);
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const { mutate: markRead } = useMarkChatRead();
@@ -34,13 +37,31 @@ export function ChatThread({
   return (
     // On a phone, the thread covers the page and its bottom tabs, as a pushed screen does in the app.
     <UIPanel className="flex h-full min-h-0 flex-col p-0 max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:rounded-none max-lg:border-0 max-lg:bg-ink max-lg:pt-[env(safe-area-inset-top)] max-lg:pb-[env(safe-area-inset-bottom)] max-lg:before:hidden">
-      <ChatHeader conversation={conversation} onBack={onBack} searchOpen={search.open}>
-        <ChatThreadSearch search={search} />
-      </ChatHeader>
+      {/* the open search floats under the header, over the messages */}
+      <div className="relative">
+        <ChatHeader conversation={conversation} onBack={onBack}>
+          <UIButton
+            size="icon"
+            bg="transparent"
+            className="ml-auto"
+            aria-label={t('chat.threadSearch')}
+            aria-expanded={search.open}
+            onClick={search.toggle}
+          >
+            <Search size={18} />
+          </UIButton>
+        </ChatHeader>
+        {search.open && (
+          <div className="absolute inset-x-3 top-full z-20 rounded-2xl border border-white-10 bg-surface-60 p-2 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-[48px]">
+            <ChatThreadSearch search={search} />
+          </div>
+        )}
+      </div>
       <ChatOfflineBanner />
       <ChatHighlight.Provider value={search.query}>
         <ChatMessageList
           target={search.target}
+          jump={search.jump}
           conversationId={conversation.id}
           isGroup={conversation.kind === 'group'}
           unreadAtOpen={unreadAtOpen}

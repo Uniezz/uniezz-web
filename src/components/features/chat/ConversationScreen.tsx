@@ -1,5 +1,5 @@
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Search } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +21,7 @@ import {
   useRefreshChatPhotos,
   useSendDraft,
 } from '@/hooks';
-import { UIAvatar, UIButton, UIEmpty, UIQueryError } from '@/ui/components';
+import { UIAvatar, UIButton, UIEmpty, UIQueryError, UISearchOverlay } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import {
   apiErrorKey,
@@ -32,6 +32,7 @@ import {
   getChatDraft,
   isChatRequestBlocking,
   isOwnMessage,
+  isThreadSearchValid,
   LATEST_MESSAGE,
   messageKey,
   setChatDraft,
@@ -79,6 +80,20 @@ export function ConversationScreen({
   const { data: student } = usePublicProfile(userId ?? '', isDraft);
   const id = conversation?.id ?? '';
   const search = useThreadSearch(id);
+  // as the app's search: the text is typed in an overlay above the keyboard; the bar under the header
+  // then steps through the matches
+  const [isSearchTyping, setIsSearchTyping] = useState(false);
+  const [searchText, setSearchText] = useState('');
+  const handleSearchOpen = () => setIsSearchTyping(true);
+  const handleSearchSubmit = () => {
+    if (!isThreadSearchValid(searchText)) {
+      toast.error(t('chat.searchRules'));
+      return;
+    }
+    search.selectQuery(searchText.trim());
+  };
+  // closing the overlay keeps the matches; the bar's X clears them
+  const handleSearchClose = () => setIsSearchTyping(false);
   const isGroup = conversation?.kind === 'group';
   const { data: memberPage } = useChatMembers(id, isGroup);
   const names = new Map(
@@ -112,7 +127,7 @@ export function ConversationScreen({
   useEffect(() => {
     if (search.target && targetIndex >= 0)
       list.current?.scrollToIndex({ index: targetIndex, align: 'center' });
-  }, [search.target, targetIndex]);
+  }, [search.target, targetIndex, search.jump]);
   const [draftUnavailable, setDraftUnavailable] = useState(false);
   const draftKey = isDraft ? `request:${userId}` : id;
   const request = useRef<{ body: string; key: string } | null>(null);
@@ -240,7 +255,7 @@ export function ConversationScreen({
         >
           <ArrowLeft size={18} aria-hidden="true" />
         </UIButton>
-        {search.open ? null : conversation || isDraft ? (
+        {conversation || isDraft ? (
           <button
             type="button"
             aria-label={title}
@@ -265,8 +280,20 @@ export function ConversationScreen({
             <span className="h-4 w-35 animate-pulse rounded-lg bg-white-10" />
           </div>
         )}
-        {conversation && <ChatThreadSearch search={search} />}
+        {conversation && (
+          <UIButton
+            size="square"
+            bg="glass"
+            aria-label={t('chat.threadSearch')}
+            aria-expanded={isSearchTyping}
+            onClick={handleSearchOpen}
+            className="size-11"
+          >
+            <Search size={18} aria-hidden="true" />
+          </UIButton>
+        )}
       </div>
+      {search.query && <ChatThreadSearch search={search} withField={false} />}
       <ChatHighlight.Provider value={search.query}>
         <div className="relative -mx-4 min-h-0 flex-1" role="log" aria-label={t('app.messages')}>
           {missingTarget ? (
@@ -373,6 +400,15 @@ export function ConversationScreen({
         preview={preview}
         onIndexChange={(index) => setPreview((previous) => previous && { ...previous, index })}
         onClose={() => setPreview(null)}
+      />
+      <UISearchOverlay
+        isOpen={isSearchTyping}
+        value={searchText}
+        onChangeText={setSearchText}
+        onSubmit={handleSearchSubmit}
+        onClose={handleSearchClose}
+        placeholder={t('chat.threadSearch')}
+        submitLabel={t('topbar.search')}
       />
     </div>
   );

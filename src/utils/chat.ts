@@ -207,3 +207,9 @@ export function chatMessageText(
       return t('chat.systemOther');
   }
 }
+
+/** The API's search rule: 1 to 5 words, each at least 3 characters. */
+export function isThreadSearchValid(text: string) {
+  const words = text.trim().split(/\s+/);
+  return words.length <= 5 && words.every((word) => [...word].length >= 3);
+}

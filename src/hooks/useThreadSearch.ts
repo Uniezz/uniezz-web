@@ -8,6 +8,8 @@ export function useThreadSearch(id: string) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
+  // counts arrow presses, so the thread scrolls back to the match even when the index stays the same
+  const [jump, setJump] = useState(0);
   const revision = useRef(0);
   const results = useInfiniteQuery({
     queryKey: [...chatKeys.search(id), query],
@@ -29,9 +31,12 @@ export function useThreadSearch(id: string) {
     selectQuery('');
     setOpen(!open);
   };
+  // the arrows wrap around, as in Telegram: past the oldest match comes the newest again
   const older = async () => {
+    setJump(jump + 1);
     if (index + 1 < matches.length) setIndex(index + 1);
-    else if (results.hasNextPage && !results.isFetching) {
+    else if (!results.hasNextPage) setIndex(0);
+    else if (!results.isFetching) {
       const previousRevision = revision.current;
       const page = await results.fetchNextPage();
       if (
@@ -53,7 +58,11 @@ export function useThreadSearch(id: string) {
     error: results.error,
     retry: results.refetch,
     older,
-    newer: () => setIndex(Math.max(0, index - 1)),
+    jump,
+    newer: () => {
+      setJump(jump + 1);
+      setIndex(index > 0 ? index - 1 : matches.length - 1);
+    },
     /** A sent message is in the newest pages, so the thread goes back to them; Older picks the first match again. */
     leaveMatch: () => setIndex(-1),
     selectQuery,
