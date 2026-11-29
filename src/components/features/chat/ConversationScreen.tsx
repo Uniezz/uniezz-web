@@ -26,6 +26,7 @@ import {
   CHAT_SKELETON_BUBBLES,
   chatTitle,
   getChatDraft,
+  isChatRequestBlocking,
   isOwnMessage,
   LATEST_MESSAGE,
   messageKey,
@@ -103,10 +104,7 @@ export function ConversationScreen({
     text.length <= CHAT_MESSAGE_MAX_LENGTH &&
     // an image still uploading, or failed, keeps the message here
     isReady;
-  // a message request: the recipient answers first; the sender has one text message, then waits
-  const isRequestBlocking =
-    conversation?.status === 'pending' &&
-    (conversation.incoming === true || conversation.lastSeq > 0);
+  const isRequestBlocking = conversation ? isChatRequestBlocking(conversation) : false;
 
   // an open thread is read up to its newest message, on entering and as each new one arrives
   const lastSeq = conversation?.lastSeq ?? 0;

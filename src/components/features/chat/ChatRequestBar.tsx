@@ -6,7 +6,7 @@ import { UIButton } from '@/ui/components';
 import { apiErrorKey, chatTitle, toast } from '@/utils';
 
 /**
- * Phone-only: the mobile app's ChatRequestBar in place of the composer while a message request waits.
+ * The mobile app's ChatRequestBar in place of the composer while a message request waits.
  * The recipient accepts or declines; the sender, having used their one message, waits.
  */
 export function ChatRequestBar({

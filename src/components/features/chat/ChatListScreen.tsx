@@ -13,7 +13,9 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { CHAT_LIST_TABS, chatTitle } from '@/utils';
+import { CHAT_LIST_TABS, chatRequestsLabel, chatTitle, isChatListed } from '@/utils';
+import { ChatListEmpty } from './ChatListEmpty';
+import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ChatSettingsSheet } from './ChatSettingsSheet';
 import { ConnectionAvatarList } from './ConnectionAvatarList';
 import { ConversationRow } from './ConversationRow';
@@ -48,13 +50,15 @@ export function ChatListScreen({
     active;
   const requestCount =
     requestsQuery.data?.pages.reduce((sum, page) => sum + (page.items?.length ?? 0), 0) ?? 0;
-  const requestsLabel =
-    requestCount > 0
-      ? `${t('chat.requestsTab')} (${requestCount}${requestsQuery.hasNextPage ? '+' : ''})`
-      : t('chat.requestsTab');
+  const requestsLabel = chatRequestsLabel(
+    t('chat.requestsTab'),
+    requestCount,
+    requestsQuery.hasNextPage,
+  );
   // shortcut: search filters only the loaded pages; the API has no conversation search yet
   const visible = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter(
     (item) =>
+      isChatListed(item, undefined) &&
       chatTitle(item, t('app.accountDeleted')).toLowerCase().includes(query.toLowerCase()) &&
       (filter !== 'groups' || item.kind === 'group'),
   );
@@ -113,7 +117,8 @@ export function ChatListScreen({
         idPrefix="chat"
         className="-mx-4 -mt-4 shrink-0 gap-0 border-b-0 px-4 pb-1.5"
       />
-      <ConnectionAvatarList />
+      {/* new chats start from All, so Groups and Requests show only their own items */}
+      {filter === 'all' ? <ConnectionAvatarList /> : null}
       <div id="chat-tab-panel" role="tabpanel" className="min-h-0 flex-1">
         {isPending ? (
           <ChatRowSkeletons />
@@ -138,9 +143,17 @@ export function ChatListScreen({
       {/* beside the list, so the cat centres on the screen as every empty state in the app */}
       {!isPending && !isError && visible.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <UIEmpty>
-            <p>{t(isRequests ? 'chat.noRequests' : 'app.empty')}</p>
-          </UIEmpty>
+          {isRequests && !query ? (
+            <UIEmpty>
+              <p>{t('chat.noRequests')}</p>
+            </UIEmpty>
+          ) : filter === 'groups' && !query ? (
+            <UIEmpty>
+              <p>{t('chat.noGroups')}</p>
+            </UIEmpty>
+          ) : (
+            <ChatListEmpty isSearching={query !== ''} />
+          )}
         </div>
       )}
       <ChatSettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
@@ -153,24 +166,6 @@ export function ChatListScreen({
         placeholder={t('app.searchConversations')}
         submitLabel={t('topbar.search')}
       />
-    </div>
-  );
-}
-
-/** The mobile app's UISkeletonRow with large avatars. */
-export function ChatRowSkeletons({ count = 8 }: { count?: number }) {
-  const { t } = useTranslation();
-  return (
-    <div role="status" aria-label={t('apiState.loading')} className="flex flex-col">
-      {Array.from({ length: count }, (_, index) => (
-        <div key={index} aria-hidden="true" className="flex items-center gap-3 py-2.5">
-          <span className="size-12 shrink-0 animate-pulse rounded-full bg-white-10" />
-          <span className="flex flex-1 flex-col gap-2">
-            <span className="h-3.5 w-1/2 animate-pulse rounded-full bg-white-10" />
-            <span className="h-3 w-3/4 animate-pulse rounded-full bg-white-10" />
-          </span>
-        </div>
-      ))}
     </div>
   );
 }

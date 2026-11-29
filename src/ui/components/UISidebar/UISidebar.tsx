@@ -6,7 +6,7 @@ import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
-import { useMyProfile } from '@/hooks';
+import { useChatUnread, useMyProfile } from '@/hooks';
 import { getNavigationGroups, isStaff } from '@/utils';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
 export type UISidebarProps = ComponentProps<'aside'> & {
@@ -92,6 +92,9 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
   const { t, i18n } = useTranslation();
   const chatEnabled = useFeatureFlagEnabled('chat') === true;
   const { data: me } = useMyProfile();
+  // read here, so its 30-second poll re-renders only the sidebar, not the page beside it
+  const { data: unread } = useChatUnread(chatEnabled);
+  const navCounts: Record<string, number> = { ...counts, '/chat': unread?.totalUnread ?? 0 };
   const navigationGroups = getNavigationGroups(chatEnabled, isStaff(me));
   const navRef = useRef<HTMLElement>(null);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -137,7 +140,7 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
             className={sidebarGroupStyles({ section: Boolean(section) })}
           >
             {items.map(({ labelKey, ...item }) => (
-              <UINavItem key={item.to} {...item} label={t(labelKey)} count={counts?.[item.to]} />
+              <UINavItem key={item.to} {...item} label={t(labelKey)} count={navCounts[item.to]} />
             ))}
           </div>
         ))}

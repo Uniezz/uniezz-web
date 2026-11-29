@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { ChatConversation, ChatMessage } from '@/@types';
+import { getChatDraft } from './chatDrafts';
 import { dateFormatter } from './dateFormat';
 import { authorName } from './feed';
 
@@ -24,18 +25,6 @@ export const initials = (name: string) =>
     .join('')
     .toUpperCase();
 
-/** The text under the name in the chat list: the last message, or a label for an image-only or deleted one. */
-export function chatPreview(
-  conversation: ChatConversation,
-  imageLabel: string,
-  deletedLabel: string,
-) {
-  const message = conversation.lastMessage;
-  if (!message || message.kind === 'system') return '';
-  if (message.deletedAt) return deletedLabel;
-  return message.body || (message.attachments?.length ? imageLabel : '');
-}
-
 /** The time of day for today's messages, and a short date for older ones. */
 export function chatTime(iso: string, locale: string, now = new Date()) {
   const date = new Date(iso);
@@ -49,6 +38,16 @@ export function chatTime(iso: string, locale: string, now = new Date()) {
 
 export const isOwnMessage = (message: ChatMessage, myId: string | undefined) =>
   myId !== undefined && message.sender.id === myId;
+
+/**
+ * A direct chat opened from a connection but never written in stays out of the list until it has a
+ * message or a draft. The open chat always stays, so the student sees where they are.
+ */
+export const isChatListed = (conversation: ChatConversation, openId: string | undefined) =>
+  conversation.kind === 'group' ||
+  conversation.lastMessage !== undefined ||
+  conversation.id === openId ||
+  getChatDraft(conversation.id) !== '';
 
 /** The open chat comes from the URL. Without one, the newest chat is shown. */
 export const selectedConversationId = (
@@ -156,8 +155,16 @@ export const CHAT_SKELETON_BUBBLES = [
   { isMine: true, width: 170 },
 ];
 
-// the phone chat list's tabs, as in the app
+// the chat list's tabs, as in the app
 export const CHAT_LIST_TABS = ['all', 'groups', 'requests'] as const;
+
+/** The Requests tab's label with the count of loaded requests, and "+" when more are left to load. */
+export const chatRequestsLabel = (label: string, count: number, hasMore: boolean) =>
+  count > 0 ? `${label} (${count}${hasMore ? '+' : ''})` : label;
+
+/** A message request: the recipient answers first; the sender has one text message, then waits. */
+export const isChatRequestBlocking = (conversation: ChatConversation) =>
+  conversation.status === 'pending' && (conversation.incoming === true || conversation.lastSeq > 0);
 
 /**
  * A message as one line, as the app shows it: the body, "Message deleted", "Photo", or the system

@@ -1,7 +1,7 @@
 import posthog from 'posthog-js';
 import { Outlet, createFileRoute, redirect, useRouterState } from '@tanstack/react-router';
 
-import { useOpenDirectConversation, usePhoneViewport } from '@/hooks';
+import { usePhoneViewport } from '@/hooks';
 import { ChatListScreen, ConversationList } from '@/components/features/chat';
 import { optionalSearchStringSchema } from '@/schemas';
 
@@ -22,8 +22,9 @@ export const Route = createFileRoute('/_app/chat')({
 function ChatPage() {
   const { conversationId, chatType = 'all' } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { mutate: openDirect } = useOpenDirectConversation();
   const isPhone = usePhoneViewport();
+  // the Connections filter is gone: an old link shows all chats
+  const filter = chatType === 'connections' ? 'all' : chatType;
   // new group, group settings: pushed screens over the list
   const isSubPage = useRouterState({
     select: (state) => !['/chat', '/chat/'].includes(state.location.pathname),
@@ -38,7 +39,7 @@ function ChatPage() {
       <>
         {showList ? (
           <ChatListScreen
-            filter={chatType === 'connections' ? 'all' : chatType}
+            filter={filter}
             onFilterChange={(next) =>
               void navigate({
                 search: { chatType: next === 'all' ? undefined : next },
@@ -58,7 +59,7 @@ function ChatPage() {
     <div className="grid h-[calc(100svh-150px)] min-h-[540px] gap-5 md:h-[calc(100svh-120px)] lg:-ml-3 lg:h-[calc(100svh-56px)] lg:grid-cols-[340px_minmax(0,1fr)]">
       <ConversationList
         selected={conversationId}
-        filter={chatType === 'requests' ? 'all' : chatType}
+        filter={filter}
         hidden={!showList}
         onFilterChange={(chatType) =>
           void navigate({
@@ -71,9 +72,6 @@ function ChatPage() {
         }
         onNewGroup={() => void navigate({ to: '/chat/new-group' })}
         onOpen={openConversation}
-        onOpenConnection={(userId) =>
-          openDirect(userId, { onSuccess: ({ id }) => openConversation(id) })
-        }
       />
       <div className={`${showList ? 'max-lg:hidden' : ''} min-h-0`}>
         <Outlet />

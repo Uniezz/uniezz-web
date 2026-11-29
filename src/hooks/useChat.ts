@@ -139,17 +139,6 @@ export function useCreateChatGroup() {
   });
 }
 
-/** Opens the chat with a connection. The server returns the existing chat when there is one. */
-export function useOpenDirectConversation() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    meta: { analyticsAction: 'conversation_open' },
-    mutationFn: openDirectConversation,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: chatKeys.conversations() }),
-    onError: () => toast.error(i18n.t('apiState.error')),
-  });
-}
-
 /** Tells the server how far the student has read, and clears the unread count in the cached chats. */
 export function useMarkChatRead() {
   const queryClient = useQueryClient();
@@ -159,7 +148,10 @@ export function useMarkChatRead() {
       markChatRead(conversationId, seq),
     onSuccess: (read, { conversationId }) => {
       patchCachedItem(queryClient, chatKeys.conversations(), conversationId, read);
+      patchCachedItem(queryClient, chatKeys.requests(), conversationId, read);
       patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, read);
+      // the sidebar and tab bar totals
+      void queryClient.invalidateQueries({ queryKey: chatKeys.unread() });
     },
   });
 }
