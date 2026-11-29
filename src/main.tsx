@@ -149,6 +149,8 @@ posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   mask_all_element_attributes: true,
   disable_session_recording: true,
   before_send: sanitizeAnalyticsEvent,
+  // dev sends nothing; init still runs so feature flags resolve
+  opt_out_capturing_by_default: import.meta.env.DEV,
 });
 
 createRoot(rootElement).render(
