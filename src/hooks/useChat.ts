@@ -291,7 +291,18 @@ export function useCreateChatRequest() {
         throw error;
       }
     },
-    onSuccess: ({ id }) => refetchChatConversation(queryClient, id),
+    // the new chat opens with its header and first message at once, without a blank frame
+    onSuccess: async (conversation) => {
+      queryClient.setQueryData(chatKeys.conversation(conversation.id), conversation);
+      await Promise.all([
+        queryClient.prefetchInfiniteQuery({
+          queryKey: chatKeys.messages(conversation.id),
+          queryFn: () => getChatMessages(conversation.id),
+          initialPageParam: undefined as string | undefined,
+        }),
+        refetchChatConversation(queryClient, conversation.id),
+      ]);
+    },
   });
 }
 
