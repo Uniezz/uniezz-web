@@ -41,6 +41,8 @@ export function NewGroupScreen({
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
+  // the panel hugs its rows, as the app's inset RowPicker does, and scrolls once they fill the screen
+  const [listHeight, setListHeight] = useState(0);
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useConnectionsList();
   // shortcut: search filters the loaded connections; the API has no connection search yet
@@ -152,49 +154,54 @@ export function NewGroupScreen({
             control={control}
             name="members"
             render={({ field }) => (
-              <Virtuoso
-                data={students}
-                computeItemKey={(_, student) => student.id}
-                endReached={handleEndReached}
-                onScroll={handleListScroll}
-                aria-label={t('app.addPeople')}
-                className={`scrollbar-hidden ${rowGroupStyles()} h-full! gap-0`}
-                components={{
-                  Footer: () => (isFetchingNextPage ? <GlassRowSkeletons count={1} /> : null),
-                }}
-                itemContent={(_, student) => {
-                  const isSelected = field.value.includes(student.id);
-                  return (
-                    <ChatPickerRow
-                      role="checkbox"
-                      label="Toggle group member"
-                      selected={isSelected}
-                      onClick={() =>
-                        field.onChange(
-                          isSelected
-                            ? field.value.filter((id) => id !== student.id)
-                            : [...field.value, student.id],
-                        )
-                      }
-                    >
-                      <UIAvatar
-                        imgSrc={student.avatarUrl ?? '/app/avatar.png'}
-                        alt=""
-                        className="shrink-0 [&>div]:size-10"
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-base font-semibold">
-                          {authorName(student) || t('apiState.student')}
+              <div className={`${rowGroupStyles()} ${listHeight ? 'max-h-full' : 'h-full'} gap-0`}>
+                <Virtuoso
+                  data={students}
+                  computeItemKey={(_, student) => student.id}
+                  endReached={handleEndReached}
+                  onScroll={handleListScroll}
+                  aria-label={t('app.addPeople')}
+                  totalListHeightChanged={setListHeight}
+                  // full height until the rows are measured, so the first ones render
+                  style={{ height: listHeight || '100%' }}
+                  className="scrollbar-hidden min-h-0"
+                  components={{
+                    Footer: () => (isFetchingNextPage ? <GlassRowSkeletons count={1} /> : null),
+                  }}
+                  itemContent={(_, student) => {
+                    const isSelected = field.value.includes(student.id);
+                    return (
+                      <ChatPickerRow
+                        role="checkbox"
+                        label="Toggle group member"
+                        selected={isSelected}
+                        onClick={() =>
+                          field.onChange(
+                            isSelected
+                              ? field.value.filter((id) => id !== student.id)
+                              : [...field.value, student.id],
+                          )
+                        }
+                      >
+                        <UIAvatar
+                          imgSrc={student.avatarUrl ?? '/app/avatar.png'}
+                          alt=""
+                          className="shrink-0 [&>div]:size-10"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-base font-semibold">
+                            {authorName(student) || t('apiState.student')}
+                          </span>
+                          <span className="flex min-w-0 items-center gap-1.5 text-detail text-secondary">
+                            <UIUniversityLogo universityId={student.universityId} size="xs" />
+                            <span className="truncate">{student.universityId.toUpperCase()}</span>
+                          </span>
                         </span>
-                        <span className="flex min-w-0 items-center gap-1.5 text-detail text-secondary">
-                          <UIUniversityLogo universityId={student.universityId} size="xs" />
-                          <span className="truncate">{student.universityId.toUpperCase()}</span>
-                        </span>
-                      </span>
-                    </ChatPickerRow>
-                  );
-                }}
-              />
+                      </ChatPickerRow>
+                    );
+                  }}
+                />
+              </div>
             )}
           />
         ) : null}
