@@ -5,6 +5,7 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
+  replaceEqualDeep,
 } from '@tanstack/react-query';
 import { useNavigate, useRouter } from '@tanstack/react-router';
 import {
@@ -39,6 +40,7 @@ import {
   DRAFT_CHAT_ID,
   getChatDraft,
   markMessageDeleted,
+  keepLivePhotoUrls,
   mergeFetchedMessages,
   newestChangeSeq,
   patchCachedItem,
@@ -58,6 +60,11 @@ export function useConversations() {
     queryFn: ({ pageParam }) => getChatConversations(pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
+    structuralSharing: (previous, next) =>
+      replaceEqualDeep(
+        previous,
+        keepLivePhotoUrls(previous as ChatMessagePages | undefined, next as ChatMessagePages),
+      ),
   });
 }
 
@@ -368,18 +375,29 @@ export function useDeleteChatMessage(conversationId: string) {
 /** A photo failed to load: when its link expired, the message comes again with fresh links. */
 export function useRefreshChatPhotos() {
   const queryClient = useQueryClient();
+  // A photo failed to load. Its link may have expired by the server's clock, which the browser's may
+  // not match, so the message is fetched again whatever its expiresAt says; once a minute at most,
+  // so a photo that keeps failing does not loop.
   return async (message: ChatMessage) => {
-    const isExpired = (message.attachments ?? []).some(
-      ({ expiresAt }) => Date.parse(expiresAt) <= Date.now(),
-    );
-    if (!isExpired) return;
     const fresh = await queryClient.fetchQuery({
       queryKey: [...chatKeys.all, 'message', message.id],
       queryFn: () => getChatMessage(message.id),
+      staleTime: 60_000,
     });
+    // the fresh links replace the cached ones directly: a merge would keep a cached link still in date
     queryClient.setQueriesData<ChatMessagePages>(
       { queryKey: chatKeys.messages(message.conversationId) },
-      (data) => mergeFetchedMessages(data, [fresh]),
+      (data) =>
+        data && {
+          ...data,
+          pages: data.pages.map((page) => ({
+            ...page,
+            items:
+              page.items?.map((item) =>
+                item.id === fresh.id ? { ...item, attachments: fresh.attachments } : item,
+              ) ?? page.items,
+          })),
+        },
     );
   };
 }

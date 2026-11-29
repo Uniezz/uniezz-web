@@ -4,6 +4,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatMessageView } from '@/@types';
+import { useRefreshChatPhotos } from '@/hooks/useChat';
 import { useChatMessageMenu } from '@/hooks/useChatMessageMenu';
 import { UIAvatar } from '@/ui/components/UIAvatar';
 import { UIContextMenu } from '@/ui/components/UIContextMenu';
@@ -41,6 +42,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   const { t } = useTranslation();
   const { sender, body } = message;
   const { options, selectAction } = useChatMessageMenu(message, outgoing, onReport, onDelete);
+  const refreshPhotos = useRefreshChatPhotos();
 
   const isDeleted = message.deletedAt !== null;
   const images = message.attachments ?? [];
@@ -79,7 +81,13 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
               {t('chat.messageDeleted')}
             </p>
           ) : null}
-          {images.length > 0 ? <ChatMessageImages images={images} onOpen={openImage} /> : null}
+          {images.length > 0 ? (
+            <ChatMessageImages
+              images={images}
+              onOpen={openImage}
+              onError={() => void refreshPhotos(message).catch(() => undefined)}
+            />
+          ) : null}
           {body ? (
             <p>
               <ChatMessageText body={body} />

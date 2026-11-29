@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ChatMessageView, ChatPage } from '@/@types';
+import type { ChatAttachment, ChatMessageView, ChatPage } from '@/@types';
 
 export type ChatMessagePages = InfiniteData<ChatPage<ChatMessageView>, string | undefined>;
 
@@ -10,6 +10,38 @@ type Sender = {
   avatarUrl: string | null;
   universityId: string;
 };
+
+/**
+ * A refetch signs every photo URL anew, and a new URL makes the browser load the photo again: it blinks.
+ * A cached URL with a minute or more left is kept; an expiring one takes the fresh URL.
+ */
+export function keepLivePhotoUrls(
+  previous: ChatMessagePages | undefined,
+  next: ChatMessagePages,
+  now = Date.now(),
+): ChatMessagePages {
+  const live = new Map<string, ChatAttachment>();
+  for (const page of previous?.pages ?? [])
+    for (const message of page.items ?? [])
+      for (const photo of message.attachments ?? [])
+        if (Date.parse(photo.expiresAt) - now > 60_000) live.set(photo.mediaId, photo);
+  if (!live.size) return next;
+  return {
+    ...next,
+    pages: next.pages.map((page) => ({
+      ...page,
+      items:
+        page.items?.map((message) =>
+          message.attachments
+            ? {
+                ...message,
+                attachments: message.attachments.map((photo) => live.get(photo.mediaId) ?? photo),
+              }
+            : message,
+        ) ?? page.items,
+    })),
+  };
+}
 
 const isSame = (a: ChatMessageView, b: ChatMessageView) =>
   a.id === b.id || (a.clientId !== null && a.clientId === b.clientId);
@@ -54,7 +86,7 @@ export function mergeFetchedMessages(
       items: page.items?.map((item) => (isSame(item, message) ? message : item)) ?? page.items,
     })),
   });
-  return fetched.reduce<ChatMessagePages>((pages, message) => {
+  const merged = fetched.reduce<ChatMessagePages>((pages, message) => {
     const match = loadedMatch(message);
     // a pending message sits on top, so the stored one takes its place by seq instead
     if (match)
@@ -63,6 +95,7 @@ export function mergeFetchedMessages(
         : replaceInPlace(pages, message);
     return message.seq > newestSeq ? upsertMessage(pages, message)! : pages;
   }, data);
+  return keepLivePhotoUrls(data, merged);
 }
 
 /** The highest change the thread holds: where its catch-up starts. */

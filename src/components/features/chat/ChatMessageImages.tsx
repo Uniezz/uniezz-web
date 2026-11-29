@@ -21,9 +21,12 @@ function imageLayout(count: number, index: number): string {
 export function ChatMessageImages({
   images,
   onOpen,
+  onError,
 }: {
-  images: { url: string }[];
+  images: { mediaId: string; url: string }[];
   onOpen: (index: number) => void;
+  /** an expired URL fails to load; the message is fetched again for a fresh one */
+  onError: () => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -35,7 +38,7 @@ export function ChatMessageImages({
     >
       {images.map((image, index) => (
         <button
-          key={image.url}
+          key={image.mediaId}
           type="button"
           aria-label={t('app.openImage')}
           data-ph-capture-attribute-label="Open chat image preview"
@@ -45,7 +48,12 @@ export function ChatMessageImages({
           )}
           onClick={() => onOpen(index)}
         >
-          <img src={image.url} alt={t('app.attachedImage')} className="size-full object-cover" />
+          <img
+            src={image.url}
+            alt={t('app.attachedImage')}
+            onError={onError}
+            className="size-full object-cover"
+          />
         </button>
       ))}
     </div>
