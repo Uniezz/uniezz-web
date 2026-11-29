@@ -24,15 +24,16 @@ export function courseFormDefaults(profile: Profile | undefined): CreateCourseFo
   };
 }
 
+/** Uploads need a primary programme at the course's university and faculty. */
 export function canUploadCourseMaterial(
   profile: Profile | undefined,
-  course: Pick<Course, 'universityId' | 'subject' | 'faculty'> | undefined,
+  course: Pick<Course, 'universityId' | 'faculty'> | undefined,
 ): boolean {
   const primary = profile?.programmes?.find(({ isPrimary }) => isPrimary);
-  if (!profile || !course || !primary || profile.universityId !== course.universityId) return false;
+  if (!profile || !course || !primary?.faculty || profile.universityId !== course.universityId)
+    return false;
+  // shortcut: the profile programme has no facultyId, so the names are compared; ask the backend for it if they drift
   return (
-    primary.programme.trim().toLocaleLowerCase('pl') ===
-      course.subject.trim().toLocaleLowerCase('pl') &&
     primary.faculty.trim().toLocaleLowerCase('pl') === course.faculty.trim().toLocaleLowerCase('pl')
   );
 }
