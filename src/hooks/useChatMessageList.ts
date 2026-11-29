@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { ApiRequestError } from '@/api';
+import { useEffect, useState } from 'react';
 import type { ListRange } from 'react-virtuoso';
 
 import type { ChatMessageView, ChatUnreadAtOpen } from '@/@types';
 import {
+  chatKeys,
   isOwnMessage,
   MESSAGE_START_INDEX,
   messagePosition,
@@ -17,27 +20,59 @@ export function useChatMessageList(
   conversationId: string,
   unreadAtOpen: ChatUnreadAtOpen,
   /** The phone thread shows system lines and "Message deleted" bubbles, as the app does. */
-  { withSystem = false }: { withSystem?: boolean } = {},
+  { withSystem = false, target }: { withSystem?: boolean; target?: string } = {},
 ) {
   const { data: me } = useMyProfile();
-  const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useMessages(conversationId);
+  const live = useMessages(conversationId);
+  const queryClient = useQueryClient();
+  const liveError = live.error;
+  useEffect(() => {
+    if (liveError instanceof ApiRequestError && liveError.status === 404)
+      void queryClient.invalidateQueries({
+        queryKey: chatKeys.conversation(conversationId),
+        exact: true,
+      });
+  }, [conversationId, liveError, queryClient]);
+  const anchor =
+    target && !live.data?.pages.some((page) => page.items?.some((item) => item.id === target))
+      ? target
+      : undefined;
+  const window = useMessages(anchor ? conversationId : undefined, anchor);
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    refetch,
+    hasNextPage,
+    isFetching,
+    fetchNextPage,
+    hasPreviousPage,
+    fetchPreviousPage,
+  } = anchor ? window : live;
   // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
   const pages = (data?.pages ?? []).map((page) =>
     (page.items ?? []).filter(({ kind }) => withSystem || kind === 'text'),
   );
   const messages: ChatMessageView[] = pages.flat().reverse();
-  const firstItemIndex = MESSAGE_START_INDEX - pages.slice(1).flat().length;
+  const firstItemIndex =
+    MESSAGE_START_INDEX - pages.slice((data?.pageParams.indexOf(undefined) ?? 0) + 1).flat().length;
 
   // Older messages load before the student reaches the top.
-  const loadOlderMessages = ({ startIndex }: ListRange) => {
-    if (startIndex - firstItemIndex <= 30 && hasNextPage && !isFetchingNextPage)
-      void fetchNextPage();
+  const loadOlderMessages = ({ startIndex, endIndex }: ListRange) => {
+    if (startIndex - firstItemIndex <= 30 && hasNextPage && !isFetching) void fetchNextPage();
+    else if (
+      anchor &&
+      hasPreviousPage &&
+      !isFetching &&
+      endIndex >= firstItemIndex + messages.length - 5
+    )
+      void fetchPreviousPage();
   };
 
   // A new message scrolls the list only at the bottom, or when it is the one being sent.
   const followNewMessages = (isAtBottom: boolean) =>
-    isAtBottom || messages.at(-1)?.status === 'sending' ? 'auto' : false;
+    !target && (isAtBottom || messages.at(-1)?.status === 'sending') ? 'auto' : false;
 
   // The newest message when the student scrolled up, or null at the bottom.
   const [leftAtSeq, setLeftAtSeq] = useState<number | null>(null);
@@ -76,6 +111,8 @@ export function useChatMessageList(
     messages,
     firstItemIndex,
     isPending,
+    targetIndex: target ? messages.findIndex((item) => item.id === target) : -1,
+    missingTarget: Boolean(target && error instanceof ApiRequestError && error.status === 404),
     isLoaded: data !== undefined,
     isError,
     refetch,

@@ -30,11 +30,13 @@ export function ChatMessageList({
   conversationId,
   isGroup,
   unreadAtOpen,
+  target,
   onPreview,
 }: {
   conversationId: string;
   isGroup: boolean;
   unreadAtOpen: ChatUnreadAtOpen;
+  target?: string;
   onPreview: (preview: ChatPreviewState) => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -45,6 +47,8 @@ export function ChatMessageList({
   const {
     messages,
     firstItemIndex,
+    targetIndex,
+    missingTarget,
     isPending,
     isLoaded,
     isError,
@@ -55,7 +59,7 @@ export function ChatMessageList({
     isScrolledUp,
     newCount,
     getRow,
-  } = useChatMessageList(conversationId, unreadAtOpen);
+  } = useChatMessageList(conversationId, unreadAtOpen, { target });
 
   const jumpLabel =
     newCount > 0
@@ -98,12 +102,15 @@ export function ChatMessageList({
       {isPending ? <ChatThreadSkeleton /> : null}
       {isLoaded && (
         <Virtuoso
+          key={target ?? 'latest'}
           ref={list}
           data={messages}
           firstItemIndex={firstItemIndex}
           rangeChanged={loadOlderMessages}
           computeItemKey={messageKey}
-          initialTopMostItemIndex={LATEST_MESSAGE}
+          initialTopMostItemIndex={
+            targetIndex >= 0 ? { index: targetIndex, align: 'center' } : LATEST_MESSAGE
+          }
           alignToBottom
           followOutput={followNewMessages}
           // Small shifts after rows are measured still count as the bottom, so the jump button waits for a real scroll up.
@@ -117,7 +124,7 @@ export function ChatMessageList({
           itemContent={renderMessage}
         />
       )}
-      {isScrolledUp ? (
+      {isScrolledUp && !target ? (
         <ChatJumpToLatest
           unreadCount={newCount}
           aria-label={jumpLabel}
@@ -125,7 +132,11 @@ export function ChatMessageList({
           onClick={() => list.current?.scrollToIndex(LATEST_MESSAGE)}
         />
       ) : null}
-      {isError && <UIQueryError retry={() => void refetch()} />}
+      {missingTarget ? (
+        <p role="status">{t('chat.messageDeleted')}</p>
+      ) : (
+        isError && <UIQueryError retry={() => void refetch()} />
+      )}
       <ReportDialog
         open={messageToReport !== null}
         onClose={closeReport}

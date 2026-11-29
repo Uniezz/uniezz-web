@@ -18,9 +18,16 @@ export async function getChatConversation(conversationId: string) {
 }
 
 /** History, newest first. `nextCursor` points to older messages. */
-export async function getChatMessages(conversationId: string, cursor?: string) {
+export async function getChatMessages(conversationId: string, cursor?: string, aroundId?: string) {
   const { data } = await api.GET('/chat/conversations/{id}/messages', {
-    params: { path: { id: conversationId }, query: { cursor, limit: CHAT_PAGE_SIZE } },
+    params: { path: { id: conversationId }, query: { cursor, aroundId, limit: CHAT_PAGE_SIZE } },
+  });
+  return data!;
+}
+
+export async function searchChatMessages(id: string, q: string, cursor?: string) {
+  const { data } = await api.GET('/chat/conversations/{id}/messages/search', {
+    params: { path: { id }, query: { q, cursor, limit: CHAT_PAGE_SIZE } },
   });
   return data!;
 }

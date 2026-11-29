@@ -8,9 +8,13 @@ import { chatAvatar, chatTitle, initials } from '@/utils';
 export function ChatHeader({
   conversation,
   onBack,
+  children,
+  searchOpen,
 }: {
   conversation: ChatConversation;
   onBack: () => void;
+  children: React.ReactNode;
+  searchOpen: boolean;
 }) {
   const { t } = useTranslation();
   const title = chatTitle(conversation, t('app.accountDeleted'));
@@ -25,14 +29,19 @@ export function ChatHeader({
       >
         <ArrowLeft size={18} />
       </UIButton>
-      <UIAvatar
-        imgSrc={chatAvatar(conversation)}
-        avatarSymbols={initials(title)}
-        className="max-lg:*:size-8"
-      />
-      <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
-        {title}
-      </h2>
+      {!searchOpen && (
+        <>
+          <UIAvatar
+            imgSrc={chatAvatar(conversation)}
+            avatarSymbols={initials(title)}
+            className="max-lg:*:size-8"
+          />
+          <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
+            {title}
+          </h2>
+        </>
+      )}
+      {children}
     </div>
   );
 }

@@ -91,7 +91,7 @@ export function MessageComposer({
             value={text}
             onChange={(event) => onTextChange(event.target.value)}
             rows={1}
-            maxLength={CHAT_MESSAGE_MAX_LENGTH}
+            maxLength={isAttachHidden ? undefined : CHAT_MESSAGE_MAX_LENGTH}
             className="field-sizing-content max-h-29.5 min-w-0 flex-1 resize-none bg-transparent py-2.5 text-base leading-[22px] text-white outline-none placeholder:text-white-60"
           />
         </div>
