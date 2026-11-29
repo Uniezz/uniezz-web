@@ -236,9 +236,8 @@ export default interface Resources {
       "editGroup": "Edit group",
       "emptyThread": "No messages yet. Say hi!",
       "findPeople": "Find people",
-      "groupInfo": "Group info",
       "group": "Group",
-      "you": "You",
+      "groupInfo": "Group info",
       "groupMembers": "Members",
       "jumpToLatest": "Jump to latest message",
       "leaveGroup": "Leave group",
@@ -289,7 +288,8 @@ export default interface Resources {
       "whoCanMessageHint": "Only affects new requests. Existing chats stay.",
       "whoEveryone": "Everyone",
       "whoMatches": "Only matches",
-      "whoUniversity": "My university"
+      "whoUniversity": "My university",
+      "you": "You"
     },
     "common": {
       "appName": "uniezz"
