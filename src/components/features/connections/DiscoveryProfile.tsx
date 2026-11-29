@@ -9,6 +9,7 @@ import { UIButton, UIEmpty, UIPanel, UIQueryError, UITags } from '@/ui/component
 import { cn } from '@/ui/cn';
 import { authorName, studyLevelLabels, toast } from '@/utils';
 import { DiscoveryActions } from './DiscoveryActions';
+import { MATCH_TOAST_OPTIONS, MatchToast } from './MatchToast';
 
 // On a phone the card fills the screen between the header and the tab bar, as in the app.
 const panelClass =
@@ -31,8 +32,13 @@ export function DiscoveryProfile({ filters }: DiscoveryProfileProps) {
     act(
       { candidateId: card.candidateId, mode: filters.mode, action },
       {
-        onSuccess: ({ matched }) => {
-          if (matched) toast.success(t('connections.matched'));
+        // a match offers its chat, as on the phone
+        onSuccess: ({ connection }) => {
+          if (connection)
+            toast(
+              (shown) => <MatchToast profile={connection.profile} toastId={shown.id} />,
+              MATCH_TOAST_OPTIONS,
+            );
         },
         onError: () => {
           setLeaving(null);
