@@ -1,5 +1,6 @@
+import { useFeatureFlagEnabled } from '@posthog/react';
 import { useNavigate } from '@tanstack/react-router';
-import { Mars, ShieldPlus, Venus } from 'lucide-react';
+import { Mars, MessageCircle, ShieldPlus, Venus } from 'lucide-react';
 import { BlockStudentButton } from '@/components/features/connections';
 import { useTranslation } from 'react-i18next';
 import type { PublicProfileProps } from '@/@types';
@@ -14,6 +15,7 @@ import { ProfileFollows } from './ProfileFollows';
 
 export function PublicProfile({ profile }: PublicProfileProps) {
   const { t } = useTranslation();
+  const isChatEnabled = useFeatureFlagEnabled('chat') === true;
   const { openChat, isPending } = useOpenDirectChat();
   const navigate = useNavigate();
   const { data: me } = useMyProfile();
@@ -54,9 +56,6 @@ export function PublicProfile({ profile }: PublicProfileProps) {
         />
         {me && !isMe && (
           <div className="absolute right-2 bottom-2 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md max-lg:top-3 max-lg:right-3 max-lg:bottom-auto lg:right-3 lg:bottom-3">
-            <UIButton size="pill" disabled={isPending} onClick={() => void openChat(profile.id)}>
-              {t('app.writeMessage')}
-            </UIButton>
             <ReportButton targetType="user" targetId={profile.id} danger />
             {isStaff(me) && <BanButton userId={profile.id} inline />}
             {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
@@ -120,7 +119,23 @@ export function PublicProfile({ profile }: PublicProfileProps) {
                 // On a phone each count sits on one line with its label, as in the app.
                 className="max-lg:gap-4 max-lg:[&>button]:flex max-lg:[&>button]:items-baseline max-lg:[&>button]:gap-1 max-lg:[&>button>span:first-child]:text-sm"
               />
-              {me && !isMe && <FollowButton profile={profile} />}
+              {me && !isMe && (
+                <div className="flex flex-col items-stretch gap-2">
+                  <FollowButton profile={profile} />
+                  {isChatEnabled && (
+                    <UIButton
+                      size="sm"
+                      bg="secondary"
+                      leftIcon={MessageCircle}
+                      disabled={isPending}
+                      className="h-9 min-h-9 px-4 py-0 text-detail max-lg:h-[31px] max-lg:min-h-[31px] max-lg:px-3.5"
+                      onClick={() => void openChat(profile.id)}
+                    >
+                      {t('app.writeMessage')}
+                    </UIButton>
+                  )}
+                </div>
+              )}
             </div>
             {profile.email && (
               <a

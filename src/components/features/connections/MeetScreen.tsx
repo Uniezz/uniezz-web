@@ -1,6 +1,7 @@
+import { useFeatureFlagEnabled } from '@posthog/react';
 import { useNavigate } from '@tanstack/react-router';
 import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useState } from 'react';
+import { type KeyboardEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -40,6 +41,7 @@ function meetErrorKey(error: unknown) {
 export function MeetScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const isChatEnabled = useFeatureFlagEnabled('chat') === true;
   const [mode, setMode] = useState<ConnectionFilters['mode']>('friends');
   // the sheet edits the form; the deck uses `applied`, copied across when the sheet closes
   const [applied, setApplied] = useState<ConnectionFilters>(defaultConnectionFilters);
@@ -136,10 +138,13 @@ export function MeetScreen() {
     toast(
       (shown) => (
         <div
-          role="button"
-          tabIndex={0}
-          onClick={() => openChats(shown.id)}
-          onKeyDown={(event) => event.key === 'Enter' && openChats(shown.id)}
+          // without chat, the toast only announces the match
+          {...(isChatEnabled && {
+            role: 'button',
+            tabIndex: 0,
+            onClick: () => openChats(shown.id),
+            onKeyDown: (event: KeyboardEvent) => event.key === 'Enter' && openChats(shown.id),
+          })}
           className="flex w-full items-center gap-3"
         >
           <UIAvatar size="mobileSm" imgSrc={profile.avatarUrl ?? '/app/avatar.png'} alt="" />
@@ -147,9 +152,11 @@ export function MeetScreen() {
             <span className="block font-semibold text-green">{t('app.connected')}</span>
             <span className="block truncate text-detail text-white-80">{name}</span>
           </span>
-          <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-detail font-semibold text-ink">
-            {t('tabs.chat')}
-          </span>
+          {isChatEnabled && (
+            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-detail font-semibold text-ink">
+              {t('tabs.chat')}
+            </span>
+          )}
         </div>
       ),
       {
