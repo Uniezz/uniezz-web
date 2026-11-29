@@ -37,8 +37,12 @@ export const UIContextMenu = ({
 
   function openMenu(event: MouseEvent) {
     const { nativeEvent } = event;
-    // A touch opens the menu with its own long press below, not the browser's menu.
-    if (nativeEvent instanceof PointerEvent && nativeEvent.pointerType !== 'mouse') {
+    // A touch or pen opens the menu with its own long press below, not the browser's menu.
+    // The Menu key and Shift+F10 come with an empty pointerType in Chrome, so they still open it.
+    if (
+      nativeEvent instanceof PointerEvent &&
+      (nativeEvent.pointerType === 'touch' || nativeEvent.pointerType === 'pen')
+    ) {
       event.preventDefault();
       return;
     }
