@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+export const MAX_GROUP_MEMBERS = 50;
+
 export const groupSchema = z.object({
   name: z.string().trim().min(1).max(80),
   members: z

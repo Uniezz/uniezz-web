@@ -10,8 +10,10 @@ export function ChatPickerRow({
   label,
   role = 'radio',
   children,
+  disabled,
 }: {
   selected: boolean;
+  disabled?: boolean;
   onClick: () => void;
   /** Fixed text for analytics; the row content may be user content. */
   label: string;
@@ -21,6 +23,7 @@ export function ChatPickerRow({
   return (
     <button
       type="button"
+      disabled={disabled}
       role={role}
       aria-checked={selected}
       data-ph-capture-attribute-label={label}

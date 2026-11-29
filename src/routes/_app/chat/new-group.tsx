@@ -25,7 +25,7 @@ function NewGroupPage() {
     );
   const { groupId } = Route.useSearch();
   const isPhone = usePhoneViewport();
-  if (isPhone) {
+  if (isPhone || groupId) {
     return (
       <NewGroupScreen
         groupId={groupId}
