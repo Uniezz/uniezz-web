@@ -11,6 +11,7 @@ import {
   acceptChatRequest,
   addChatMembers,
   ApiRequestError,
+  apiErrorCode,
   createChatGroup,
   createChatRequest,
   declineChatRequest,
@@ -70,10 +71,14 @@ export function useConversation(conversationId: string | undefined) {
 }
 
 /** Pages go from the newest messages to older ones; `fetchNextPage` loads older history. */
-export function useMessages(conversationId: string | undefined) {
+export function useMessages(conversationId: string | undefined, aroundId?: string) {
   return useInfiniteQuery({
-    queryKey: chatKeys.messages(conversationId ?? ''),
-    queryFn: ({ pageParam }) => getChatMessages(conversationId!, pageParam),
+    queryKey: aroundId
+      ? [...chatKeys.messages(conversationId ?? ''), 'around', aroundId]
+      : chatKeys.messages(conversationId ?? ''),
+    queryFn: ({ pageParam }) =>
+      getChatMessages(conversationId!, pageParam, pageParam ? undefined : aroundId),
+    getPreviousPageParam: (page) => (aroundId ? (page.newerCursor ?? undefined) : undefined),
     enabled: Boolean(conversationId),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
@@ -104,6 +109,8 @@ export function useSendMessage() {
       );
       // This runs even when the chat was closed during the send; the open composer also puts it back.
       if (body && !getChatDraft(conversationId)) setChatDraft(conversationId, body);
+      if (error instanceof ApiRequestError && error.status === 404)
+        void refetchChatConversation(queryClient, conversationId);
       toast.error(i18n.t(apiErrorKey(error, 'app.sendError')));
     },
     // The sent message comes with the catch-up, not from this response: merging it first would move the
@@ -120,8 +127,9 @@ export function useDeleteMessage() {
     meta: { analyticsAction: 'message_delete' },
     mutationFn: ({ id }: ChatMessage) => deleteChatMessage(id),
     onSuccess: (_, { id, conversationId }) => {
-      queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(conversationId), (data) =>
-        markMessageDeleted(data, id),
+      queryClient.setQueriesData<ChatMessagePages>(
+        { queryKey: chatKeys.messages(conversationId) },
+        (data) => markMessageDeleted(data, id),
       );
       void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
     },
@@ -179,6 +187,17 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
     queryClient.setQueryData<ChatMessagePages>(queryKey, (current) =>
       mergeFetchedMessages(current, fetched),
     );
+    // the pages around an older match take only changes to messages they hold: their first page is not the newest
+    queryClient.setQueriesData<ChatMessagePages>(
+      { queryKey: [...queryKey, 'around'] },
+      (current) => {
+        const ids = new Set(current?.pages.flatMap((page) => page.items ?? []).map(({ id }) => id));
+        return mergeFetchedMessages(
+          current,
+          fetched.filter(({ id }) => ids.has(id)),
+        );
+      },
+    );
   } catch {
     return queryClient.invalidateQueries({ queryKey });
   }
@@ -202,6 +221,7 @@ export function forgetChatConversation(queryClient: QueryClient, conversationId:
   for (const queryKey of [
     chatKeys.conversation(conversationId),
     chatKeys.messages(conversationId),
+    chatKeys.search(conversationId),
     chatKeys.members(conversationId),
   ]) {
     queryClient.removeQueries({ queryKey });
@@ -252,8 +272,18 @@ export function useCreateChatRequest() {
   const queryClient = useQueryClient();
   return useMutation({
     meta: { analyticsAction: 'chat_request_create' },
-    mutationFn: ({ userId, body }: { userId: string; body: string }) =>
-      createChatRequest(userId, body, crypto.randomUUID()),
+    mutationFn: async ({ userId, body, key }: { userId: string; body: string; key: string }) => {
+      try {
+        return await createChatRequest(userId, body, key);
+      } catch (error) {
+        if (apiErrorCode(error) === 'conversation_exists') {
+          const existing = await openDirectConversation(userId);
+          if (!getChatDraft(existing.id)) setChatDraft(existing.id, body);
+          return existing;
+        }
+        throw error;
+      }
+    },
     onSuccess: ({ id }) => refetchChatConversation(queryClient, id),
   });
 }
@@ -347,8 +377,9 @@ export function useRefreshChatPhotos() {
       queryKey: [...chatKeys.all, 'message', message.id],
       queryFn: () => getChatMessage(message.id),
     });
-    queryClient.setQueryData<ChatMessagePages>(chatKeys.messages(message.conversationId), (data) =>
-      mergeFetchedMessages(data, [fresh]),
+    queryClient.setQueriesData<ChatMessagePages>(
+      { queryKey: chatKeys.messages(message.conversationId) },
+      (data) => mergeFetchedMessages(data, [fresh]),
     );
   };
 }
@@ -385,10 +416,16 @@ export function useOpenDirectChat() {
       await openConversation(id);
       return refetchChatConversation(queryClient, id);
     } catch (error) {
-      if (error instanceof ApiRequestError && error.status === 409) {
+      if (apiErrorCode(error) === 'request_required') {
         return openConversation(DRAFT_CHAT_ID, userId);
       }
-      toast.error(i18n.t(apiErrorKey(error)));
+      toast.error(
+        i18n.t(
+          error instanceof ApiRequestError && error.status === 404
+            ? 'chat.unavailable'
+            : apiErrorKey(error),
+        ),
+      );
     }
   };
   return { openChat, isPending };

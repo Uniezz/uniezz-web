@@ -1,11 +1,12 @@
 import {
+  type InfiniteData,
   keepPreviousData,
   useInfiniteQuery,
   useMutation,
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import type { ConnectionFilters, Discovery } from '@/@types';
+import type { ChatConversation, ChatPage, ConnectionFilters, Discovery } from '@/@types';
 import {
   actOnCandidate,
   blockStudent,
@@ -16,7 +17,8 @@ import {
   unblockStudent,
   updateMyConnectionPreferences,
 } from '@/api';
-import { captureAnalytics } from '@/utils';
+import { forgetChatConversation } from './useChat';
+import { captureAnalytics, chatKeys } from '@/utils';
 import i18n from '@/i18n';
 
 /** `keepPrevious`: the phone deck keeps the last card while new filters load, as in the app. */
@@ -91,7 +93,26 @@ export function useBlockStudent() {
       progress: () => i18n.t('progress.connectionBlock'),
     },
     mutationFn: blockStudent,
-    onSuccess: () => {
+    onSuccess: (_, peerId) => {
+      const rows = [chatKeys.requests(), chatKeys.conversations()].flatMap(
+        (key) =>
+          queryClient
+            .getQueryData<InfiniteData<ChatPage<ChatConversation>>>(key)
+            ?.pages.flatMap((page) => page.items ?? []) ?? [],
+      );
+      const details = queryClient.getQueriesData<ChatConversation>({
+        predicate: (q) =>
+          q.queryKey[0] === 'chat' && q.queryKey[1] === 'conversation' && q.queryKey.length === 3,
+      });
+      const chat = [...rows, ...details.map(([, value]) => value)].find(
+        (row) => row?.kind === 'direct' && row.peer?.id === peerId,
+      );
+      if (chat) {
+        queryClient.setQueryData(chatKeys.knownBlock(chat.id), chat.peer);
+        void forgetChatConversation(queryClient, chat.id);
+      } else {
+        void queryClient.invalidateQueries({ queryKey: chatKeys.all });
+      }
       void queryClient.invalidateQueries({ queryKey: ['connections', 'list'] });
       void queryClient.invalidateQueries({ queryKey: ['connections', 'discover'] });
       void queryClient.invalidateQueries({ queryKey: ['profiles'] });
@@ -108,7 +129,15 @@ export function useUnblockStudent() {
       progress: () => i18n.t('progress.connectionUnblock'),
     },
     mutationFn: unblockStudent,
-    onSuccess: () => {
+    onSuccess: (_, peerId) => {
+      // reset, not remove: an open blocked chat must see the block go away
+      void queryClient.resetQueries({
+        predicate: (q) =>
+          q.queryKey[0] === 'chat' &&
+          q.queryKey[1] === 'knownBlock' &&
+          (q.state.data as { id?: string } | undefined)?.id === peerId,
+      });
+      void queryClient.invalidateQueries({ queryKey: chatKeys.all });
       void queryClient.invalidateQueries({ queryKey: ['connections', 'list'] });
       void queryClient.invalidateQueries({ queryKey: ['connections', 'discover'] });
       void queryClient.invalidateQueries({ queryKey: ['profiles'] });

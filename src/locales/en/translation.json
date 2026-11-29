@@ -215,6 +215,16 @@
     "reauthenticateToDelete": "Sign in again, then try deleting your account."
   },
   "chat": {
+    "threadSearch": "Search this chat",
+    "olderMatch": "Older match",
+    "newerMatch": "Newer match",
+    "searchRules": "Enter 1–5 words with at least 3 characters each.",
+    "searchBroad": "Try a more specific search.",
+    "unavailable": "This chat is unavailable.",
+    "limitReached": "Limit reached. Try again later.",
+    "requestRules": "Use 1–4,000 characters without links.",
+    "youBlocked": "You blocked {{name}}. Unblock to send a message.",
+    "unblock": "Unblock",
     "action": "New group",
     "copyText": "Copy text",
     "delete": "Delete",

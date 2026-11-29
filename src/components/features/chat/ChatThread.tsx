@@ -1,3 +1,6 @@
+import { useThreadSearch } from '@/hooks/useThreadSearch';
+import { ChatHighlight } from './ChatMessageText';
+import { ChatThreadSearch } from './ChatThreadSearch';
 import { useEffect, useState } from 'react';
 
 import type { ChatConversation } from '@/@types';
@@ -18,6 +21,7 @@ export function ChatThread({
   conversation: ChatConversation;
   onBack: () => void;
 }) {
+  const search = useThreadSearch(conversation.id);
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const { mutate: markRead } = useMarkChatRead();
   const { id, unreadCount, lastReadSeq, lastSeq } = conversation;
@@ -30,20 +34,29 @@ export function ChatThread({
   return (
     // On a phone, the thread covers the page and its bottom tabs, as a pushed screen does in the app.
     <UIPanel className="flex h-full min-h-0 flex-col p-0 max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:rounded-none max-lg:border-0 max-lg:bg-ink max-lg:pt-[env(safe-area-inset-top)] max-lg:pb-[env(safe-area-inset-bottom)] max-lg:before:hidden">
-      <ChatHeader conversation={conversation} onBack={onBack} />
+      <ChatHeader conversation={conversation} onBack={onBack} searchOpen={search.open}>
+        <ChatThreadSearch search={search} />
+      </ChatHeader>
       <ChatOfflineBanner />
-      <ChatMessageList
-        conversationId={conversation.id}
-        isGroup={conversation.kind === 'group'}
-        unreadAtOpen={unreadAtOpen}
-        onPreview={setPreview}
-      />
+      <ChatHighlight.Provider value={search.query}>
+        <ChatMessageList
+          target={search.target}
+          conversationId={conversation.id}
+          isGroup={conversation.kind === 'group'}
+          unreadAtOpen={unreadAtOpen}
+          onPreview={setPreview}
+        />
+      </ChatHighlight.Provider>
       {isChatRequestBlocking(conversation) ? (
         <div className="p-4">
           <ChatRequestBar conversation={conversation} onDeclined={onBack} />
         </div>
       ) : (
-        <ChatComposer conversationId={conversation.id} onPreview={setPreview} />
+        <ChatComposer
+          conversationId={conversation.id}
+          onPreview={setPreview}
+          onSend={search.leaveMatch}
+        />
       )}
       <ChatImagePreview
         preview={preview}

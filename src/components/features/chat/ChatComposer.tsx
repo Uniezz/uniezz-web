@@ -22,9 +22,11 @@ import type { ChatPreviewState } from './ChatImagePreview';
 export function ChatComposer({
   conversationId,
   onPreview,
+  onSend,
 }: {
   conversationId: string;
   onPreview: (preview: ChatPreviewState) => void;
+  onSend: () => void;
 }) {
   const { t } = useTranslation();
   const { control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
@@ -52,6 +54,7 @@ export function ChatComposer({
       return;
     }
     // The message shows at once. When the send fails, the text and images come back to the composer.
+    onSend();
     send(text);
     setIsMultiline(false);
   }
