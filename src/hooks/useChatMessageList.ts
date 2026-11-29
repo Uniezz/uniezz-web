@@ -79,7 +79,7 @@ export function useChatMessageList(
 
   // A new message scrolls the list only at the bottom, or when it is the one being sent.
   const followNewMessages = (isAtBottom: boolean) =>
-    !target && (isAtBottom || messages.at(-1)?.status === 'sending') ? 'auto' : false;
+    messages.at(-1)?.status === 'sending' || (!target && isAtBottom) ? 'auto' : false;
 
   // The newest message when the student scrolled up, or null at the bottom.
   const [leftAtSeq, setLeftAtSeq] = useState<number | null>(null);
