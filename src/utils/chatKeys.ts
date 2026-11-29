@@ -8,5 +8,7 @@ export const chatKeys = {
   members: (conversationId: string) => [...chatKeys.all, 'members', conversationId] as const,
   requests: () => [...chatKeys.all, 'requests'] as const,
   unread: () => [...chatKeys.all, 'unread'] as const,
+  search: (id: string) => [...chatKeys.all, 'search', id] as const,
+  knownBlock: (id: string) => [...chatKeys.all, 'knownBlock', id] as const,
   settings: () => [...chatKeys.all, 'settings'] as const,
 };

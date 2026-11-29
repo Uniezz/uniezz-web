@@ -3,8 +3,8 @@ import { Mars, ShieldPlus, Venus } from 'lucide-react';
 import { BlockStudentButton } from '@/components/features/connections';
 import { useTranslation } from 'react-i18next';
 import type { PublicProfileProps } from '@/@types';
-import { useMyProfile, useUniversities } from '@/hooks';
-import { UICopyLink, UIPanel, UITags, UIUniversityLogo } from '@/ui/components';
+import { useMyProfile, useOpenDirectChat, useUniversities } from '@/hooks';
+import { UIButton, UICopyLink, UIPanel, UITags, UIUniversityLogo } from '@/ui/components';
 import { ReportButton } from '@/components/features/reports';
 import { BanButton, GrantModeratorButton } from '@/components/features/moderation';
 import { authorName, isAdmin, isStaff, profileUrl } from '@/utils';
@@ -14,6 +14,7 @@ import { ProfileFollows } from './ProfileFollows';
 
 export function PublicProfile({ profile }: PublicProfileProps) {
   const { t } = useTranslation();
+  const { openChat, isPending } = useOpenDirectChat();
   const navigate = useNavigate();
   const { data: me } = useMyProfile();
   const { data: universities } = useUniversities();
@@ -53,6 +54,9 @@ export function PublicProfile({ profile }: PublicProfileProps) {
         />
         {me && !isMe && (
           <div className="absolute right-2 bottom-2 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md max-lg:top-3 max-lg:right-3 max-lg:bottom-auto lg:right-3 lg:bottom-3">
+            <UIButton size="pill" disabled={isPending} onClick={() => void openChat(profile.id)}>
+              {t('app.writeMessage')}
+            </UIButton>
             <ReportButton targetType="user" targetId={profile.id} danger />
             {isStaff(me) && <BanButton userId={profile.id} inline />}
             {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
