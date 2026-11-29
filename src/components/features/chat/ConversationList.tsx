@@ -24,6 +24,7 @@ import {
 import { ChatListEmpty } from './ChatListEmpty';
 import type { ChatListTab } from './ChatListScreen';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
+import { ConnectionAvatarList } from './ConnectionAvatarList';
 import { ConversationRow } from './ConversationRow';
 
 export function ConversationList({
@@ -111,6 +112,10 @@ export function ConversationList({
           value={tabs.find((tab) => tab.id === filter)?.label ?? ''}
           onChange={handleFilterChange}
         />
+      </div>
+      {/* the phone's connections strip: a chat with a connection one click away */}
+      <div className="mb-3 overflow-hidden px-2 empty:hidden">
+        <ConnectionAvatarList />
       </div>
       {isPending ? (
         <div className="px-2.5 max-lg:px-0">
