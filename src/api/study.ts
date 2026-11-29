@@ -16,6 +16,14 @@ export async function searchStudyFiles(query: StudyFileQuery, cursor?: string) {
   return data!;
 }
 
+/** The study programmes of a university from the POL-on catalogue, ordered by name. */
+export async function getCatalogueProgrammes(query: { universityId: string; q?: string }) {
+  const { data } = await api.GET('/study/programmes', {
+    params: { query: { limit: 50, ...query } },
+  });
+  return data!.items ?? [];
+}
+
 /** File links are short-lived, so a preview asks for a fresh one. */
 export async function getStudyFile(id: string) {
   const { data } = await api.GET('/study/files/{id}', { params: { path: { id } } });

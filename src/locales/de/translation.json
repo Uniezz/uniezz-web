@@ -164,7 +164,9 @@
     "study": "Studium",
     "connected": "Verbunden",
     "students": "Studierende",
-    "moreOptions": "Mehr"
+    "moreOptions": "Mehr",
+    "pickProgramme": "Programm suchen",
+    "pickProgrammeRequired": "Wähle dein Programm aus der Liste"
   },
   "auth": {
     "backToUniversities": "Zurück zu den Universitäten",

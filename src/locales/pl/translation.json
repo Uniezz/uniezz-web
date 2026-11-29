@@ -164,7 +164,9 @@
     "study": "Nauka",
     "connected": "Połączono",
     "students": "Studenci",
-    "moreOptions": "Więcej opcji"
+    "moreOptions": "Więcej opcji",
+    "pickProgramme": "Wyszukaj swój kierunek",
+    "pickProgrammeRequired": "Wybierz kierunek z listy"
   },
   "auth": {
     "backToUniversities": "Wróć do wyboru uczelni",

@@ -5,6 +5,7 @@ export * from './navigation';
 export * from './language';
 export * from './stores';
 export * from './map';
+export * from './programmes';
 export * from './search';
 export * from './device';
 export * from './chat';

@@ -164,7 +164,9 @@
     "study": "Study",
     "connected": "Connected",
     "students": "Students",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "pickProgramme": "Search for your programme",
+    "pickProgrammeRequired": "Pick your programme from the list"
   },
   "auth": {
     "backToUniversities": "Back to universities",

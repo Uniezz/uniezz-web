@@ -164,7 +164,9 @@
     "study": "Вучоба",
     "connected": "Вы знаёмыя",
     "students": "Студэнты",
-    "moreOptions": "Іншыя дзеянні"
+    "moreOptions": "Іншыя дзеянні",
+    "pickProgramme": "Знайдзіце сваю праграму",
+    "pickProgrammeRequired": "Выберыце праграму са спісу"
   },
   "auth": {
     "backToUniversities": "Вяртаемся ва ўніверсітэты",

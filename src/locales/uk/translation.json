@@ -164,7 +164,9 @@
     "study": "Навчання",
     "connected": "Додано",
     "students": "Студенти",
-    "moreOptions": "Інші дії"
+    "moreOptions": "Інші дії",
+    "pickProgramme": "Знайдіть свою спеціальність",
+    "pickProgrammeRequired": "Оберіть спеціальність зі списку"
   },
   "auth": {
     "backToUniversities": "До вибору університету",

@@ -164,7 +164,9 @@
     "study": "Учёба",
     "connected": "Знакомы",
     "students": "Студенты",
-    "moreOptions": "Другие действия"
+    "moreOptions": "Другие действия",
+    "pickProgramme": "Найдите своё направление",
+    "pickProgrammeRequired": "Выберите направление из списка"
   },
   "auth": {
     "backToUniversities": "К выбору университета",

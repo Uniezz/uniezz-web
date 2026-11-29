@@ -109,6 +109,8 @@ export default interface Resources {
       "pastPapers": "Past papers",
       "personalDetails": "Personal details",
       "photoError": "Choose a valid JPG, PNG or WebP image under 25 MB.",
+      "pickProgramme": "Search for your programme",
+      "pickProgrammeRequired": "Pick your programme from the list",
       "postNavigation": "Post navigation",
       "previousImage": "Previous image",
       "previousPost": "Previous post",
