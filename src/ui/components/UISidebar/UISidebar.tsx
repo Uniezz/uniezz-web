@@ -101,9 +101,21 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
   const [highlight, setHighlight] = useState<{ top: number; height: number } | null>(null);
 
   // CSS can't animate a move between anchors, so the highlight follows the active link by measurement.
+  // It measures again whenever the menu resizes: shown after being hidden on a narrow screen, or items
+  // added once a feature flag loads. A hidden menu measures 0, which gets no highlight.
   useLayoutEffect(() => {
-    const active = navRef.current?.querySelector<HTMLElement>('a[aria-current="page"]');
-    setHighlight(active ? { top: active.offsetTop, height: active.offsetHeight } : null);
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const active = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+      setHighlight(
+        active?.offsetHeight ? { top: active.offsetTop, height: active.offsetHeight } : null,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
   }, [pathname]);
 
   const catRef = useRef<HTMLSpanElement>(null);
