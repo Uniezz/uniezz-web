@@ -9,6 +9,7 @@ import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
 import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
+import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
@@ -220,6 +221,9 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
               chatMessageText(message, t)
             )}
           </p>
+          {message.linkPreview && !message.deletedAt && (
+            <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
+          )}
           <span className={cn('self-end text-micro', isMine ? 'text-white-60' : 'text-white-40')}>
             {time}
           </span>
