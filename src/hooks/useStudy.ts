@@ -41,16 +41,13 @@ import { patchCachedItem, retryUnlessNotFound } from '@/utils';
 import i18n from '@/i18n';
 
 // shortcut: the first 50 matches only, typing narrows them; page further if a university outgrows it
-export function useCatalogueProgrammes(
-  query: { universityId: string; q?: string },
-  enabled = true,
-) {
+export function useCatalogueProgrammes(query: { universityId: string; q?: string }) {
   return useQuery({
     queryKey: ['study', 'programmes', query],
     queryFn: () => getCatalogueProgrammes(query),
     placeholderData: keepPreviousData,
     staleTime: 60 * 60 * 1000,
-    enabled: enabled && Boolean(query.universityId),
+    enabled: Boolean(query.universityId),
   });
 }
 

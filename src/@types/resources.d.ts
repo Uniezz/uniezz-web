@@ -42,7 +42,7 @@ export default interface Resources {
       "addEmoji": "Add emoji",
       "addPeople": "Add people",
       "addProgramme": "Add programme",
-      "addProgrammeDescription": "Enter your programme and faculty.",
+      "addProgrammeDescription": "Find your programme in the list.",
       "all": "All",
       "allUniversities": "All universities",
       "allUniversitiesHint": "Visible to students of every university",
