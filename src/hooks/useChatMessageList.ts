@@ -111,6 +111,8 @@ export function useChatMessageList(
     messages,
     firstItemIndex,
     isPending,
+    /** The message the loaded history centres on, when a match is older than the newest pages. */
+    aroundId: anchor,
     targetIndex: target ? messages.findIndex((item) => item.id === target) : -1,
     missingTarget: Boolean(target && error instanceof ApiRequestError && error.status === 404),
     isLoaded: data !== undefined,

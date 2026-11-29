@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
@@ -47,6 +47,7 @@ export function ChatMessageList({
   const {
     messages,
     firstItemIndex,
+    aroundId,
     targetIndex,
     missingTarget,
     isPending,
@@ -60,6 +61,12 @@ export function ChatMessageList({
     newCount,
     getRow,
   } = useChatMessageList(conversationId, unreadAtOpen, { target });
+
+  // A match in the loaded history scrolls into view; remounting the list here made it flash empty.
+  useEffect(() => {
+    if (target && targetIndex >= 0)
+      list.current?.scrollToIndex({ index: targetIndex, align: 'center' });
+  }, [target, targetIndex]);
 
   const jumpLabel =
     newCount > 0
@@ -102,7 +109,8 @@ export function ChatMessageList({
       {isPending ? <ChatThreadSkeleton /> : null}
       {isLoaded && (
         <Virtuoso
-          key={target ?? 'latest'}
+          // a new key only when other history loads around an older match
+          key={aroundId ?? 'latest'}
           ref={list}
           data={messages}
           firstItemIndex={firstItemIndex}
