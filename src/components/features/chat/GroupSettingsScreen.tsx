@@ -45,7 +45,7 @@ export function GroupSettingsScreen({
         {myRole === 'owner' && (
           <UIButton
             size="pill"
-            bg="glass"
+            bg="secondary"
             leftIcon={Pencil}
             data-ph-capture-attribute-label="Edit group name"
             onClick={() => setEditing(true)}
@@ -55,10 +55,11 @@ export function GroupSettingsScreen({
         )}
         <UIButton
           size="square"
-          bg="transparent"
+          bg="secondary"
           aria-label={t('app.close')}
           data-ph-capture-attribute-label="Close group info"
           onClick={onClose}
+          className="size-9 rounded-full"
         >
           <X size={18} />
         </UIButton>
@@ -70,17 +71,19 @@ export function GroupSettingsScreen({
           {t('chat.group')} · {t('chat.members', { count: memberCount ?? members.length })}
         </p>
       </div>
-      <UIButton
-        bg="glass"
-        aria-label={t('app.addPeople')}
-        data-ph-capture-attribute-label="Add people to group"
-        disabled={memberCount == null || memberCount >= MAX_GROUP_MEMBERS}
-        onClick={() => void navigate({ to: '/chat/new-group', search: { groupId: id } })}
-        className="h-auto w-28 flex-col gap-1.5 self-center rounded-xl px-3 py-3 text-detail"
-      >
-        <UserPlus size={18} aria-hidden="true" />
-        {t('app.add')}
-      </UIButton>
+      <div className="grid grid-cols-3 gap-2">
+        <UIButton
+          bg="secondary"
+          aria-label={t('app.addPeople')}
+          data-ph-capture-attribute-label="Add people to group"
+          disabled={memberCount == null || memberCount >= MAX_GROUP_MEMBERS}
+          onClick={() => void navigate({ to: '/chat/new-group', search: { groupId: id } })}
+          className="col-start-2 h-auto flex-col gap-1.5 rounded-2xl border-transparent px-3 py-3 text-detail font-medium"
+        >
+          <UserPlus size={18} aria-hidden="true" />
+          {t('app.add')}
+        </UIButton>
+      </div>
       <section className="flex flex-col gap-2">
         <h2 className="text-label font-semibold">{t('chat.groupMembers')}</h2>
         {isError ? (
