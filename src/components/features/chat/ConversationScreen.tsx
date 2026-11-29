@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Virtuoso } from 'react-virtuoso';
+import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
 import { useThreadSearch } from '@/hooks/useThreadSearch';
 import { ChatHighlight } from './ChatMessageText';
@@ -86,6 +86,7 @@ export function ConversationScreen({
       member.id ? [[member.id, authorName(member) || t('apiState.student')] as const] : [],
     ),
   );
+  const list = useRef<VirtuosoHandle>(null);
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const [deleting, setDeleting] = useState<ChatMessageView | null>(null);
   const [composerHeight, setComposerHeight] = useState(0);
@@ -97,6 +98,7 @@ export function ConversationScreen({
   const {
     messages,
     firstItemIndex,
+    aroundId,
     targetIndex,
     missingTarget,
     isError: historyError,
@@ -106,6 +108,11 @@ export function ConversationScreen({
     loadOlderMessages,
     followNewMessages,
   } = useChatMessageList(id, NO_UNREAD, { withSystem: true, target: search.target });
+  // A match in the loaded history scrolls into view, without remounting the list.
+  useEffect(() => {
+    if (search.target && targetIndex >= 0)
+      list.current?.scrollToIndex({ index: targetIndex, align: 'center' });
+  }, [search.target, targetIndex]);
   const [draftUnavailable, setDraftUnavailable] = useState(false);
   const draftKey = isDraft ? `request:${userId}` : id;
   const request = useRef<{ body: string; key: string } | null>(null);
@@ -196,11 +203,11 @@ export function ConversationScreen({
       }
       return;
     }
+    search.leaveMatch();
     send(body);
   };
 
   const handleDeleteConfirm = () => {
-    search.leaveMatch();
     if (!deleting) return;
     deleteMessage(deleting.id, {
       onSuccess: () => setDeleting(null),
@@ -272,7 +279,8 @@ export function ConversationScreen({
             <ConversationSkeleton bottom={composerHeight} />
           ) : (
             <Virtuoso
-              key={search.target ?? 'latest'}
+              key={aroundId ?? 'latest'}
+              ref={list}
               data={messages}
               firstItemIndex={firstItemIndex}
               rangeChanged={loadOlderMessages}
