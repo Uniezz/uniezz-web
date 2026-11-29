@@ -2,7 +2,7 @@ import { useThreadSearch } from '@/hooks/useThreadSearch';
 import { ChatHighlight } from './ChatMessageText';
 import { ChatThreadSearch } from './ChatThreadSearch';
 import { Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatConversation } from '@/@types';
@@ -25,6 +25,8 @@ export function ChatThread({
 }) {
   const { t } = useTranslation();
   const search = useThreadSearch(conversation.id);
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const focusSearchButton = () => searchButton.current?.focus();
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const { mutate: markRead } = useMarkChatRead();
   const { id, unreadCount, lastReadSeq, lastSeq } = conversation;
@@ -41,6 +43,7 @@ export function ChatThread({
       <div className="relative">
         <ChatHeader conversation={conversation} onBack={onBack}>
           <UIButton
+            ref={searchButton}
             size="icon"
             bg="transparent"
             className="ml-auto"
@@ -53,7 +56,7 @@ export function ChatThread({
         </ChatHeader>
         {search.open && (
           <div className="absolute inset-x-3 top-full z-20 rounded-2xl border border-white-10 bg-surface-60 p-2 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-[48px]">
-            <ChatThreadSearch search={search} />
+            <ChatThreadSearch search={search} onClose={focusSearchButton} />
           </div>
         )}
       </div>

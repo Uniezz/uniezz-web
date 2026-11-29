@@ -11,6 +11,7 @@ export type UISearchProps = {
   className?: string;
   hideIcon?: boolean;
   hideClearButton?: boolean;
+  autoFocus?: boolean;
 };
 export const UISearch = ({
   value,
@@ -19,6 +20,7 @@ export const UISearch = ({
   className,
   hideIcon = false,
   hideClearButton = false,
+  autoFocus,
 }: UISearchProps) => {
   const { t } = useTranslation();
   return (
@@ -28,6 +30,7 @@ export const UISearch = ({
       onTextChange={onChange}
       iconLeft={hideIcon ? undefined : Search}
       aria-label={label}
+      autoFocus={autoFocus}
       placeholder={label}
       clearButton={
         hideClearButton ? undefined : { label: t('app.clearSearch'), onClear: () => onChange('') }

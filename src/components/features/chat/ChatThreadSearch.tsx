@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type KeyboardEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ApiRequestError, apiErrorCode } from '@/api';
@@ -14,9 +14,12 @@ import { isThreadSearchValid } from '@/utils';
 export function ChatThreadSearch({
   search,
   withField = true,
+  onClose,
 }: {
   search: ReturnType<typeof useThreadSearch>;
   withField?: boolean;
+  /** after the bar closes, e.g. to give the focus back to the button that opened it */
+  onClose?: () => void;
 }) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
@@ -28,10 +31,18 @@ export function ChatThreadSearch({
   const handleClose = () => {
     setInput('');
     search.toggle();
+    onClose?.();
+  };
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') handleClose();
   };
   // Enter searches: the form has one field, so it submits without a button
   return (
-    <form className="flex min-w-0 shrink-0 flex-col gap-1" onSubmit={handleSubmit}>
+    <form
+      className="flex min-w-0 shrink-0 flex-col gap-1"
+      onSubmit={handleSubmit}
+      onKeyDown={handleKeyDown}
+    >
       <div className="flex min-w-0 items-center gap-1">
         {withField ? (
           <UISearch
@@ -39,6 +50,7 @@ export function ChatThreadSearch({
             onChange={setInput}
             label={t('chat.threadSearch')}
             hideClearButton
+            autoFocus
             className="min-w-0 flex-1"
           />
         ) : (

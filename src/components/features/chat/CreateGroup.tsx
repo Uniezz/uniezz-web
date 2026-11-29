@@ -170,7 +170,10 @@ export function CreateGroup({
                 className="group border-transparent bg-transparent enabled:hover:border-transparent enabled:hover:bg-transparent"
                 onClick={() => setValue('members', [...members, s.id], { shouldDirty: true })}
               >
-                <Plus size={16} className="transition-transform group-hover:scale-125" />
+                <Plus
+                  size={16}
+                  className="motion-safe:transition-transform motion-safe:group-hover:scale-125"
+                />
               </UIButton>
             </div>
           )}
