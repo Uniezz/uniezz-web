@@ -14,13 +14,22 @@ import {
   useUnblockStudent,
 } from '@/hooks';
 import { UIButton, UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
-import { authorName, chatKeys, DRAFT_CHAT_ID, isChatListed, selectedConversationId } from '@/utils';
+import {
+  authorName,
+  chatKeys,
+  DRAFT_CHAT_ID,
+  isChatListed,
+  openChatId,
+  selectedConversationId,
+} from '@/utils';
 
 export const Route = createFileRoute('/_app/chat/')({ component: ChatPage });
 
 function ChatPage() {
   const { t } = useTranslation();
-  const { conversationId, userId } = Route.useSearch();
+  const search = Route.useSearch();
+  const { userId } = search;
+  const conversationId = openChatId(search.conversationId, userId);
   const navigate = Route.useNavigate();
   const goBack = useGoBack();
   const isPhone = usePhoneViewport();

@@ -145,6 +145,10 @@ export const WHO_CAN_MESSAGE = [
 // the conversationId the chat opens with, alongside a userId, before a message request exists
 export const DRAFT_CHAT_ID = 'draft';
 
+/** The open chat. Links carry conversationId over but not userId, so a draft left without its student is none. */
+export const openChatId = (conversationId?: string, userId?: string) =>
+  conversationId === DRAFT_CHAT_ID && !userId ? undefined : conversationId;
+
 // the phone thread's loading placeholder: 56px bubbles, newest last, mine on the right
 export const CHAT_SKELETON_BUBBLES = [
   { isMine: false, width: 180 },

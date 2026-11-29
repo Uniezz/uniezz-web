@@ -4,6 +4,7 @@ import { Outlet, createFileRoute, redirect, useRouterState } from '@tanstack/rea
 import { usePhoneViewport } from '@/hooks';
 import { ChatListScreen, ConversationList } from '@/components/features/chat';
 import { optionalSearchStringSchema } from '@/schemas';
+import { openChatId } from '@/utils';
 
 export const Route = createFileRoute('/_app/chat')({
   // `userId`: a draft chat with a student who is not a connection, before the first message
@@ -20,7 +21,9 @@ export const Route = createFileRoute('/_app/chat')({
 });
 
 function ChatPage() {
-  const { conversationId, chatType = 'all' } = Route.useSearch();
+  const search = Route.useSearch();
+  const { chatType = 'all' } = search;
+  const conversationId = openChatId(search.conversationId, search.userId);
   const navigate = Route.useNavigate();
   const isPhone = usePhoneViewport();
   // the Connections filter is gone: an old link shows all chats
