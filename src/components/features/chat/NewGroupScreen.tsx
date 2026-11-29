@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Search, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,6 @@ import {
   UIEmpty,
   UIInput,
   UIQueryError,
-  UISearchOverlay,
   UIUniversityLogo,
 } from '@/ui/components';
 import { rowGroupStyles } from '@/ui/components/UIRow/variants';
@@ -38,21 +37,16 @@ export function NewGroupScreen({
   const { mutateAsync: addMembers, isPending: isAddingMembers } = useAddChatMembers(groupId ?? '');
   const { data: memberPage } = useChatMembers(groupId ?? '', isAdding);
   const memberIds = new Set((memberPage?.items ?? []).map(({ student }) => student.id));
-  const [search, setSearch] = useState('');
-  const [query, setQuery] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
   // the panel hugs its rows, as the app's inset RowPicker does, and scrolls once they fill the screen
   const [listHeight, setListHeight] = useState(0);
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useConnectionsList();
-  // shortcut: search filters the loaded connections; the API has no connection search yet
-  const needle = query.trim().toLowerCase();
+  // No search here: filtering the loaded pages missed people on later ones, and the API has no
+  // connection search yet (GET /connections?q=).
   const students = (data?.pages.flatMap((page) => page.items ?? []) ?? [])
     .map(({ profile }) => profile)
     // people already in the group are not offered again
-    .filter(
-      (student) => !memberIds.has(student.id) && authorName(student).toLowerCase().includes(needle),
-    );
+    .filter((student) => !memberIds.has(student.id));
   const {
     control,
     handleSubmit,
@@ -66,9 +60,6 @@ export function NewGroupScreen({
   const members = useWatch({ control, name: 'members' });
   const isPendingSubmit = isCreating || isAddingMembers;
 
-  const handleSearchOpen = () => setIsSearching(true);
-  const handleSearchClose = () => setIsSearching(false);
-  const handleSearchSubmit = () => setQuery(search);
   const handleEndReached = () => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
   };
@@ -103,16 +94,6 @@ export function NewGroupScreen({
         isCompact={false}
         onBack={onBack}
         backLabel={t('app.back')}
-        actions={
-          <UIButton
-            size="square"
-            bg="glass"
-            aria-label={t('app.searchStudents')}
-            onClick={handleSearchOpen}
-          >
-            <Search size={18} aria-hidden="true" />
-          </UIButton>
-        }
       />
       {/* pinned above the list: only the people rows scroll */}
       <div className="flex shrink-0 flex-col gap-6 pt-2 pb-3">
@@ -208,7 +189,7 @@ export function NewGroupScreen({
         {!isPending && !isError && students.length === 0 && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <UIEmpty>
-              <p>{t('students.noResults')}</p>
+              <p>{t('app.empty')}</p>
             </UIEmpty>
           </div>
         )}
@@ -227,15 +208,6 @@ export function NewGroupScreen({
           {t(isAdding ? 'chat.addToGroup' : 'app.createGroup')}
         </UIButton>
       </div>
-      <UISearchOverlay
-        isOpen={isSearching}
-        value={search}
-        onChangeText={setSearch}
-        onSubmit={handleSearchSubmit}
-        onClose={handleSearchClose}
-        placeholder={t('app.searchStudents')}
-        submitLabel={t('topbar.search')}
-      />
     </div>
   );
 }

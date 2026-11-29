@@ -1,4 +1,4 @@
-import { apiErrorKey, captureAnalytics, toast } from '@/utils';
+import { apiErrorKey, captureAnalytics, programmeFormValues, toast } from '@/utils';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Controller, useForm } from 'react-hook-form';
@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, Trash2, X } from 'lucide-react';
 
 import type { Programme } from '@/@types';
-import { useMyProgrammes, useProfileProgrammes, useUniversities } from '@/hooks';
+import { useMyProgrammes, useProfileProgrammes } from '@/hooks';
 import { programmeSchema, type ProgrammeFormSchema } from '@/schemas';
 import {
   UIButton,
@@ -18,13 +18,10 @@ import {
   UIUnsavedChanges,
 } from '@/ui/components';
 import { AddProgramme } from './AddProgramme';
+import { ProgrammePicker } from './ProgrammePicker';
 
 export function StudyProgrammes({ universityId }: { universityId: string }) {
   const { t } = useTranslation();
-  const { data: universities } = useUniversities();
-  const faculties = (
-    universities?.find((university) => university.id === universityId)?.faculties ?? []
-  ).map((faculty) => faculty.name);
   const { data: programmesData } = useMyProgrammes();
   const programmes = programmesData?.programmes ?? [];
   const { saveProgramme, isSaving, removeProgramme, isRemoving } = useProfileProgrammes();
@@ -33,14 +30,14 @@ export function StudyProgrammes({ universityId }: { universityId: string }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-md font-bold">{t('app.studyProgrammes')}</h2>
-        <AddProgramme programmes={programmes} faculties={faculties} />
+        <AddProgramme programmes={programmes} universityId={universityId} />
       </div>
       <div className="max-h-72 space-y-4 overflow-y-auto">
         {programmes.map((programme) => (
           <ProgrammeCard
             key={programme.id}
             programme={programme}
-            faculties={faculties}
+            universityId={universityId}
             isPending={isSaving || isRemoving}
             onSave={(values) => saveProgramme({ programme: values, id: programme.id })}
             onRemove={() => removeProgramme(programme.id)}
@@ -53,13 +50,13 @@ export function StudyProgrammes({ universityId }: { universityId: string }) {
 
 function ProgrammeCard({
   programme,
-  faculties,
+  universityId,
   isPending,
   onSave,
   onRemove,
 }: {
   programme: Programme;
-  faculties: string[];
+  universityId: string;
   isPending: boolean;
   onSave: (programme: ProgrammeFormSchema) => Promise<Programme>;
   onRemove: () => Promise<void>;
@@ -71,11 +68,10 @@ function ProgrammeCard({
     control,
     handleSubmit,
     reset,
-    getValues,
     formState: { errors, isDirty: formIsDirty, dirtyFields },
   } = useForm<ProgrammeFormSchema>({
     resolver: zodResolver(programmeSchema),
-    values: programme,
+    values: programmeFormValues(programme),
     resetOptions: { keepDirtyValues: true },
   });
   const isDirty = formIsDirty || Object.keys(dirtyFields).length > 0;
@@ -83,7 +79,7 @@ function ProgrammeCard({
   async function save(values: ProgrammeFormSchema) {
     try {
       // reset() merges resetOptions; without this, saved fields stay in dirtyFields
-      reset(await onSave(values), { keepDirtyValues: false });
+      reset(programmeFormValues(await onSave(values)), { keepDirtyValues: false });
       toast.success(t('app.saved'));
       setOpen(false);
     } catch (error) {
@@ -91,9 +87,8 @@ function ProgrammeCard({
     }
   }
 
-  async function makePrimary() {
-    await save({ ...getValues(), isPrimary: true });
-  }
+  // through validation, so a programme from before the catalogue gets one picked first
+  const makePrimary = handleSubmit((values) => save({ ...values, isPrimary: true }));
 
   async function removeProgramme() {
     try {
@@ -105,7 +100,7 @@ function ProgrammeCard({
   }
 
   function closeEditor() {
-    reset(programme, { keepDirtyValues: false });
+    reset(programmeFormValues(programme), { keepDirtyValues: false });
     setOpen(false);
   }
 
@@ -216,23 +211,20 @@ function ProgrammeCard({
             <div className="grid gap-3 [&_label>span]:text-[10px] [&_label>span]:font-bold [&_label>span]:tracking-[0.8px] [&_label>span]:text-muted [&_label>span]:uppercase">
               <div className="grid gap-3">
                 <UIField
-                  label={t('app.faculty')}
-                  error={errors.faculty ? t('app.required') : undefined}
+                  label={t('app.programme')}
+                  error={errors.programmeId ? t('app.pickProgrammeRequired') : undefined}
                   className="rounded-lg bg-white-5 px-2.5 py-2"
                 >
                   <Controller
                     control={control}
-                    name="faculty"
+                    name="programmeId"
                     render={({ field }) => (
-                      <UISelect
-                        label={t('app.faculty')}
-                        value={field.value}
-                        onChange={field.onChange}
-                        className="text-detail"
-                        options={[...new Set([programme.faculty, ...faculties])].map((faculty) => ({
-                          value: faculty,
-                          label: faculty,
-                        }))}
+                      <ProgrammePicker
+                        universityId={universityId}
+                        programmeId={field.value}
+                        name={programme.programmeId ? programme.programme : ''}
+                        onPick={(id) => field.onChange(id)}
+                        invalid={Boolean(errors.programmeId)}
                       />
                     )}
                   />
@@ -279,28 +271,6 @@ function ProgrammeCard({
                           { value: 'graduated', label: t('app.studyStatusGraduated') },
                           { value: 'suspended', label: t('app.studyStatusSuspended') },
                           { value: 'cancelled', label: t('app.studyStatusCancelled') },
-                        ]}
-                      />
-                    )}
-                  />
-                </UIField>
-                <UIField label={t('app.studyLevel')} className="rounded-lg bg-white-5 px-2.5 py-2">
-                  <Controller
-                    control={control}
-                    name="level"
-                    render={({ field }) => (
-                      <UISelect
-                        label={t('app.studyLevel')}
-                        value={field.value ?? ''}
-                        onChange={(value) => field.onChange(value || null)}
-                        className="text-detail"
-                        options={[
-                          { value: '', label: '—' },
-                          { value: 'first_cycle', label: t('app.studyLevelFirstCycle') },
-                          { value: 'second_cycle', label: t('app.studyLevelSecondCycle') },
-                          { value: 'long_cycle', label: t('app.studyLevelLongCycle') },
-                          { value: 'third_cycle', label: t('app.studyLevelThirdCycle') },
-                          { value: 'phd_school', label: t('app.studyLevelPhdSchool') },
                         ]}
                       />
                     )}

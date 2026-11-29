@@ -1,7 +1,6 @@
-import { useFeatureFlagEnabled } from '@posthog/react';
 import { useNavigate } from '@tanstack/react-router';
 import { Heart, Search, SlidersHorizontal, X } from 'lucide-react';
-import { type KeyboardEvent, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -13,10 +12,9 @@ import {
   useMyConnectionPreferences,
   useUpdateMyConnectionPreferences,
 } from '@/hooks';
-import { UIAvatar, UIButton, UIEmpty, UIQueryError, UISubTabs, UITopbar } from '@/ui/components';
+import { UIButton, UIEmpty, UIQueryError, UISubTabs, UITopbar } from '@/ui/components';
 import {
   apiErrorKey,
-  authorName,
   CANDIDATE_ERRORS,
   CONNECTION_MODES,
   DAILY_LIKE_LIMIT,
@@ -26,6 +24,7 @@ import {
 import { BirthDateSheet } from './BirthDateSheet';
 import { ConnectionFiltersSheet, type ConnectionPreferencesValues } from './ConnectionFiltersSheet';
 import { DiscoverCard } from './DiscoverCard';
+import { MATCH_TOAST_OPTIONS, MatchToast } from './MatchToast';
 
 /** The toast for a failed write here, as the app maps it. */
 function meetErrorKey(error: unknown) {
@@ -41,7 +40,6 @@ function meetErrorKey(error: unknown) {
 export function MeetScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const isChatEnabled = useFeatureFlagEnabled('chat') === true;
   const [mode, setMode] = useState<ConnectionFilters['mode']>('friends');
   // the sheet edits the form; the deck uses `applied`, copied across when the sheet closes
   const [applied, setApplied] = useState<ConnectionFilters>(defaultConnectionFilters);
@@ -108,7 +106,11 @@ export function MeetScreen() {
       { candidateId: card.candidateId, mode, action },
       {
         onSuccess: ({ connection }) => {
-          if (connection) showMatchToast(connection.profile);
+          if (connection)
+            toast(
+              (shown) => <MatchToast profile={connection.profile} toastId={shown.id} />,
+              MATCH_TOAST_OPTIONS,
+            );
         },
         onError: (error) => {
           showError(error);
@@ -122,53 +124,6 @@ export function MeetScreen() {
   const handleConnect = () => handleAction('like');
   const handleBirthDateOpenChange = (open: boolean) => {
     if (!open) void navigate({ to: '/feed', search: { postFrom: undefined }, replace: true });
-  };
-
-  const showMatchToast = (profile: {
-    firstName: string | null;
-    lastName: string | null;
-    avatarUrl: string | null;
-  }) => {
-    const name = authorName(profile) || t('apiState.student');
-    // the toast opens the Chat tab, where the new match leads the strip
-    const openChats = (id: string) => {
-      toast.dismiss(id);
-      void navigate({ to: '/chat', search: {} });
-    };
-    toast(
-      (shown) => (
-        <div
-          // without chat, the toast only announces the match
-          {...(isChatEnabled && {
-            role: 'button',
-            tabIndex: 0,
-            onClick: () => openChats(shown.id),
-            onKeyDown: (event: KeyboardEvent) => event.key === 'Enter' && openChats(shown.id),
-          })}
-          className="flex w-full items-center gap-3"
-        >
-          <UIAvatar size="mobileSm" imgSrc={profile.avatarUrl ?? '/app/avatar.png'} alt="" />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-green">{t('app.connected')}</span>
-            <span className="block truncate text-detail text-white-80">{name}</span>
-          </span>
-          {isChatEnabled && (
-            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-detail font-semibold text-ink">
-              {t('tabs.chat')}
-            </span>
-          )}
-        </div>
-      ),
-      {
-        duration: 8000,
-        style: {
-          background: 'var(--color-surface)',
-          border: '1px solid color-mix(in srgb, var(--color-green) 30%, transparent)',
-          borderRadius: 16,
-          color: 'white',
-        },
-      },
-    );
   };
 
   return (

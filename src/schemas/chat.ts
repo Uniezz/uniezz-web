@@ -34,3 +34,38 @@ export const addGroupMembersSchema = z.object({
   name: z.string(),
   members: z.array(z.string()).min(1),
 });
+
+const conversationEventData = z.object({ conversationId: z.string() });
+
+/**
+ * One event of GET /chat/stream. Only the fields the app reads are checked; an event the app does not
+ * know fails to parse and is skipped.
+ */
+export const chatStreamEventSchema = z.discriminatedUnion('event', [
+  z.object({ event: z.literal('ready') }),
+  z.object({
+    event: z.enum(['message.created', 'message.updated', 'conversation.updated']),
+    data: conversationEventData,
+  }),
+  z.object({ event: z.literal('conversation.removed'), data: conversationEventData }),
+  z.object({
+    event: z.literal('read.updated'),
+    data: conversationEventData.extend({ userId: z.string(), lastReadSeq: z.number() }),
+  }),
+  // the server is restarting and says when to come back
+  z.object({ event: z.literal('reconnect'), data: z.object({ afterMs: z.number() }) }),
+  z.object({ event: z.literal('auth_expired') }),
+]);
+export type ChatStreamEvent = z.infer<typeof chatStreamEventSchema>;
+
+/** The stream's event names, each listened to on the EventSource. */
+export const CHAT_STREAM_EVENTS: ChatStreamEvent['event'][] = [
+  'ready',
+  'message.created',
+  'message.updated',
+  'conversation.updated',
+  'conversation.removed',
+  'read.updated',
+  'reconnect',
+  'auth_expired',
+];

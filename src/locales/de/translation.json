@@ -40,7 +40,7 @@
     "addEmoji": "Emoji hinzufügen",
     "addPeople": "Personen hinzufügen",
     "addProgramme": "Programm hinzufügen",
-    "addProgrammeDescription": "Geben Sie Ihren Studiengang und Ihre Fakultät ein.",
+    "addProgrammeDescription": "Finden Sie Ihr Programm in der Liste.",
     "all": "Alle",
     "allUniversities": "Alle Universitäten",
     "allUniversitiesHint": "Sichtbar für Studierende aller Universitäten",
@@ -131,7 +131,6 @@
     "searchStudents": "Suchen Sie Schüler nach Namen",
     "searchUniezz": "Suchen Sie nach uniezz",
     "searchUploads": "Eigene Uploads suchen",
-    "semester": "Semester",
     "send": "Schicken",
     "sendError": "Die Nachricht konnte nicht gesendet werden. Versuche es erneut.",
     "signInAgain": "Erneut anmelden",
@@ -165,7 +164,9 @@
     "study": "Studium",
     "connected": "Verbunden",
     "students": "Studierende",
-    "moreOptions": "Mehr"
+    "moreOptions": "Mehr",
+    "pickProgramme": "Programm suchen",
+    "pickProgrammeRequired": "Wähle dein Programm aus der Liste"
   },
   "auth": {
     "backToUniversities": "Zurück zu den Universitäten",
@@ -377,16 +378,16 @@
     "previewMaterial": "Vorschaumaterial",
     "removeMaterial": "Ausgewählte Datei entfernen",
     "saved": "Kurs gespeichert.",
-    "semesterHint": "Wählen Sie ein Semester von 1 bis 12.",
-    "subjectHint": "Gib deinen Studiengang ein (3–150 Zeichen).",
-    "subjectPlaceholder": "z.B. Informatik",
     "uploadEligibility": "Sie können Materialien nur für Ihre Universität und Ihren Hauptstudiengang hochladen.",
     "uploadingMaterials": "Materialien hochladen…",
-    "validationError": "Überprüfen Sie die hervorgehobenen Felder und versuchen Sie es erneut."
+    "validationError": "Überprüfen Sie die hervorgehobenen Felder und versuchen Sie es erneut.",
+    "exists": "Diese Fakultät hat bereits einen Kurs mit diesem Namen.",
+    "similarTitle": "Es gibt bereits ähnliche Kurse:",
+    "createAnyway": "Trotzdem erstellen",
+    "pickFaculty": "Fakultät wählen"
   },
   "exams": {
     "action": "Material hochladen",
-    "anySemester": "Jedes Semester",
     "deleteFile": "Datei löschen",
     "deleteFileDescription": "Die Datei wird für alle entfernt.",
     "deleteFileTitle": "Datei löschen?",
@@ -394,7 +395,6 @@
     "fileDeleted": "Datei gelöscht",
     "rate": "Bewerten Sie {{value}} mit 5 Punkten",
     "search": "Suchen",
-    "semesterNumber": "Semester {{semester}}",
     "subtitle": "Kursbewertungen, Professorenbewertungen und Ihre Uploads",
     "title": "Prüfungen und Kurse",
     "typeColloquium": "Kolloquium",
@@ -939,7 +939,6 @@
   "study": {
     "filters": "Filter",
     "create": "Hinzufügen",
-    "semesterShort": "Semester {{semester}}",
     "averageRating": "Ø Bewertung",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Noch keine Bewertungen",

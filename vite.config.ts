@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import { Readable } from 'node:stream';
+import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -36,9 +37,13 @@ export default defineConfig(({ mode }) => ({
                 else if (value !== undefined) headers.set(name, value);
               }
               const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+              // a closed tab aborts the request, which ends the endless chat stream upstream too
+              const aborter = new AbortController();
+              res.on('close', () => aborter.abort());
               const request = new Request(url, {
                 method: req.method,
                 headers,
+                signal: aborter.signal,
                 ...(hasBody ? { body: Readable.toWeb(req) as ReadableStream, duplex: 'half' } : {}),
               } as RequestInit);
               const response = await proxyApi(
@@ -48,7 +53,15 @@ export default defineConfig(({ mode }) => ({
               );
               res.statusCode = response.status;
               response.headers.forEach((value, name) => res.setHeader(name, value));
-              res.end(Buffer.from(await response.arrayBuffer()));
+              // streamed, not buffered: the chat's event stream never ends
+              if (!response.body) {
+                res.end();
+                return;
+              }
+              // a stream cut by the abort above errors; unhandled, that error would stop the dev server
+              Readable.fromWeb(response.body as WebReadableStream)
+                .on('error', () => res.end())
+                .pipe(res);
             } catch {
               res.statusCode = 502;
               res.end('API proxy error');

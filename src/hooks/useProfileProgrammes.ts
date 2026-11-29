@@ -25,11 +25,9 @@ export function useProfileProgrammes() {
     mutationFn: ({ programme, id }: SaveProgrammeVariables) =>
       saveProgrammeApi(
         {
-          programme: programme.programme,
-          faculty: programme.faculty,
+          programmeId: programme.programmeId,
           isPrimary: programme.isPrimary,
           status: programme.status,
-          level: programme.level ?? undefined,
           modeOfStudies: programme.modeOfStudies ?? undefined,
           yearOfStudy: programme.yearOfStudy ?? undefined,
         },

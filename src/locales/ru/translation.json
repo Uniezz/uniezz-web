@@ -40,7 +40,7 @@
     "addEmoji": "Добавить эмодзи",
     "addPeople": "Добавить людей",
     "addProgramme": "Добавить направление",
-    "addProgrammeDescription": "Укажи направление обучения и факультет.",
+    "addProgrammeDescription": "Найди своё направление в списке.",
     "all": "Все",
     "allUniversities": "Все университеты",
     "allUniversitiesHint": "Видят студенты всех университетов",
@@ -131,7 +131,6 @@
     "searchStudents": "Поиск студентов по имени или фамилии",
     "searchUniezz": "Поиск в uniezz",
     "searchUploads": "Поиск загруженных материалов",
-    "semester": "Семестр",
     "send": "Отправить",
     "sendError": "Не удалось отправить сообщение. Попробуй ещё раз.",
     "signInAgain": "Войти снова",
@@ -165,7 +164,9 @@
     "study": "Учёба",
     "connected": "Знакомы",
     "students": "Студенты",
-    "moreOptions": "Другие действия"
+    "moreOptions": "Другие действия",
+    "pickProgramme": "Найдите своё направление",
+    "pickProgrammeRequired": "Выберите направление из списка"
   },
   "auth": {
     "backToUniversities": "К выбору университета",
@@ -383,16 +384,16 @@
     "previewMaterial": "Предпросмотр материала",
     "removeMaterial": "Удалить выбранный файл",
     "saved": "Предмет сохранён.",
-    "semesterHint": "Выбери семестр от 1 до 12.",
-    "subjectHint": "Введи название направления (3–150 символов).",
-    "subjectPlaceholder": "например, Информатика",
     "uploadEligibility": "Можно загружать материалы только для своего университета и основной учебной программы.",
     "uploadingMaterials": "Загрузка материалов…",
-    "validationError": "Проверь отмеченные поля и попробуй ещё раз."
+    "validationError": "Проверь отмеченные поля и попробуй ещё раз.",
+    "exists": "На этом факультете уже есть курс с таким названием.",
+    "similarTitle": "Уже есть похожие курсы:",
+    "createAnyway": "Всё равно создать",
+    "pickFaculty": "Выберите факультет"
   },
   "exams": {
     "action": "Добавить материал",
-    "anySemester": "Любой семестр",
     "deleteFile": "Удалить файл",
     "deleteFileDescription": "Файл будет удалён для всех.",
     "deleteFileTitle": "Удалить файл?",
@@ -400,7 +401,6 @@
     "fileDeleted": "Файл удалён",
     "rate": "Оценить на {{value}} из 5",
     "search": "Искать",
-    "semesterNumber": "Семестр {{semester}}",
     "subtitle": "Отзывы о предметах, оценки преподавателей и твои загрузки",
     "title": "Экзамены и предметы",
     "typeColloquium": "Коллоквиум",
@@ -945,7 +945,6 @@
   "study": {
     "filters": "Фильтры",
     "create": "Добавить",
-    "semesterShort": "Семестр {{semester}}",
     "averageRating": "Средняя оценка",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Оценок пока нет",

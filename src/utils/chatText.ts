@@ -25,3 +25,14 @@ export function splitChatText(body: string): ChatTextPart[] {
   pushText(body.slice(index));
   return parts;
 }
+
+const SHORT_LINK_LENGTH = 40;
+
+/** A link as a message shows it: without the scheme and www, cut after 40 characters. */
+export function shortChatLink(url: string): string {
+  const shown = url.replace(/^https?:\/\/(www\.)?/i, '');
+  const chars = [...shown];
+  return chars.length > SHORT_LINK_LENGTH
+    ? `${chars.slice(0, SHORT_LINK_LENGTH).join('')}…`
+    : shown;
+}

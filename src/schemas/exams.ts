@@ -16,7 +16,6 @@ export const uploadSchema = z.object({
 export const examsSearchSchema = z.object({
   tab: z.enum(['reviews', 'professors', 'mine']).optional().catch(undefined),
   university: z.string().max(40).optional().catch(undefined),
-  semester: z.coerce.number().int().min(1).max(12).optional().catch(undefined),
   q: optionalSearchStringSchema,
   /** Where closing a course opened from outside exams returns to, such as a moderation report. */
   courseFrom: returnPathSchema,
@@ -30,12 +29,7 @@ export const editCourseSchema = z.object({
   description: z.string().trim().min(1).max(5000),
   difficulty: z.number().int().min(1).max(5),
 });
-export const createCourseSchema = editCourseSchema.extend({
-  universityId: z.string().trim().min(1).max(32),
-  faculty: courseNameSchema,
-  subject: courseNameSchema,
-  semester: z.number().int().min(1).max(12),
-});
+export const createCourseSchema = editCourseSchema.extend({ facultyId: z.string().min(1) });
 export const createCourseFormSchema = createCourseSchema.extend({
   materials: studyMaterialFilesSchema,
   materialType: z.enum(['exam', 'colloquium', 'lab', 'notes']),

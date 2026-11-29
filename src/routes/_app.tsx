@@ -3,7 +3,8 @@ import { MeetTabGate } from '@/components/features/connections';
 import { Outlet, createFileRoute, redirect, retainSearchParams } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMyProfile } from '@/hooks';
+import { useFeatureFlagEnabled } from '@posthog/react';
+import { useChatStream, useMyProfile } from '@/hooks';
 import { myProfileQueryOptions } from '@/hooks';
 import { ApiRequestError } from '@/api';
 import { authorName } from '@/utils';
@@ -60,6 +61,8 @@ function AppLayout() {
   const { t } = useTranslation();
   const narrow = useNarrowViewport();
   const { data: profile } = useMyProfile();
+  // live chat: new messages, reads and chat changes arrive without a reload, on every page
+  useChatStream(useFeatureFlagEnabled('chat') === true);
   // a phone is offered the app after onboarding; closing the offer keeps using the site here
   const [isAppOfferClosed, setIsAppOfferClosed] = useState(false);
   const isAppOfferOpen =

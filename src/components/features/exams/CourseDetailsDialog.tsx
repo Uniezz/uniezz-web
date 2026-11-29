@@ -143,14 +143,6 @@ export function CourseDetailsDialog({ courseId, onClose }: CourseDetailsDialogPr
                 <dt className="text-micro font-semibold text-secondary">{t('app.faculty')}</dt>
                 <dd className="wrap-anywhere">{course.faculty}</dd>
               </div>
-              <div>
-                <dt className="text-micro font-semibold text-secondary">{t('app.programme')}</dt>
-                <dd className="wrap-anywhere">{course.subject}</dd>
-              </div>
-              <div>
-                <dt className="text-micro font-semibold text-secondary">{t('app.semester')}</dt>
-                <dd>{course.semester}</dd>
-              </div>
             </dl>
             <RatingInput
               average={course.ratingAverage}

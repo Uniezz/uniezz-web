@@ -7,17 +7,14 @@ export const profileSchema = z.object({
 
 export const programmeSchema = z.object({
   id: z.string().optional(),
-  programme: z.string().trim().min(1),
-  faculty: z.string().trim().min(1),
+  // a programme from the catalogue; its name, faculty and level come with it
+  programmeId: z.string().min(1),
   yearOfStudy: z.number().int().min(1).max(6).nullable(),
   isPrimary: z.boolean(),
   status: z.enum(['active', 'graduated', 'suspended', 'cancelled']),
-  level: z
-    .enum(['first_cycle', 'second_cycle', 'long_cycle', 'third_cycle', 'phd_school'])
-    .nullable(),
   modeOfStudies: z.enum(['full_time', 'part_time']).nullable(),
 });
-export const addProgrammeSchema = programmeSchema.pick({ programme: true, faculty: true });
+export const addProgrammeSchema = programmeSchema.pick({ programmeId: true });
 
 export const avatarImageSchema = z
   .file()

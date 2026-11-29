@@ -8,26 +8,19 @@ export type StudyFiltersSheetProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   universityId?: string;
-  semester?: number;
-  showSemester: boolean;
   onUniversityChange: (universityId: string | undefined) => void;
-  onSemesterChange: (semester: number | undefined) => void;
 };
 
-/** The mobile app's StudyFilters: a "Filters" bottom sheet with university and semester chips. */
+/** The mobile app's StudyFilters: a "Filters" bottom sheet with university chips. */
 export function StudyFiltersSheet({
   isOpen,
   onOpenChange,
   universityId,
-  semester,
-  showSemester,
   onUniversityChange,
-  onSemesterChange,
 }: StudyFiltersSheetProps) {
   const { t } = useTranslation();
   const { data: universities = [] } = useUniversities();
   const handleAllUniversities = () => onUniversityChange(undefined);
-  const handleAnySemester = () => onSemesterChange(undefined);
   return (
     <UIDialog
       open={isOpen}
@@ -52,22 +45,6 @@ export function StudyFiltersSheet({
             </FilterChip>
           ))}
         </FilterRow>
-        {showSemester && (
-          <FilterRow label={t('app.semester')}>
-            <FilterChip selected={semester === undefined} onClick={handleAnySemester}>
-              {t('exams.anySemester')}
-            </FilterChip>
-            {Array.from({ length: 12 }, (_, index) => index + 1).map((value) => (
-              <FilterChip
-                key={value}
-                selected={semester === value}
-                onClick={() => onSemesterChange(value)}
-              >
-                {value}
-              </FilterChip>
-            ))}
-          </FilterRow>
-        )}
       </div>
     </UIDialog>
   );

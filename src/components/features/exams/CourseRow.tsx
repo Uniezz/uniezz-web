@@ -34,14 +34,7 @@ export const CourseRow = memo(function CourseRow({
           {universityName}
         </p>
       </td>
-      <td className={`${tableCellTextClass} max-lg:truncate`}>{course.subject}</td>
-      <td className={tableCellTextClass}>
-        <span className="max-lg:hidden">{course.semester}</span>
-        {/* a bare number means nothing once the column header is gone on a phone */}
-        <span className="whitespace-nowrap lg:hidden">
-          {t('exams.semesterNumber', { semester: course.semester })}
-        </span>
-      </td>
+      <td className={`${tableCellTextClass} max-lg:truncate`}>{course.faculty}</td>
       <td className="border-t border-white-5 px-4 py-3">
         <RatingInput average={course.difficulty} count={0} readOnly icon={Flame} />
       </td>

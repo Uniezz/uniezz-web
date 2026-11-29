@@ -1,52 +1,40 @@
 import { apiErrorKey, captureAnalytics, toast } from '@/utils';
 import { useState } from 'react';
-import { Building2, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useProfileProgrammes } from '@/hooks';
-import { useDropdown } from '@/hooks';
 import type { components } from '@/@types/schema';
-import { UIButton, UIDialog, UIDialogFooter, UIField, UIMenu } from '@/ui/components';
+import { UIButton, UIDialog, UIDialogFooter, UIField } from '@/ui/components';
 import { addProgrammeSchema } from '@/schemas';
+import { ProgrammePicker } from './ProgrammePicker';
 
 export function AddProgramme({
   programmes,
-  faculties,
+  universityId,
 }: {
   programmes: components['schemas']['Programme'][];
-  faculties: string[];
+  universityId: string;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { saveProgramme, isSaving: isPending } = useProfileProgrammes();
-  const { ref, isOpen, toggle, close } = useDropdown();
-  const { register, control, handleSubmit, reset, setValue } = useForm<{
-    programme: string;
-    faculty: string;
-  }>({
+  const { control, handleSubmit, reset } = useForm<{ programmeId: string }>({
     resolver: zodResolver(addProgrammeSchema),
-    defaultValues: { programme: '', faculty: '' },
+    defaultValues: { programmeId: '' },
   });
-  const name = useWatch({ control, name: 'programme' });
-  const faculty = useWatch({ control, name: 'faculty' });
-  const facultyOptions = faculties
-    .filter((item) => item.toLocaleLowerCase().includes(faculty.trim().toLocaleLowerCase()))
-    .map((item) => ({ value: item, label: item, Icon: Building2 }));
-  const exists = programmes.some(
-    (p) => p.programme.toLocaleLowerCase() === name.trim().toLocaleLowerCase(),
-  );
+  const programmeId = useWatch({ control, name: 'programmeId' });
+  const exists = programmes.some((p) => p.programmeId === programmeId);
 
-  async function addProgramme({ programme, faculty }: { programme: string; faculty: string }) {
+  async function addProgramme({ programmeId }: { programmeId: string }) {
     try {
       await saveProgramme({
         programme: {
-          programme,
-          faculty,
+          programmeId,
           yearOfStudy: null,
           isPrimary: programmes.length === 0,
           status: 'active',
-          level: null,
           modeOfStudies: null,
         },
       });
@@ -89,36 +77,20 @@ export function AddProgramme({
         >
           <div className="flex-1 space-y-4">
             <UIField label={t('app.programme')}>
-              <input autoComplete="off" className="app-control" {...register('programme')} />
-            </UIField>
-            <UIField label={t('app.faculty')}>
-              <div
-                className="relative"
-                ref={ref}
-                data-dropdown-open={isOpen || undefined}
-                onKeyDown={(event) => {
-                  if (event.key === 'Escape') close();
-                }}
-              >
-                <input
-                  autoComplete="off"
-                  className="app-control"
-                  aria-expanded={isOpen}
-                  onFocus={() => !isOpen && toggle()}
-                  {...register('faculty', { onChange: () => !isOpen && toggle() })}
-                />
-                {isOpen && facultyOptions.length > 0 && (
-                  <UIMenu
-                    options={facultyOptions}
-                    value={faculty}
-                    className="left-0 max-h-60 w-full overflow-y-auto"
-                    onSelect={(value) => {
-                      setValue('faculty', value, { shouldValidate: true });
-                      close();
-                    }}
+              <Controller
+                control={control}
+                name="programmeId"
+                render={({ field }) => (
+                  <ProgrammePicker
+                    // a reopened dialog starts from an empty field
+                    key={String(open)}
+                    universityId={universityId}
+                    programmeId={field.value}
+                    name=""
+                    onPick={field.onChange}
                   />
                 )}
-              </div>
+              />
             </UIField>
             {exists && <p className="text-label text-secondary">{t('app.programmeExists')}</p>}
           </div>
@@ -126,7 +98,7 @@ export function AddProgramme({
             <UIButton bg="secondary" type="button" onClick={() => setOpen(false)}>
               {t('app.cancel')}
             </UIButton>
-            <UIButton type="submit" leftIcon={Plus} disabled={exists || isPending}>
+            <UIButton type="submit" leftIcon={Plus} disabled={!programmeId || exists || isPending}>
               {t('app.addProgramme')}
             </UIButton>
           </UIDialogFooter>

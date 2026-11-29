@@ -40,7 +40,7 @@
     "addEmoji": "Дадаць эмодзі",
     "addPeople": "Дадаць людзей",
     "addProgramme": "Дадаць праграму",
-    "addProgrammeDescription": "Увядзіце сваю праграму і выкладчыкаў.",
+    "addProgrammeDescription": "Знайдзі сваю праграму ў спісе.",
     "all": "Усе",
     "allUniversities": "Усе ВНУ",
     "allUniversitiesHint": "Бачны студэнтам усіх ВНУ",
@@ -131,7 +131,6 @@
     "searchStudents": "Пошук студэнтаў па імёнах",
     "searchUniezz": "Пошук uniezz",
     "searchUploads": "Пошук загружаных матэрыялаў",
-    "semester": "Семестр",
     "send": "Адправіць",
     "sendError": "Не атрымалася адправіць паведамленне. Паспрабуй яшчэ раз.",
     "signInAgain": "Увайсці зноў",
@@ -165,7 +164,9 @@
     "study": "Вучоба",
     "connected": "Вы знаёмыя",
     "students": "Студэнты",
-    "moreOptions": "Іншыя дзеянні"
+    "moreOptions": "Іншыя дзеянні",
+    "pickProgramme": "Знайдзіце сваю праграму",
+    "pickProgrammeRequired": "Выберыце праграму са спісу"
   },
   "auth": {
     "backToUniversities": "Вяртаемся ва ўніверсітэты",
@@ -383,16 +384,16 @@
     "previewMaterial": "Папярэдні прагляд матэрыялу",
     "removeMaterial": "Выдаліць выбраны файл",
     "saved": "Курс захаваны.",
-    "semesterHint": "Выберыце семестр з 1 па 12.",
-    "subjectHint": "Увядзі назву напрамку (3–150 сімвалаў).",
-    "subjectPlaceholder": "напр. Інфарматыка",
     "uploadEligibility": "Вы можаце загружаць матэрыялы толькі для вашай ВНУ і пачатковай праграмы навучання.",
     "uploadingMaterials": "Загрузка матэрыялаў…",
-    "validationError": "Праверце выдзеленыя палі і паўтарыце спробу."
+    "validationError": "Праверце выдзеленыя палі і паўтарыце спробу.",
+    "exists": "На гэтым факультэце ўжо ёсць курс з такой назвай.",
+    "similarTitle": "Ужо ёсць падобныя курсы:",
+    "createAnyway": "Усё роўна стварыць",
+    "pickFaculty": "Выберыце факультэт"
   },
   "exams": {
     "action": "Загрузіць матэрыял",
-    "anySemester": "Любы семестр",
     "deleteFile": "Выдаліць файл",
     "deleteFileDescription": "Файл будзе выдалены для ўсіх.",
     "deleteFileTitle": "Выдаліць файл?",
@@ -400,7 +401,6 @@
     "fileDeleted": "Файл выдалены",
     "rate": "Ацаніце {{value}} з 5",
     "search": "Пошук",
-    "semesterNumber": "Семестр {{semester}}",
     "subtitle": "Агляды курсаў, рэйтынгі прафесараў і вашы загрузкі",
     "title": "Экзамены і курсы",
     "typeColloquium": "Калёквіум",
@@ -945,7 +945,6 @@
   "study": {
     "filters": "Фільтры",
     "create": "Дадаць",
-    "semesterShort": "Семестр {{semester}}",
     "averageRating": "Сярэдняя ацэнка",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Ацэнак пакуль няма",

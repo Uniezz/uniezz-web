@@ -13,7 +13,7 @@ const selectClass = 'app-control h-auto w-auto rounded-full text-label focus:bor
 
 export function MaterialFilters() {
   const { t } = useTranslation();
-  const { tab = 'reviews', university, semester, q } = useSearch({ from: '/_app/exams' });
+  const { tab = 'reviews', university, q } = useSearch({ from: '/_app/exams' });
   const navigate = useNavigate({ from: '/exams' });
   const { data: universities = [] } = useUniversities();
   const setSearch = (patch: Partial<ExamsSearch>) =>
@@ -120,21 +120,6 @@ export function MaterialFilters() {
             })),
           ]}
         />
-        {tab !== 'professors' && (
-          <UISelect
-            label={t('app.semester')}
-            className={selectClass}
-            value={semester ? String(semester) : ''}
-            onChange={(value) => setSearch({ semester: value ? Number(value) : undefined })}
-            options={[
-              { value: '', label: t('exams.anySemester') },
-              ...Array.from({ length: 12 }, (_, index) => index + 1).map((value) => ({
-                value: String(value),
-                label: t('exams.semesterNumber', { semester: value }),
-              })),
-            ]}
-          />
-        )}
       </div>
     </div>
   );

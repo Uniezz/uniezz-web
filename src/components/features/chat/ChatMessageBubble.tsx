@@ -13,6 +13,7 @@ import { chatClock, initials } from '@/utils/chat';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
+import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
 import { ChatMessageText } from './ChatMessageText';
@@ -92,6 +93,9 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             <p>
               <ChatMessageText body={body} />
             </p>
+          ) : null}
+          {message.linkPreview && !isDeleted ? (
+            <ChatLinkPreview preview={message.linkPreview} className="mt-1.5 max-w-80" />
           ) : null}
         </ChatBubble>
       </UIContextMenu>

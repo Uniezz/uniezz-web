@@ -40,7 +40,7 @@
     "addEmoji": "Agregar emojis",
     "addPeople": "Agregar personas",
     "addProgramme": "Agregar programa",
-    "addProgrammeDescription": "Ingresa tu programa y facultad.",
+    "addProgrammeDescription": "Busca tu programa en la lista.",
     "all": "Todo",
     "allUniversities": "Todas las universidades",
     "allUniversitiesHint": "Visible para los estudiantes de todas las universidades.",
@@ -131,7 +131,6 @@
     "searchStudents": "Buscar estudiantes por nombre",
     "searchUniezz": "Buscar uniezz",
     "searchUploads": "Buscar archivos subidos",
-    "semester": "Semestre",
     "send": "Enviar",
     "sendError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
     "signInAgain": "Volver a iniciar sesión",
@@ -165,7 +164,9 @@
     "study": "Estudiar",
     "connected": "Conectados",
     "students": "Estudiantes",
-    "moreOptions": "Más opciones"
+    "moreOptions": "Más opciones",
+    "pickProgramme": "Busca tu programa",
+    "pickProgrammeRequired": "Elige tu programa de la lista"
   },
   "auth": {
     "backToUniversities": "Regreso a las universidades",
@@ -378,16 +379,16 @@
     "previewMaterial": "Vista previa del material",
     "removeMaterial": "Eliminar archivo seleccionado",
     "saved": "Curso guardado.",
-    "semesterHint": "Elija un semestre del 1 al 12.",
-    "subjectHint": "Escribe tu titulación (3–150 caracteres).",
-    "subjectPlaceholder": "p.ej. Informática",
     "uploadEligibility": "Puedes subir materiales solo para tu universidad y programa de estudios primarios.",
     "uploadingMaterials": "Subiendo materiales...",
-    "validationError": "Verifique los campos resaltados e inténtelo nuevamente."
+    "validationError": "Verifique los campos resaltados e inténtelo nuevamente.",
+    "exists": "Esta facultad ya tiene un curso con este nombre.",
+    "similarTitle": "Ya existen cursos parecidos:",
+    "createAnyway": "Crear de todos modos",
+    "pickFaculty": "Elige una facultad"
   },
   "exams": {
     "action": "Subir material",
-    "anySemester": "cualquier semestre",
     "deleteFile": "Eliminar archivo",
     "deleteFileDescription": "El archivo se eliminará para todos.",
     "deleteFileTitle": "¿Eliminar archivo?",
@@ -395,7 +396,6 @@
     "fileDeleted": "Archivo eliminado",
     "rate": "Valora {{value}} sobre 5",
     "search": "Buscar",
-    "semesterNumber": "Semestre {{semester}}",
     "subtitle": "Reseñas de cursos, calificaciones de profesores y sus cargas",
     "title": "Exámenes y cursos",
     "typeColloquium": "Coloquio",
@@ -940,7 +940,6 @@
   "study": {
     "filters": "Filtros",
     "create": "Añadir",
-    "semesterShort": "Semestre {{semester}}",
     "averageRating": "Valoración media",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Aún no hay valoraciones",

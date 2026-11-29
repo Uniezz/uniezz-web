@@ -3,13 +3,13 @@ import { useCourses, useUniversities } from '@/hooks';
 import { CoursePhoneRow } from './CoursePhoneRow';
 import { StudyPhoneList } from './StudyPhoneList';
 
-export type StudyPhonePageProps = { query: string; universityId?: string; semester?: number };
+export type StudyPhonePageProps = { query: string; universityId?: string };
 
 /** The mobile app's Courses page. */
-export function CoursesPhonePage({ query, universityId, semester }: StudyPhonePageProps) {
+export function CoursesPhonePage({ query, universityId }: StudyPhonePageProps) {
   const { t } = useTranslation();
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useCourses({ universityId, semester, q: query });
+    useCourses({ universityId, q: query });
   const { data: universities = [] } = useUniversities();
   const courses = data?.pages.flatMap((page) => page.items ?? []) ?? [];
   return (

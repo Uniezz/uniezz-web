@@ -70,7 +70,7 @@ function ExamsDesktopPage() {
 /** The mobile app's Study tab: pinned header with tabs, three pages that keep their place. */
 function ExamsPhonePage() {
   const { t } = useTranslation();
-  const { tab = 'reviews', university, semester, q, professor } = Route.useSearch();
+  const { tab = 'reviews', university, q, professor } = Route.useSearch();
   const navigate = Route.useNavigate();
   const goBack = useGoBack();
   const { data: profile } = useMyProfile();
@@ -133,7 +133,6 @@ function ExamsPhonePage() {
   const handleFiltersOpen = () => setIsFiltersOpen(true);
   const handleUniversityChange = (value: string | undefined) =>
     setSearchParams({ university: value });
-  const handleSemesterChange = (value: number | undefined) => setSearchParams({ semester: value });
   // a course lives in the student's study programme, so without one the form can't be filled in
   const handleAdd = () => {
     if (!profile) return;
@@ -195,13 +194,13 @@ function ExamsPhonePage() {
       >
         {/* every page stays mounted, so its list and paging survive a tab switch */}
         <div hidden={tab !== 'reviews'}>
-          <CoursesPhonePage query={query} universityId={university} semester={semester} />
+          <CoursesPhonePage query={query} universityId={university} />
         </div>
         <div hidden={tab !== 'professors'}>
           <ProfessorsPhonePage query={professorQuery} universityId={university} />
         </div>
         <div hidden={tab !== 'mine'}>
-          <FilesPhonePage query={query} universityId={university} semester={semester} />
+          <FilesPhonePage query={query} universityId={university} />
         </div>
       </div>
       <UISearchOverlay
@@ -217,10 +216,7 @@ function ExamsPhonePage() {
         isOpen={isFiltersOpen}
         onOpenChange={setIsFiltersOpen}
         universityId={university}
-        semester={semester}
-        showSemester={tab !== 'professors'}
         onUniversityChange={handleUniversityChange}
-        onSemesterChange={handleSemesterChange}
       />
       {professor && <ProfessorPhoneScreen professorId={professor} onClose={handleProfessorClose} />}
       <Outlet />

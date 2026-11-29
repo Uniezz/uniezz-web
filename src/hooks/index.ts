@@ -30,6 +30,7 @@ export * from './useLeaveWhenGone';
 export * from './usePhoneViewport';
 export * from './useEndReached';
 export * from './useScrolledPast';
+export * from './useChatStream';
 export * from './useChatUnread';
 export * from './useConversationMenu';
 export * from './useLongPress';

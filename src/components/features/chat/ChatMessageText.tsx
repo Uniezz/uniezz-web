@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import deburr from 'lodash/deburr';
-import { splitChatText } from '@/utils';
+import { shortChatLink, splitChatText } from '@/utils';
 
 export const ChatHighlight = createContext('');
 function highlight(value: string, words: string[]) {
@@ -33,12 +33,13 @@ export function ChatMessageText({ body }: { body: string }) {
       <a
         key={index}
         href={value}
+        title={value}
         target="_blank"
         rel="noopener noreferrer nofollow"
         data-ph-capture-attribute-label="Open chat link"
         className="break-all underline underline-offset-2 hover:opacity-80"
       >
-        {highlight(value, words)}
+        {highlight(shortChatLink(value), words)}
       </a>
     ) : (
       highlight(value, words)

@@ -40,7 +40,7 @@
     "addEmoji": "Dodaj emoji",
     "addPeople": "Dodaj osoby",
     "addProgramme": "Dodaj kierunek",
-    "addProgrammeDescription": "Podaj kierunek i wydział.",
+    "addProgrammeDescription": "Znajdź swój kierunek na liście.",
     "all": "Wszystkie",
     "allUniversities": "Wszystkie uczelnie",
     "allUniversitiesHint": "Widoczne dla studentów wszystkich uczelni",
@@ -131,7 +131,6 @@
     "searchStudents": "Szukaj studentów po imieniu lub nazwisku",
     "searchUniezz": "Szukaj w uniezz",
     "searchUploads": "Szukaj przesłanych materiałów",
-    "semester": "Semestr",
     "send": "Wyślij",
     "sendError": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
     "signInAgain": "Zaloguj się ponownie",
@@ -165,7 +164,9 @@
     "study": "Nauka",
     "connected": "Połączono",
     "students": "Studenci",
-    "moreOptions": "Więcej opcji"
+    "moreOptions": "Więcej opcji",
+    "pickProgramme": "Wyszukaj swój kierunek",
+    "pickProgrammeRequired": "Wybierz kierunek z listy"
   },
   "auth": {
     "backToUniversities": "Wróć do wyboru uczelni",
@@ -383,16 +384,16 @@
     "previewMaterial": "Podgląd materiału",
     "removeMaterial": "Usuń wybrany plik",
     "saved": "Przedmiot zapisany.",
-    "semesterHint": "Wybierz semestr od 1 do 12.",
-    "subjectHint": "Wpisz nazwę kierunku (3–150 znaków).",
-    "subjectPlaceholder": "np. Informatyka",
     "uploadEligibility": "Możesz dodawać materiały tylko dla swojej uczelni i głównego kierunku studiów.",
     "uploadingMaterials": "Przesyłanie materiałów…",
-    "validationError": "Sprawdź oznaczone pola i spróbuj ponownie."
+    "validationError": "Sprawdź oznaczone pola i spróbuj ponownie.",
+    "exists": "Ten wydział ma już kurs o tej nazwie.",
+    "similarTitle": "Istnieją już podobne kursy:",
+    "createAnyway": "Utwórz mimo to",
+    "pickFaculty": "Wybierz wydział"
   },
   "exams": {
     "action": "Dodaj materiał",
-    "anySemester": "Każdy semestr",
     "deleteFile": "Usuń plik",
     "deleteFileDescription": "Plik zostanie usunięty dla wszystkich.",
     "deleteFileTitle": "Usunąć plik?",
@@ -400,7 +401,6 @@
     "fileDeleted": "Plik usunięty",
     "rate": "Oceń na {{value}} z 5",
     "search": "Szukaj",
-    "semesterNumber": "Semestr {{semester}}",
     "subtitle": "Opinie o przedmiotach, oceny wykładowców i Twoje pliki",
     "title": "Egzaminy i przedmioty",
     "typeColloquium": "Kolokwium",
@@ -945,7 +945,6 @@
   "study": {
     "filters": "Filtry",
     "create": "Dodaj",
-    "semesterShort": "Semestr {{semester}}",
     "averageRating": "Średnia ocena",
     "ratingSummary": "{{rating}} ({{votes}})",
     "noRatings": "Brak ocen",

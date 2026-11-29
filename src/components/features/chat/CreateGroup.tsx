@@ -7,9 +7,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useBlocker } from '@tanstack/react-router';
 
 import { Virtuoso } from 'react-virtuoso';
-import { UIButton, UIAvatar, UIField, UIDialog, UISearch } from '@/ui/components';
+import { UIButton, UIAvatar, UIField, UIDialog } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-import { authorName, matchesSearch } from '@/utils';
+import { authorName } from '@/utils';
 import { groupSchema, type GroupSchema } from '@/schemas';
 import { useConnectionsList, useCreateChatGroup, useUniversities } from '@/hooks';
 
@@ -21,7 +21,6 @@ export function CreateGroup({
   onCreated: (conversationId: string) => void;
 }) {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
   const [createdId, setCreatedId] = useState<string>();
   const { mutate: createGroup, isPending } = useCreateChatGroup();
   const { data, hasNextPage, isFetchingNextPage, fetchNextPage } = useConnectionsList();
@@ -39,7 +38,7 @@ export function CreateGroup({
     defaultValues: { name: '', members: [] },
   });
   const members = useWatch({ control, name: 'members' });
-  const hasUnsavedChanges = isDirty || search !== '';
+  const hasUnsavedChanges = isDirty;
   const blocker = useBlocker({
     shouldBlockFn: () => hasUnsavedChanges && !createdId,
     enableBeforeUnload: () => hasUnsavedChanges && !createdId,
@@ -104,12 +103,6 @@ export function CreateGroup({
           />
         </UIField>
         <h3 className="text-base font-semibold">{t('app.addPeople')}</h3>
-        <UISearch
-          value={search}
-          onChange={setSearch}
-          label={t('app.searchStudents')}
-          className="rounded-xl"
-        />
         <div className="grid grid-cols-[repeat(auto-fill,12rem)] gap-2">
           {members.map((id) => (
             <div
@@ -146,9 +139,9 @@ export function CreateGroup({
         </div>
         <p className="text-caption font-semibold text-muted uppercase">{t('app.suggested')}</p>
         <Virtuoso
-          data={students.filter(
-            (s) => !members.includes(s.id) && matchesSearch(search, authorName(s)),
-          )}
+          // No search: filtering the loaded pages missed people on later ones, and the API has no
+          // connection search yet (GET /connections?q=).
+          data={students.filter((s) => !members.includes(s.id))}
           computeItemKey={(_, s) => s.id}
           endReached={() => {
             if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
@@ -177,7 +170,10 @@ export function CreateGroup({
                 className="group border-transparent bg-transparent enabled:hover:border-transparent enabled:hover:bg-transparent"
                 onClick={() => setValue('members', [...members, s.id], { shouldDirty: true })}
               >
-                <Plus size={16} className="transition-transform group-hover:scale-125" />
+                <Plus
+                  size={16}
+                  className="motion-safe:transition-transform motion-safe:group-hover:scale-125"
+                />
               </UIButton>
             </div>
           )}
