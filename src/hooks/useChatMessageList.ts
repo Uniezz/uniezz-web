@@ -1,9 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { ApiRequestError } from '@/api';
 import { useEffect, useState } from 'react';
 import type { ListRange } from 'react-virtuoso';
 
 import type { ChatMessageView, ChatUnreadAtOpen } from '@/@types';
+import { ApiRequestError } from '@/api';
 import {
   chatKeys,
   isOwnMessage,
@@ -37,7 +37,7 @@ export function useChatMessageList(
     target && !live.data?.pages.some((page) => page.items?.some((item) => item.id === target))
       ? target
       : undefined;
-  const window = useMessages(anchor ? conversationId : undefined, anchor);
+  const around = useMessages(anchor ? conversationId : undefined, anchor);
   const {
     data,
     isPending,
@@ -49,7 +49,7 @@ export function useChatMessageList(
     fetchNextPage,
     hasPreviousPage,
     fetchPreviousPage,
-  } = anchor ? window : live;
+  } = anchor ? around : live;
   // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
   const pages = (data?.pages ?? []).map((page) =>
     (page.items ?? []).filter(({ kind }) => withSystem || kind === 'text'),
