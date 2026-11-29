@@ -54,6 +54,8 @@ export function useThreadSearch(id: string) {
     retry: results.refetch,
     older,
     newer: () => setIndex(Math.max(0, index - 1)),
+    /** A sent message is in the newest pages, so the thread goes back to them; Older picks the first match again. */
+    leaveMatch: () => setIndex(-1),
     selectQuery,
     toggle,
   };

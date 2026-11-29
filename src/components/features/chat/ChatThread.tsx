@@ -52,7 +52,11 @@ export function ChatThread({
           <ChatRequestBar conversation={conversation} onDeclined={onBack} />
         </div>
       ) : (
-        <ChatComposer conversationId={conversation.id} onPreview={setPreview} />
+        <ChatComposer
+          conversationId={conversation.id}
+          onPreview={setPreview}
+          onSend={search.leaveMatch}
+        />
       )}
       <ChatImagePreview
         preview={preview}

@@ -203,6 +203,7 @@ export function ConversationScreen({
   };
 
   const handleDeleteConfirm = () => {
+    search.leaveMatch();
     if (!deleting) return;
     deleteMessage(deleting.id, {
       onSuccess: () => setDeleting(null),
