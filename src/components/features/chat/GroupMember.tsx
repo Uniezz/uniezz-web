@@ -2,15 +2,17 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatMember } from '@/@types';
-import { UIAvatar, UIButton, UIUniversityLogo } from '@/ui/components';
+import { UIAvatar, UIButton } from '@/ui/components';
 import { authorName } from '@/utils';
 
 export function GroupMember({
   member,
+  isMe,
   canRemove,
   onRemove,
 }: {
   member: ChatMember;
+  isMe: boolean;
   canRemove: boolean;
   onRemove: (member: { userId: string; name: string }) => void;
 }) {
@@ -22,28 +24,24 @@ export function GroupMember({
   // a deleted account has no id, and nothing to remove
   const handleRemove = () => student.id && onRemove({ userId: student.id, name });
   return (
-    <div className="flex items-center gap-3 border-b border-white-5 px-2.5 py-2.75 last:border-b-0">
+    <div role="listitem" className="flex items-center gap-3 py-2">
       <UIAvatar
         imgSrc={student.avatarUrl ?? '/app/avatar.png'}
         alt=""
-        className="shrink-0 [&>div]:size-10"
+        className="shrink-0 [&>div]:size-9"
       />
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-base font-semibold">{name}</p>
-        {student.universityId && (
-          <p className="flex min-w-0 items-center gap-1.5 text-detail text-secondary">
-            <UIUniversityLogo universityId={student.universityId} size="xs" />
-            <span className="truncate">{student.universityId.toUpperCase()}</span>
-          </p>
-        )}
-      </div>
+      <p className="min-w-0 flex-1 truncate text-label font-semibold">
+        {isMe ? t('chat.you') : name}
+      </p>
       {member.role === 'owner' && (
-        <span className="shrink-0 text-micro font-semibold text-secondary">{t('chat.owner')}</span>
+        <span className="shrink-0 rounded-full bg-blue-20 px-2 py-0.5 text-micro font-semibold text-blue">
+          {t('chat.owner')}
+        </span>
       )}
       {canRemove && (
         <UIButton
           size="square"
-          bg="glass"
+          bg="plain"
           aria-label={`${t('app.remove')} ${name}`}
           data-ph-capture-attribute-label="Remove group member"
           onClick={handleRemove}

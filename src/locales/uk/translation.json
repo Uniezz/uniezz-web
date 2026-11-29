@@ -217,6 +217,8 @@
   "chat": {
     "editGroup": "Редагувати групу",
     "groupInfo": "Інформація про групу",
+    "group": "Група",
+    "you": "Ви",
     "groupMembers": "Учасники",
     "showAllMembers": "Показати всіх ({{total}})",
     "action": "Нова група",

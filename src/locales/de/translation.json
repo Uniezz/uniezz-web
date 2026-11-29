@@ -217,6 +217,8 @@
   "chat": {
     "editGroup": "Gruppe bearbeiten",
     "groupInfo": "Gruppeninfo",
+    "group": "Gruppe",
+    "you": "Du",
     "groupMembers": "Mitglieder",
     "showAllMembers": "Alle {{total}} anzeigen",
     "action": "Neue Gruppe",

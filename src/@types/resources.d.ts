@@ -237,6 +237,8 @@ export default interface Resources {
       "emptyThread": "No messages yet. Say hi!",
       "findPeople": "Find people",
       "groupInfo": "Group info",
+      "group": "Group",
+      "you": "You",
       "groupMembers": "Members",
       "jumpToLatest": "Jump to latest message",
       "leaveGroup": "Leave group",

@@ -1,12 +1,12 @@
 import { useNavigate } from '@tanstack/react-router';
-import { LogOut, Plus, X } from 'lucide-react';
+import { Pencil, UserPlus, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatConversation } from '@/@types';
-import { useChatMembers, useLeaveChatGroup, useRemoveChatMember } from '@/hooks';
+import { useChatMembers, useLeaveChatGroup, useMyProfile, useRemoveChatMember } from '@/hooks';
 import { MAX_GROUP_MEMBERS } from '@/schemas';
-import { UIAvatar, UIButton, UIPanel, UIQueryError, UIRowGroup } from '@/ui/components';
+import { UIAvatar, UIButton, UIPanel, UIQueryError } from '@/ui/components';
 import { apiErrorKey, chatTitle, initials, toast } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
@@ -23,6 +23,7 @@ export function GroupSettingsScreen({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id, myRole, memberCount } = conversation;
+  const { data: me } = useMyProfile();
   const { data, isPending, isError, refetch } = useChatMembers(id);
   const { mutate: remove, isPending: isRemoving } = useRemoveChatMember(id);
   const { mutate: leave, isPending: isLeaving } = useLeaveChatGroup(id);
@@ -43,7 +44,9 @@ export function GroupSettingsScreen({
         <h1 className="flex-1 text-section font-semibold">{t('chat.groupInfo')}</h1>
         {myRole === 'owner' && (
           <UIButton
+            size="pill"
             bg="glass"
+            leftIcon={Pencil}
             data-ph-capture-attribute-label="Edit group name"
             onClick={() => setEditing(true)}
           >
@@ -64,17 +67,20 @@ export function GroupSettingsScreen({
         <UIAvatar size="lg" className="[&>div]:size-18" avatarSymbols={initials(title)} alt="" />
         <h2 className="max-w-full text-card-title font-semibold wrap-anywhere">{title}</h2>
         <p className="text-detail text-secondary">
-          {t('chat.members', { count: memberCount ?? members.length })}
+          {t('chat.group')} · {t('chat.members', { count: memberCount ?? members.length })}
         </p>
-        <UIButton
-          bg="glass"
-          leftIcon={Plus}
-          disabled={memberCount == null || memberCount >= MAX_GROUP_MEMBERS}
-          onClick={() => void navigate({ to: '/chat/new-group', search: { groupId: id } })}
-        >
-          {t('app.addPeople')}
-        </UIButton>
       </div>
+      <UIButton
+        bg="glass"
+        aria-label={t('app.addPeople')}
+        data-ph-capture-attribute-label="Add people to group"
+        disabled={memberCount == null || memberCount >= MAX_GROUP_MEMBERS}
+        onClick={() => void navigate({ to: '/chat/new-group', search: { groupId: id } })}
+        className="h-auto w-28 flex-col gap-1.5 self-center rounded-xl px-3 py-3 text-detail"
+      >
+        <UserPlus size={18} aria-hidden="true" />
+        {t('app.add')}
+      </UIButton>
       <section className="flex flex-col gap-2">
         <h2 className="text-label font-semibold">{t('chat.groupMembers')}</h2>
         {isError ? (
@@ -82,35 +88,32 @@ export function GroupSettingsScreen({
         ) : isPending ? (
           <ChatRowSkeletons count={4} />
         ) : (
-          <UIRowGroup label={t('chat.groupMembers')}>
+          <div role="list" aria-label={t('chat.groupMembers')} className="flex flex-col">
             {(expanded ? members : members.slice(0, 5)).map((member) => (
               <GroupMember
                 key={member.student.id ?? member.joinedAt}
                 member={member}
+                isMe={member.student.id === me?.id}
                 canRemove={
                   myRole === 'owner' && member.role !== 'owner' && Boolean(member.student.id)
                 }
                 onRemove={setRemoving}
               />
             ))}
-          </UIRowGroup>
+          </div>
         )}
         {!isError && !expanded && members.length > 5 && (
-          <UIButton
-            bg="transparent"
+          <button
+            type="button"
             data-ph-capture-attribute-label="Show all group members"
             onClick={() => setExpanded(true)}
+            className="self-start text-label font-semibold text-blue hover:underline"
           >
             {t('chat.showAllMembers', { total: members.length })}
-          </UIButton>
+          </button>
         )}
       </section>
-      <UIButton
-        className="mt-auto shrink-0 text-red"
-        bg="glass"
-        leftIcon={LogOut}
-        onClick={() => setLeaving(true)}
-      >
+      <UIButton className="mt-auto shrink-0 text-red" bg="ghost" onClick={() => setLeaving(true)}>
         {t('chat.leaveGroup')}
       </UIButton>
       {editing && myRole === 'owner' && (
