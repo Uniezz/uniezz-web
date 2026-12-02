@@ -16,7 +16,7 @@ function ChildSafetyPage() {
         {
           title: 'Aplikacja i operator',
           paragraphs: [
-            'Te standardy dotyczą aplikacji uniezz (Uniezz) w Google Play i App Store oraz serwisu uniezz.pl. Operatorem jest MADIS sp. z o.o., KRS 0001213822, Sądowa 2/11, 20-027 Lublin, Polska.',
+            'Te standardy dotyczą aplikacji uniezz w Google Play i App Store oraz serwisu uniezz.pl. Operatorem jest MADIS sp. z o.o., KRS 0001213822, Sądowa 2/11, 20-027 Lublin, Polska.',
           ],
         },
         {
@@ -37,7 +37,6 @@ function ChildSafetyPage() {
         {
           title: 'Ochrona w wiadomościach i funkcji Poznaj',
           bullets: [
-            'Osoby pełnoletnie nie mogą wysyłać próśb o wiadomość do osób poniżej 18 lat, z którymi nie mają połączenia.',
             'Funkcje randkowe są dostępne wyłącznie dla osób pełnoletnich; osoby niepełnoletnie nie są w nich pokazywane.',
             'Do czasu przyjęcia prośby o wiadomość nadawca może wysłać tylko jedną wiadomość tekstową, bez linków i zdjęć.',
             'Liczba próśb o wiadomość jest ograniczona, a jedna osoba może mieć naraz tylko kilka oczekujących próśb od nowych kont.',
@@ -62,7 +61,7 @@ function ChildSafetyPage() {
         {
           title: 'App and publisher',
           paragraphs: [
-            'These standards apply to the uniezz app (Uniezz) on Google Play and the App Store, and to uniezz.pl. The publisher is MADIS sp. z o.o., KRS 0001213822, Sądowa 2/11, 20-027 Lublin, Poland.',
+            'These standards apply to the uniezz app (uniezz) on Google Play and the App Store, and to uniezz.pl. The publisher is MADIS sp. z o.o., KRS 0001213822, Sądowa 2/11, 20-027 Lublin, Poland.',
           ],
         },
         {
@@ -83,7 +82,6 @@ function ChildSafetyPage() {
         {
           title: 'Safeguards in messages and Meet',
           bullets: [
-            'Adults cannot send message requests to people under 18 they are not connected with.',
             'Dating features are available only to adults; people under 18 are never shown in them.',
             'Until a message request is accepted, the sender can send only one text message, without links or photos.',
             'Message requests are rate-limited, and one person can hold only a few pending requests from new accounts at a time.',

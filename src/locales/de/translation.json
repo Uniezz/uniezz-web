@@ -516,7 +516,7 @@
     },
     "tour": {
       "chat": {
-        "body": "Wir fügen Direktnachrichten und Gruppenchats für Klassenkameraden und Freunde hinzu.",
+        "body": "Schreiben Sie Kommilitonen und Freunden direkt oder in Gruppenchats.",
         "title": "Privat- und Gruppenchats."
       },
       "coins": {
@@ -524,7 +524,7 @@
         "title": "Sammle Münzen."
       },
       "faq": {
-        "body": "Wir schaffen einen Raum für die Fragen, die Studierende am häufigsten stellen.",
+        "body": "Antworten auf die Fragen, die Studierende am häufigsten stellen.",
         "title": "Fragen, alles an einem Ort."
       },
       "feed": {
@@ -533,7 +533,7 @@
       },
       "navigation": "Entdecken Sie App-Funktionen",
       "people": {
-        "body": "Suchen Sie nach einem Studenten anhand seines Namens und öffnen Sie sein Profil. Sehen Sie, was sie studieren und woran sie interessiert sind.",
+        "body": "Suchen Sie nach einem Studenten anhand seines Namens und öffnen Sie sein Profil. Sehen Sie, was sie studieren und woran sie interessiert sind. Oder öffnen Sie „Leute“ und lernen Sie neue Menschen mit ähnlichen Interessen kennen.",
         "title": "Wer studiert hier noch?"
       },
       "profile": {
@@ -541,7 +541,7 @@
         "title": "Stellen Sie sich vor."
       },
       "study": {
-        "body": "In diesem Abschnitt finden Sie Lernmaterialien, die von Studierenden geteilt werden, sowie Rezensionen zu Kursen und Lehrkräften.",
+        "body": "Lernmaterialien, die Studierende teilen, sowie Bewertungen von Kursen und Lehrkräften.",
         "title": "Notizen und frühere Arbeiten."
       }
     },
@@ -795,13 +795,13 @@
     "challengeResets": "Neustart {{date}}",
     "challengeReward": "{{amount}} Münzen",
     "challengesTitle": "Challenges",
-    "coinsEarned": "Uniezz-Münzen: +{{amount}}",
+    "coinsEarned": "uniezz-Münzen: +{{amount}}",
     "historyEmpty": "Noch keine Münzen. Vergib Likes, antworte auf Kommentare und veröffentliche Beiträge, um Münzen zu verdienen.",
     "historyTitle": "Verlauf",
     "inviteCode": "Dein Einladungscode",
     "inviteFriends": "Freunde einladen",
     "inviteLinkCopied": "Link kopiert",
-    "invitePitch": "Komm zu Uniezz",
+    "invitePitch": "Komm zu uniezz",
     "questLike": "Beiträge anderer Studierender liken",
     "questOther": "Aufgabe",
     "questPost": "Einen Beitrag erstellen",
@@ -845,9 +845,9 @@
     "childSafetyTitle": "Kinderschutzstandards — uniezz",
     "defaultDescription": "Treffen Sie Studenten der Lubliner Universitäten. Stellen Sie Fragen, teilen Sie Ereignisse und finden Sie Leute außerhalb Ihrer Klasse.",
     "homeTitle": "uniezz — Studentenleben in Lublin",
-    "privacyDescription": "Wie Uniezz Ihre personenbezogenen Daten erhebt, nutzt und schützt.",
+    "privacyDescription": "Wie uniezz Ihre personenbezogenen Daten erhebt, nutzt und schützt.",
     "privacyTitle": "Datenschutzerklärung — uniezz",
-    "termsDescription": "Bedingungen für die Nutzung der Uniezz-Studierendengemeinschaft in Lublin.",
+    "termsDescription": "Bedingungen für die Nutzung der uniezz-Studierendengemeinschaft in Lublin.",
     "termsTitle": "Nutzungsbedingungen — uniezz"
   },
   "sidebar": {

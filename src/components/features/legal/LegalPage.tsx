@@ -36,7 +36,7 @@ export function LegalPage({ title, intro, sections, updatedAt, children }: Legal
             className="flex min-h-11 items-center gap-2 text-detail text-secondary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
           >
             <img src="/favicon.png" alt="" className="size-8 rounded-lg" />
-            <span>{isPolish ? 'Wróć na stronę główną' : 'Back to Uniezz'}</span>
+            <span>{isPolish ? 'Wróć na stronę główną' : 'Back to uniezz'}</span>
           </Link>
           <span className="text-detail text-secondary">{t('common.appName')}</span>
         </header>

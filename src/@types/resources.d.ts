@@ -527,7 +527,7 @@ export default interface Resources {
       },
       "tour": {
         "chat": {
-          "body": "We’re adding direct messages and group chats for classmates and friends.",
+          "body": "Message classmates and friends one-on-one or in group chats.",
           "title": "Private and group chats."
         },
         "coins": {
@@ -535,7 +535,7 @@ export default interface Resources {
           "title": "Earn coins."
         },
         "faq": {
-          "body": "We’re making a space for the questions students ask most.",
+          "body": "Find answers to the questions students ask most.",
           "title": "Questions, all in one place."
         },
         "feed": {
@@ -544,7 +544,7 @@ export default interface Resources {
         },
         "navigation": "Explore app features",
         "people": {
-          "body": "Search for a student by name and open their profile. See what they study and what they’re interested in.",
+          "body": "Search for a student by name and open their profile. See what they study and what they’re interested in. Or open Meet to find new people with similar interests.",
           "title": "Who else studies here?"
         },
         "profile": {
@@ -552,7 +552,7 @@ export default interface Resources {
           "title": "Introduce yourself."
         },
         "study": {
-          "body": "This section will hold study materials shared by students, along with course and teacher reviews.",
+          "body": "Find study materials shared by students, and rate courses and lecturers.",
           "title": "Notes and past papers."
         }
       },
@@ -824,14 +824,14 @@ export default interface Resources {
       "challengeUntil": "Until {{date}}",
       "challengeWeekly": "Weekly",
       "challengesTitle": "Challenges",
-      "coinsEarned": "Uniezz coins: +{{amount}}",
+      "coinsEarned": "uniezz coins: +{{amount}}",
       "historyEmpty": "No coins yet. Like, reply and post to earn them.",
       "historyEmptyApp": "No coins yet. Like, reply and post to earn some.",
       "historyTitle": "History",
       "inviteCode": "Your invite code",
       "inviteFriends": "Invite friends",
       "inviteLinkCopied": "Link copied",
-      "invitePitch": "Join me on Uniezz",
+      "invitePitch": "Join me on uniezz",
       "questLike": "Like other students' posts",
       "questOther": "Quest",
       "questPost": "Create a post",
@@ -871,9 +871,9 @@ export default interface Resources {
       "childSafetyTitle": "Child safety standards — uniezz",
       "defaultDescription": "Meet students from Lublin universities. Ask questions, share events, and find people beyond your class.",
       "homeTitle": "uniezz — student life in Lublin",
-      "privacyDescription": "How Uniezz collects, uses, and protects your personal data.",
+      "privacyDescription": "How uniezz collects, uses, and protects your personal data.",
       "privacyTitle": "Privacy policy — uniezz",
-      "termsDescription": "Terms and rules for using the Uniezz student community in Lublin.",
+      "termsDescription": "Terms and rules for using the uniezz student community in Lublin.",
       "termsTitle": "Terms of service — uniezz"
     },
     "share": {
