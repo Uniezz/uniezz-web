@@ -87,39 +87,43 @@ export function ChatThread({
         )}
       </div>
       <ChatOfflineBanner />
-      <ChatHighlight.Provider value={search.query}>
-        <ChatThreadActionsContext.Provider value={threadActions}>
-          <ChatMessageList
-            target={search.query ? search.target : quote?.id}
-            jump={search.jump + (quote?.jumps ?? 0)}
-            conversationId={conversation.id}
-            clearedSeq={conversation.clearedSeq}
-            peerLastReadSeq={conversation.peerLastReadSeq}
-            isGroup={conversation.kind === 'group'}
-            unreadAtOpen={unreadAtOpen}
-            onPreview={setPreview}
-          />
-        </ChatThreadActionsContext.Provider>
-      </ChatHighlight.Provider>
-      {isChatRequestBlocking(conversation) ? (
-        <div className="p-4">
-          <ChatRequestBar conversation={conversation} onDeclined={onBack} />
+      <div className="grid min-h-0 min-w-0 flex-1 grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
+        <div className="min-h-0 overflow-hidden">
+          <ChatHighlight.Provider value={search.query}>
+            <ChatThreadActionsContext.Provider value={threadActions}>
+              <ChatMessageList
+                target={search.query ? search.target : quote?.id}
+                jump={search.jump + (quote?.jumps ?? 0)}
+                conversationId={conversation.id}
+                clearedSeq={conversation.clearedSeq}
+                peerLastReadSeq={conversation.peerLastReadSeq}
+                isGroup={conversation.kind === 'group'}
+                unreadAtOpen={unreadAtOpen}
+                onPreview={setPreview}
+              />
+            </ChatThreadActionsContext.Provider>
+          </ChatHighlight.Provider>
         </div>
-      ) : (
-        <ChatComposer
-          conversationId={conversation.id}
-          isGroup={conversation.kind === 'group'}
-          onPreview={setPreview}
-          onSend={() => {
-            search.leaveMatch();
-            setQuote(undefined);
-          }}
-          reply={reply}
-          onReplyChange={setReply}
-          editing={editing}
-          onEditingChange={setEditing}
-        />
-      )}
+        {isChatRequestBlocking(conversation) ? (
+          <div className="p-4">
+            <ChatRequestBar conversation={conversation} onDeclined={onBack} />
+          </div>
+        ) : (
+          <ChatComposer
+            conversationId={conversation.id}
+            isGroup={conversation.kind === 'group'}
+            onPreview={setPreview}
+            onSend={() => {
+              search.leaveMatch();
+              setQuote(undefined);
+            }}
+            reply={reply}
+            onReplyChange={setReply}
+            editing={editing}
+            onEditingChange={setEditing}
+          />
+        )}
+      </div>
       <ChatImagePreview
         preview={preview}
         onIndexChange={(index) => setPreview((previous) => previous && { ...previous, index })}

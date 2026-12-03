@@ -61,11 +61,6 @@ import { MessageComposer } from './MessageComposer';
 
 type ComposerValues = { text: string };
 
-const phoneThreadComponents = {
-  ...listComponents,
-  Footer: () => <div className="h-2 shrink-0" aria-hidden="true" />,
-};
-
 /**
  * Phone-only: the mobile app's conversation screen. Without a conversation, a draft for `userId`: the
  * first message goes out as a message request, then the screen becomes that conversation.
@@ -326,149 +321,143 @@ export function ConversationScreen({
         )}
       </div>
       {search.query && <ChatThreadSearch search={search} withField={false} />}
-      <div className="flex min-h-0 min-w-0 flex-1 basis-0 flex-col overflow-hidden">
-        <ChatHighlight.Provider value={search.query}>
-          <ChatThreadActionsContext.Provider value={threadActions}>
-            <div
-              className="-mx-4 flex min-h-0 min-w-0 flex-1 basis-0 flex-col gap-2 overflow-hidden"
-              role="log"
-              aria-label={t('app.messages')}
-            >
-              <div className="relative flex min-h-0 min-w-0 flex-1 basis-0 flex-col overflow-hidden">
-                {missingTarget ? (
-                  <p className="px-4" role="status">
-                    {t('chat.messageDeleted')}
-                  </p>
-                ) : isError || historyError ? (
-                  <div className="px-4">
-                    <UIQueryError retry={historyError ? () => void retryHistory() : onRetry} />
-                  </div>
-                ) : !isDraft && (isPending || !conversation) ? (
-                  <ConversationSkeleton />
-                ) : (
-                  <Virtuoso
-                    key={aroundId ?? 'latest'}
-                    ref={list}
-                    data={messages}
-                    firstItemIndex={firstItemIndex}
-                    rangeChanged={loadOlderMessages}
-                    computeItemKey={messageKey}
-                    initialTopMostItemIndex={
-                      targetIndex >= 0 ? { index: targetIndex, align: 'center' } : LATEST_MESSAGE
-                    }
-                    alignToBottom
-                    followOutput={followNewMessages}
-                    components={phoneThreadComponents}
-                    increaseViewportBy={{ top: 400, bottom: 200 }}
-                    skipAnimationFrameInResizeObserver
-                    className="scrollbar-hidden min-h-0 flex-1"
-                    itemContent={(itemIndex, message) => {
-                      const index = itemIndex - firstItemIndex;
-                      return (
-                        <div className="px-4">
-                          <Message
-                            message={message}
-                            previous={messages[index - 1]}
-                            next={messages[index + 1]}
-                            isMine={isOwnMessage(message, me?.id)}
-                            isGroup={isGroup}
-                            isReadShown={message.id === readMessageId}
-                            names={names}
-                            onDelete={setDeleting}
-                            onPhotoError={handlePhotoError}
-                            onPreview={setPreview}
-                            flash={
-                              message.id === target && flashKey !== flashedKey
-                                ? flashKey
-                                : undefined
-                            }
-                            onFlashEnd={setFlashedKey}
-                          />
-                        </div>
-                      );
-                    }}
-                  />
-                )}
-                {/* the cat centres on the screen; a draft shows the request's rule instead */}
-                {isEmpty && (
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-                    <UIEmpty>
-                      <p>
-                        {isDraft ? t('chat.requestFirstMessage', { name: title }) : t('app.empty')}
-                      </p>
-                    </UIEmpty>
-                  </div>
-                )}
-              </div>
-              {!isError && !historyError && (
-                <div className="shrink-0 px-4 pt-0.5 pb-[max(12px,env(safe-area-inset-bottom))]">
-                  {draftUnavailable ? (
-                    <p role="status" className="rounded-2xl bg-white-5 p-4 text-secondary">
-                      {t('chat.unavailable')}
+      <ChatHighlight.Provider value={search.query}>
+        <ChatThreadActionsContext.Provider value={threadActions}>
+          <div
+            className="-mx-4 flex min-h-0 flex-1 flex-col"
+            role="log"
+            aria-label={t('app.messages')}
+          >
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              {missingTarget ? (
+                <p className="px-4" role="status">
+                  {t('chat.messageDeleted')}
+                </p>
+              ) : isError || historyError ? (
+                <div className="px-4">
+                  <UIQueryError retry={historyError ? () => void retryHistory() : onRetry} />
+                </div>
+              ) : !isDraft && (isPending || !conversation) ? (
+                <ConversationSkeleton />
+              ) : (
+                <Virtuoso
+                  key={aroundId ?? 'latest'}
+                  ref={list}
+                  data={messages}
+                  firstItemIndex={firstItemIndex}
+                  rangeChanged={loadOlderMessages}
+                  computeItemKey={messageKey}
+                  initialTopMostItemIndex={
+                    targetIndex >= 0 ? { index: targetIndex, align: 'center' } : LATEST_MESSAGE
+                  }
+                  alignToBottom
+                  followOutput={followNewMessages}
+                  components={listComponents}
+                  className="scrollbar-hidden h-full"
+                  itemContent={(itemIndex, message) => {
+                    const index = itemIndex - firstItemIndex;
+                    return (
+                      <div className="px-4">
+                        <Message
+                          message={message}
+                          previous={messages[index - 1]}
+                          next={messages[index + 1]}
+                          isMine={isOwnMessage(message, me?.id)}
+                          isGroup={isGroup}
+                          isReadShown={message.id === readMessageId}
+                          names={names}
+                          onDelete={setDeleting}
+                          onPhotoError={handlePhotoError}
+                          onPreview={setPreview}
+                          flash={
+                            message.id === target && flashKey !== flashedKey ? flashKey : undefined
+                          }
+                          onFlashEnd={setFlashedKey}
+                        />
+                      </div>
+                    );
+                  }}
+                />
+              )}
+              {/* the cat centres on the screen; a draft shows the request's rule instead */}
+              {isEmpty && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+                  <UIEmpty>
+                    <p>
+                      {isDraft ? t('chat.requestFirstMessage', { name: title }) : t('app.empty')}
                     </p>
-                  ) : !conversation && !isDraft ? (
-                    <div
-                      aria-hidden="true"
-                      className="h-11 animate-pulse rounded-[22px] bg-white-10"
-                    />
-                  ) : conversation && isRequestBlocking ? (
-                    <ChatRequestBar conversation={conversation} onDeclined={onBack} />
-                  ) : (
-                    <MessageComposer
-                      conversationId={id}
-                      isGroup={isGroup}
-                      onChoiceSend={() => {
-                        search.leaveMatch();
-                        setQuote(undefined);
-                      }}
-                      text={text}
-                      onTextChange={(next) => {
-                        setValue('text', next);
-                        // Typed text stays when the student opens another chat and comes back.
-                        if (draftKey && !editing) setChatDraft(draftKey, next);
-                        if (!isDraft && !editing && next.trim()) sendTyping();
-                      }}
-                      photos={editing ? [] : attachments}
-                      onAddPhotos={add}
-                      onRetryPhoto={retry}
-                      onRemovePhoto={remove}
-                      isAttachHidden={isDraft || Boolean(editing)}
-                      isSendDisabled={
-                        editing ? !text.trim() || isEditing : !isValid || isCreatingRequest
-                      }
-                      onSend={() => void handleSend()}
-                      onOpenPhoto={handleOpenDraftPhoto}
-                      bar={
-                        editing ? (
-                          <ChatComposerBar
-                            title={t('chat.editing')}
-                            text={chatMessageText(editing, t)}
-                            cancelLabel={t('chat.editCancel')}
-                            onCancel={() => setEditing(null)}
-                          />
-                        ) : (
-                          reply && (
-                            <ChatComposerBar
-                              title={t('chat.replyTo', {
-                                name: reply.sender.deleted
-                                  ? t('app.accountDeleted')
-                                  : authorName(reply.sender) || t('apiState.student'),
-                              })}
-                              text={chatMessageText(reply, t)}
-                              cancelLabel={t('chat.replyCancel')}
-                              onCancel={() => setReply(null)}
-                            />
-                          )
-                        )
-                      }
-                    />
-                  )}
+                  </UIEmpty>
                 </div>
               )}
             </div>
-          </ChatThreadActionsContext.Provider>
-        </ChatHighlight.Provider>
-      </div>
+            {!isError && !historyError && (
+              <div className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))]">
+                {draftUnavailable ? (
+                  <p role="status" className="rounded-2xl bg-white-5 p-4 text-secondary">
+                    {t('chat.unavailable')}
+                  </p>
+                ) : !conversation && !isDraft ? (
+                  <div
+                    aria-hidden="true"
+                    className="h-11 animate-pulse rounded-[22px] bg-white-10"
+                  />
+                ) : conversation && isRequestBlocking ? (
+                  <ChatRequestBar conversation={conversation} onDeclined={onBack} />
+                ) : (
+                  <MessageComposer
+                    conversationId={id}
+                    isGroup={isGroup}
+                    onChoiceSend={() => {
+                      search.leaveMatch();
+                      setQuote(undefined);
+                    }}
+                    text={text}
+                    onTextChange={(next) => {
+                      setValue('text', next);
+                      // Typed text stays when the student opens another chat and comes back.
+                      if (draftKey && !editing) setChatDraft(draftKey, next);
+                      if (!isDraft && !editing && next.trim()) sendTyping();
+                    }}
+                    photos={editing ? [] : attachments}
+                    onAddPhotos={add}
+                    onRetryPhoto={retry}
+                    onRemovePhoto={remove}
+                    isAttachHidden={isDraft || Boolean(editing)}
+                    isSendDisabled={
+                      editing ? !text.trim() || isEditing : !isValid || isCreatingRequest
+                    }
+                    onSend={() => void handleSend()}
+                    onOpenPhoto={handleOpenDraftPhoto}
+                    bar={
+                      editing ? (
+                        <ChatComposerBar
+                          title={t('chat.editing')}
+                          text={chatMessageText(editing, t)}
+                          cancelLabel={t('chat.editCancel')}
+                          onCancel={() => setEditing(null)}
+                        />
+                      ) : (
+                        reply && (
+                          <ChatComposerBar
+                            title={t('chat.replyTo', {
+                              name: reply.sender.deleted
+                                ? t('app.accountDeleted')
+                                : authorName(reply.sender) || t('apiState.student'),
+                            })}
+                            text={chatMessageText(reply, t)}
+                            cancelLabel={t('chat.replyCancel')}
+                            onCancel={() => setReply(null)}
+                          />
+                        )
+                      )
+                    }
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </ChatThreadActionsContext.Provider>
+      </ChatHighlight.Provider>
       <ChatConfirm
         open={deleting !== null}
         onOpenChange={handleDeleteOpenChange}

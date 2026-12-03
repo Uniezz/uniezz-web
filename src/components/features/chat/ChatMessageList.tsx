@@ -117,7 +117,7 @@ export function ChatMessageList({
 
   return (
     <div
-      className="relative flex min-h-0 flex-1 flex-col px-3.5 pb-0 max-lg:px-2 max-lg:py-2"
+      className="relative flex h-full min-h-0 flex-col overflow-hidden px-3.5 pb-0 max-lg:px-2 max-lg:pt-2"
       role="log"
       aria-label={t('app.messages')}
     >
@@ -144,6 +144,7 @@ export function ChatMessageList({
           skipAnimationFrameInResizeObserver
           components={messageListComponents}
           className="min-h-0 flex-1"
+          style={{ height: '100%' }}
           itemContent={renderMessage}
         />
       )}
