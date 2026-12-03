@@ -38,6 +38,11 @@ export async function removeProfessorReview(id: string, query: ModerationDecisio
   await api.DELETE('/moderation/professor-reviews/{id}', { params: { path: { id }, query } });
 }
 
+/** Leaves a "Message deleted" tombstone in the chat, as the sender's delete does. */
+export async function removeChatMessage(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/messages/{id}', { params: { path: { id }, query } });
+}
+
 export async function getBan(id: string) {
   const { data } = await api.GET('/moderation/users/{id}/ban', { params: { path: { id } } });
   return data!;

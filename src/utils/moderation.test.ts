@@ -17,6 +17,7 @@ test('report labels map known codes and fall back for unknown targets', () => {
   assert.equal(moderationActionLabel('mute'), 'moderation.actionOther');
   assert.equal(isRemovableTarget('course'), true);
   assert.equal(isRemovableTarget('professor_review'), true);
+  assert.equal(isRemovableTarget('message'), true);
   assert.equal(isRemovableTarget('user'), false);
 });
 

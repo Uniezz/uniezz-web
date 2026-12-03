@@ -12,6 +12,7 @@ import {
   removeCourse,
   removeCourseComment,
   removeProfessorReview,
+  removeChatMessage,
   removeFile,
   removeImage,
   removePost,
@@ -137,6 +138,7 @@ export function useRemoveContent() {
         course: removeCourse,
         course_comment: removeCourseComment,
         professor_review: removeProfessorReview,
+        message: removeChatMessage,
       } satisfies Record<RemovableTarget, typeof removePost>;
       return remove[type](id, decision);
     },

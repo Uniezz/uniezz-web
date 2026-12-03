@@ -42,6 +42,7 @@ const removableTargets: readonly string[] = [
   'course',
   'course_comment',
   'professor_review',
+  'message',
 ] satisfies readonly RemovableTarget[];
 
 export function isRemovableTarget(type: string): type is RemovableTarget {

@@ -68,7 +68,8 @@ export type RemovableTarget =
   | 'file'
   | 'course'
   | 'course_comment'
-  | 'professor_review';
+  | 'professor_review'
+  | 'message';
 export type RemoveContentInput = { type: RemovableTarget; id: string } & ModerationDecision;
 export type BanUserInput = { id: string } & ModerationDecision;
 
