@@ -2,12 +2,12 @@ import { Link } from '@tanstack/react-router';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatMessageView } from '@/@types';
+import type { ChatMessageView, ChatReactionEmoji } from '@/@types';
 import { ReportButton } from '@/components/features/reports';
 import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
-import { appChatDay, authorName, chatClock, chatMessageText, shownChatReactions } from '@/utils';
+import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
 import { ChatForwardDialog } from './ChatForwardDialog';
 import { ChatForwardedFrom } from './ChatForwardedFrom';
@@ -144,6 +144,8 @@ type BubbleProps = {
   isMine: boolean;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
+  /** toggles a reaction chip; a pending or deleted message has none */
+  onReact?: (emoji: ChatReactionEmoji) => void;
 };
 
 /** Long press opens the shared message menu (see useChatMessageMenu) as a bottom sheet. */
@@ -184,18 +186,8 @@ function BubbleWithMenu({
           props.isMine ? 'self-end' : 'self-start',
         )}
       >
-        <Bubble {...props} />
+        <Bubble {...props} onReact={react} />
       </div>
-      {shownChatReactions(message).length > 0 && (
-        <div
-          className={cn(
-            'flex max-w-[85%] flex-wrap gap-1.5 pt-1',
-            isMine ? 'justify-end self-end' : 'self-start',
-          )}
-        >
-          <ChatMessageReactions message={message} onToggle={react} />
-        </div>
-      )}
       <ChatActionSheet
         open={isMenuOpen}
         onOpenChange={setIsMenuOpen}
@@ -225,7 +217,7 @@ function BubbleWithMenu({
   );
 }
 
-function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
+function Bubble({ message, isMine, onPhotoError, onPreview, onReact }: BubbleProps) {
   const { t, i18n } = useTranslation();
   const photos = message.attachments ?? [];
   const hasPhotos = photos.length > 0;
@@ -238,6 +230,9 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
       index,
     });
   const handlePhotoError = () => onPhotoError(message);
+  const reactions = onReact && (
+    <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
+  );
   return (
     <div
       className={cn(
@@ -264,6 +259,10 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           )}
         </div>
       )}
+      {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
+      {hasPhotos && !hasText && reactions && (
+        <div className="flex px-2 pt-1.5 pb-0.75">{reactions}</div>
+      )}
       {hasText && (
         <div
           className={cn(
@@ -282,9 +281,17 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           {message.linkPreview && !message.deletedAt && (
             <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
           )}
-          <span className={cn('self-end text-micro', isMine ? 'text-white-60' : 'text-white-40')}>
-            {time}
-          </span>
+          <div className="flex items-end gap-1">
+            {reactions}
+            <span
+              className={cn(
+                'ml-auto shrink-0 pl-1 text-micro',
+                isMine ? 'text-white-60' : 'text-white-40',
+              )}
+            >
+              {time}
+            </span>
+          </div>
         </div>
       )}
     </div>

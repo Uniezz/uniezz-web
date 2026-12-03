@@ -10,7 +10,6 @@ import { UIAvatar } from '@/ui/components/UIAvatar';
 import { UIContextMenu } from '@/ui/components/UIContextMenu';
 import { cn } from '@/ui/cn';
 import { chatClock, initials } from '@/utils/chat';
-import { shownChatReactions } from '@/utils/chatReactions';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
@@ -109,7 +108,14 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
           meta={
-            isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
+            isDeleted ? null : (
+              <>
+                <ChatMessageReactions message={message} outgoing={outgoing} onToggle={react} />
+                <span className="flex items-center gap-1 self-end">
+                  <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
+                </span>
+              </>
+            )
           }
         >
           {isDeleted ? (
@@ -139,11 +145,6 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           ) : null}
         </ChatBubble>
       </UIContextMenu>
-      {!isDeleted && shownChatReactions(message).length > 0 ? (
-        <div className="flex max-w-[80%] flex-wrap gap-1.5 pt-1.5">
-          <ChatMessageReactions message={message} onToggle={react} />
-        </div>
-      ) : null}
       {/* a group names the sender under the last message of a run, as in the app */}
       {isGroup && !outgoing && endsGroup ? (
         <Link

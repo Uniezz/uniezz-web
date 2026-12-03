@@ -44,6 +44,26 @@ export const bubbleMetaStyles = cva(
   },
 );
 
+/**
+ * A reaction inside a bubble, as the app's MessageReaction: 20px, no border, the viewer's own filled
+ * white on their blue bubble and blue on someone else's.
+ */
+export const bubbleReactionStyles = cva(
+  'inline-flex h-5 items-center gap-0.75 rounded-full px-1.5 text-micro leading-4 font-semibold transition-[background-color,scale] focus-visible:outline-2 focus-visible:outline-white motion-safe:animate-pop-in motion-safe:active:scale-[0.97]',
+  {
+    variants: {
+      mine: { true: '', false: 'text-white' },
+      outgoing: { true: '', false: '' },
+    },
+    compoundVariants: [
+      { mine: true, outgoing: true, className: 'bg-white text-blue' },
+      { mine: true, outgoing: false, className: 'bg-blue text-white' },
+      { mine: false, outgoing: true, className: 'bg-white-20 hover:bg-white-40' },
+      { mine: false, outgoing: false, className: 'bg-white-10 hover:bg-white-20' },
+    ],
+  },
+);
+
 export const reactionStyles = cva(
   'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-micro font-semibold text-white transition-[color,background-color,scale] focus-visible:outline-2 focus-visible:outline-blue motion-safe:animate-pop-in motion-safe:active:scale-[0.97]',
   {
