@@ -380,6 +380,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                     showSummary={false}
                     size={isPhone ? 'large' : undefined}
                     icon={Flame}
+                    isClearable={false}
                     onRate={field.onChange}
                   />
                 )}

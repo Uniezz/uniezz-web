@@ -68,7 +68,12 @@ export async function deleteCourse(id: string) {
   await api.DELETE('/study/courses/{id}', { params: { path: { id } } });
 }
 
+/** A rating of 0 takes the student's rating back; the course then comes again without it. */
 export async function rateCourse({ id, rating }: { id: string; rating: number }) {
+  if (rating === 0) {
+    await api.DELETE('/study/courses/{id}/rating', { params: { path: { id } } });
+    return getCourse(id);
+  }
   const { data } = await api.PUT('/study/courses/{id}/rating', {
     params: { path: { id } },
     body: { rating },
@@ -118,7 +123,12 @@ export async function getProfessor(id: string) {
   return data!;
 }
 
+/** A rating of 0 takes the student's rating back; the professor then comes again without it. */
 export async function rateProfessor({ id, rating }: { id: string; rating: number }) {
+  if (rating === 0) {
+    await api.DELETE('/study/professors/{id}/rating', { params: { path: { id } } });
+    return getProfessor(id);
+  }
   const { data } = await api.PUT('/study/professors/{id}/rating', {
     params: { path: { id } },
     body: { rating },

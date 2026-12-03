@@ -22,6 +22,8 @@ export type RatingInputProps = RatingInputBaseProps &
         showSummary?: boolean;
         /** The mobile app's sizes: `compact` 20px stars, `large` 28px; neither has a summary or hover growth. */
         size?: 'compact' | 'large';
+        /** Picking the student's current rating again takes it back, with 0, as in the app. Default true. */
+        isClearable?: boolean;
         onRate: (rating: number) => void;
       }
   );
@@ -64,7 +66,9 @@ export function RatingInput(props: RatingInputProps) {
               aria-label={t('exams.rate', { value })}
               aria-pressed={props.myRating === value}
               data-ph-capture-attribute-label={`${props.analyticsLabel} ${value} of 5`}
-              onClick={() => props.onRate(value)}
+              onClick={() =>
+                props.onRate(props.isClearable !== false && props.myRating === value ? 0 : value)
+              }
               className={cn(
                 'group rounded-full focus-visible:outline-2 focus-visible:outline-blue disabled:opacity-50',
                 compact ? 'mx-0.5' : 'p-1',
