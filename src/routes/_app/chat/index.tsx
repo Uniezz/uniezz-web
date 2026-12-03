@@ -45,7 +45,14 @@ function ChatPage() {
   });
   const listed = conversations.find((conversation) => conversation.id === id);
   // A link can point at a chat that is not in the pages loaded so far.
-  const { data: fetched, error, isError: fetchFailed, refetch } = useConversation(id);
+  const {
+    data: fetched,
+    error,
+    isError: fetchFailed,
+    refetch,
+  } = useConversation(id, {
+    enabled: Boolean(id) && !listed,
+  });
   const conversation = fetched ?? listed;
   // a chat from the list still renders; the detail fetch matters here only for a 404
   const isError = fetchFailed && !listed;

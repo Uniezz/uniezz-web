@@ -22,6 +22,7 @@ import { RatingInput } from './RatingInput';
 import { StudyFilePhoneRow } from './StudyFilePhoneRow';
 import { StudyRowSkeleton } from './StudyRowSkeleton';
 import { StudySkeletonText } from './StudySkeletonText';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 /** The mobile app's course screen: the course card, its files, comments and a pinned comment field. */
 export function CoursePhoneScreen({ courseId, onClose }: CourseDetailsDialogProps) {
@@ -109,6 +110,7 @@ export function CoursePhoneScreen({ courseId, onClose }: CourseDetailsDialogProp
                   <Pencil size={18} aria-hidden="true" />
                 </UIButton>
               )}
+              <SendToChatButton card={{ itemType: 'course', itemId: courseId }} isGlass />
               <ReportButton
                 targetType="course"
                 targetId={courseId}

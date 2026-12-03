@@ -1,11 +1,14 @@
-import { ArrowUp, Plus } from 'lucide-react';
-import { useEffect, useRef, type ChangeEvent, type ReactNode } from 'react';
+import { ArrowUp, CalendarDays, Image, ListChecks, Plus } from 'lucide-react';
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
 import type { ChatDraftAttachment } from '@/@types';
 import { chatAttachmentAccept } from '@/schemas';
 import { CHAT_MESSAGE_MAX_LENGTH, MAX_CHAT_PHOTOS } from '@/utils';
+import { ChatActionSheet } from './ChatActionSheet';
+import { ChatEventDialog } from './ChatEventDialog';
+import { ChatPollDialog } from './ChatPollDialog';
 import { DraftPhotos } from './DraftPhotos';
 
 /**
@@ -13,6 +16,9 @@ import { DraftPhotos } from './DraftPhotos';
  * white send circle. Return adds a line; only Send sends.
  */
 export function MessageComposer({
+  conversationId,
+  isGroup,
+  onChoiceSend,
   text,
   onTextChange,
   photos,
@@ -25,6 +31,11 @@ export function MessageComposer({
   onOpenPhoto,
   bar,
 }: {
+  conversationId: string;
+  /** A group can also get events. */
+  isGroup: boolean;
+  /** Runs as a poll or an event goes out. */
+  onChoiceSend: () => void;
   text: string;
   onTextChange: (text: string) => void;
   photos: ChatDraftAttachment[];
@@ -53,7 +64,20 @@ export function MessageComposer({
     event.target.value = '';
     onAddPhotos(files);
   };
-  const handleAttach = () => fileInput.current?.click();
+  const [isAttachOpen, setIsAttachOpen] = useState(false);
+  const [choice, setChoice] = useState<'poll' | 'event' | null>(null);
+  // the app's "+" sheet: photos, a poll, and in a group an event
+  const attachOptions = [
+    ...(isAttachDisabled ? [] : [{ value: 'photo', label: t('chat.photo'), Icon: Image }]),
+    { value: 'poll', label: t('chat.poll'), Icon: ListChecks },
+    ...(isGroup ? [{ value: 'event', label: t('chat.event'), Icon: CalendarDays }] : []),
+  ];
+  function handleAttach(value: string) {
+    setIsAttachOpen(false);
+    if (value === 'photo') fileInput.current?.click();
+    if (value === 'poll' || value === 'event') setChoice(value);
+  }
+  const handleChoiceOpenChange = (open: boolean) => !open && setChoice(null);
 
   return (
     <div>
@@ -83,12 +107,30 @@ export function MessageComposer({
               size="square"
               bg="glass"
               aria-label={t('app.attachFile')}
-              disabled={isAttachDisabled}
-              onClick={handleAttach}
+              onClick={() => setIsAttachOpen(true)}
               className="size-11 text-white-80"
             >
               <Plus size={20} aria-hidden="true" />
             </UIButton>
+            <ChatActionSheet
+              open={isAttachOpen}
+              onOpenChange={setIsAttachOpen}
+              title={t('app.attachFile')}
+              options={attachOptions}
+              onSelect={handleAttach}
+            />
+            <ChatPollDialog
+              conversationId={conversationId}
+              open={choice === 'poll'}
+              onOpenChange={handleChoiceOpenChange}
+              onSend={onChoiceSend}
+            />
+            <ChatEventDialog
+              conversationId={conversationId}
+              open={choice === 'event'}
+              onOpenChange={handleChoiceOpenChange}
+              onSend={onChoiceSend}
+            />
           </>
         )}
         <div className="flex max-h-30 min-h-11 min-w-0 flex-1 items-center rounded-[22px] px-4 glass">

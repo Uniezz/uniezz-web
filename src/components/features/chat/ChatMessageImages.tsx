@@ -9,17 +9,20 @@ export function ChatMessageImages({
   images,
   onOpen,
   onError,
+  className,
 }: {
   images: { mediaId: string; url: string }[];
   onOpen: (index: number) => void;
   /** an expired URL fails to load; the message is fetched again for a fresh one */
   onError: () => void;
+  className?: string;
 }) {
   const { t } = useTranslation();
   return (
     <div
       className={cn(
         'mb-1 grid w-72 max-w-full gap-0.5 overflow-hidden rounded-xl',
+        className,
         imageFrameLayouts[Math.min(images.length, 5)],
       )}
     >

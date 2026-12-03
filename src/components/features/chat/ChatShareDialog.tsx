@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatMessage } from '@/@types';
-import { useConversations, useEndReached, useForwardMessage } from '@/hooks';
+import type { ChatShareContent } from '@/@types';
+import { useConversations, useEndReached, useShareToChat } from '@/hooks';
 import {
   UIAvatar,
   UIButton,
@@ -11,22 +11,26 @@ import {
   UIEmpty,
   UIQueryError,
 } from '@/ui/components';
-import { apiErrorKey, chatAvatar, chatTitle, initials, toast } from '@/utils';
+import { chatAvatar, chatTitle, initials, toast } from '@/utils';
 import { ChatPickerRow } from './ChatPickerRow';
 
-/** Picks a chat and forwards the message there; a pending request takes no forwards. */
-export function ChatForwardDialog({
-  message,
+/**
+ * Picks a chat and sends it a forwarded message or a card of a post, course or notes; a pending
+ * request takes neither.
+ */
+export function ChatShareDialog({
+  content,
   open,
   onOpenChange,
 }: {
-  message: ChatMessage;
+  content: ChatShareContent;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useTranslation();
   const [picked, setPicked] = useState<string>();
-  const { mutate: forward, isPending } = useForwardMessage();
+  const { mutate: share, isPending } = useShareToChat();
+  const title = t(content.card ? 'chat.sendToChat' : 'chat.forward');
 
   function close(next: boolean) {
     onOpenChange(next);
@@ -35,14 +39,13 @@ export function ChatForwardDialog({
 
   function send() {
     if (!picked) return;
-    forward(
-      { conversationId: picked, messageId: message.id },
+    share(
+      { conversationId: picked, content },
       {
         onSuccess: () => {
           close(false);
-          toast.success(t('chat.forwarded'));
+          toast.success(t(content.card ? 'chat.cardSent' : 'chat.forwarded'));
         },
-        onError: (error) => toast.error(t(apiErrorKey(error)), { id: 'chat-forward-error' }),
       },
     );
   }
@@ -53,7 +56,7 @@ export function ChatForwardDialog({
       onOpenChange={close}
       dismissible={!isPending}
       placement="right"
-      title={t('chat.forward')}
+      title={title}
       footer={
         <UIDialogFooter>
           <UIButton bg="secondary" disabled={isPending} onClick={() => close(false)}>
@@ -65,12 +68,20 @@ export function ChatForwardDialog({
         </UIDialogFooter>
       }
     >
-      {open && <ChatPicker picked={picked} onPick={setPicked} />}
+      {open && <ChatPicker label={title} picked={picked} onPick={setPicked} />}
     </UIDialog>
   );
 }
 
-function ChatPicker({ picked, onPick }: { picked?: string; onPick: (id: string) => void }) {
+function ChatPicker({
+  label,
+  picked,
+  onPick,
+}: {
+  label: string;
+  picked?: string;
+  onPick: (id: string) => void;
+}) {
   const { t } = useTranslation();
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useConversations();
@@ -86,7 +97,7 @@ function ChatPicker({ picked, onPick }: { picked?: string; onPick: (id: string) 
   return (
     <ul
       role="radiogroup"
-      aria-label={t('chat.forward')}
+      aria-label={label}
       aria-busy={isPending}
       className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto"
     >
@@ -97,7 +108,7 @@ function ChatPicker({ picked, onPick }: { picked?: string; onPick: (id: string) 
             <ChatPickerRow
               selected={chat.id === picked}
               onClick={() => onPick(chat.id)}
-              label="Pick chat to forward to"
+              label="Pick chat to send to"
             >
               <UIAvatar
                 size="sm"

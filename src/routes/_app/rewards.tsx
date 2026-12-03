@@ -7,105 +7,18 @@ import {
   InviteCard,
   QuestCard,
   RedeemInviteForm,
+  RewardsPhonePage,
   RewardsShopSoon,
 } from '@/components/features/rewards';
-import {
-  useGoBack,
-  useMyDailyQuests,
-  useMyProfile,
-  usePhoneViewport,
-  useScrolledPast,
-} from '@/hooks';
-import {
-  UICoin,
-  UICollapsingHeader,
-  UIPanel,
-  UIQueryError,
-  UISubTabs,
-  UITopbar,
-} from '@/ui/components';
+import { useMyDailyQuests, useMyProfile, usePhoneViewport } from '@/hooks';
+import { UICoin, UIPanel, UIQueryError, UISubTabs, UITopbar } from '@/ui/components';
 import { formatCompactNumber } from '@/utils/numberFormat';
-import { HEADER_COMPACT_OFFSET } from '@/utils';
 
 export const Route = createFileRoute('/_app/rewards')({ component: RewardsPage });
 
 function RewardsPage() {
   const isPhone = usePhoneViewport();
   return isPhone ? <RewardsPhonePage /> : <RewardsDesktopPage />;
-}
-
-/** The mobile app's rewards screen: a pushed screen, one list under a pinned header. */
-function RewardsPhonePage() {
-  const { t, i18n } = useTranslation();
-  const goBack = useGoBack();
-  const { data: profile } = useMyProfile();
-  const { data: quests, isPending, isError, refetch } = useMyDailyQuests();
-  const [tab, setTab] = useState<'earn' | 'spend'>('earn');
-  const isCompact = useScrolledPast(HEADER_COMPACT_OFFSET);
-  const handleBack = () => goBack({ to: '/profile' });
-  const handleRetry = () => void refetch();
-  return (
-    <div data-hide-bottom-tabs className="-mt-6 pb-10">
-      <UICollapsingHeader
-        title={t('rewards.title')}
-        isCompact={isCompact}
-        onBack={handleBack}
-        backLabel={t('app.back')}
-      >
-        <UISubTabs
-          tabs={[
-            { id: 'earn', label: t('rewards.tabEarn') },
-            { id: 'spend', label: t('rewards.tabSpend') },
-          ]}
-          value={tab}
-          onChange={setTab}
-          label={t('rewards.title')}
-          idPrefix="rewards"
-          className="gap-0 px-4"
-        />
-      </UICollapsingHeader>
-      <div
-        id="rewards-tab-panel"
-        role="tabpanel"
-        aria-labelledby={`rewards-tab-${tab}`}
-        className="flex flex-col gap-4 pt-2"
-      >
-        <div className="flex flex-col gap-0.5">
-          <p className="text-detail text-secondary">{t('rewards.balance')}</p>
-          <p className="flex items-center gap-2">
-            <UICoin className="size-7" />
-            <span className="text-[30px] leading-none font-bold tracking-[-1px] text-amber tabular-nums">
-              {formatCompactNumber(profile?.coins ?? 0, i18n.resolvedLanguage)}
-            </span>
-          </p>
-        </div>
-        <InviteCard />
-        <RedeemInviteForm />
-        {tab === 'spend' ? (
-          <RewardsShopSoon />
-        ) : (
-          <>
-            {isPending ? (
-              <div
-                role="status"
-                aria-label={t('apiState.loading')}
-                className="h-45 animate-pulse rounded-2xl bg-white-5"
-              />
-            ) : isError ? (
-              <UIQueryError retry={handleRetry} />
-            ) : (
-              <QuestCard quests={quests} />
-            )}
-            <ChallengeCard />
-            <h2 className="text-body font-semibold">{t('rewards.historyTitle')}</h2>
-            <div className="-mt-3">
-              <CoinGrants />
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
 }
 
 function RewardsDesktopPage() {

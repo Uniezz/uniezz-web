@@ -6,6 +6,7 @@ import {
   moderationGroundLabel,
   reportReasonLabel,
   reportTargetLabel,
+  snapshotHasPreview,
   snapshotPreview,
 } from './moderation';
 
@@ -54,4 +55,12 @@ test('snapshot preview shows the content and leaves out ids', () => {
     tags: [],
     photos: 0,
   });
+  assert.deepEqual(snapshotPreview({ intent: 'Meet for coffee', interests: [] }), {
+    heading: undefined,
+    body: 'Meet for coffee',
+    tags: [],
+    photos: 0,
+  });
+  assert.equal(snapshotHasPreview(snapshotPreview({ text: 'x', attachments: 0 })), true);
+  assert.equal(snapshotHasPreview(snapshotPreview({})), false);
 });

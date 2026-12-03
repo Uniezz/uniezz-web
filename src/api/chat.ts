@@ -1,4 +1,5 @@
 import type {
+  ChatEventAnswer,
   ChatReactionEmoji,
   SendChatMessageBody,
   UpdateChatSettingsInput,
@@ -118,6 +119,29 @@ export async function reactToChatMessage(messageId: string, emoji: ChatReactionE
   const params = { path: { id: messageId } };
   if (emoji) await api.PUT('/chat/messages/{id}/reaction', { params, body: { emoji } });
   else await api.DELETE('/chat/messages/{id}/reaction', { params });
+}
+
+/** The viewer's whole choice in a poll; an empty list takes the vote back. */
+export async function voteChatPoll(messageId: string, optionIds: number[]) {
+  await api.PUT('/chat/messages/{id}/poll/vote', {
+    params: { path: { id: messageId } },
+    body: { optionIds },
+  });
+}
+
+export async function closeChatPoll(messageId: string) {
+  await api.POST('/chat/messages/{id}/poll/close', { params: { path: { id: messageId } } });
+}
+
+/** Answers an event; null takes the answer back. */
+export async function answerChatEvent(messageId: string, answer: ChatEventAnswer | null) {
+  const params = { path: { id: messageId } };
+  if (answer) await api.PUT('/chat/messages/{id}/rsvp', { params, body: { answer } });
+  else await api.DELETE('/chat/messages/{id}/rsvp', { params });
+}
+
+export async function cancelChatEvent(messageId: string) {
+  await api.POST('/chat/messages/{id}/event/cancel', { params: { path: { id: messageId } } });
 }
 
 /** Who reacted to a message, latest first; `emoji` keeps one emoji. */

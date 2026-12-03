@@ -4,6 +4,7 @@ import type { StudyFile } from '@/@types';
 import { UIButton } from '@/ui/components';
 import { studyFileTypeLabels } from '@/utils';
 import { PreviewStudyFileButton } from './PreviewStudyFileButton';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 export type StudyFilePhoneRowProps = {
   file: StudyFile;
@@ -24,6 +25,12 @@ export function StudyFilePhoneRow({ file, onDelete }: StudyFilePhoneRowProps) {
         </span>
       </div>
       <PreviewStudyFileButton file={file} stretched />
+      {/* any file goes to a chat as notes, as in the app */}
+      <SendToChatButton
+        card={{ itemType: 'notes', itemId: file.id }}
+        isGlass
+        className="relative z-10"
+      />
       {onDelete && (
         <UIButton
           size="square"

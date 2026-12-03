@@ -7,8 +7,10 @@ import { UIButton, UIPanel, UITags } from '@/ui/components';
 import {
   isAdmin,
   isRemovableTarget,
+  reportProfileId,
   reportReasonLabel,
   reportTargetLabel,
+  snapshotHasPreview,
   snapshotPreview,
   toast,
   dateFormatter,
@@ -30,12 +32,14 @@ export function ReportItem({ report }: ReportItemProps) {
     targetType === 'post' ? targetId : typeof snapshot.postId === 'string' && snapshot.postId;
   const courseId =
     targetType === 'course' ? targetId : typeof snapshot.courseId === 'string' && snapshot.courseId;
-  const canOpen = Boolean(postId || courseId || targetType === 'user');
-  const authorId = targetType === 'user' ? targetId : report.targetAuthorId;
+  const profileId = reportProfileId(report);
+  const canOpen = Boolean(postId || courseId || profileId);
   // Only admins may remove a whole course, with every student's files on it.
   const canRemove = isRemovableTarget(targetType) && (targetType !== 'course' || isAdmin(me));
   const busy = isReviewing || isDismissing;
-  const { heading, body, tags, photos } = snapshotPreview(report.snapshot);
+  const preview = snapshotPreview(report.snapshot);
+  const { heading, body, tags, photos } = preview;
+  const hasPreview = snapshotHasPreview(preview);
 
   // Where a moderator can see the reported content, when the app has a page for it.
   function openContent() {
@@ -47,9 +51,10 @@ export function ReportItem({ report }: ReportItemProps) {
         params: { courseId },
         search: { tab: 'reviews', courseFrom: href },
       });
+    if (!profileId) return;
     return navigate({
       to: '/connections/students/$profileId',
-      params: { profileId: targetId },
+      params: { profileId },
       search: { studentSearch: undefined, from: href },
     });
   }
@@ -82,7 +87,7 @@ export function ReportItem({ report }: ReportItemProps) {
           {report.details}
         </p>
       )}
-      {heading || body || tags.length > 0 || photos > 0 ? (
+      {hasPreview ? (
         <blockquote className="space-y-2 border-l-2 border-white-20 pl-4">
           {heading && <p className="font-semibold wrap-anywhere text-white">{heading}</p>}
           {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
@@ -93,6 +98,8 @@ export function ReportItem({ report }: ReportItemProps) {
           )}
           <UITags tags={tags} />
         </blockquote>
+      ) : profileId ? (
+        <p className="text-detail text-secondary">{t('moderation.snapshotOpenProfileHint')}</p>
       ) : (
         <p className="text-detail text-secondary">{t('moderation.noSnapshot')}</p>
       )}
@@ -139,7 +146,7 @@ export function ReportItem({ report }: ReportItemProps) {
             danger
           />
         )}
-        {authorId && <BanButton userId={authorId} iconOnly />}
+        {report.targetAuthorId && <BanButton userId={report.targetAuthorId} iconOnly />}
       </div>
     </UIPanel>
   );

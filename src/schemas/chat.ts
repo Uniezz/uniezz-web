@@ -47,7 +47,16 @@ export const chatStreamEventSchema = z.discriminatedUnion('event', [
     event: z.literal('message.created'),
     // the new message; its sender stops typing
     data: conversationEventData.extend({
-      message: z.object({ sender: z.object({ id: z.string().nullable() }).optional() }).optional(),
+      changeSeq: z.number().optional(),
+      message: z
+        .object({
+          id: z.string(),
+          seq: z.number(),
+          changeSeq: z.number(),
+          sender: z.object({ id: z.string().nullable().optional() }).optional(),
+        })
+        .loose()
+        .optional(),
     }),
   }),
   z.object({
@@ -90,3 +99,28 @@ export const CHAT_STREAM_EVENTS: ChatStreamEvent['event'][] = [
   'reconnect',
   'auth_expired',
 ];
+
+/** A new poll, as the app's pollSchema; messages are translation keys. */
+export const pollSchema = z.object({
+  question: z.string().trim().min(1, 'app.required').max(300, 'chat.pollTooLong'),
+  options: z
+    .array(
+      z.object({ text: z.string().trim().min(1, 'app.required').max(100, 'chat.pollTooLong') }),
+    )
+    .min(2)
+    .max(10),
+  multipleChoice: z.boolean(),
+  anonymous: z.boolean(),
+});
+export type PollSchema = z.infer<typeof pollSchema>;
+
+/** A new group event; `startsAt` is a datetime-local value, which must be in the future. */
+export const eventSchema = z.object({
+  title: z.string().trim().min(1, 'app.required').max(100, 'chat.pollTooLong'),
+  startsAt: z
+    .string()
+    .min(1, 'app.required')
+    .refine((value) => Date.parse(value) > Date.now(), 'chat.eventInPast'),
+  place: z.string().trim().max(100, 'chat.pollTooLong'),
+});
+export type EventSchema = z.infer<typeof eventSchema>;

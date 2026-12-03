@@ -29,7 +29,7 @@ export type CourseMaterialsProps = { courseId: string };
 export type UploadMaterialProps = { courseId: string; onClose: (ignoreBlocker?: boolean) => void };
 export type UploadMaterialButtonProps = { courseId: string };
 export type PreviewStudyFileButtonProps = {
-  file: StudyFile;
+  file: Pick<StudyFile, 'id' | 'title' | 'type'>;
   /** Covers its card, so tapping the card previews the file, as in the mobile app. */
   stretched?: boolean;
 };

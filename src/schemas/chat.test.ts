@@ -6,7 +6,11 @@ test('chatStreamEventSchema reads known events and skips unknown ones', () => {
   assert.ok(
     chatStreamEventSchema.safeParse({
       event: 'message.created',
-      data: { conversationId: 'c1', changeSeq: 3, message: {} },
+      data: {
+        conversationId: 'c1',
+        changeSeq: 3,
+        message: { id: 'm1', seq: 1, changeSeq: 3 },
+      },
     }).success,
   );
   assert.ok(

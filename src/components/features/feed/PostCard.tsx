@@ -7,6 +7,7 @@ import { FeedLikeButton } from './FeedLikeButton';
 import { FeedSaveButton } from './FeedSaveButton';
 import { PostMediaPager } from './PostMediaPager';
 import { PostTag } from './PostTag';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 /** The mobile app's full post card: author, text, media, tags and a stats row with the audience. */
 export function PostCard({
@@ -56,6 +57,7 @@ export function PostCard({
       <div className="mx-1 flex items-center gap-3.5 border-t border-white/8 pt-3">
         <FeedLikeButton id={post.id} kind="post" liked={post.likedByMe} count={post.likesCount} />
         <FeedSaveButton id={post.id} saved={post.savedByMe} />
+        <SendToChatButton card={{ itemType: 'post', itemId: post.id }} />
         <span className="flex min-w-0 flex-1 items-center gap-1.25 text-detail text-white-80">
           <Users size={14} className="shrink-0 text-white-40" aria-hidden="true" />
           <span className="truncate">

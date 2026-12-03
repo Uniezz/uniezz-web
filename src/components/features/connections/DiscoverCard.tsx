@@ -1,4 +1,4 @@
-import { Flag } from 'lucide-react';
+import { Flag, Info } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +7,8 @@ import { ReportButton } from '@/components/features/reports';
 import { cn } from '@/ui/cn';
 import { UIButton } from '@/ui/components';
 import { studyLevelLabels, UNIVERSITY_SHORT_NAMES } from '@/utils';
-import { InterestChips } from './InterestChips';
+import { DiscoverCardDetails } from './DiscoverCardDetails';
+import { DiscoverDetailsDialog } from './DiscoverDetailsDialog';
 
 /**
  * Phone-only: the mobile app's DiscoverCard — the photo on top (tap a half to flip, clamped at the
@@ -22,6 +23,7 @@ export function DiscoverCard({
 }) {
   const { t } = useTranslation();
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const photos = card.photos ?? [];
   const facts = [
     card.age === null ? null : String(card.age),
@@ -40,6 +42,14 @@ export function DiscoverCard({
         </h2>
         <p className="text-label font-medium text-white-80">{facts.join(' · ')}</p>
       </div>
+      <UIButton
+        size="square"
+        bg="glass"
+        aria-label={t('connections.showMore')}
+        onClick={() => setDetailsOpen(true)}
+      >
+        <Info size={18} aria-hidden="true" />
+      </UIButton>
       <ReportButton
         targetType="candidate"
         targetId={card.candidateId}
@@ -55,91 +65,72 @@ export function DiscoverCard({
   );
 
   return (
-    <article className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white-10 bg-surface-60">
-      {photos.length > 0 ? (
-        <div className="relative min-h-0 flex-1 bg-surface">
-          {/* all stacked, only the current one shown, so a flip doesn't wait for a download */}
-          {photos.map((url, index) => (
-            <img
-              key={url}
-              src={url}
-              alt=""
-              className={cn(
-                'absolute inset-0 size-full object-cover',
-                index !== photoIndex && 'opacity-0',
-              )}
-            />
-          ))}
-          <div className="absolute inset-0 flex">
-            <button
-              type="button"
-              aria-label={t('postComposer.previousPhoto')}
-              data-ph-capture-attribute-label="Previous candidate photo"
-              onClick={handlePrevious}
-              className="flex-1 focus-visible:outline-2 focus-visible:outline-blue"
-            />
-            <button
-              type="button"
-              aria-label={t('postComposer.nextPhoto')}
-              data-ph-capture-attribute-label="Next candidate photo"
-              onClick={handleNext}
-              className="flex-1 focus-visible:outline-2 focus-visible:outline-blue"
-            />
-          </div>
-          {photos.length > 1 && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-2.5 top-2 flex gap-1"
-            >
-              {photos.map((url, index) => (
-                <span
-                  key={url}
-                  className={cn(
-                    'h-0.75 flex-1 rounded-xs',
-                    index === photoIndex ? 'bg-white' : 'bg-white-40',
-                  )}
-                />
-              ))}
+    <>
+      <article className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white-10 bg-surface-60">
+        {photos.length > 0 ? (
+          <div className="relative min-h-0 flex-1 bg-surface">
+            {/* all stacked, only the current one shown, so a flip doesn't wait for a download */}
+            {photos.map((url, index) => (
+              <img
+                key={url}
+                src={url}
+                alt=""
+                className={cn(
+                  'absolute inset-0 size-full object-cover',
+                  index !== photoIndex && 'opacity-0',
+                )}
+              />
+            ))}
+            <div className="absolute inset-0 flex">
+              <button
+                type="button"
+                aria-label={t('postComposer.previousPhoto')}
+                data-ph-capture-attribute-label="Previous candidate photo"
+                onClick={handlePrevious}
+                className="flex-1 focus-visible:outline-2 focus-visible:outline-blue"
+              />
+              <button
+                type="button"
+                aria-label={t('postComposer.nextPhoto')}
+                data-ph-capture-attribute-label="Next candidate photo"
+                onClick={handleNext}
+                className="flex-1 focus-visible:outline-2 focus-visible:outline-blue"
+              />
             </div>
-          )}
-          {/* darkens the photo's bottom so the name reads on any picture */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-b from-ink-0 to-ink-70 p-3.5 pt-10 [&_button]:pointer-events-auto">
-            {header}
+            {photos.length > 1 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-2.5 top-2 flex gap-1"
+              >
+                {photos.map((url, index) => (
+                  <span
+                    key={url}
+                    className={cn(
+                      'h-0.75 flex-1 rounded-xs',
+                      index === photoIndex ? 'bg-white' : 'bg-white-40',
+                    )}
+                  />
+                ))}
+              </div>
+            )}
+            {/* darkens the photo's bottom so the name reads on any picture */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-b from-ink-0 to-ink-70 p-3.5 pt-10 [&_button]:pointer-events-auto">
+              {header}
+            </div>
           </div>
+        ) : (
+          <div className="p-3.5 pb-0">{header}</div>
+        )}
+        <div
+          className={cn(
+            'scrollbar-hidden flex flex-col gap-4 overflow-y-auto p-3.5',
+            photos.length > 0 ? 'max-h-[40%] shrink-0' : 'min-h-0 flex-1',
+          )}
+        >
+          <DiscoverCardDetails card={card} />
         </div>
-      ) : (
-        <div className="p-3.5 pb-0">{header}</div>
-      )}
-      <div
-        className={cn(
-          'scrollbar-hidden flex flex-col gap-4 overflow-y-auto p-3.5',
-          photos.length > 0 ? 'max-h-[40%] shrink-0' : 'min-h-0 flex-1',
-        )}
-      >
-        {card.intent && (
-          <section className="flex flex-col gap-1.5">
-            <p className="text-micro font-semibold text-sky">{t('connections.lookingFor')}</p>
-            <p className="text-[21px] font-bold wrap-anywhere">{card.intent}</p>
-          </section>
-        )}
-        {card.bio && (
-          <p className="text-base leading-6 wrap-anywhere whitespace-pre-wrap text-white-80">
-            {card.bio}
-          </p>
-        )}
-        {card.sharedInterests?.length ? (
-          <section className="flex flex-col gap-1.5">
-            <p className="text-micro font-semibold text-sky">{t('connections.inCommon')}</p>
-            <InterestChips interests={card.sharedInterests} label={t('connections.inCommon')} />
-          </section>
-        ) : null}
-        {card.interests?.length ? (
-          <section className="flex flex-col gap-1.5">
-            <p className="text-micro font-semibold text-secondary">{t('connections.interests')}</p>
-            <InterestChips interests={card.interests} label={t('connections.interests')} />
-          </section>
-        ) : null}
-      </div>
-    </article>
+      </article>
+      <DiscoverDetailsDialog open={detailsOpen} onOpenChange={setDetailsOpen} card={card} />
+    </>
   );
 }

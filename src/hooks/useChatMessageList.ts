@@ -75,11 +75,11 @@ export function useChatMessageList(
     isFetchingPreviousPage,
     fetchPreviousPage,
   } = anchor ? around : live;
-  // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
+  // Pages are newest first, but the thread reads oldest first.
   const pages = (data?.pages ?? []).map((page) =>
     (page.items ?? []).filter(
-      // a message still sending has no seq yet
-      ({ kind, seq }) => (withSystem || kind === 'text') && (seq > clearedSeq || seq === 0),
+      // a message still sending has no seq yet; desktop hides system lines until it has markers for them
+      ({ kind, seq }) => (withSystem || kind !== 'system') && (seq > clearedSeq || seq === 0),
     ),
   );
   const messages: ChatMessageView[] = pages.flat().reverse();

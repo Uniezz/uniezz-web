@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import type { ChatAttachment } from '@/@types';
+import { cn } from '@/ui/cn';
 import { CHAT_ALBUM_ROW_HEIGHTS, CHAT_ALBUM_ROWS } from '@/utils';
 
 /** Phone-only: the mobile app's message album, 252px wide, rows of 1–3 photos by count. */
@@ -8,17 +9,24 @@ export function MessagePhotos({
   attachments,
   onOpen,
   onError,
+  className,
 }: {
   attachments: ChatAttachment[];
   onOpen: (index: number) => void;
   onError: () => void;
+  className?: string;
 }) {
   const { t } = useTranslation();
   const rows = CHAT_ALBUM_ROWS[attachments.length] ?? [attachments.length];
   // where each row's photos start in `attachments`
   const starts = rows.map((_, index) => rows.slice(0, index).reduce((sum, size) => sum + size, 0));
   return (
-    <div className="flex w-63 max-w-full flex-col gap-0.5 overflow-hidden rounded-[13px]">
+    <div
+      className={cn(
+        'flex w-63 max-w-full flex-col gap-0.5 overflow-hidden rounded-[13px]',
+        className,
+      )}
+    >
       {rows.map((size, rowIndex) => {
         const start = starts[rowIndex] ?? 0;
         return (

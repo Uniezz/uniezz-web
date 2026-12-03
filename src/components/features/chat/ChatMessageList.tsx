@@ -117,7 +117,7 @@ export function ChatMessageList({
 
   return (
     <div
-      className="relative flex min-h-0 flex-1 flex-col px-7 py-5 max-lg:px-4 max-lg:py-2"
+      className="relative flex min-h-0 flex-1 flex-col px-3.5 pb-0 max-lg:px-2 max-lg:py-2"
       role="log"
       aria-label={t('app.messages')}
     >
@@ -151,7 +151,7 @@ export function ChatMessageList({
         <ChatJumpToLatest
           unreadCount={newCount}
           aria-label={jumpLabel}
-          className="absolute right-7 bottom-5 max-lg:right-4"
+          className="absolute right-3.5 bottom-4 max-lg:right-2 max-lg:bottom-5"
           onClick={() => list.current?.scrollToIndex(LATEST_MESSAGE)}
         />
       ) : null}

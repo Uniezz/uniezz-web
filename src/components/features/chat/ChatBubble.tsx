@@ -39,7 +39,10 @@ export function ChatBubble({
       ) : null}
       {children}
       {meta ? (
-        <div data-slot="chat-bubble-meta" className={bubbleMetaStyles({ variant })}>
+        <div
+          data-slot="chat-bubble-meta"
+          className={cn('relative z-[1]', bubbleMetaStyles({ variant }))}
+        >
           {meta}
         </div>
       ) : null}

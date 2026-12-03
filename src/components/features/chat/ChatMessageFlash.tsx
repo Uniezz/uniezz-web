@@ -1,7 +1,7 @@
 /**
- * The app's highlight of the message a quote or search jumped to: a violet layer under the bubble's
- * content lights up once, and `onEnd` tells the thread this jump has had its flash. Its bubble is
- * `relative isolate`.
+ * The app's highlight of the message a quote or search jumped to: a violet tint and matching border
+ * light up once; bubble content sits in `relative z-[1]` so text stays readable. `onEnd` marks this
+ * jump as flashed.
  */
 export const ChatMessageFlash = ({
   jump,
@@ -14,6 +14,6 @@ export const ChatMessageFlash = ({
     key={jump}
     aria-hidden="true"
     onAnimationEnd={() => onEnd?.(jump)}
-    className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-violet-dark opacity-0 motion-safe:animate-message-flash"
+    className="pointer-events-none absolute -inset-px z-0 rounded-[inherit] border-2 border-violet-dark bg-violet-dark opacity-0 motion-safe:animate-message-flash"
   />
 );

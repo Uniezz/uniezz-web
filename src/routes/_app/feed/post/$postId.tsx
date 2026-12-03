@@ -53,6 +53,7 @@ import { FeedPostActions } from '@/components/features/feed';
 import { PostMedia } from '@/components/features/feed';
 import { PostDetails, PostPhonePage } from '@/components/features/feed';
 import { commentSchema, feedPostSearchSchema } from '@/schemas';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 export const Route = createFileRoute('/_app/feed/post/$postId')({
   validateSearch: (search: Record<string, unknown>): FeedPostSearch =>
@@ -207,6 +208,7 @@ function FeedPostPage() {
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-md:border-t max-md:border-white-10 max-md:pt-3">
       <FeedLikeButton id={post.id} kind="post" liked={post.likedByMe} count={post.likesCount} />
       <FeedSaveButton id={post.id} saved={post.savedByMe} />
+      <SendToChatButton card={{ itemType: 'post', itemId: post.id }} />
       <UICopyLink
         url={postUrl(post.id)}
         analyticsLabel="Copy post link"

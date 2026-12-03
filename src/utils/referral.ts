@@ -1,3 +1,6 @@
+import type { TFunction } from 'i18next';
+import { captureAnalytics } from '@/utils/analytics';
+import { toast } from '@/utils/mutationProgress';
 import { SITE_ORIGIN } from '@/utils/site';
 
 const INVITE_CODE_KEY = 'uniezz:invite-code';
@@ -35,6 +38,36 @@ export function clearInviteCode(): void {
 // An https link opens the app where it's installed (associated domains, verified app links) and this site elsewhere.
 export function inviteUrl(code: string): string {
   return `${SITE_ORIGIN}/invite/${encodeURIComponent(code)}`;
+}
+
+/** Shares the invite https link, or copies it when the browser has no share sheet. */
+export async function shareInviteLink(t: TFunction, code: string): Promise<void> {
+  const url = inviteUrl(code);
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: t('rewards.invitePitch'), url });
+      captureAnalytics('invite_shared');
+    } catch {
+      // Closing the share sheet rejects too; nothing to report.
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    captureAnalytics('invite_link_copied');
+    toast.success(t('rewards.inviteLinkCopied'));
+  } catch {
+    toast.error(t('apiState.error'));
+  }
+}
+
+export async function copyInviteCode(t: TFunction, code: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(code);
+    toast.success(t('chat.textCopied'));
+  } catch {
+    toast.error(t('apiState.error'));
+  }
 }
 
 const INVITE_REDEEM_DAYS = 7;

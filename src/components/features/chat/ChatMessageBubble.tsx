@@ -10,14 +10,15 @@ import { useChatMessageMenu } from '@/hooks/useChatMessageMenu';
 import { UIAvatar } from '@/ui/components/UIAvatar';
 import { UIContextMenu } from '@/ui/components/UIContextMenu';
 import { cn } from '@/ui/cn';
-import { chatClock, initials } from '@/utils/chat';
+import { chatClock, chatMessageBodyVisible, initials, isPhotoOnlyChatMessage } from '@/utils/chat';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
-import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatShareDialog } from './ChatShareDialog';
 import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
+import { ChatMessageContent } from './ChatMessageContent';
 import { ChatMessageImages } from './ChatMessageImages';
 import { ChatMessageFlash } from './ChatMessageFlash';
 import { ChatMessageText } from './ChatMessageText';
@@ -73,6 +74,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
 
   const isDeleted = message.deletedAt !== null;
   const images = message.attachments ?? [];
+  const photoOnly = isPhotoOnlyChatMessage(message, images.length);
 
   const endsGroup = position === 'last' || position === 'single';
   const senderName = (!sender.deleted && authorName(sender)) || t('app.accountDeleted');
@@ -111,46 +113,51 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           className={cn(
             'relative isolate max-w-full min-w-0 ring-inset group-data-menu-open/message:ring-2',
             outgoing ? 'ring-sky' : 'ring-blue',
+            photoOnly && 'gap-0 overflow-hidden !p-0 max-lg:!rounded-2xl',
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
           meta={
             isDeleted ? null : (
-              <>
+              <div className={cn(photoOnly && 'px-3.5 pb-2')}>
                 <ChatMessageReactions message={message} outgoing={outgoing} onToggle={react} />
                 <span className="flex items-center gap-1 self-end">
                   <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
                 </span>
-              </>
+              </div>
             )
           }
         >
           {flash !== undefined && <ChatMessageFlash jump={flash} onEnd={onFlashEnd} />}
-          {isDeleted ? (
-            <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
-              <Ban size={13} aria-hidden="true" />
-              {t('chat.messageDeleted')}
-            </p>
-          ) : null}
-          {message.forward && !isDeleted ? <ChatForwardedFrom forward={message.forward} /> : null}
-          {message.replyTo && !isDeleted ? (
-            <ChatReplyQuote preview={message.replyTo} outgoing={outgoing} />
-          ) : null}
-          {images.length > 0 ? (
-            <ChatMessageImages
-              images={images}
-              onOpen={openImage}
-              onError={() => void refreshPhotos(message).catch(() => undefined)}
-            />
-          ) : null}
-          {body ? (
-            <p>
-              <ChatMessageText body={body} />
-            </p>
-          ) : null}
-          {message.linkPreview && !isDeleted ? (
-            <ChatLinkPreview preview={message.linkPreview} className="mt-1.5 max-w-80" />
-          ) : null}
+          <div className="relative z-[1] flex min-w-0 flex-col gap-1">
+            {isDeleted ? (
+              <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
+                <Ban size={13} aria-hidden="true" />
+                {t('chat.messageDeleted')}
+              </p>
+            ) : null}
+            {message.forward && !isDeleted ? <ChatForwardedFrom forward={message.forward} /> : null}
+            {message.replyTo && !isDeleted ? (
+              <ChatReplyQuote preview={message.replyTo} outgoing={outgoing} />
+            ) : null}
+            {images.length > 0 ? (
+              <ChatMessageImages
+                images={images}
+                onOpen={openImage}
+                onError={() => void refreshPhotos(message).catch(() => undefined)}
+                className={photoOnly ? 'mb-0 rounded-none' : undefined}
+              />
+            ) : null}
+            <ChatMessageContent message={message} outgoing={outgoing} />
+            {chatMessageBodyVisible(message) ? (
+              <p>
+                <ChatMessageText body={body!} />
+              </p>
+            ) : null}
+            {message.linkPreview && !isDeleted ? (
+              <ChatLinkPreview preview={message.linkPreview} className="mt-1.5 max-w-80" />
+            ) : null}
+          </div>
         </ChatBubble>
       </UIContextMenu>
       {/* a group names the sender under the last message of a run, as in the app */}
@@ -178,7 +185,11 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
         open={isReactionsOpen}
         onOpenChange={setIsReactionsOpen}
       />
-      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
+      <ChatShareDialog
+        content={{ forwardOfId: message.id }}
+        open={isForwardOpen}
+        onOpenChange={setIsForwardOpen}
+      />
     </ChatMessageRow>
   );
 });

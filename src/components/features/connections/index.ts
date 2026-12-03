@@ -10,6 +10,8 @@ export * from './StudentSearchResults';
 export * from './BirthDateSheet';
 export * from './ConnectionFiltersSheet';
 export * from './DiscoverCard';
+export * from './DiscoverCardDetails';
+export * from './DiscoverDetailsDialog';
 export * from './InterestChips';
 export * from './MeetScreen';
 export * from './MeetTabGate';

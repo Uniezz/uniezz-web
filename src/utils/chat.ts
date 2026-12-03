@@ -1,5 +1,13 @@
 import type { TFunction } from 'i18next';
-import type { ChatConversation, ChatDraftAttachment, ChatMessage } from '@/@types';
+import type {
+  ChatConversation,
+  ChatDraftAttachment,
+  ChatEvent,
+  ChatEventAnswer,
+  ChatLocation,
+  ChatMessage,
+  ChatPoll,
+} from '@/@types';
 import { getChatDraft } from './chatDrafts';
 import { dateFormatter } from './dateFormat';
 import { authorName } from './feed';
@@ -180,6 +188,11 @@ export function chatMessageText(
   names?: ReadonlyMap<string, string>,
 ) {
   if (message.deletedAt) return t('chat.deletedMessage');
+  const card = shownChatCard(message);
+  if (card) return card.title ?? t('chat.cardUnavailable');
+  if (message.poll) return t('chat.pollPreview', { question: message.poll.question });
+  if (message.event) return t('chat.eventPreview', { title: message.event.title });
+  if (message.location) return t(message.location.live ? 'chat.liveLocation' : 'chat.location');
   if (message.kind !== 'system') {
     return message.body || (message.attachments?.length ? t('chat.photo') : '');
   }
@@ -227,3 +240,86 @@ export const attachmentIds = (sent: ChatDraftAttachment[]) =>
 export const CHAT_STREAM_RETRY_BASE_MS = 1000;
 
 export const CHAT_STREAM_RETRY_MAX_MS = 60_000;
+
+/** The shared items a chat shows as cards; an unknown type, added later, shows as the message body. */
+export const CHAT_CARD_TYPES = ['post', 'course', 'notes'];
+
+/** The card a message shows: none when it was deleted or its type is unknown. */
+export const shownChatCard = (message: ChatMessage) =>
+  message.card && !message.deletedAt && CHAT_CARD_TYPES.includes(message.card.itemType)
+    ? message.card
+    : undefined;
+
+/** A poll, event, location or card carries the same text in `body` for old clients; the card draws it. */
+export const chatMessageBodyVisible = (message: ChatMessage) =>
+  Boolean(message.body) &&
+  !message.deletedAt &&
+  !message.poll &&
+  !message.event &&
+  !message.location &&
+  !shownChatCard(message);
+
+/** A message that is only photos (and maybe reactions or a time row under them). */
+export const isPhotoOnlyChatMessage = (message: ChatMessage, imageCount: number) =>
+  imageCount > 0 &&
+  !message.deletedAt &&
+  !chatMessageBodyVisible(message) &&
+  !message.forward &&
+  !message.replyTo &&
+  !message.linkPreview &&
+  !message.poll &&
+  !message.event &&
+  !message.location &&
+  !shownChatCard(message);
+
+/** The answers to an event, in the order the card shows them. */
+export const CHAT_EVENT_ANSWERS = [
+  ['going', 'chat.eventGoing'],
+  ['maybe', 'chat.eventMaybe'],
+  ['no', 'chat.eventNo'],
+] as const satisfies readonly (readonly [ChatEventAnswer, string])[];
+
+/** The event once the viewer's answer becomes `answer`, before the API answers; null takes it back. */
+export function answeredEvent(event: ChatEvent, answer: ChatEventAnswer | null): ChatEvent {
+  const counts = { going: event.going, maybe: event.maybe, no: event.no };
+  if (event.myAnswer) counts[event.myAnswer] -= 1;
+  if (answer) counts[answer] += 1;
+  return { ...event, ...counts, myAnswer: answer };
+}
+
+/** The poll once the viewer's choice becomes `optionIds`, before the API answers; empty takes it back. */
+export function votedPoll(poll: ChatPoll, optionIds: number[]): ChatPoll {
+  const before = new Set(poll.myVote ?? []);
+  const after = new Set(optionIds);
+  return {
+    ...poll,
+    myVote: optionIds,
+    totalVoters: poll.totalVoters + (after.size > 0 ? 1 : 0) - (before.size > 0 ? 1 : 0),
+    options: (poll.options ?? []).map((option) => ({
+      ...option,
+      votes: option.votes + (after.has(option.id) ? 1 : 0) - (before.has(option.id) ? 1 : 0),
+    })),
+  };
+}
+
+/** A live location still moving: the API sets stoppedAt when the sender stops it or its hour is up. */
+export const isLiveChatLocation = (location: ChatLocation) =>
+  Boolean(location.live && !location.live.stoppedAt);
+
+export const chatMapsUrl = ({ lat, lng }: ChatLocation) =>
+  `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+/** A new poll starts with two empty options; the API takes up to ten. */
+export const POLL_DEFAULT_VALUES = {
+  question: '',
+  options: [{ text: '' }, { text: '' }],
+  multipleChoice: false,
+  anonymous: false,
+};
+export const MAX_POLL_OPTIONS = 10;
+
+/** A new event's form starts empty; `startsAt` is a datetime-local value. */
+export const EVENT_DEFAULT_VALUES = { title: '', startsAt: '', place: '' };
+
+/** The kinds of queued choice on one message: a newer one must not be undone by an older answer. */
+export const CHAT_CHOICE_KINDS = ['reaction', 'poll-vote', 'event-answer'] as const;

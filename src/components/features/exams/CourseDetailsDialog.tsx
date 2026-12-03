@@ -26,6 +26,7 @@ import { ReportButton } from '@/components/features/reports';
 import { CourseComments } from './CourseComments';
 import { CourseMaterials } from './CourseMaterials';
 import { RatingInput } from './RatingInput';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 export function CourseDetailsDialog({ courseId, onClose }: CourseDetailsDialogProps) {
   const { t } = useTranslation();
@@ -99,6 +100,10 @@ export function CourseDetailsDialog({ courseId, onClose }: CourseDetailsDialogPr
                   </UIButton>
                 )}
                 <UICopyLink url={courseUrl(courseId)} analyticsLabel="Copy course link" />
+                <SendToChatButton
+                  card={{ itemType: 'course', itemId: courseId }}
+                  className="text-white"
+                />
                 <ReportButton targetType="course" targetId={courseId} danger />
               </div>
               <UIButton

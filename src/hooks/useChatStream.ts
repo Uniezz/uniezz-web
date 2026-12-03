@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
+import type { ChatMessage } from '@/@types';
 import { CHAT_STREAM_EVENTS, type ChatStreamEvent, chatStreamEventSchema } from '@/schemas';
 import {
   chatKeys,
@@ -10,14 +11,19 @@ import {
   CHAT_STREAM_RETRY_BASE_MS,
   CHAT_STREAM_RETRY_MAX_MS,
 } from '@/utils';
-import { catchUpChatThread, forgetChatConversation, refetchChatConversation } from './useChat';
+import {
+  activeChatThreadIds,
+  forgetChatConversation,
+  patchConversationPreview,
+  refreshChatConversationRecord,
+  syncChatThread,
+} from './useChat';
 import { myProfileQueryOptions } from './useMyProfile';
 
 /**
  * Keeps GET /chat/stream open while the tab is visible, and refetches what each event changed, so a
  * message from someone else shows without a reload. The session cookie goes with the request, and the
  * browser reopens a dropped stream itself.
- * shortcut: events refetch instead of writing their data into the cache; patch the cache if the requests cost too much
  */
 export function useChatStream(isEnabled: boolean) {
   const queryClient = useQueryClient();
@@ -40,26 +46,37 @@ export function useChatStream(isEnabled: boolean) {
 
     const handleEvent = (event: ChatStreamEvent) => {
       switch (event.event) {
-        // The stream is no delivery guarantee, so every (re)connect catches up: loaded threads ask
-        // only for what changed (changedAfter), and the other chat queries refetch where shown.
+        // The stream is no delivery guarantee, so every (re)connect catches up: open threads ask
+        // only for what changed (changedAfter), and the sidebar lists refetch once.
         case 'ready': {
           failures = 0;
-          void queryClient.invalidateQueries({
-            predicate: ({ queryKey }) =>
-              queryKey[0] === chatKeys.all[0] && queryKey[1] !== 'messages',
-          });
-          const threadIds = queryClient
-            .getQueryCache()
-            .findAll({ queryKey: [...chatKeys.all, 'messages'] })
-            .map(({ queryKey }) => String(queryKey[2]));
-          return void Promise.all(
-            [...new Set(threadIds)].map((id) => catchUpChatThread(queryClient, id)),
-          );
+          void Promise.all([
+            queryClient.invalidateQueries({ queryKey: chatKeys.conversations() }),
+            queryClient.invalidateQueries({ queryKey: chatKeys.unread() }),
+            queryClient.invalidateQueries({ queryKey: chatKeys.requests() }),
+            ...activeChatThreadIds(queryClient).map((id) => syncChatThread(queryClient, id)),
+          ]);
+          return;
         }
         case 'message.created': {
-          const senderId = event.data.message?.sender?.id;
-          if (senderId) clearChatTyping(event.data.conversationId, senderId);
-          return void refetchChatConversation(queryClient, event.data.conversationId);
+          const { conversationId, changeSeq, message } = event.data;
+          const senderId = message?.sender?.id;
+          if (senderId) clearChatTyping(conversationId, senderId);
+          const meId = queryClient.getQueryData<{ id: string }>(
+            myProfileQueryOptions().queryKey,
+          )?.id;
+          const isOwn = Boolean(senderId && meId && senderId === meId);
+          if (message?.seq != null) {
+            patchConversationPreview(queryClient, conversationId, {
+              ...(changeSeq != null ? { changeSeq } : {}),
+              lastMessage: message as ChatMessage,
+              lastSeq: message.seq,
+              ...(message.changeSeq != null ? { changeSeq: message.changeSeq } : {}),
+            });
+          }
+          if (isOwn) return;
+          void syncChatThread(queryClient, conversationId);
+          return void queryClient.invalidateQueries({ queryKey: chatKeys.unread() });
         }
         // Typing and presence write the event into the cache: they come too often to refetch.
         case 'typing':
@@ -69,11 +86,23 @@ export function useChatStream(isEnabled: boolean) {
           return patchChatPresence(queryClient, userId, { online, lastSeenAt });
         }
         case 'message.updated':
+          return void syncChatThread(queryClient, event.data.conversationId);
         case 'conversation.updated':
-          return void refetchChatConversation(queryClient, event.data.conversationId);
+          return void refreshChatConversationRecord(queryClient, event.data.conversationId);
         // My own read moves the unread counts; another member's changes what the chat shows them as.
-        case 'read.updated':
-          return void refetchChatConversation(queryClient, event.data.conversationId);
+        case 'read.updated': {
+          const { conversationId, userId, lastReadSeq } = event.data;
+          const meId = queryClient.getQueryData<{ id: string }>(
+            myProfileQueryOptions().queryKey,
+          )?.id;
+          if (userId === meId) {
+            patchConversationPreview(queryClient, conversationId, { lastReadSeq });
+            return void queryClient.invalidateQueries({ queryKey: chatKeys.unread() });
+          }
+          return patchConversationPreview(queryClient, conversationId, {
+            peerLastReadSeq: lastReadSeq,
+          });
+        }
         case 'conversation.removed':
           return void forgetChatConversation(queryClient, event.data.conversationId);
         case 'reconnect':

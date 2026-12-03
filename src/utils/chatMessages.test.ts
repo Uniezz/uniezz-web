@@ -35,13 +35,18 @@ test('keepLivePhotoUrls takes the fresh URL when the cached one is about to expi
 
 test('mergeFetchedMessages keeps the reactions of a message with a reaction still queued', () => {
   const cached = { id: 'm1', seq: 1, changeSeq: 1, reactions: null } as ChatMessageView;
-  const fetched = { ...cached, changeSeq: 2, reactions: [{ emoji: '🔥', count: 1, mine: true }] };
+  const fetched = {
+    ...cached,
+    changeSeq: 2,
+    reactions: [{ emoji: '🔥', count: 1, mine: true }],
+    event: { myAnswer: 'going' } as ChatMessageView['event'],
+  };
   const data: ChatMessagePages = {
     pageParams: [undefined],
     pages: [{ items: [cached], nextCursor: null } as ChatMessagePages['pages'][number]],
   };
   const kept = mergeFetchedMessages(data, [fetched], (id) => id === 'm1')!.pages[0].items![0];
-  assert.deepEqual([kept.reactions, kept.changeSeq], [null, 1]);
+  assert.deepEqual([kept.reactions, kept.event, kept.changeSeq], [null, undefined, 1]);
   const taken = mergeFetchedMessages(data, [fetched])!.pages[0].items![0];
   assert.equal(taken.reactions, fetched.reactions);
 });

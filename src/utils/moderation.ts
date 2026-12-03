@@ -85,6 +85,7 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     snapshot.description,
     snapshot.intent,
     snapshot.bio,
+    snapshot.songUrl,
   ]
     .map(snapshotText)
     .filter(Boolean)
@@ -99,6 +100,15 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     // a chat message keeps only how many photos it had, not the photos
     photos: typeof snapshot.attachments === 'number' ? snapshot.attachments : 0,
   };
+}
+
+export function snapshotHasPreview(preview: ReturnType<typeof snapshotPreview>) {
+  return Boolean(preview.heading || preview.body || preview.tags.length > 0 || preview.photos > 0);
+}
+
+/** Who to open in the app when a moderator needs to see the reported student. */
+export function reportProfileId(report: QueuedReport) {
+  return report.targetType === 'user' ? report.targetId : report.targetAuthorId;
 }
 
 // Keys are the backend's action types; an unknown type falls back to moderation.actionOther.

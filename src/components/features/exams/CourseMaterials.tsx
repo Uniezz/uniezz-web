@@ -5,6 +5,7 @@ import { UIButton, UIQueryError } from '@/ui/components';
 import { canUploadCourseMaterial, studyFileTypeLabels } from '@/utils';
 import { UploadMaterialButton } from './UploadMaterialButton';
 import { PreviewStudyFileButton } from './PreviewStudyFileButton';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 export function CourseMaterials({ courseId }: CourseMaterialsProps) {
   const { t } = useTranslation();
@@ -33,7 +34,13 @@ export function CourseMaterials({ courseId }: CourseMaterialsProps) {
               <p className="font-semibold wrap-anywhere">{file.title}</p>
               <p className="text-detail text-secondary">{t(studyFileTypeLabels[file.type])}</p>
             </div>
-            <PreviewStudyFileButton file={file} />
+            <div className="flex shrink-0 items-center gap-3">
+              <SendToChatButton
+                card={{ itemType: 'notes', itemId: file.id }}
+                className="text-secondary enabled:hover:text-white"
+              />
+              <PreviewStudyFileButton file={file} />
+            </div>
           </li>
         ))}
       </ul>

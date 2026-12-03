@@ -7,7 +7,7 @@ import {
   toast,
 } from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
-import { Paperclip, Send } from 'lucide-react';
+import { CalendarDays, Image, ListChecks, Paperclip, Send } from 'lucide-react';
 import {
   type ChangeEvent,
   type FormEvent,
@@ -21,7 +21,7 @@ import { useController, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { cn } from '@/ui/cn';
-import { UIButton, UIEmojiPicker } from '@/ui/components';
+import { UIButton, UIEmojiPicker, UIMenu } from '@/ui/components';
 import {
   MAX_CHAT_ATTACHMENTS,
   chatAttachmentAccept,
@@ -30,9 +30,11 @@ import {
   type TextFormSchema,
 } from '@/schemas';
 import type { ChatMessageView } from '@/@types';
-import { useEditMessage, useSendChatTyping, useSendDraft } from '@/hooks';
+import { useDropdown, useEditMessage, useSendChatTyping, useSendDraft } from '@/hooks';
 import { ChatComposerBar } from './ChatComposerBar';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
+import { ChatEventDialog } from './ChatEventDialog';
+import { ChatPollDialog } from './ChatPollDialog';
 import type { ChatPreviewState } from './ChatImagePreview';
 
 export function ChatComposer({
@@ -44,9 +46,12 @@ export function ChatComposer({
   onReplyChange,
   editing,
   onEditingChange,
+  isGroup = false,
 }: {
   /** The conversation, or the draft key of a first message. */
   conversationId: string;
+  /** A group can also get events. */
+  isGroup?: boolean;
   onPreview: (preview: ChatPreviewState) => void;
   onSend?: () => void;
   /** A first message goes out as a request instead, text only; resolves true once sent. */
@@ -150,7 +155,29 @@ export function ChatComposer({
     add(files);
   }
 
-  const handleAttach = () => fileInput.current?.click();
+  const {
+    ref: attachRef,
+    isOpen: isAttachOpen,
+    toggle: toggleAttach,
+    close: closeAttach,
+  } = useDropdown();
+  const [choice, setChoice] = useState<'poll' | 'event' | null>(null);
+  const attachOptions = [
+    ...(attachments.length < MAX_CHAT_ATTACHMENTS
+      ? [{ value: 'photo', label: t('chat.photo'), Icon: Image }]
+      : []),
+    { value: 'poll', label: t('chat.poll'), Icon: ListChecks },
+    ...(isGroup ? [{ value: 'event', label: t('chat.event'), Icon: CalendarDays }] : []),
+  ];
+  function handleAttach(value: string) {
+    closeAttach();
+    if (value === 'photo') fileInput.current?.click();
+    if (value === 'poll' || value === 'event') setChoice(value);
+  }
+  const handleChoiceSent = () => {
+    onSend?.();
+    setIsMultiline(false);
+  };
 
   // past one line, the field gets square corners
   const handleInput = (event: FormEvent<HTMLTextAreaElement>) =>
@@ -173,99 +200,130 @@ export function ChatComposer({
   }
 
   return (
-    <form
-      className={cn(
-        'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
-        isMultiline || attachments.length > 0 || reply || editing ? 'rounded-2xl' : 'rounded-full',
-      )}
-      onSubmit={submit}
-    >
-      {editing && (
-        <ChatComposerBar
-          title={t('chat.editing')}
-          text={chatMessageText(editing, t)}
-          cancelLabel={t('chat.editCancel')}
-          onCancel={() => onEditingChange?.(null)}
-        />
-      )}
-      {reply && (
-        <ChatComposerBar
-          title={t('chat.replyTo', {
-            name: reply.sender.deleted
-              ? t('app.accountDeleted')
-              : authorName(reply.sender) || t('apiState.student'),
-          })}
-          text={chatMessageText(reply, t)}
-          cancelLabel={t('chat.replyCancel')}
-          onCancel={() => onReplyChange?.(null)}
-        />
-      )}
-      {!editing && (
-        <ChatDraftAttachments
-          drafts={attachments}
-          onOpenImage={handleOpenImage}
-          onRetry={retry}
-          onRemove={remove}
-        />
-      )}
-      <div className="flex items-end gap-2 p-2 pl-4">
-        <input
-          ref={fileInput}
-          type="file"
-          multiple
-          accept={chatAttachmentAccept}
-          className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
-          onChange={handlePickFiles}
-        />
-        {!onSendText && !editing && (
-          <UIButton
-            type="button"
-            size="icon"
-            bg="transparent"
-            aria-label={t('app.attachFile')}
-            disabled={attachments.length >= MAX_CHAT_ATTACHMENTS}
-            className="shrink-0 text-secondary enabled:hover:bg-transparent enabled:hover:text-white"
-            onClick={handleAttach}
-          >
-            <Paperclip size={20} aria-hidden="true" />
-          </UIButton>
+    <>
+      <form
+        className={cn(
+          'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
+          isMultiline || attachments.length > 0 || reply || editing
+            ? 'rounded-2xl'
+            : 'rounded-full',
         )}
-        <textarea
-          autoComplete="off"
-          aria-label={t('app.message')}
-          ref={(element) => {
-            textRef(element);
-            textArea.current = element;
-          }}
-          name="text"
-          value={messageDraft}
-          onChange={handleTextChange}
-          onBlur={onTextBlur}
-          onInput={handleInput}
-          onKeyDown={handleKeyDown}
-          rows={1}
-          maxLength={4000}
-          placeholder={t('app.writeMessage')}
-          className="field-sizing-content max-h-32 min-h-9.5 min-w-0 flex-1 resize-none bg-transparent p-2 text-body leading-[1.4] outline-none placeholder:truncate placeholder:text-secondary max-lg:text-base"
-        />
-        {/* a phone has emoji on its keyboard, as the app relies on */}
-        <UIEmojiPicker className="shrink-0 max-lg:hidden" />
-        {hasContent && (
-          <UIButton
-            type="submit"
-            size="icon"
-            bg="transparent"
-            leftIcon={Send}
-            aria-label={t('app.send')}
-            disabled={!isReady || isEditing}
-            className="shrink-0 border-transparent enabled:hover:bg-transparent max-lg:rounded-full max-lg:bg-white max-lg:text-ink max-lg:enabled:hover:bg-white"
-          >
-            {''}
-          </UIButton>
+        onSubmit={submit}
+      >
+        {editing && (
+          <ChatComposerBar
+            title={t('chat.editing')}
+            text={chatMessageText(editing, t)}
+            cancelLabel={t('chat.editCancel')}
+            onCancel={() => onEditingChange?.(null)}
+          />
         )}
-      </div>
-    </form>
+        {reply && (
+          <ChatComposerBar
+            title={t('chat.replyTo', {
+              name: reply.sender.deleted
+                ? t('app.accountDeleted')
+                : authorName(reply.sender) || t('apiState.student'),
+            })}
+            text={chatMessageText(reply, t)}
+            cancelLabel={t('chat.replyCancel')}
+            onCancel={() => onReplyChange?.(null)}
+          />
+        )}
+        {!editing && (
+          <ChatDraftAttachments
+            drafts={attachments}
+            onOpenImage={handleOpenImage}
+            onRetry={retry}
+            onRemove={remove}
+          />
+        )}
+        <div className="flex items-end gap-2 p-2 pl-4">
+          <input
+            ref={fileInput}
+            type="file"
+            multiple
+            accept={chatAttachmentAccept}
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={handlePickFiles}
+          />
+          {!onSendText && !editing && (
+            <div
+              ref={attachRef}
+              className="relative flex shrink-0"
+              data-dropdown-open={isAttachOpen || undefined}
+              onKeyDown={(event) => event.key === 'Escape' && closeAttach()}
+            >
+              <UIButton
+                type="button"
+                size="icon"
+                bg="transparent"
+                aria-label={t('app.attachFile')}
+                aria-expanded={isAttachOpen}
+                className="text-secondary enabled:hover:bg-transparent enabled:hover:text-white"
+                onClick={toggleAttach}
+              >
+                <Paperclip size={20} aria-hidden="true" />
+              </UIButton>
+              {isAttachOpen && (
+                <UIMenu
+                  className="right-auto left-0"
+                  options={attachOptions}
+                  value=""
+                  onSelect={handleAttach}
+                />
+              )}
+            </div>
+          )}
+          <textarea
+            autoComplete="off"
+            aria-label={t('app.message')}
+            ref={(element) => {
+              textRef(element);
+              textArea.current = element;
+            }}
+            name="text"
+            value={messageDraft}
+            onChange={handleTextChange}
+            onBlur={onTextBlur}
+            onInput={handleInput}
+            onKeyDown={handleKeyDown}
+            rows={1}
+            maxLength={4000}
+            placeholder={t('app.writeMessage')}
+            className="field-sizing-content max-h-32 min-h-9.5 min-w-0 flex-1 resize-none bg-transparent p-2 text-body leading-[1.4] outline-none placeholder:truncate placeholder:text-secondary max-lg:text-base"
+          />
+          {/* a phone has emoji on its keyboard, as the app relies on */}
+          <UIEmojiPicker className="shrink-0 max-lg:hidden" />
+          {hasContent && (
+            <UIButton
+              type="submit"
+              size="icon"
+              bg="transparent"
+              leftIcon={Send}
+              aria-label={t('app.send')}
+              disabled={!isReady || isEditing}
+              className="shrink-0 border-transparent enabled:hover:bg-transparent max-lg:rounded-full max-lg:bg-white max-lg:text-ink max-lg:enabled:hover:bg-white"
+            >
+              {''}
+            </UIButton>
+          )}
+        </div>
+      </form>
+      <ChatPollDialog
+        conversationId={conversationId}
+        open={choice === 'poll'}
+        onOpenChange={(open) => !open && setChoice(null)}
+        onSend={handleChoiceSent}
+      />
+      <ChatEventDialog
+        conversationId={conversationId}
+        open={choice === 'event'}
+        onOpenChange={(open) => !open && setChoice(null)}
+        onSend={handleChoiceSent}
+      />
+    </>
   );
 }

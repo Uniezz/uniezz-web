@@ -1,5 +1,11 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ChatAttachment, ChatMessageView, ChatPage, SendMessageInput } from '@/@types';
+import type {
+  ChatAttachment,
+  ChatMessage,
+  ChatMessageView,
+  ChatPage,
+  SendMessageInput,
+} from '@/@types';
 
 export type ChatMessagePages = InfiniteData<ChatPage<ChatMessageView>, string | undefined>;
 
@@ -75,8 +81,8 @@ export function upsertMessage(data: ChatMessagePages | undefined, message: ChatM
 export function mergeFetchedMessages(
   data: ChatMessagePages | undefined,
   fetched: ChatMessageView[],
-  /** a message with a reaction still queued: the server's in-between state would flip it back */
-  isReacting: (messageId: string) => boolean = () => false,
+  /** a message with a reaction, vote or answer still queued: the server's in-between state would flip it back */
+  isChoosing: (messageId: string) => boolean = () => false,
 ) {
   if (!data || fetched.length === 0) return data;
   const loaded = data.pages.flatMap((page) => page.items ?? []);
@@ -90,9 +96,15 @@ export function mergeFetchedMessages(
         page.items?.map((item) =>
           !isSame(item, message)
             ? item
-            : // its changeSeq stays too, so the catch-up after the last reaction fetches it again
-              isReacting(item.id)
-              ? { ...message, reactions: item.reactions, changeSeq: item.changeSeq }
+            : // its changeSeq stays too, so the catch-up after the last choice fetches it again
+              isChoosing(item.id)
+              ? {
+                  ...message,
+                  reactions: item.reactions,
+                  poll: item.poll,
+                  event: item.event,
+                  changeSeq: item.changeSeq,
+                }
               : message,
         ) ?? page.items,
     })),
@@ -152,7 +164,7 @@ export const markMessageDeleted = (data: ChatMessagePages | undefined, messageId
 
 /** The message the student sees right after pressing send, before the server answers. */
 export function createPendingMessage(
-  { conversationId, body, clientId, replyTo }: SendMessageInput,
+  { conversationId, body, clientId, replyTo, poll, event }: SendMessageInput,
   me: Sender | undefined,
 ): ChatMessageView {
   return {
@@ -186,7 +198,50 @@ export function createPendingMessage(
     editedAt: null,
     reactions: null,
     status: 'sending',
+    ...pendingChatContent({ poll, event }),
   };
+}
+
+/** A poll or event as it shows before the API stores it: no votes or answers yet. */
+export function pendingChatContent({
+  poll,
+  event,
+}: Pick<SendMessageInput, 'poll' | 'event'>):
+  Pick<ChatMessage, 'kind' | 'poll' | 'event'> | undefined {
+  if (poll)
+    return {
+      kind: 'poll',
+      poll: {
+        question: poll.question,
+        options: (poll.options ?? []).map(({ text }, index) => ({ id: index + 1, text, votes: 0 })),
+        anonymous: poll.anonymous ?? false,
+        multipleChoice: poll.multipleChoice ?? false,
+        closed: false,
+        closedAt: null,
+        closesAt: poll.closesAt ?? null,
+        myVote: [],
+        totalVoters: 0,
+        voters: [],
+      },
+    };
+  if (event)
+    return {
+      kind: 'event',
+      event: {
+        title: event.title,
+        startsAt: event.startsAt,
+        endsAt: event.endsAt ?? null,
+        place: event.place ?? null,
+        canceledAt: null,
+        ended: false,
+        attendees: [],
+        going: 0,
+        maybe: 0,
+        no: 0,
+        myAnswer: null,
+      },
+    };
+  return undefined;
 }
 
 // Virtuoso keeps the scroll position when older messages are added at the top only if `firstItemIndex`

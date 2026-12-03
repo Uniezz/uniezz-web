@@ -108,6 +108,7 @@ export function ChatThread({
       ) : (
         <ChatComposer
           conversationId={conversation.id}
+          isGroup={conversation.kind === 'group'}
           onPreview={setPreview}
           onSend={() => {
             search.leaveMatch();

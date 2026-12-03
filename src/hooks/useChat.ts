@@ -11,6 +11,9 @@ import { useNavigate, useRouter } from '@tanstack/react-router';
 import {
   acceptChatRequest,
   addChatMembers,
+  answerChatEvent,
+  cancelChatEvent,
+  closeChatPoll,
   ApiRequestError,
   apiErrorCode,
   createChatGroup,
@@ -37,9 +40,12 @@ import {
   sendChatMessage,
   updateMyChatConversation,
   updateMyChatSettings,
+  voteChatPoll,
 } from '@/api';
 import {
+  answeredEvent,
   apiErrorKey,
+  CHAT_CHOICE_KINDS,
   chatKeys,
   createPendingMessage,
   DRAFT_CHAT_ID,
@@ -55,11 +61,14 @@ import {
   setChatDraft,
   toast,
   upsertMessage,
+  votedPoll,
 } from '@/utils';
 import type {
   ChatConversation,
+  ChatEventAnswer,
   ChatMessage,
   ChatPage,
+  ChatShareContent,
   ChatReactionEmoji,
   SendMessageInput,
   UpdateMyChatConversationInput,
@@ -83,11 +92,15 @@ export function useConversations() {
 }
 
 /** One chat by id, for a link to a chat that is not in the loaded list pages. */
-export function useConversation(conversationId: string | undefined) {
+export function useConversation(
+  conversationId: string | undefined,
+  options?: { enabled?: boolean },
+) {
+  const detailEnabled = options?.enabled ?? true;
   return useQuery({
     queryKey: chatKeys.conversation(conversationId ?? ''),
     queryFn: () => getChatConversation(conversationId!),
-    enabled: Boolean(conversationId),
+    enabled: Boolean(conversationId) && detailEnabled,
   });
 }
 
@@ -115,8 +128,20 @@ export function useSendMessage() {
   const { data: me } = useMyProfile();
   return useMutation({
     meta: { analyticsAction: 'message_send' },
-    mutationFn: ({ conversationId, body, attachmentIds, replyTo, clientId }: SendMessageInput) =>
-      sendChatMessage(conversationId, { body, attachmentIds, replyToId: replyTo?.id }, clientId),
+    mutationFn: ({
+      conversationId,
+      body,
+      attachmentIds,
+      replyTo,
+      poll,
+      event,
+      clientId,
+    }: SendMessageInput) =>
+      sendChatMessage(
+        conversationId,
+        { body, attachmentIds, replyToId: replyTo?.id, poll, event },
+        clientId,
+      ),
     onMutate: async (input) => {
       const queryKey = chatKeys.messages(input.conversationId);
       await queryClient.cancelQueries({ queryKey });
@@ -136,8 +161,7 @@ export function useSendMessage() {
     },
     // The sent message comes with the catch-up, not from this response: merging it first would move the
     // changedAfter cursor past a message someone else sent a moment earlier, which is then skipped.
-    onSuccess: (_message, { conversationId }) =>
-      refetchChatConversation(queryClient, conversationId),
+    onSuccess: (_message, { conversationId }) => syncChatThread(queryClient, conversationId),
   });
 }
 
@@ -185,6 +209,72 @@ export function useReactToMessage({ id, conversationId }: ChatMessage) {
   });
 }
 
+/**
+ * Votes, changes the vote or takes it back at once. Votes on one poll queue up like reactions, and only
+ * the last one settled catches the thread up.
+ */
+export function useVoteChatPoll({ id, conversationId }: ChatMessage) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.messages(conversationId), 'poll-vote', id];
+  return useMutation({
+    meta: { analyticsAction: 'chat_poll_vote' },
+    mutationKey,
+    scope: { id: `chat-poll-vote-${id}` },
+    mutationFn: (optionIds: number[]) => voteChatPoll(id, optionIds),
+    onMutate: async (optionIds) => {
+      const queryKey = chatKeys.messages(conversationId);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueriesData<ChatMessagePages>({ queryKey }, (data) =>
+        patchMessage(data, id, (message) =>
+          message.poll ? { ...message, poll: votedPoll(message.poll, optionIds) } : message,
+        ),
+      );
+    },
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey }) === 1
+        ? catchUpChatThread(queryClient, conversationId, id)
+        : undefined,
+  });
+}
+
+/** Answers an event at once; null takes the answer back. Answers queue up like votes. */
+export function useAnswerChatEvent({ id, conversationId }: ChatMessage) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.messages(conversationId), 'event-answer', id];
+  return useMutation({
+    meta: { analyticsAction: 'chat_event_answer' },
+    mutationKey,
+    scope: { id: `chat-event-answer-${id}` },
+    mutationFn: (answer: ChatEventAnswer | null) => answerChatEvent(id, answer),
+    onMutate: async (answer) => {
+      const queryKey = chatKeys.messages(conversationId);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueriesData<ChatMessagePages>({ queryKey }, (data) =>
+        patchMessage(data, id, (message) =>
+          message.event ? { ...message, event: answeredEvent(message.event, answer) } : message,
+        ),
+      );
+    },
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey }) === 1
+        ? catchUpChatThread(queryClient, conversationId, id)
+        : undefined,
+  });
+}
+
+/** Closes a poll or cancels an event; the card changes with the catch-up. */
+export function useEndChatChoice() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_choice_end' },
+    mutationFn: ({ id, poll }: ChatMessage) => (poll ? closeChatPoll(id) : cancelChatEvent(id)),
+    onSuccess: (_, { conversationId }) => syncChatThread(queryClient, conversationId),
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
+  });
+}
+
 /** Who reacted to a message, latest first; `emoji` keeps one emoji. */
 export function useChatReactions(messageId: string, emoji?: ChatReactionEmoji) {
   return useInfiniteQuery({
@@ -202,21 +292,28 @@ export function useEditMessage() {
     meta: { analyticsAction: 'chat_message_edit' },
     mutationFn: ({ id, body }: { id: string; conversationId: string; body: string }) =>
       editChatMessage(id, body),
-    onSuccess: (_message, { conversationId }) =>
-      refetchChatConversation(queryClient, conversationId),
+    onSuccess: (_message, { conversationId }) => syncChatThread(queryClient, conversationId),
     onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
   });
 }
 
-/** Forwards a message to another chat; it shows there once the server has it. */
-export function useForwardMessage() {
+/** Forwards a message, or sends a card of a post, course or notes, to a chat; it shows there once the server has it. */
+export function useShareToChat() {
   const queryClient = useQueryClient();
   return useMutation({
-    meta: { analyticsAction: 'chat_message_forward' },
-    mutationFn: ({ conversationId, messageId }: { conversationId: string; messageId: string }) =>
-      sendChatMessage(conversationId, { forwardOfId: messageId }, crypto.randomUUID()),
-    onSuccess: (_message, { conversationId }) =>
-      refetchChatConversation(queryClient, conversationId),
+    meta: {
+      analyticsAction: 'chat_share',
+      progress: () => i18n.t('progress.chatShare'),
+    },
+    mutationFn: ({
+      conversationId,
+      content,
+    }: {
+      conversationId: string;
+      content: ChatShareContent;
+    }) => sendChatMessage(conversationId, content, crypto.randomUUID()),
+    onSuccess: (_message, { conversationId }) => syncChatThread(queryClient, conversationId),
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
   });
 }
 
@@ -254,13 +351,15 @@ export function useMarkChatRead() {
 export async function catchUpChatThread(
   queryClient: QueryClient,
   conversationId: string,
-  /** a message whose last queued reaction just settled: the server's state applies to it */
+  /** a message whose last queued reaction, vote or answer just settled: the server's state applies to it */
   settledId?: string,
 ) {
   const queryKey = chatKeys.messages(conversationId);
-  const isReacting = (messageId: string) =>
+  const isChoosing = (messageId: string) =>
     messageId !== settledId &&
-    queryClient.isMutating({ mutationKey: [...queryKey, 'reaction', messageId] }) > 0;
+    CHAT_CHOICE_KINDS.some(
+      (kind) => queryClient.isMutating({ mutationKey: [...queryKey, kind, messageId] }) > 0,
+    );
   const data = queryClient.getQueryData<ChatMessagePages>(queryKey);
   if (!data) return queryClient.invalidateQueries({ queryKey });
   try {
@@ -276,7 +375,7 @@ export async function catchUpChatThread(
     }
     if (cursor) return queryClient.invalidateQueries({ queryKey });
     queryClient.setQueryData<ChatMessagePages>(queryKey, (current) =>
-      mergeFetchedMessages(current, fetched, isReacting),
+      mergeFetchedMessages(current, fetched, isChoosing),
     );
     // the pages around an older match take only changes to messages they hold: their first page is not the newest
     queryClient.setQueriesData<ChatMessagePages>(
@@ -286,13 +385,78 @@ export async function catchUpChatThread(
         return mergeFetchedMessages(
           current,
           fetched.filter(({ id }) => ids.has(id)),
-          isReacting,
+          isChoosing,
         );
       },
     );
   } catch {
     return queryClient.invalidateQueries({ queryKey });
   }
+}
+
+/** Updates list previews from the newest message already in the thread cache. */
+export function patchConversationPreviewFromThread(
+  queryClient: QueryClient,
+  conversationId: string,
+): void {
+  const data = queryClient.getQueryData<ChatMessagePages>(chatKeys.messages(conversationId));
+  if (!data) return;
+  let newest: ChatMessage | undefined;
+  for (const page of data.pages) {
+    for (const message of page.items ?? []) {
+      if (!newest || message.seq > newest.seq) newest = message;
+    }
+  }
+  if (!newest) return;
+  patchConversationPreview(queryClient, conversationId, {
+    lastMessage: newest,
+    lastSeq: newest.seq,
+    changeSeq: newest.changeSeq,
+  });
+}
+
+export function patchConversationPreview(
+  queryClient: QueryClient,
+  conversationId: string,
+  patch: Partial<ChatConversation>,
+): void {
+  patchCachedItem(queryClient, chatKeys.conversations(), conversationId, patch);
+  patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, patch);
+  patchCachedItem(queryClient, chatKeys.requests(), conversationId, patch);
+}
+
+/** Pulls message changes and refreshes the sidebar preview without refetching every chat query. */
+export async function syncChatThread(
+  queryClient: QueryClient,
+  conversationId: string,
+  settledId?: string,
+) {
+  await catchUpChatThread(queryClient, conversationId, settledId);
+  patchConversationPreviewFromThread(queryClient, conversationId);
+}
+
+/** Conversation ids whose message lists are on screen right now. */
+export function activeChatThreadIds(queryClient: QueryClient) {
+  return [
+    ...new Set(
+      queryClient
+        .getQueryCache()
+        .findAll({ queryKey: [...chatKeys.all, 'messages'], type: 'active' })
+        .map(({ queryKey }) => String(queryKey[2])),
+    ),
+  ].filter(Boolean);
+}
+
+/** One conversation record from the server, written into list and detail caches. */
+export async function refreshChatConversationRecord(
+  queryClient: QueryClient,
+  conversationId: string,
+) {
+  const conversation = await getChatConversation(conversationId);
+  queryClient.setQueryData(chatKeys.conversation(conversationId), conversation);
+  patchCachedItem(queryClient, chatKeys.conversations(), conversationId, conversation);
+  patchCachedItem(queryClient, chatKeys.requests(), conversationId, conversation);
+  return conversation;
 }
 
 /** Something in a chat changed: its thread catches up, and the rest cached about it refetches. */
@@ -379,14 +543,16 @@ export function useCreateChatRequest() {
     // the new chat opens with its header and first message at once, without a blank frame
     onSuccess: async (conversation) => {
       queryClient.setQueryData(chatKeys.conversation(conversation.id), conversation);
-      await Promise.all([
-        queryClient.prefetchInfiniteQuery({
-          queryKey: chatKeys.messages(conversation.id),
-          queryFn: () => getChatMessages(conversation.id),
-          initialPageParam: undefined as string | undefined,
-        }),
-        refetchChatConversation(queryClient, conversation.id),
-      ]);
+      await queryClient.prefetchInfiniteQuery({
+        queryKey: chatKeys.messages(conversation.id),
+        queryFn: () => getChatMessages(conversation.id),
+        initialPageParam: undefined as string | undefined,
+      });
+      void Promise.all(
+        [chatKeys.conversations(), chatKeys.requests(), chatKeys.unread()].map((queryKey) =>
+          queryClient.invalidateQueries({ queryKey }),
+        ),
+      );
     },
   });
 }
@@ -506,7 +672,7 @@ export function useDeleteChatMessage(conversationId: string) {
   return useMutation({
     meta: { analyticsAction: 'chat_message_delete' },
     mutationFn: deleteChatMessage,
-    onSuccess: () => refetchChatConversation(queryClient, conversationId),
+    onSuccess: () => syncChatThread(queryClient, conversationId),
   });
 }
 

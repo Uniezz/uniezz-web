@@ -10,6 +10,7 @@ import { phoneTableClass } from './phoneTable';
 import { studyFileTypeLabels, toast, dateFormatter } from '@/utils';
 import { useDeleteStudyFile, useMyProfile, useStudyFiles } from '@/hooks';
 import { UIButton, UIDialog, UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
+import { SendToChatButton } from '@/components/features/chat/SendToChatButton';
 
 // Name columns share the spare width; the rest fit their longest label in every language.
 const columnWidths = ['', '10rem', '9rem', '6.5rem'];
@@ -74,6 +75,10 @@ export function MaterialTable() {
                   <td className={tableCellTextClass}>{date.format(new Date(file.createdAt))}</td>
                   <td className="border-t border-white-5 px-4 py-3 max-lg:col-span-2">
                     <div className="flex justify-end gap-2">
+                      <SendToChatButton
+                        card={{ itemType: 'notes', itemId: file.id }}
+                        className="text-secondary enabled:hover:text-white"
+                      />
                       <PreviewStudyFileButton file={file} />
                       {me?.id === file.authorId && (
                         <UIButton

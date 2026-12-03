@@ -113,6 +113,7 @@ export const apiMiddleware: Middleware = {
               '/chat/messages/{id}',
               '/chat/requests/{id}',
               '/chat/conversations/{id}/members/me',
+              '/chat/messages/{id}/rsvp',
               '/chat/conversations/{id}/members/{userId}',
               '/chat/messages/{id}/reaction',
               '/chat/conversations/{id}',

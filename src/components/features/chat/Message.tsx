@@ -7,9 +7,18 @@ import { ReportButton } from '@/components/features/reports';
 import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar, UIStaffName } from '@/ui/components';
-import { appChatDay, authorName, chatClock, chatMessageText, isSameDay } from '@/utils';
+import {
+  appChatDay,
+  authorName,
+  chatClock,
+  chatMessageText,
+  isSameDay,
+  chatMessageBodyVisible,
+  isPhotoOnlyChatMessage,
+  shownChatCard,
+} from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
-import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatShareDialog } from './ChatShareDialog';
 import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import { ChatMessageReactions } from './ChatMessageReactions';
@@ -17,6 +26,7 @@ import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
 import { ChatReplyQuote } from './ChatReplyQuote';
 import type { ChatPreviewState } from './ChatImagePreview';
+import { ChatMessageContent } from './ChatMessageContent';
 import { ChatMessageFlash } from './ChatMessageFlash';
 import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
@@ -223,7 +233,11 @@ function BubbleWithMenu({
         open={isReactionsOpen}
         onOpenChange={setIsReactionsOpen}
       />
-      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
+      <ChatShareDialog
+        content={{ forwardOfId: message.id }}
+        open={isForwardOpen}
+        onOpenChange={setIsForwardOpen}
+      />
     </>
   );
 }
@@ -240,7 +254,11 @@ function Bubble({
   const { t, i18n } = useTranslation();
   const photos = message.attachments ?? [];
   const hasPhotos = photos.length > 0;
-  const hasText = Boolean(message.deletedAt || message.body);
+  const photoOnly = isPhotoOnlyChatMessage(message, photos.length);
+  const hasContent = Boolean(
+    shownChatCard(message) || message.poll || message.event || message.location,
+  );
+  const hasText = Boolean(message.deletedAt || message.body || hasContent);
   const clock = chatClock(message.createdAt, i18n.language);
   const time = message.editedAt ? t('chat.editedAt', { time: clock }) : clock;
   const handleOpen = (index: number) =>
@@ -257,63 +275,73 @@ function Bubble({
       className={cn(
         'relative isolate flex flex-col rounded-2xl wrap-break-word whitespace-pre-wrap',
         isMine ? 'self-end bg-blue' : 'self-start border border-white-10 bg-surface-60',
-        hasPhotos ? 'p-0.75' : 'max-w-65',
+        hasPhotos && photoOnly ? 'overflow-hidden p-0' : hasPhotos ? 'p-0.75' : 'max-w-65',
         message.status === 'sending' && 'opacity-60',
       )}
     >
       {flash !== undefined && <ChatMessageFlash jump={flash} onEnd={onFlashEnd} />}
-      {(message.forward || message.replyTo) && !message.deletedAt && (
-        <div className={cn('max-w-63', hasPhotos ? 'px-2 pt-1.5' : 'px-2.5 pt-2.5')}>
-          {message.forward && <ChatForwardedFrom forward={message.forward} />}
-          {message.replyTo && <ChatReplyQuote preview={message.replyTo} outgoing={isMine} />}
-        </div>
-      )}
-      {hasPhotos && (
-        <div className="relative">
-          <MessagePhotos attachments={photos} onOpen={handleOpen} onError={handlePhotoError} />
-          {/* a photo without text carries its time over the album, as in Telegram */}
-          {!hasText && (
-            <span className="absolute right-2 bottom-2 rounded-[10px] bg-ink-40 px-1.5 py-0.5 text-micro">
-              {time}
-            </span>
-          )}
-        </div>
-      )}
-      {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
-      {hasPhotos && !hasText && reactions && (
-        <div className="flex px-2 pt-1.5 pb-0.75">{reactions}</div>
-      )}
-      {hasText && (
-        <div
-          className={cn(
-            'flex flex-col gap-0.5 pb-2',
-            hasPhotos ? 'max-w-63 px-2.75 pt-1.5' : 'px-3.5 pt-2.5',
-            !hasPhotos && (message.forward || message.replyTo) && 'pt-1',
-          )}
-        >
-          <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>
-            {message.body && !message.deletedAt ? (
-              <ChatMessageText body={message.body} />
-            ) : (
-              chatMessageText(message, t)
-            )}
-          </p>
-          {message.linkPreview && !message.deletedAt && (
-            <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
-          )}
-          <div className="flex items-end gap-1">
-            {reactions}
-            <span
-              className={cn(
-                'ml-auto shrink-0 pl-1 text-micro',
-                isMine ? 'text-white-60' : 'text-white-40',
-              )}
-            >
-              {time}
-            </span>
+      <div className="relative z-[1] flex min-w-0 flex-col">
+        {(message.forward || message.replyTo) && !message.deletedAt && (
+          <div className={cn('max-w-63', hasPhotos ? 'px-2 pt-1.5' : 'px-2.5 pt-2.5')}>
+            {message.forward && <ChatForwardedFrom forward={message.forward} />}
+            {message.replyTo && <ChatReplyQuote preview={message.replyTo} outgoing={isMine} />}
           </div>
-        </div>
-      )}
+        )}
+        {hasPhotos && (
+          <div className="relative">
+            <MessagePhotos
+              attachments={photos}
+              onOpen={handleOpen}
+              onError={handlePhotoError}
+              className={photoOnly ? 'rounded-none' : undefined}
+            />
+            {/* a photo without text carries its time over the album, as in Telegram */}
+            {!hasText && (
+              <span className="absolute right-2 bottom-2 rounded-[10px] bg-ink-40 px-1.5 py-0.5 text-micro">
+                {time}
+              </span>
+            )}
+          </div>
+        )}
+        {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
+        {hasPhotos && !hasText && reactions && (
+          <div className="flex px-2 pt-1.5 pb-0.75">{reactions}</div>
+        )}
+        {hasText && (
+          <div
+            className={cn(
+              'flex flex-col gap-0.5 pb-2',
+              hasPhotos ? 'max-w-63 px-2.75 pt-1.5' : 'px-3.5 pt-2.5',
+              !hasPhotos && (message.forward || message.replyTo) && 'pt-1',
+            )}
+          >
+            <ChatMessageContent message={message} outgoing={isMine} />
+            {(message.deletedAt || chatMessageBodyVisible(message)) && (
+              <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>
+                {chatMessageBodyVisible(message) ? (
+                  <ChatMessageText body={message.body!} />
+                ) : (
+                  chatMessageText(message, t)
+                )}
+              </p>
+            )}
+            {message.linkPreview && !message.deletedAt && (
+              <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
+            )}
+            <div className="flex items-end gap-1">
+              {reactions}
+              <span
+                className={cn(
+                  'ml-auto shrink-0 pl-1 text-micro',
+                  isMine ? 'text-white-60' : 'text-white-40',
+                )}
+              >
+                {time}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

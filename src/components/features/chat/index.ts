@@ -37,3 +37,5 @@ export * from './MessageComposer';
 export * from './MessagePhotos';
 export * from './GroupSettingsScreen';
 export * from './NewGroupScreen';
+export * from './ChatShareDialog';
+export * from './SendToChatButton';

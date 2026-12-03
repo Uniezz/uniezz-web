@@ -6,10 +6,10 @@ export const messageRowStyles = cva('flex w-full min-w-0 flex-col', {
     align: { start: 'items-start', end: 'items-end' },
     // On a phone, every message is 6px apart, as in the app.
     position: {
-      single: 'pb-4 max-lg:pb-1.5',
-      first: 'pb-1 max-lg:pb-1.5',
-      middle: 'pb-1 max-lg:pb-1.5',
-      last: 'pb-4 max-lg:pb-1.5',
+      single: 'pb-2 max-lg:pb-1.5',
+      first: 'pb-0.5 max-lg:pb-1.5',
+      middle: 'pb-0.5 max-lg:pb-1.5',
+      last: 'pb-2 max-lg:pb-1.5',
     },
   },
 });
