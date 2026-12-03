@@ -32,7 +32,7 @@ export function MessagePhotos({
         return (
           <div
             key={rowIndex}
-            className="flex gap-0.5"
+            className="flex min-h-0 gap-0.5 overflow-hidden"
             style={{ height: CHAT_ALBUM_ROW_HEIGHTS[size] ?? 100 }}
           >
             {attachments.slice(start, start + size).map(({ mediaId, url }, offset) => (
@@ -42,13 +42,13 @@ export function MessagePhotos({
                 aria-label={t('app.openImage')}
                 data-ph-capture-attribute-label="Open chat image preview"
                 onClick={() => onOpen(start + offset)}
-                className="min-w-0 flex-1 bg-surface-60 focus-visible:outline-2 focus-visible:outline-blue"
+                className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-surface-60 focus-visible:outline-2 focus-visible:outline-blue"
               >
                 <img
                   src={url}
                   alt={t('app.attachedImage')}
                   onError={onError}
-                  className="size-full object-cover"
+                  className="absolute inset-0 size-full object-cover"
                 />
               </button>
             ))}

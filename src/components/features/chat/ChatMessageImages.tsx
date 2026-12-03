@@ -33,7 +33,7 @@ export function ChatMessageImages({
           aria-label={t('app.openImage')}
           data-ph-capture-attribute-label="Open chat image preview"
           className={cn(
-            'min-h-0 min-w-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue',
+            'relative min-h-0 min-w-0 cursor-pointer overflow-hidden focus-visible:outline-2 focus-visible:outline-blue',
             imageCellLayout(images.length, index),
           )}
           onClick={() => onOpen(index)}
@@ -42,7 +42,7 @@ export function ChatMessageImages({
             src={image.url}
             alt={t('app.attachedImage')}
             onError={onError}
-            className="size-full object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
         </button>
       ))}
