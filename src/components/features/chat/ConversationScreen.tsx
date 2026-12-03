@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { ArrowLeft, Search } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
@@ -60,12 +60,6 @@ import { Message } from './Message';
 import { MessageComposer } from './MessageComposer';
 
 type ComposerValues = { text: string };
-
-// the space under the newest message, so it clears the composer floating over the list
-const threadComponents = {
-  ...listComponents,
-  Footer: () => <div className="h-(--composer-space)" />,
-};
 
 /**
  * Phone-only: the mobile app's conversation screen. Without a conversation, a draft for `userId`: the
@@ -142,8 +136,6 @@ export function ConversationScreen({
   // as in the app, the message jumped to lights up once per jump, not again when it scrolls back in
   const flashKey = `${target}:${search.jump + (quote?.jumps ?? 0)}`;
   const [flashedKey, setFlashedKey] = useState<string>();
-  const [composerHeight, setComposerHeight] = useState(0);
-  const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
   const { mutate: deleteMessage, isPending: isDeleting } = useDeleteChatMessage(id);
   const refreshPhotos = useRefreshChatPhotos();
@@ -203,16 +195,6 @@ export function ConversationScreen({
   useEffect(() => {
     if (isBehind) markRead({ conversationId: id, seq: lastSeq });
   }, [id, lastSeq, isBehind, markRead]);
-
-  // the thread leaves room under its newest message for the composer floating over it
-  useEffect(() => {
-    if (!composer) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setComposerHeight(entry?.borderBoxSize[0]?.blockSize ?? composer.offsetHeight),
-    );
-    observer.observe(composer);
-    return () => observer.disconnect();
-  }, [composer]);
 
   const title = conversation
     ? chatTitle(conversation, t('app.accountDeleted'))
@@ -289,7 +271,7 @@ export function ConversationScreen({
   return (
     <div
       data-hide-bottom-tabs
-      className="flex flex-col gap-3 bg-ink px-4 pt-[max(8px,env(safe-area-inset-top))] max-lg:fixed max-lg:inset-0 max-lg:z-50 lg:h-full lg:rounded-2xl"
+      className="flex min-h-0 flex-col gap-3 bg-ink px-4 pt-[max(8px,env(safe-area-inset-top))] max-lg:fixed max-lg:inset-0 max-lg:z-50 lg:h-full lg:rounded-2xl"
     >
       <div className="flex min-h-11 shrink-0 items-center gap-2.5">
         <UIButton
@@ -341,73 +323,77 @@ export function ConversationScreen({
       {search.query && <ChatThreadSearch search={search} withField={false} />}
       <ChatHighlight.Provider value={search.query}>
         <ChatThreadActionsContext.Provider value={threadActions}>
-          <div className="relative -mx-4 min-h-0 flex-1" role="log" aria-label={t('app.messages')}>
-            {missingTarget ? (
-              <p role="status">{t('chat.messageDeleted')}</p>
-            ) : isError || historyError ? (
-              <div className="px-4">
-                <UIQueryError retry={historyError ? () => void retryHistory() : onRetry} />
-              </div>
-            ) : !isDraft && (isPending || !conversation) ? (
-              <ConversationSkeleton bottom={composerHeight} />
-            ) : (
-              <Virtuoso
-                key={aroundId ?? 'latest'}
-                ref={list}
-                data={messages}
-                firstItemIndex={firstItemIndex}
-                rangeChanged={loadOlderMessages}
-                computeItemKey={messageKey}
-                initialTopMostItemIndex={
-                  targetIndex >= 0 ? { index: targetIndex, align: 'center' } : LATEST_MESSAGE
-                }
-                alignToBottom
-                followOutput={followNewMessages}
-                components={threadComponents}
-                style={{ '--composer-space': `${composerHeight + 8}px` } as CSSProperties}
-                className="scrollbar-hidden h-full"
-                itemContent={(itemIndex, message) => {
-                  const index = itemIndex - firstItemIndex;
-                  return (
-                    <div className="px-4">
-                      <Message
-                        message={message}
-                        previous={messages[index - 1]}
-                        next={messages[index + 1]}
-                        isMine={isOwnMessage(message, me?.id)}
-                        isGroup={isGroup}
-                        isReadShown={message.id === readMessageId}
-                        names={names}
-                        onDelete={setDeleting}
-                        onPhotoError={handlePhotoError}
-                        onPreview={setPreview}
-                        flash={
-                          message.id === target && flashKey !== flashedKey ? flashKey : undefined
-                        }
-                        onFlashEnd={setFlashedKey}
-                      />
-                    </div>
-                  );
-                }}
-              />
-            )}
-            {/* the cat centres on the screen; a draft shows the request's rule instead */}
-            {isEmpty && (
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center"
-                style={{ bottom: composerHeight }}
-              >
-                <UIEmpty>
-                  <p>{isDraft ? t('chat.requestFirstMessage', { name: title }) : t('app.empty')}</p>
-                </UIEmpty>
-              </div>
-            )}
+          <div
+            className="-mx-4 flex min-h-0 flex-1 flex-col"
+            role="log"
+            aria-label={t('app.messages')}
+          >
+            <div className="relative min-h-0 flex-1">
+              {missingTarget ? (
+                <p className="px-4" role="status">
+                  {t('chat.messageDeleted')}
+                </p>
+              ) : isError || historyError ? (
+                <div className="px-4">
+                  <UIQueryError retry={historyError ? () => void retryHistory() : onRetry} />
+                </div>
+              ) : !isDraft && (isPending || !conversation) ? (
+                <ConversationSkeleton />
+              ) : (
+                <Virtuoso
+                  key={aroundId ?? 'latest'}
+                  ref={list}
+                  data={messages}
+                  firstItemIndex={firstItemIndex}
+                  rangeChanged={loadOlderMessages}
+                  computeItemKey={messageKey}
+                  initialTopMostItemIndex={
+                    targetIndex >= 0 ? { index: targetIndex, align: 'center' } : LATEST_MESSAGE
+                  }
+                  alignToBottom
+                  followOutput={followNewMessages}
+                  components={listComponents}
+                  increaseViewportBy={{ top: 400, bottom: 200 }}
+                  skipAnimationFrameInResizeObserver
+                  className="scrollbar-hidden h-full"
+                  itemContent={(itemIndex, message) => {
+                    const index = itemIndex - firstItemIndex;
+                    return (
+                      <div className="px-4">
+                        <Message
+                          message={message}
+                          previous={messages[index - 1]}
+                          next={messages[index + 1]}
+                          isMine={isOwnMessage(message, me?.id)}
+                          isGroup={isGroup}
+                          isReadShown={message.id === readMessageId}
+                          names={names}
+                          onDelete={setDeleting}
+                          onPhotoError={handlePhotoError}
+                          onPreview={setPreview}
+                          flash={
+                            message.id === target && flashKey !== flashedKey ? flashKey : undefined
+                          }
+                          onFlashEnd={setFlashedKey}
+                        />
+                      </div>
+                    );
+                  }}
+                />
+              )}
+              {/* the cat centres on the screen; a draft shows the request's rule instead */}
+              {isEmpty && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+                  <UIEmpty>
+                    <p>
+                      {isDraft ? t('chat.requestFirstMessage', { name: title }) : t('app.empty')}
+                    </p>
+                  </UIEmpty>
+                </div>
+              )}
+            </div>
             {!isError && !historyError && (
-              // over the list's bottom, so messages scroll on under it
-              <div
-                ref={setComposer}
-                className="absolute inset-x-0 bottom-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))]"
-              >
+              <div className="shrink-0 px-4 pb-[max(12px,env(safe-area-inset-bottom))]">
                 {draftUnavailable ? (
                   <p role="status" className="rounded-2xl bg-white-5 p-4 text-secondary">
                     {t('chat.unavailable')}
@@ -502,14 +488,13 @@ export function ConversationScreen({
 }
 
 /** The mobile app's ChatThreadSkeleton: six plain 56px bubbles above the composer, mine on the right. */
-function ConversationSkeleton({ bottom }: { bottom: number }) {
+function ConversationSkeleton() {
   const { t } = useTranslation();
   return (
     <div
       role="status"
       aria-label={t('apiState.loading')}
-      className="flex h-full flex-col justify-end gap-1.5 px-4"
-      style={{ paddingBottom: bottom + 8 }}
+      className="flex h-full flex-col justify-end gap-1.5 px-4 pb-2"
     >
       {CHAT_SKELETON_BUBBLES.map(({ isMine, width }, index) => (
         <span

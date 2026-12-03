@@ -88,7 +88,7 @@ export function useChatMessageList(
   const [oldestId, setOldestId] = useState<string>();
   if (messages[0]?.id !== oldestId) {
     const added = oldestId ? messages.findIndex(({ id }) => id === oldestId) : 0;
-    if (added > 0) setFirstItemIndex(firstItemIndex - added);
+    if (added > 0) setFirstItemIndex((index) => index - added);
     setOldestId(messages[0]?.id);
   }
 
