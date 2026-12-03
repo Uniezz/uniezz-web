@@ -19,7 +19,10 @@ export function ChatMessageReactions({
   className?: string;
 }) {
   const reactions = shownChatReactions(message);
-  if (reactions.length === 0) return null;
+  if (reactions.length === 0) {
+    // the meta row keeps this height, so a reaction that arrives later does not resize the row
+    return <span className={cn('mr-auto h-5 shrink-0', className)} aria-hidden="true" />;
+  }
   return (
     <span className={cn('-my-0.5 mr-auto flex min-w-0 flex-wrap gap-1', className)}>
       {reactions.map(({ emoji, count, mine }) => (

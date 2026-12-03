@@ -304,8 +304,10 @@ function Bubble({
           </div>
         )}
         {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
-        {hasPhotos && !hasText && reactions && (
-          <div className="flex px-2 pt-1.5 pb-0.75">{reactions}</div>
+        {hasPhotos && !hasText && onReact && (
+          <div className="flex min-h-5 px-2 pt-1.5 pb-0.75">
+            <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
+          </div>
         )}
         {hasText && (
           <div
@@ -328,7 +330,7 @@ function Bubble({
             {message.linkPreview && !message.deletedAt && (
               <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
             )}
-            <div className="flex items-end gap-1">
+            <div className="flex min-h-5 items-end gap-1">
               {reactions}
               <span
                 className={cn(

@@ -119,9 +119,11 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           )}
           meta={
             isDeleted ? null : (
-              <div className={cn(photoOnly && 'px-3.5 pb-2')}>
+              <div
+                className={cn('flex min-h-5 w-full items-end gap-1', photoOnly && 'px-3.5 pb-2')}
+              >
                 <ChatMessageReactions message={message} outgoing={outgoing} onToggle={react} />
-                <span className="flex items-center gap-1 self-end">
+                <span className="ml-auto flex shrink-0 items-center gap-1 self-end">
                   <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
                 </span>
               </div>
