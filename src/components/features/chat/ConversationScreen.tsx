@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router';
+import { useLocation, useNavigate } from '@tanstack/react-router';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -82,6 +82,7 @@ export function ConversationScreen({
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const chatHref = useLocation({ select: (location) => location.href });
   const isDraft = Boolean(userId) && !conversation;
   const { data: me } = useMyProfile();
   const { data: student } = usePublicProfile(userId ?? '', isDraft);
@@ -220,7 +221,7 @@ export function ConversationScreen({
       void navigate({
         to: '/connections/students/$profileId',
         params: { profileId: peerId },
-        search: { studentSearch: undefined },
+        search: { studentSearch: undefined, from: chatHref },
       });
   };
 

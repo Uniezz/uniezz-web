@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { ChatEvent, ChatPoll } from '@/@types';
 import type { ChatMessage } from '@/@types';
-import { answeredEvent, chatMessageBodyVisible, votedPoll } from './chat';
+import {
+  answeredEvent,
+  chatMessageBodyVisible,
+  chatReturnPathMatchesConversation,
+  DRAFT_CHAT_ID,
+  votedPoll,
+} from './chat';
 
 test('votedPoll moves the viewer’s votes and counts them once', () => {
   const poll = {
@@ -34,4 +40,13 @@ test('answeredEvent moves the viewer’s answer between the counts', () => {
     maybe: 0,
   });
   assert.deepEqual(answeredEvent(event, null), { ...event, myAnswer: null, maybe: 0 });
+});
+
+test('chatReturnPathMatchesConversation reads chat return paths', () => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  const from = `/chat?conversationId=${id}`;
+  assert.equal(chatReturnPathMatchesConversation(from, id), true);
+  assert.equal(chatReturnPathMatchesConversation(from, 'other'), false);
+  const draftFrom = `/chat?conversationId=${DRAFT_CHAT_ID}&userId=u1`;
+  assert.equal(chatReturnPathMatchesConversation(draftFrom, DRAFT_CHAT_ID, 'u1'), true);
 });

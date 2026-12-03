@@ -47,6 +47,7 @@ import {
   apiErrorKey,
   CHAT_CHOICE_KINDS,
   chatKeys,
+  chatReturnPathMatchesConversation,
   createPendingMessage,
   DRAFT_CHAT_ID,
   getChatDraft,
@@ -75,6 +76,7 @@ import type {
 } from '@/@types';
 import type { ChatMessagePages } from '@/utils';
 import i18n from '@/i18n';
+import { returnPathSchema } from '@/schemas/routeSearch';
 import { useMyProfile } from './useMyProfile';
 
 export function useConversations() {
@@ -718,8 +720,17 @@ export function useOpenDirectChat() {
     meta: { analyticsAction: 'chat_direct_open' },
     mutationFn: openDirectConversation,
   });
+  const returnToOpenChat = (conversationId: string, userId: string) => {
+    const { pathname, search } = router.state.location;
+    const from = returnPathSchema.parse(search.from);
+    if (!from || !pathname.endsWith(`/connections/students/${userId}`)) return false;
+    if (!chatReturnPathMatchesConversation(from, conversationId, userId)) return false;
+    void router.navigate({ href: from, replace: true });
+    return true;
+  };
   // as the app's dismissTo + push: from elsewhere the chat list goes under the chat, so Back lands there
   const openConversation = async (conversationId: string, userId?: string) => {
+    if (userId && returnToOpenChat(conversationId, userId)) return;
     const { pathname, search } = router.state.location;
     const isOnChatList =
       ['/chat', '/chat/'].includes(pathname) &&
@@ -732,10 +743,12 @@ export function useOpenDirectChat() {
       queryClient,
       (row) => row.kind === 'direct' && row.peer?.id === userId,
     );
-    if (cached) return openConversation(cached.id);
+    if (cached && returnToOpenChat(cached.id, userId)) return;
+    if (cached) return openConversation(cached.id, userId);
     try {
       const { id } = await mutateAsync(userId);
-      await openConversation(id);
+      if (returnToOpenChat(id, userId)) return refetchChatConversation(queryClient, id);
+      await openConversation(id, userId);
       return refetchChatConversation(queryClient, id);
     } catch (error) {
       if (apiErrorCode(error) === 'request_required') {

@@ -178,6 +178,39 @@ export const chatRequestsLabel = (label: string, count: number, hasMore: boolean
 export const isChatRequestBlocking = (conversation: ChatConversation) =>
   conversation.status === 'pending' && (conversation.incoming === true || conversation.lastSeq > 0);
 
+/** `from` on a student profile when the profile was opened from a chat screen. */
+const chatReturnPathOrigin = () => {
+  const origin = globalThis.location?.origin;
+  return origin?.startsWith('http') ? origin : 'http://localhost';
+};
+
+export function conversationIdFromChatReturnPath(from: string | undefined): string | undefined {
+  if (!from) return undefined;
+  try {
+    const { pathname, searchParams } = new URL(from, chatReturnPathOrigin());
+    if (!['/chat', '/chat/'].includes(pathname)) return undefined;
+    return searchParams.get('conversationId') ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function chatReturnPathMatchesConversation(
+  from: string | undefined,
+  conversationId: string,
+  userId?: string,
+): boolean {
+  const fromConversationId = conversationIdFromChatReturnPath(from);
+  if (!fromConversationId) return false;
+  if (fromConversationId === conversationId) return true;
+  if (fromConversationId !== DRAFT_CHAT_ID || !userId || !from) return false;
+  try {
+    return new URL(from, chatReturnPathOrigin()).searchParams.get('userId') === userId;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * A message as one line, as the app shows it: the body, "Message deleted", "Photo", or the system
  * sentence naming who did what. `names` resolves member ids; an unknown id reads as "someone".

@@ -1,6 +1,7 @@
 import { useThreadSearch } from '@/hooks/useThreadSearch';
 import { ChatHighlight } from './ChatMessageText';
 import { ChatThreadSearch } from './ChatThreadSearch';
+import { useLocation, useNavigate } from '@tanstack/react-router';
 import { Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +26,8 @@ export function ChatThread({
   onBack: () => void;
 }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const chatHref = useLocation({ select: (location) => location.href });
   const search = useThreadSearch(conversation.id);
   const searchButton = useRef<HTMLButtonElement>(null);
   const focusSearchButton = () => searchButton.current?.focus();
@@ -66,6 +69,16 @@ export function ChatThread({
           roles={conversation.peer?.roles}
           avatarUrl={chatAvatar(conversation)}
           onBack={onBack}
+          onOpenProfile={
+            conversation.kind === 'direct' && conversation.peer?.id
+              ? () =>
+                  void navigate({
+                    to: '/connections/students/$profileId',
+                    params: { profileId: conversation.peer!.id! },
+                    search: { studentSearch: undefined, from: chatHref },
+                  })
+              : undefined
+          }
           status={<ChatStatus conversation={conversation} />}
         >
           <UIButton
