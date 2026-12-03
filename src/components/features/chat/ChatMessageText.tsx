@@ -3,6 +3,15 @@ import deburr from 'lodash/deburr';
 import { shortChatLink, splitChatText } from '@/utils';
 
 export const ChatHighlight = createContext('');
+
+/** Lights a bubble up once for each jump to it: a new `jump` restarts the flash. Its bubble is `relative isolate`. */
+export const ChatMessageFlash = ({ jump }: { jump: number }) => (
+  <span
+    key={jump}
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-white-20 motion-safe:animate-message-flash"
+  />
+);
 function highlight(value: string, words: string[]) {
   if (!words.length) return value;
   const pieces = Array.from(value);

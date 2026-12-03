@@ -17,7 +17,7 @@ import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
 import { ChatReplyQuote } from './ChatReplyQuote';
 import type { ChatPreviewState } from './ChatImagePreview';
-import { ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
 
 export type MessageProps = {
@@ -35,6 +35,8 @@ export type MessageProps = {
   onDelete: (message: ChatMessageView) => void;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
+  /** set on the message a quote or search jumped to: it lights up once per jump */
+  flash?: number;
 };
 
 const isSameDay = (a: string, b: string) =>
@@ -52,6 +54,7 @@ export const Message = memo(function Message({
   onDelete,
   onPhotoError,
   onPreview,
+  flash,
 }: MessageProps) {
   const { t, i18n } = useTranslation();
   const isNewDay = !previous || !isSameDay(previous.createdAt, message.createdAt);
@@ -87,6 +90,7 @@ export const Message = memo(function Message({
               isMine={isMine}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
+              flash={flash}
             />
           ) : isMine ? (
             <BubbleWithMenu
@@ -95,6 +99,7 @@ export const Message = memo(function Message({
               onDelete={onDelete}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
+              flash={flash}
             />
           ) : (
             <ReportButton
@@ -108,6 +113,7 @@ export const Message = memo(function Message({
                   onReport={onOpen}
                   onPhotoError={onPhotoError}
                   onPreview={onPreview}
+                  flash={flash}
                 />
               )}
             />
@@ -144,6 +150,7 @@ type BubbleProps = {
   isMine: boolean;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
+  flash?: number;
   /** toggles a reaction chip; a pending or deleted message has none */
   onReact?: (emoji: ChatReactionEmoji) => void;
 };
@@ -217,7 +224,7 @@ function BubbleWithMenu({
   );
 }
 
-function Bubble({ message, isMine, onPhotoError, onPreview, onReact }: BubbleProps) {
+function Bubble({ message, isMine, onPhotoError, onPreview, onReact, flash }: BubbleProps) {
   const { t, i18n } = useTranslation();
   const photos = message.attachments ?? [];
   const hasPhotos = photos.length > 0;
@@ -236,12 +243,13 @@ function Bubble({ message, isMine, onPhotoError, onPreview, onReact }: BubblePro
   return (
     <div
       className={cn(
-        'flex flex-col rounded-2xl wrap-break-word whitespace-pre-wrap',
+        'relative isolate flex flex-col rounded-2xl wrap-break-word whitespace-pre-wrap',
         isMine ? 'self-end bg-blue' : 'self-start border border-white-10 bg-surface-60',
         hasPhotos ? 'p-0.75' : 'max-w-65',
         message.status === 'sending' && 'opacity-60',
       )}
     >
+      {flash !== undefined && <ChatMessageFlash jump={flash} />}
       {(message.forward || message.replyTo) && !message.deletedAt && (
         <div className={cn('max-w-63', hasPhotos ? 'px-2 pt-1.5' : 'px-2.5 pt-2.5')}>
           {message.forward && <ChatForwardedFrom forward={message.forward} />}

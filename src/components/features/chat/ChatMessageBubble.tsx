@@ -18,7 +18,7 @@ import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
-import { ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
 import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatMessageRow } from './ChatMessageRow';
 import { ChatReactionPicker } from './ChatReactionPicker';
@@ -36,6 +36,8 @@ export type ChatMessageBubbleProps = {
   onPreview: (preview: ChatPreviewState) => void;
   onReport: (message: ChatMessageView) => void;
   onDelete: (message: ChatMessageView) => void;
+  /** set on the message a quote or search jumped to: it lights up once per jump */
+  flash?: number;
 };
 
 /** One message row. It is memoized, so loading older pages does not re-render the rows on screen. */
@@ -48,6 +50,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   onPreview,
   onReport,
   onDelete,
+  flash,
 }: ChatMessageBubbleProps) {
   const { t } = useTranslation();
   const { sender, body } = message;
@@ -102,7 +105,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           variant={outgoing ? 'out' : 'in'}
           tail={endsGroup && !isDeleted}
           className={cn(
-            'max-w-full min-w-0 ring-inset group-has-[+:popover-open]/message:ring-2',
+            'relative isolate max-w-full min-w-0 ring-inset group-has-[+:popover-open]/message:ring-2',
             outgoing ? 'ring-sky' : 'ring-blue',
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
@@ -118,6 +121,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             )
           }
         >
+          {flash !== undefined && <ChatMessageFlash jump={flash} />}
           {isDeleted ? (
             <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
               <Ban size={13} aria-hidden="true" />

@@ -104,6 +104,7 @@ export function ChatMessageList({
           onPreview={onPreview}
           onReport={openReport}
           onDelete={openDelete}
+          flash={message.id === target ? (jump ?? 0) : undefined}
         />
       </>
     );

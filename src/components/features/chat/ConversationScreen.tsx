@@ -368,6 +368,9 @@ export function ConversationScreen({
                         onDelete={setDeleting}
                         onPhotoError={handlePhotoError}
                         onPreview={setPreview}
+                        flash={
+                          message.id === target ? search.jump + (quote?.jumps ?? 0) : undefined
+                        }
                       />
                     </div>
                   );
