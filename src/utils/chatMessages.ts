@@ -113,25 +113,31 @@ export function removeMessage(data: ChatMessagePages | undefined, clientId: stri
   };
 }
 
-/** Empties a message and marks it as deleted, as the server does. */
-export function markMessageDeleted(data: ChatMessagePages | undefined, messageId: string) {
+/** Changes one message wherever the loaded pages hold it. */
+export function patchMessage(
+  data: ChatMessagePages | undefined,
+  messageId: string,
+  patch: (message: ChatMessageView) => ChatMessageView,
+) {
   if (!data) return data;
-  const deleted = {
-    deletedAt: new Date().toISOString(),
-    body: null,
-    attachments: null,
-    payload: {},
-  };
   return {
     ...data,
     pages: data.pages.map((page) => ({
       ...page,
-      items:
-        page.items?.map((item) => (item.id === messageId ? { ...item, ...deleted } : item)) ??
-        page.items,
+      items: page.items?.map((item) => (item.id === messageId ? patch(item) : item)) ?? page.items,
     })),
   };
 }
+
+/** Empties a message and marks it as deleted, as the server does. */
+export const markMessageDeleted = (data: ChatMessagePages | undefined, messageId: string) =>
+  patchMessage(data, messageId, (message) => ({
+    ...message,
+    deletedAt: new Date().toISOString(),
+    body: null,
+    attachments: null,
+    payload: {},
+  }));
 
 /** The message the student sees right after pressing send, before the server answers. */
 export function createPendingMessage(

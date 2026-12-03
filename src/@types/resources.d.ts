@@ -259,6 +259,8 @@ export default interface Resources {
       "olderMatch": "Older match",
       "owner": "Owner",
       "photo": "Photo",
+      "react": "React",
+      "reactions": "Reactions",
       "read": "Read",
       "removeMemberTitle": "Remove {{name}}?",
       "report": "Report",

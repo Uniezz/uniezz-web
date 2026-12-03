@@ -298,7 +298,9 @@
     "noChatsYet": "Nie masz jeszcze czatów",
     "noChatsYetHint": "Połącz się z kimś lub otwórz post, aby zacząć rozmowę.",
     "findPeople": "Znajdź ludzi",
-    "noGroups": "Nie masz jeszcze grup"
+    "noGroups": "Nie masz jeszcze grup",
+    "react": "Reakcja",
+    "reactions": "Reakcje"
   },
   "common": {
     "appName": "uniezz"

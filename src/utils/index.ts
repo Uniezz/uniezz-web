@@ -15,6 +15,7 @@ export * from './chatDrafts';
 export * from './chatGroups';
 export * from './chatKeys';
 export * from './chatMessages';
+export * from './chatReactions';
 export * from './chatSkeletonData';
 export * from './chatText';
 export * from './compressImage';

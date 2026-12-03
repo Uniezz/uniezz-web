@@ -10,6 +10,8 @@ export type ChatMember = Schemas['Member'];
 export type ChatMessage = Schemas['Message'];
 export type ChatMessageKind = ChatMessage['kind'];
 export type ChatConversationKind = ChatConversation['kind'];
+export type ChatReactionEmoji = Schemas['ReactToChatMessageInputBody']['emoji'];
+export type ChatReactionEntry = Schemas['Reaction'];
 
 /** One page of a chat list. `nextCursor` is null on the last page. */
 export type ChatPage<T> = { items: T[] | null; nextCursor: string | null };

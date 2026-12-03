@@ -292,7 +292,9 @@
     "noChatsYet": "Noch keine Chats",
     "noChatsYetHint": "Vernetze dich mit jemandem oder öffne einen Beitrag, um ein Gespräch zu beginnen.",
     "findPeople": "Leute finden",
-    "noGroups": "Noch keine Gruppen"
+    "noGroups": "Noch keine Gruppen",
+    "react": "Reagieren",
+    "reactions": "Reaktionen"
   },
   "common": {
     "appName": "uniezz"

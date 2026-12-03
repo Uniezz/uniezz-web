@@ -10,6 +10,7 @@ import { UIAvatar } from '@/ui/components/UIAvatar';
 import { UIContextMenu } from '@/ui/components/UIContextMenu';
 import { cn } from '@/ui/cn';
 import { chatClock, initials } from '@/utils/chat';
+import { shownChatReactions } from '@/utils/chatReactions';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
@@ -17,7 +18,10 @@ import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
 import { ChatMessageText } from './ChatMessageText';
+import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatMessageRow } from './ChatMessageRow';
+import { ChatReactionPicker } from './ChatReactionPicker';
+import { ChatReactionsDialog } from './ChatReactionsDialog';
 
 export type ChatMessageBubbleProps = {
   message: ChatMessageView;
@@ -42,7 +46,8 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
 }: ChatMessageBubbleProps) {
   const { t } = useTranslation();
   const { sender, body } = message;
-  const { options, selectAction } = useChatMessageMenu(message, outgoing, onReport, onDelete);
+  const { options, selectAction, canReact, myEmoji, react, isReactionsOpen, setIsReactionsOpen } =
+    useChatMessageMenu(message, outgoing, onReport, onDelete);
   const refreshPhotos = useRefreshChatPhotos();
 
   const isDeleted = message.deletedAt !== null;
@@ -62,6 +67,20 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
       <UIContextMenu
         options={options}
         onSelect={selectAction}
+        header={
+          canReact
+            ? (close) => (
+                <ChatReactionPicker
+                  selected={myEmoji}
+                  onPick={(emoji) => {
+                    close();
+                    react(emoji);
+                  }}
+                  className="mb-1 border-b border-white-10 pb-1.5"
+                />
+              )
+            : undefined
+        }
         align={outgoing ? 'end' : 'start'}
         className="group/message w-fit max-w-[80%] min-w-0"
       >
@@ -99,6 +118,11 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           ) : null}
         </ChatBubble>
       </UIContextMenu>
+      {!isDeleted && shownChatReactions(message).length > 0 ? (
+        <div className="flex max-w-[80%] flex-wrap gap-1.5 pt-1.5">
+          <ChatMessageReactions message={message} onToggle={react} />
+        </div>
+      ) : null}
       {/* a group names the sender under the last message of a run, as in the app */}
       {isGroup && !outgoing && endsGroup ? (
         <Link
@@ -119,6 +143,11 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           <span className="truncate">{senderName}</span>
         </Link>
       ) : null}
+      <ChatReactionsDialog
+        message={message}
+        open={isReactionsOpen}
+        onOpenChange={setIsReactionsOpen}
+      />
     </ChatMessageRow>
   );
 });

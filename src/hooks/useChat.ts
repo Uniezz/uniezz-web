@@ -24,10 +24,12 @@ import {
   getChatMessageChanges,
   getChatMessages,
   getChatRequests,
+  getChatReactions,
   getMyChatSettings,
   leaveChatGroup,
   markChatRead,
   openDirectConversation,
+  reactToChatMessage,
   removeChatMember,
   renameChatGroup,
   sendChatMessage,
@@ -44,12 +46,20 @@ import {
   mergeFetchedMessages,
   newestChangeSeq,
   patchCachedItem,
+  patchMessage,
+  reactedMessage,
   removeMessage,
   setChatDraft,
   toast,
   upsertMessage,
 } from '@/utils';
-import type { ChatConversation, ChatMessage, ChatPage, SendMessageInput } from '@/@types';
+import type {
+  ChatConversation,
+  ChatMessage,
+  ChatPage,
+  ChatReactionEmoji,
+  SendMessageInput,
+} from '@/@types';
 import type { ChatMessagePages } from '@/utils';
 import i18n from '@/i18n';
 import { useMyProfile } from './useMyProfile';
@@ -141,6 +151,43 @@ export function useDeleteMessage() {
       void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
     },
     onError: () => toast.error(i18n.t('apiState.error')),
+  });
+}
+
+/**
+ * Sets or takes back my reaction at once. Taps on one message queue up, and only the last one settled
+ * catches the thread up, so a quick second tap is not undone by the first answer.
+ */
+export function useReactToMessage({ id, conversationId }: ChatMessage) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.messages(conversationId), 'reaction', id];
+  return useMutation({
+    meta: { analyticsAction: 'chat_reaction' },
+    mutationKey,
+    scope: { id: `chat-reaction-${id}` },
+    mutationFn: (emoji: ChatReactionEmoji | null) => reactToChatMessage(id, emoji),
+    onMutate: async (emoji) => {
+      const queryKey = chatKeys.messages(conversationId);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueriesData<ChatMessagePages>({ queryKey }, (data) =>
+        patchMessage(data, id, (message) => reactedMessage(message, emoji)),
+      );
+    },
+    onError: () => toast.error(i18n.t('apiState.error')),
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey }) === 1
+        ? catchUpChatThread(queryClient, conversationId)
+        : undefined,
+  });
+}
+
+/** Who reacted to a message, latest first; `emoji` keeps one emoji. */
+export function useChatReactions(messageId: string, emoji?: ChatReactionEmoji) {
+  return useInfiniteQuery({
+    queryKey: [...chatKeys.all, 'reactions', messageId, emoji ?? 'all'],
+    queryFn: ({ pageParam }) => getChatReactions(messageId, emoji, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
   });
 }
 

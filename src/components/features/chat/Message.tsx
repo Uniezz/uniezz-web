@@ -7,9 +7,12 @@ import { ReportButton } from '@/components/features/reports';
 import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
-import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
+import { appChatDay, authorName, chatClock, chatMessageText, shownChatReactions } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
 import { ChatLinkPreview } from './ChatLinkPreview';
+import { ChatMessageReactions } from './ChatMessageReactions';
+import { ChatReactionPicker } from './ChatReactionPicker';
+import { ChatReactionsDialog } from './ChatReactionsDialog';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
@@ -146,12 +149,13 @@ function BubbleWithMenu({
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { message, isMine } = props;
-  const { options, selectAction } = useChatMessageMenu(
-    message,
-    isMine,
-    () => onReport?.(),
-    (deleted) => onDelete?.(deleted),
-  );
+  const { options, selectAction, canReact, myEmoji, react, isReactionsOpen, setIsReactionsOpen } =
+    useChatMessageMenu(
+      message,
+      isMine,
+      () => onReport?.(),
+      (deleted) => onDelete?.(deleted),
+    );
   const longPress = useLongPress(() => setIsMenuOpen(options.length > 0));
   return (
     <>
@@ -164,12 +168,39 @@ function BubbleWithMenu({
       >
         <Bubble {...props} />
       </div>
+      {shownChatReactions(message).length > 0 && (
+        <div
+          className={cn(
+            'flex max-w-[85%] flex-wrap gap-1.5 pt-1',
+            isMine ? 'justify-end self-end' : 'self-start',
+          )}
+        >
+          <ChatMessageReactions message={message} onToggle={react} />
+        </div>
+      )}
       <ChatActionSheet
         open={isMenuOpen}
         onOpenChange={setIsMenuOpen}
         title={t('app.moreOptions')}
         options={options}
         onSelect={selectAction}
+        header={
+          canReact && (
+            <ChatReactionPicker
+              selected={myEmoji}
+              onPick={(emoji) => {
+                setIsMenuOpen(false);
+                react(emoji);
+              }}
+              className="mt-2 gap-1 rounded-2xl border border-white-10 bg-white-5 p-1.5"
+            />
+          )
+        }
+      />
+      <ChatReactionsDialog
+        message={message}
+        open={isReactionsOpen}
+        onOpenChange={setIsReactionsOpen}
       />
     </>
   );

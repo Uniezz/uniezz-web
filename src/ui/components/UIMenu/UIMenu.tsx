@@ -1,5 +1,12 @@
 import { Check } from 'lucide-react';
-import { Fragment, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import {
+  Fragment,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 import { type Option } from '@/@types';
 import { cn } from '@/ui/cn';
 import { UIButton } from '../UIButton';
@@ -12,6 +19,8 @@ export type UIMenuProps = Omit<ComponentProps<'div'>, 'onSelect' | 'ref'> & {
   onSelect: (value: string) => void;
   /** `compact` has smaller rows, for a list of actions. */
   size?: 'md' | 'compact';
+  /** Content above the options, such as a row of reactions. */
+  header?: ReactNode;
 };
 
 export const UIMenu = ({
@@ -19,6 +28,7 @@ export const UIMenu = ({
   value,
   onSelect,
   size = 'md',
+  header,
   className,
   ...props
 }: UIMenuProps) => {
@@ -40,6 +50,7 @@ export const UIMenu = ({
       ref={ref}
       className={cn(menuStyles({ size }), opensUp && 'top-auto bottom-full mt-0 mb-2', className)}
     >
+      {header}
       {options.map((option, index) => {
         const isActive = option.value === value;
 

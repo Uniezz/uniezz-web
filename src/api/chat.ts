@@ -1,4 +1,4 @@
-import type { UpdateChatSettingsInput } from '@/@types';
+import type { ChatReactionEmoji, UpdateChatSettingsInput } from '@/@types';
 import { api } from './client';
 
 export const CHAT_PAGE_SIZE = 50;
@@ -97,6 +97,25 @@ export async function getChatMessage(messageId: string) {
 /** A deleted message stays as a "Message deleted" tombstone. */
 export async function deleteChatMessage(messageId: string) {
   await api.DELETE('/chat/messages/{id}', { params: { path: { id: messageId } } });
+}
+
+/** Sets the viewer's reaction to a message; null takes it back. */
+export async function reactToChatMessage(messageId: string, emoji: ChatReactionEmoji | null) {
+  const params = { path: { id: messageId } };
+  if (emoji) await api.PUT('/chat/messages/{id}/reaction', { params, body: { emoji } });
+  else await api.DELETE('/chat/messages/{id}/reaction', { params });
+}
+
+/** Who reacted to a message, latest first; `emoji` keeps one emoji. */
+export async function getChatReactions(
+  messageId: string,
+  emoji?: ChatReactionEmoji,
+  cursor?: string,
+) {
+  const { data } = await api.GET('/chat/messages/{id}/reactions', {
+    params: { path: { id: messageId }, query: { emoji, cursor, limit: CHAT_PAGE_SIZE } },
+  });
+  return data!;
 }
 
 export async function getMyChatSettings() {

@@ -298,7 +298,9 @@
     "noChatsYet": "Пакуль няма чатаў",
     "noChatsYetHint": "Знайдзіце кантакт або адкрыйце пост, каб пачаць размову.",
     "findPeople": "Знайсці людзей",
-    "noGroups": "Пакуль няма груп"
+    "noGroups": "Пакуль няма груп",
+    "react": "Рэакцыя",
+    "reactions": "Рэакцыі"
   },
   "common": {
     "appName": "uniezz"

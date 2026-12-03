@@ -11,6 +11,8 @@ export type UIContextMenuProps = {
   align?: 'start' | 'end';
   children: ReactNode;
   className?: string;
+  /** Content above the options; `close` hides the menu after a pick there. */
+  header?: (close: () => void) => ReactNode;
 };
 
 const LONG_PRESS_MS = 500;
@@ -25,6 +27,7 @@ export const UIContextMenu = ({
   align = 'start',
   children,
   className,
+  header,
 }: UIContextMenuProps) => {
   const id = useId();
   const menuId = `context-menu-${id}`;
@@ -81,8 +84,10 @@ export const UIContextMenu = ({
     event.stopPropagation();
   }
 
+  const close = () => document.getElementById(menuId)?.hidePopover();
+
   function selectOption(value: string) {
-    document.getElementById(menuId)?.hidePopover();
+    close();
     onSelect(value);
   }
 
@@ -110,6 +115,7 @@ export const UIContextMenu = ({
           id={menuId}
           popover="auto"
           options={options}
+          header={header?.(close)}
           value=""
           size="compact"
           style={{
