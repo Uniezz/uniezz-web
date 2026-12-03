@@ -1,4 +1,4 @@
-import { useId, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
 import type { Option } from '@/@types';
 import { cn } from '../../cn';
@@ -20,6 +20,7 @@ const LONG_PRESS_MS = 500;
 /**
  * Right-clicking the content, or a long press on a touch screen, opens a menu of actions under it.
  * Without options there is no menu. The menu is a native popover, like the one in `UISelect`.
+ * While it is open, the content carries `data-menu-open`.
  */
 export const UIContextMenu = ({
   options,
@@ -35,6 +36,9 @@ export const UIContextMenu = ({
   const hasOptions = options.length > 0;
   const pressTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const isPressed = useRef(false);
+  // Chrome does not always restyle `:has(+ :popover-open)` when the menu closes, so the open state
+  // marks the content as `data-menu-open` instead
+  const [isOpen, setIsOpen] = useState(false);
 
   const open = () => document.getElementById(menuId)?.togglePopover(true);
 
@@ -100,6 +104,7 @@ export const UIContextMenu = ({
           className,
         )}
         style={{ anchorName: anchor }}
+        data-menu-open={isOpen || undefined}
         {...(hasOptions && {
           onContextMenu: openMenu,
           onPointerDown: startPress,
@@ -129,6 +134,7 @@ export const UIContextMenu = ({
           }}
           className="max-h-72 overflow-y-auto bg-surface not-open:hidden"
           onSelect={selectOption}
+          onToggle={(event) => setIsOpen(event.newState === 'open')}
         />
       ) : null}
     </>

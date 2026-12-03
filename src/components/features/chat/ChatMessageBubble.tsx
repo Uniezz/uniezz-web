@@ -107,7 +107,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           variant={outgoing ? 'out' : 'in'}
           tail={endsGroup && !isDeleted}
           className={cn(
-            'relative isolate max-w-full min-w-0 ring-inset group-has-[+:popover-open]/message:ring-2',
+            'relative isolate max-w-full min-w-0 ring-inset group-data-menu-open/message:ring-2',
             outgoing ? 'ring-sky' : 'ring-blue',
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
