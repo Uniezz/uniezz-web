@@ -49,7 +49,7 @@ function NotificationList({ onNavigate }: { onNavigate: () => void }) {
     });
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-1 flex-col gap-3">
       {notifications.length > 0 && (
         <UIButton
           bg="secondary"
@@ -73,9 +73,12 @@ function NotificationList({ onNavigate }: { onNavigate: () => void }) {
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <UIEmpty>
-          <p>{t('notifications.empty')}</p>
-        </UIEmpty>
+        // the cat sits in the middle of the panel, as on a screen
+        <div className="flex flex-1 flex-col justify-center">
+          <UIEmpty>
+            <p>{t('notifications.empty')}</p>
+          </UIEmpty>
+        </div>
       ) : (
         <ul className="flex flex-col gap-1 pb-10" aria-busy={isFetchingNextPage}>
           {notifications.map((notification) => (
