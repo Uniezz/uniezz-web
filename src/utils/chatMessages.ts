@@ -8,6 +8,7 @@ type Sender = {
   firstName: string | null;
   lastName: string | null;
   avatarUrl: string | null;
+  roles: string[] | null;
   universityId: string;
 };
 
@@ -165,6 +166,7 @@ export function createPendingMessage(
       firstName: me?.firstName ?? null,
       lastName: me?.lastName ?? null,
       avatarUrl: me?.avatarUrl ?? null,
+      roles: me?.roles ?? null,
       universityId: me?.universityId ?? null,
       deleted: false,
     },
