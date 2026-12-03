@@ -1,1 +1,1 @@
-export * from './UINotificationsLink';
+export * from './UINotificationsButton';

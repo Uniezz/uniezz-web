@@ -10,8 +10,11 @@ import type { NotificationEvent } from '@/utils';
 /** One notification: who did what, a preview, and when. Opening it removes it from the list. */
 export function NotificationRow({
   notification,
+  onNavigate,
 }: {
   notification: AppNotification & { event: NotificationEvent };
+  /** it leaves for the post, course or profile: the panel holding it closes */
+  onNavigate?: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -29,6 +32,7 @@ export function NotificationRow({
 
   function open() {
     remove(id);
+    onNavigate?.();
     const target = notificationTarget(notification);
     if (target.kind === 'post')
       void navigate({ to: '/feed/post/$postId', params: { postId: target.id } });
@@ -49,6 +53,7 @@ export function NotificationRow({
         params={{ profileId: actor.id }}
         search={{ studentSearch: undefined }}
         aria-label={name}
+        onClick={onNavigate}
         data-ph-capture-attribute-label="Open notification student profile"
         className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-blue"
       >

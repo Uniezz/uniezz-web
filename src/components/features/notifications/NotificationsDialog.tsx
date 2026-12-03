@@ -3,22 +3,34 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatConfirm } from '@/components/features/chat';
-import {
-  useClearNotifications,
-  useEndReached,
-  useGoBack,
-  useMyNotifications,
-  useScrolledPast,
-} from '@/hooks';
-import { UIEmpty, UIQueryError, UITopbar } from '@/ui/components';
-import { HEADER_COMPACT_OFFSET, isKnownNotification, toast } from '@/utils';
+import { useClearNotifications, useEndReached, useMyNotifications } from '@/hooks';
+import { UIButton, UIDialog, UIEmpty, UIQueryError } from '@/ui/components';
+import { isKnownNotification, toast } from '@/utils';
 import { NotificationRow } from './NotificationRow';
 
-/** The student's notifications, newest first; Clear all empties the list. */
-export function NotificationsScreen() {
+/** The student's notifications, newest first, in a panel on the right; Clear all empties the list. */
+export function NotificationsDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { t } = useTranslation();
-  const goBack = useGoBack();
-  const isCompact = useScrolledPast(HEADER_COMPACT_OFFSET);
+  return (
+    <UIDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      placement="right"
+      title={t('notifications.title')}
+    >
+      {open && <NotificationList onNavigate={() => onOpenChange(false)} />}
+    </UIDialog>
+  );
+}
+
+function NotificationList({ onNavigate }: { onNavigate: () => void }) {
+  const { t } = useTranslation();
   const [isClearOpen, setIsClearOpen] = useState(false);
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useMyNotifications();
@@ -38,23 +50,17 @@ export function NotificationsScreen() {
 
   return (
     <div className="flex flex-col gap-3">
-      <UITopbar
-        title={t('notifications.title')}
-        compact={isCompact}
-        onBack={() => goBack({ to: '/profile' })}
-        actions={
-          notifications.length > 0
-            ? [
-                {
-                  label: t('notifications.clearAll'),
-                  icon: Trash2,
-                  onClick: () => setIsClearOpen(true),
-                  danger: true,
-                },
-              ]
-            : undefined
-        }
-      />
+      {notifications.length > 0 && (
+        <UIButton
+          bg="secondary"
+          size="sm"
+          onClick={() => setIsClearOpen(true)}
+          className="gap-1.5 self-end text-red"
+        >
+          <Trash2 size={14} aria-hidden="true" />
+          {t('notifications.clearAll')}
+        </UIButton>
+      )}
       {isError ? (
         <UIQueryError retry={() => void refetch()} />
       ) : isPending ? (
@@ -67,14 +73,14 @@ export function NotificationsScreen() {
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <UIEmpty isScreenCentred>
+        <UIEmpty>
           <p>{t('notifications.empty')}</p>
         </UIEmpty>
       ) : (
         <ul className="flex flex-col gap-1 pb-10" aria-busy={isFetchingNextPage}>
           {notifications.map((notification) => (
             <li key={notification.id}>
-              <NotificationRow notification={notification} />
+              <NotificationRow notification={notification} onNavigate={onNavigate} />
             </li>
           ))}
         </ul>

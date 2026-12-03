@@ -1,29 +1,29 @@
-import { Link } from '@tanstack/react-router';
 import { Bell } from 'lucide-react';
+import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useHasNotifications } from '@/hooks/useNotifications';
 import { cn } from '../../cn';
 
-export type UINotificationsLinkProps = {
+export type UINotificationsButtonProps = ComponentProps<'button'> & {
   /** `glass`: the phone header's 44px glass button; `plain`: a bare icon, as beside the sidebar's name. */
   appearance?: 'glass' | 'plain';
-  className?: string;
 };
 
 /** Opens the notifications; a blue dot shows while there are any, as in the app. */
-export const UINotificationsLink = ({
+export const UINotificationsButton = ({
   appearance = 'plain',
   className,
-}: UINotificationsLinkProps) => {
+  ...props
+}: UINotificationsButtonProps) => {
   const { t } = useTranslation();
   const hasNew = useHasNotifications();
   const label = hasNew
     ? `${t('notifications.title')}, ${t('notifications.new')}`
     : t('notifications.title');
   return (
-    <Link
-      to="/notifications"
+    <button
+      type="button"
       aria-label={label}
       title={t('notifications.title')}
       data-ph-capture-attribute-label="Open notifications"
@@ -34,7 +34,7 @@ export const UINotificationsLink = ({
           : 'size-9 rounded-full text-secondary transition-colors hover:bg-white-5 hover:text-white',
         className,
       )}
-      activeProps={{ className: 'text-white' }}
+      {...props}
     >
       <Bell size={18} aria-hidden="true" />
       {hasNew && (
@@ -43,6 +43,6 @@ export const UINotificationsLink = ({
           className="absolute top-2 right-2 size-2 rounded-full border border-ink bg-blue"
         />
       )}
-    </Link>
+    </button>
   );
 };

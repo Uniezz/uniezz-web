@@ -1,2 +1,3 @@
 export * from './NotificationRow';
-export * from './NotificationsScreen';
+export * from './NotificationsButton';
+export * from './NotificationsDialog';

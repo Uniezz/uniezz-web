@@ -1,12 +1,11 @@
 import { useFeatureFlagEnabled } from '@posthog/react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
-import { UINotificationsLink } from '../UINotificationsLink';
 import { useChatUnread, useMyProfile } from '@/hooks';
 import { getNavigationGroups, isStaff } from '@/utils';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
@@ -14,6 +13,8 @@ export type UISidebarProps = ComponentProps<'aside'> & {
   /** `coins`: the student's Uniezz coin balance, shown beside their name. */
   user: { initials: string; name: string; meta: string; avatar?: string; coins?: number };
   counts?: Record<string, number>;
+  /** Beside the app's name, such as the notifications bell. */
+  brandAction?: ReactNode;
 };
 const CAT_SIZE = 24;
 
@@ -89,7 +90,7 @@ function jumpCat(cat: HTMLElement, fromOffset: number) {
   );
 }
 
-export function UISidebar({ user, counts, className, ...props }: UISidebarProps) {
+export function UISidebar({ user, counts, brandAction, className, ...props }: UISidebarProps) {
   const { t, i18n } = useTranslation();
   const chatEnabled = useFeatureFlagEnabled('chat') === true;
   const { data: me } = useMyProfile();
@@ -147,7 +148,7 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
         >
           {t('common.appName')}
         </Link>
-        <UINotificationsLink />
+        {brandAction}
       </div>
       <nav ref={navRef} aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
         {navigationGroups.map(({ section, items }) => (

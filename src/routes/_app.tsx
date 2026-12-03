@@ -1,3 +1,4 @@
+import { NotificationsButton } from '@/components/features/notifications';
 import { BrandBackground, UIDialog, UISidebar } from '@/ui/components';
 import { MeetTabGate } from '@/components/features/connections';
 import { Outlet, createFileRoute, redirect, retainSearchParams } from '@tanstack/react-router';
@@ -77,6 +78,7 @@ function AppLayout() {
       <BrandBackground variant="app" className="app-shell-background flex min-h-svh">
         <UISidebar
           className="sticky top-0 hidden h-svh lg:flex"
+          brandAction={<NotificationsButton />}
           user={{
             initials: '',
             name: authorName(profile) || t('app.profile'),
