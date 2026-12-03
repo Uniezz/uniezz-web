@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FAQ_STATUS_LABELS } from '@/utils';
 
 export type FaqItemProps = {
   question: string;
@@ -8,12 +9,6 @@ export type FaqItemProps = {
   /** A proposal's review state, shown as a badge. */
   status?: 'proposed' | 'published' | 'rejected';
 };
-
-const statusLabels = {
-  proposed: 'faq.statusProposed',
-  published: 'faq.statusPublished',
-  rejected: 'faq.statusRejected',
-} as const;
 
 /** The mobile app's FaqItem: a glass card that shows its answer on tap. */
 export function FaqItem({ question, answer, status }: FaqItemProps) {
@@ -35,7 +30,7 @@ export function FaqItem({ question, answer, status }: FaqItemProps) {
         <span className="min-w-0 flex-1 text-body font-semibold wrap-anywhere">{question}</span>
         {status && (
           <span className="shrink-0 rounded-xl border border-white-10 bg-white-5 px-2 py-0.75 text-micro font-semibold text-secondary">
-            {t(statusLabels[status])}
+            {t(FAQ_STATUS_LABELS[status])}
           </span>
         )}
         <Chevron size={16} aria-hidden="true" className="shrink-0" />

@@ -8,9 +8,10 @@ import { AuthLayout } from '@/components/auth';
 import { useCompleteOnboarding, useMyProfile, useProfileForm } from '@/hooks';
 import { UIButton, UIUnsavedChanges } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { apiErrorKey, captureAnalytics, takeReturnPath, toast } from '@/utils';
+import { apiErrorKey, captureAnalytics, takeReturnPath, toast, onboardingSteps } from '@/utils';
 import { PersonalDetails, StudyProgrammes } from '../profile';
-import { ONBOARDING_STEPS, OnboardingAside } from './OnboardingAside';
+import { RedeemInviteForm } from '../rewards';
+import { OnboardingAside } from './OnboardingAside';
 import { OnboardingPhoto } from './OnboardingPhoto';
 
 export function OnboardingWizard({ profile }: { profile: components['schemas']['Profile'] }) {
@@ -21,7 +22,8 @@ export function OnboardingWizard({ profile }: { profile: components['schemas']['
   const { mutate: completeOnboarding, isPending: isCompleting } = useCompleteOnboarding();
   const isPending = isSaving || isCompleting;
   const { handleSubmit } = form;
-  const isLast = step === ONBOARDING_STEPS.length - 1;
+  const steps = onboardingSteps(profile.createdAt);
+  const isLast = step === steps.length - 1;
   // Skip doesn't save the form, so it waits for a saved name; the loader's profile goes stale after saving.
   const { data: savedProfile } = useMyProfile();
   const canSkip = Boolean(savedProfile?.firstName && savedProfile?.lastName);
@@ -55,11 +57,11 @@ export function OnboardingWizard({ profile }: { profile: components['schemas']['
   return (
     <FormProvider {...form}>
       <UIUnsavedChanges dirty={isDirty} />
-      <AuthLayout aside={<OnboardingAside step={step} />}>
+      <AuthLayout aside={<OnboardingAside steps={steps} step={step} />}>
         {/* Full panel height (phone: the rest of the screen): the progress bar stays on top (below the language switcher on desktop) and the buttons at the bottom on every step. */}
         <div className="flex flex-col gap-8 max-lg:flex-1 max-lg:gap-5 lg:min-h-[calc(100svh-6rem)] lg:pt-10">
           <div className="flex gap-1.5" aria-hidden>
-            {ONBOARDING_STEPS.map((key, index) => (
+            {steps.map((key, index) => (
               <span
                 key={key}
                 className={cn(
@@ -81,7 +83,9 @@ export function OnboardingWizard({ profile }: { profile: components['schemas']['
               </fieldset>
             </form>
           )}
-          {step === 2 && <StudyProgrammes universityId={profile.universityId} />}
+          {steps[step] === 'programmes' && <StudyProgrammes universityId={profile.universityId} />}
+          {/* the aside asks for the code, so just the field and the button, as the app's */}
+          {steps[step] === 'invite' && <RedeemInviteForm isPlain />}
           {/* Phone: pinned to the screen bottom over the scrolling fields, as in the app. */}
           <div className="mt-auto flex items-center gap-2 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-5 max-lg:bg-ink-40 max-lg:px-5 max-lg:pt-3 max-lg:pb-[calc(env(safe-area-inset-bottom)+8px)] max-lg:backdrop-blur-xl">
             {step > 0 && (

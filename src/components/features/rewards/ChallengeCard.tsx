@@ -3,14 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { useMyChallenges, usePhoneViewport } from '@/hooks';
 import { UICoin, UIPanel, UIQueryError } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { challengeText, formatCompactNumber, dateFormatter } from '@/utils';
+import {
+  challengeText,
+  formatCompactNumber,
+  dateFormatter,
+  CHALLENGE_PERIOD_LABELS,
+} from '@/utils';
 import { ProgressTrack } from './QuestCard';
-
-const periodLabels = {
-  day: 'rewards.challengeDaily',
-  week: 'rewards.challengeWeekly',
-  once: null,
-} as const;
 
 /** Running challenges with their progress; each pays its reward once per period. */
 export function ChallengeCard() {
@@ -34,7 +33,7 @@ export function ChallengeCard() {
         {challenges.map((challenge) => {
           const { title, description } = challengeText(challenge.texts, language);
           const progress = Math.min(challenge.progress, challenge.target);
-          const period = periodLabels[challenge.period];
+          const period = CHALLENGE_PERIOD_LABELS[challenge.period];
           const meta = [
             period ? t(period) : null,
             challenge.endsAt

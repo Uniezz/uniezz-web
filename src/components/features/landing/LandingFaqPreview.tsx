@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-
-const questionKeys = ['faqOne', 'faqTwo', 'faqThree'] as const;
+import { LANDING_FAQ_KEYS } from '@/utils';
 
 export function LandingFaqPreview() {
   const { t } = useTranslation();
@@ -10,7 +9,7 @@ export function LandingFaqPreview() {
       <div className="landing-faq-sheet">
         <p className="landing-faq-sheet-title">{t('faq.title')}</p>
         <ul className="landing-faq-list">
-          {questionKeys.map((key) => (
+          {LANDING_FAQ_KEYS.map((key) => (
             <li key={key}>
               <span>{t(`landing.preview.${key}`)}</span>
               <span aria-hidden>+</span>

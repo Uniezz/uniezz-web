@@ -25,11 +25,9 @@ import {
   UITopbar,
 } from '@/ui/components';
 import { formatCompactNumber } from '@/utils/numberFormat';
+import { HEADER_COMPACT_OFFSET } from '@/utils';
 
 export const Route = createFileRoute('/_app/rewards')({ component: RewardsPage });
-
-// as the mobile app's collapsing headers: compact once scrolled past this
-const HEADER_COMPACT_OFFSET = 24;
 
 function RewardsPage() {
   const isPhone = usePhoneViewport();

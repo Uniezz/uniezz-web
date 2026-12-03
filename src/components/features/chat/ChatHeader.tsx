@@ -1,17 +1,20 @@
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { UIAvatar, UIButton } from '@/ui/components';
+import { UIAvatar, UIButton, UIStaffName } from '@/ui/components';
 import { initials } from '@/utils';
 
 export function ChatHeader({
   title,
+  roles,
   avatarUrl,
   onBack,
   status,
   children,
 }: {
   title: string;
+  /** A direct chat's peer's staff roles, for the badge beside the name. */
+  roles?: string[] | null;
   /** A line under the title, such as who is typing. */
   status?: React.ReactNode;
   avatarUrl?: string;
@@ -32,8 +35,8 @@ export function ChatHeader({
       </UIButton>
       <UIAvatar imgSrc={avatarUrl} avatarSymbols={initials(title)} className="max-lg:*:size-8" />
       <div className="flex min-w-0 flex-col">
-        <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
-          {title}
+        <h2 className="min-w-0 text-section font-semibold max-lg:text-base">
+          <UIStaffName roles={roles}>{title}</UIStaffName>
         </h2>
         {status}
       </div>

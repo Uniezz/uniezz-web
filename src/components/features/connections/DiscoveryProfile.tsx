@@ -5,11 +5,11 @@ import { Skeleton } from 'skullet/react';
 import type { ConnectionFilters, DiscoveryCard } from '@/@types';
 import { useCandidateAction, useDiscovery, useUniversities } from '@/hooks';
 import { ReportButton } from '@/components/features/reports';
-import { UIButton, UIEmpty, UIPanel, UIQueryError, UITags } from '@/ui/components';
+import { UIButton, UIEmpty, UIPanel, UIQueryError, UITags, UIStaffBadge } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { authorName, studyLevelLabels, toast } from '@/utils';
+import { authorName, studyLevelLabels, toast, MATCH_TOAST_OPTIONS } from '@/utils';
 import { DiscoveryActions } from './DiscoveryActions';
-import { MATCH_TOAST_OPTIONS, MatchToast } from './MatchToast';
+import { MatchToast } from './MatchToast';
 
 // On a phone the card fills the screen between the header and the tab bar, as in the app.
 const panelClass =
@@ -162,9 +162,13 @@ function CandidateCard({ card }: { card: DiscoveryCard }) {
         )}
         <div className="mt-auto flex min-h-0 flex-col gap-4">
           <div className="shrink-0">
-            <h2 className="text-profile-name font-bold tracking-[-1.2px] wrap-anywhere max-lg:truncate max-lg:text-lg max-lg:tracking-[-0.6px]">
-              {card.age === null ? name : `${name}, ${card.age}`}
-            </h2>
+            {/* the badge stays whole beside the name, which gives way */}
+            <div className="flex min-w-0 items-center gap-2">
+              <h2 className="min-w-0 text-profile-name font-bold tracking-[-1.2px] wrap-anywhere max-lg:truncate max-lg:text-lg max-lg:tracking-[-0.6px]">
+                {card.age === null ? name : `${name}, ${card.age}`}
+              </h2>
+              <UIStaffBadge roles={card.student.roles} />
+            </div>
             {meta && (
               <p className="mt-1 text-base font-medium text-white-80 max-lg:mt-0.5 max-lg:text-label">
                 {meta}

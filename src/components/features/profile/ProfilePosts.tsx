@@ -3,9 +3,7 @@ import { useState } from 'react';
 import { FeedPosts } from '@/components/features/feed';
 import { useMyProfile } from '@/hooks';
 import type { FeedPostSource, ProfilePostsProps } from '@/@types';
-
-const tabs = ['posts', 'liked', 'saved'] as const satisfies readonly FeedPostSource[];
-const tabKeys = { posts: 'feed.posts', liked: 'feed.liked', saved: 'feed.saved' } as const;
+import { PROFILE_POST_TABS, PROFILE_POST_TAB_KEYS } from '@/utils';
 
 export function ProfilePosts({ authorId, collections = true }: ProfilePostsProps) {
   const { t } = useTranslation();
@@ -21,7 +19,7 @@ export function ProfilePosts({ authorId, collections = true }: ProfilePostsProps
           aria-label={t('feed.posts')}
           className="sticky top-0 z-30 -mx-4 flex gap-6 border-b border-white-10 bg-transparent px-4 pt-2 backdrop-blur-sm lg:-mx-10 lg:px-10"
         >
-          {tabs.map((id) => {
+          {PROFILE_POST_TABS.map((id) => {
             const selected = id === tab;
             return (
               <button
@@ -39,12 +37,16 @@ export function ProfilePosts({ authorId, collections = true }: ProfilePostsProps
                   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                   event.preventDefault();
                   const direction = event.key === 'ArrowRight' ? 1 : -1;
-                  const next = tabs[(tabs.indexOf(id) + direction + tabs.length) % tabs.length];
+                  const next =
+                    PROFILE_POST_TABS[
+                      (PROFILE_POST_TABS.indexOf(id) + direction + PROFILE_POST_TABS.length) %
+                        PROFILE_POST_TABS.length
+                    ];
                   setTab(next);
                   document.getElementById(`profile-posts-tab-${next}`)?.focus();
                 }}
               >
-                {t(tabKeys[id])}
+                {t(PROFILE_POST_TAB_KEYS[id])}
               </button>
             );
           })}

@@ -21,10 +21,16 @@ import {
   usePublicProfile,
   useRefreshChatPhotos,
   useSendChatRequest,
-  chatRequestDraftKey,
   useSendDraft,
 } from '@/hooks';
-import { UIAvatar, UIButton, UIEmpty, UIQueryError, UISearchOverlay } from '@/ui/components';
+import {
+  UIAvatar,
+  UIButton,
+  UIEmpty,
+  UIQueryError,
+  UISearchOverlay,
+  UIStaffName,
+} from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import {
   apiErrorKey,
@@ -41,6 +47,9 @@ import {
   messageKey,
   setChatDraft,
   toast,
+  staffLabel,
+  NO_UNREAD,
+  chatRequestDraftKey,
 } from '@/utils';
 import { ChatComposerBar } from './ChatComposerBar';
 import { ChatConfirm } from './ChatConfirm';
@@ -51,8 +60,6 @@ import { Message } from './Message';
 import { MessageComposer } from './MessageComposer';
 
 type ComposerValues = { text: string };
-
-const NO_UNREAD = { count: 0, lastReadSeq: 0 };
 
 // the space under the newest message, so it clears the composer floating over the list
 const threadComponents = {
@@ -216,6 +223,7 @@ export function ConversationScreen({
     isUnavailable: draftUnavailable,
   } = useSendChatRequest(userId ?? '', title, onCreated);
   const avatar = conversation?.peer?.avatarUrl ?? student?.avatarUrl ?? '/app/avatar.png';
+  const peerRoles = conversation ? conversation.peer?.roles : student?.roles;
 
   // a group opens its members and settings; a direct chat opens the other student's profile
   const handleHeaderClick = () => {
@@ -297,14 +305,16 @@ export function ConversationScreen({
         {conversation || isDraft ? (
           <button
             type="button"
-            aria-label={title}
+            aria-label={staffLabel(title, peerRoles, t)}
             data-ph-capture-attribute-label={isGroup ? 'Open group settings' : 'Open chat profile'}
             onClick={handleHeaderClick}
             className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-blue"
           >
             <UIAvatar size="mobileSm" imgSrc={avatar} alt="" className="shrink-0" />
             <span className="flex min-w-0 flex-1 flex-col gap-px">
-              <span className="truncate text-base font-semibold">{title}</span>
+              <UIStaffName roles={peerRoles} className="text-base font-semibold">
+                {title}
+              </UIStaffName>
               {conversation && <ChatStatus conversation={conversation} />}
             </span>
           </button>

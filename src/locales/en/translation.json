@@ -332,7 +332,10 @@
     "settings": "Chat settings"
   },
   "common": {
-    "appName": "uniezz"
+    "appName": "uniezz",
+    "staff": "uniezz team",
+    "roleAdmin": "Admin",
+    "roleModerator": "Moderator"
   },
   "connections": {
     "ageSubmitted": "Age submitted",
@@ -711,7 +714,11 @@
       "title": "What do you study?"
     },
     "skip": "Skip",
-    "step": "Step {{current}} of {{total}}"
+    "step": "Step {{current}} of {{total}}",
+    "invite": {
+      "description": "Came here from a friend? Enter their code: you get 50 coins, they get 100. You can skip this.",
+      "title": "Got an invite code?"
+    }
   },
   "postComposer": {
     "addPhoto": "Add a photo",

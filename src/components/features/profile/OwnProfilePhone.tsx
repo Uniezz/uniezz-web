@@ -4,7 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { components } from '@/@types/schema';
-import type { FeedPostSource } from '@/@types';
 import { apiErrorCode } from '@/api';
 import { FeedPosts, PostCardSkeleton } from '@/components/features/feed';
 import {
@@ -32,7 +31,14 @@ import {
   UIUniversityLogo,
 } from '@/ui/components';
 import { NotificationsButton } from '@/components/features/notifications';
-import { authorName, formatCompactNumber, isStaff, toast } from '@/utils';
+import {
+  authorName,
+  formatCompactNumber,
+  isStaff,
+  toast,
+  PROFILE_POST_TABS,
+  PROFILE_PHONE_HEADER_HEIGHT,
+} from '@/utils';
 import { PersonalDetailsSheet } from './PersonalDetailsSheet';
 import { PrivacySheet } from './PrivacySheet';
 import { ProfileMenu, type ProfileMenuItem } from './ProfileMenu';
@@ -44,16 +50,12 @@ import { ProgrammesSheet } from './ProgrammesSheet';
 type Profile = components['schemas']['Profile'];
 type Sheet = 'details' | 'programmes' | 'privacy' | null;
 
-const postTabs = ['posts', 'liked', 'saved'] as const satisfies readonly FeedPostSource[];
-// the header's height under the safe area: 44px row plus its 12px bottom padding
-const HEADER_HEIGHT = 56;
-
 /** The mobile app's own profile screen: a pushed screen without the bottom tabs. */
 export function OwnProfilePhone({ profile }: { profile: Profile }) {
   const { t, i18n } = useTranslation();
   const [sheet, setSheet] = useState<Sheet>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [tab, setTab] = useState<(typeof postTabs)[number]>('posts');
+  const [tab, setTab] = useState<(typeof PROFILE_POST_TABS)[number]>('posts');
   const bannerInput = useRef<HTMLInputElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -128,12 +130,12 @@ export function OwnProfilePhone({ profile }: { profile: Profile }) {
       );
     }
   };
-  const handleTabChange = (next: (typeof postTabs)[number]) => {
+  const handleTabChange = (next: (typeof PROFILE_POST_TABS)[number]) => {
     setTab(next);
     // the overview stays where it is; a list scrolled past it starts at the tabs
     const tabs = tabsRef.current;
     if (!tabs) return;
-    const pinnedAt = tabs.offsetTop - HEADER_HEIGHT;
+    const pinnedAt = tabs.offsetTop - PROFILE_PHONE_HEADER_HEIGHT;
     if (window.scrollY > pinnedAt) window.scrollTo(0, pinnedAt);
   };
 
@@ -247,7 +249,7 @@ export function OwnProfilePhone({ profile }: { profile: Profile }) {
       </div>
       <PinnedTabs tabsRef={tabsRef}>
         <UISubTabs
-          tabs={postTabs.map((id) => ({ id, label: tabLabels[id] }))}
+          tabs={PROFILE_POST_TABS.map((id) => ({ id, label: tabLabels[id] }))}
           value={tab}
           onChange={handleTabChange}
           label={t('students.posts')}
@@ -417,7 +419,7 @@ function PinnedTabs({
     if (!element) return;
     const observer = new IntersectionObserver(
       ([entry]) => setIsPinned(entry ? !entry.isIntersecting : false),
-      { rootMargin: `-${HEADER_HEIGHT + 8}px 0px 0px 0px` },
+      { rootMargin: `-${PROFILE_PHONE_HEADER_HEIGHT + 8}px 0px 0px 0px` },
     );
     observer.observe(element);
     return () => observer.disconnect();

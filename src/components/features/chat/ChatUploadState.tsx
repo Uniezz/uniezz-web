@@ -1,7 +1,7 @@
 import { RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatAttachment } from '@/hooks';
+import type { ChatDraftAttachment } from '@/@types';
 import { cn } from '@/ui/cn';
 import { UIButton } from '@/ui/components';
 
@@ -42,7 +42,7 @@ export function ChatUploadState({
   progress,
   onRetry,
 }: {
-  state: ChatAttachment['state'];
+  state: ChatDraftAttachment['state'];
   progress?: number;
   onRetry: () => void;
 }) {

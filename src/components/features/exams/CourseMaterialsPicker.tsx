@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { Upload, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { studyMaterialFilesSchema } from '@/schemas';
-import { readImageFile, toast } from '@/utils';
-import { CourseMaterialPreview, courseMaterialKey } from './CourseMaterialPreview';
+import { courseMaterialKey, readImageFile, toast } from '@/utils';
+import { CourseMaterialPreview } from './CourseMaterialPreview';
 
 export type CourseMaterialsPickerProps = {
   files: File[];

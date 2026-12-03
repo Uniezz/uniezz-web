@@ -340,7 +340,10 @@
     "settings": "Настройки чата"
   },
   "common": {
-    "appName": "uniezz"
+    "appName": "uniezz",
+    "staff": "Команда uniezz",
+    "roleAdmin": "Админ",
+    "roleModerator": "Модератор"
   },
   "connections": {
     "ageSubmitted": "Возраст сохранён",
@@ -719,7 +722,11 @@
       "title": "Где учишься?"
     },
     "skip": "Пропустить",
-    "step": "Шаг {{current}} из {{total}}"
+    "step": "Шаг {{current}} из {{total}}",
+    "invite": {
+      "description": "Пришли от друга? Введите его код: вам 50 монет, ему 100. Этот шаг можно пропустить.",
+      "title": "Есть код приглашения?"
+    }
   },
   "postComposer": {
     "addPhoto": "Добавить фото",

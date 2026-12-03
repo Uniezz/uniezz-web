@@ -15,6 +15,7 @@ import {
   UIInput,
   UIQueryError,
   UIUniversityLogo,
+  UIStaffName,
 } from '@/ui/components';
 import { rowGroupStyles } from '@/ui/components/UIRow/variants';
 import { apiErrorKey, authorName, captureAnalytics, toast } from '@/utils';
@@ -170,9 +171,9 @@ export function NewGroupScreen({
                           className="shrink-0 [&>div]:size-10"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-base font-semibold">
+                          <UIStaffName roles={student.roles} className="text-base font-semibold">
                             {authorName(student) || t('apiState.student')}
-                          </span>
+                          </UIStaffName>
                           <span className="flex min-w-0 items-center gap-1.5 text-detail text-secondary">
                             <UIUniversityLogo universityId={student.universityId} size="xs" />
                             <span className="truncate">{student.universityId.toUpperCase()}</span>

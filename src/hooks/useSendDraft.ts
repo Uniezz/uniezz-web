@@ -1,6 +1,6 @@
 import type { ChatMessage } from '@/@types';
-import { setChatDraft } from '@/utils';
-import { attachmentIds, useChatAttachments } from './useChatAttachments';
+import { attachmentIds, setChatDraft } from '@/utils';
+import { useChatAttachments } from './useChatAttachments';
 import { useSendMessage } from './useChat';
 
 /**

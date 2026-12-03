@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { components } from '@/@types/schema';
 import { useConnectionsList, useDeleteConnection, useLongPress, useOpenDirectChat } from '@/hooks';
-import { UIAvatar } from '@/ui/components';
-import { apiErrorKey, toast } from '@/utils';
+import { UIAvatar, UIStaffBadge } from '@/ui/components';
+import { apiErrorKey, toast, staffLabel } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
 
 type Connection = components['schemas']['Connection'];
@@ -79,17 +79,27 @@ function ConnectionAvatar({
   return (
     <button
       type="button"
-      aria-label={name}
+      aria-label={staffLabel(name, profile.roles, t)}
       data-ph-capture-attribute-label="Open match chat"
       onClick={handleClick}
       {...longPress}
       className="flex w-16 flex-col items-center gap-0.5 select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-blue active:opacity-80"
     >
-      <UIAvatar
-        imgSrc={profile.avatarUrl ?? '/app/avatar.png'}
-        alt=""
-        className="[&>div]:size-12"
-      />
+      <span className="relative">
+        <UIAvatar
+          imgSrc={profile.avatarUrl ?? '/app/avatar.png'}
+          alt=""
+          className="[&>div]:size-12"
+        />
+        {/* no room beside the name here, so the role sits on the avatar's lower edge, on the page colour */}
+        {profile.roles?.length ? (
+          <span className="absolute -inset-x-3 -bottom-1 flex justify-center">
+            <span className="rounded-full bg-ink">
+              <UIStaffBadge roles={profile.roles} size="sm" />
+            </span>
+          </span>
+        ) : null}
+      </span>
       <span className="max-w-full truncate text-micro">{name}</span>
       <span className="max-w-full truncate text-micro text-secondary">{t(`app.${mode}`)}</span>
     </button>

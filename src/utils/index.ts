@@ -40,3 +40,7 @@ export * from './dateFormat';
 export * from './shareLinks';
 export * from './apiErrorKey';
 export * from './reports';
+export * from './onboarding';
+export * from './landing';
+export * from './faq';
+export * from './profile';

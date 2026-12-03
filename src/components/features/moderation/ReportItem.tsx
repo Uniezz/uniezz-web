@@ -35,7 +35,7 @@ export function ReportItem({ report }: ReportItemProps) {
   // Only admins may remove a whole course, with every student's files on it.
   const canRemove = isRemovableTarget(targetType) && (targetType !== 'course' || isAdmin(me));
   const busy = isReviewing || isDismissing;
-  const { heading, body, tags } = snapshotPreview(report.snapshot);
+  const { heading, body, tags, photos } = snapshotPreview(report.snapshot);
 
   // Where a moderator can see the reported content, when the app has a page for it.
   function openContent() {
@@ -82,10 +82,15 @@ export function ReportItem({ report }: ReportItemProps) {
           {report.details}
         </p>
       )}
-      {heading || body || tags.length > 0 ? (
+      {heading || body || tags.length > 0 || photos > 0 ? (
         <blockquote className="space-y-2 border-l-2 border-white-20 pl-4">
           {heading && <p className="font-semibold wrap-anywhere text-white">{heading}</p>}
           {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
+          {photos > 0 && (
+            <p className="text-detail text-secondary">
+              {t('chat.photo')} × {photos}
+            </p>
+          )}
           <UITags tags={tags} />
         </blockquote>
       ) : (

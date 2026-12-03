@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { MapRef } from '@vis.gl/react-maplibre';
-import { landingMotionQuery, useLandingScroll } from '@/hooks';
-import { landingMapCamera, landingMapProgressForZoom } from '@/utils';
+import { useLandingScroll } from '@/hooks';
+import { LANDING_MOTION_QUERY, landingMapCamera, landingMapProgressForZoom } from '@/utils';
 import { useTranslation } from 'react-i18next';
 import { UniversityMapCanvas } from './UniversityMapCanvas';
 import type { University } from '@/@types/auth';
@@ -31,7 +31,7 @@ export function UniversityMap({
   });
   const syncClusterProgress = (zoom: number) => {
     const section = ref.current;
-    if (!section || !matchMedia(landingMotionQuery).matches) return;
+    if (!section || !matchMedia(LANDING_MOTION_QUERY).matches) return;
     const current = Number(section.style.getPropertyValue('--progress') || 0);
     const progress = Math.max(current, landingMapProgressForZoom(zoom));
     clusterProgress.current = progress;
@@ -43,7 +43,9 @@ export function UniversityMap({
   };
   const syncCamera = () => {
     const progress = Number(ref.current?.style.getPropertyValue('--progress') || 0);
-    mapRef.current?.jumpTo(landingMapCamera(matchMedia(landingMotionQuery).matches ? progress : 1));
+    mapRef.current?.jumpTo(
+      landingMapCamera(matchMedia(LANDING_MOTION_QUERY).matches ? progress : 1),
+    );
   };
   return (
     <section ref={ref} aria-label={t('landing.map.eyebrow')} className="landing-map">

@@ -45,3 +45,6 @@ export function subscribeChatDrafts(listener: () => void) {
   listeners.add(listener);
   return () => void listeners.delete(listener);
 }
+
+/** The draft key of a first message to a student who has no conversation with you yet. */
+export const chatRequestDraftKey = (userId: string) => `request:${userId}`;

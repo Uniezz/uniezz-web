@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import type { PublicProfile } from '@/@types';
 import type { components } from '@/@types/schema';
 import { useUniversities } from '@/hooks';
-import { UIUniversityLogo } from '@/ui/components';
-import { authorName } from '@/utils';
+import { UIUniversityLogo, UIStaffBadge } from '@/ui/components';
+import { authorName, urlHost } from '@/utils';
 import { PhotoViewer } from './PhotoViewer';
 import { ProfileFollows } from './ProfileFollows';
 
@@ -43,7 +43,7 @@ export function ProfilePhoneHero({
   const universityName =
     universities.find(({ id }) => id === profile.universityId)?.name ??
     profile.universityId.toUpperCase();
-  const songHost = profile.songUrl ? safeHost(profile.songUrl) : '';
+  const songHost = profile.songUrl ? urlHost(profile.songUrl) : '';
   return (
     <div className="flex flex-col gap-5">
       <div className="relative isolate flex flex-col gap-2 overflow-hidden rounded-card border border-white-20 bg-white-3 p-1.5 backdrop-blur-xl">
@@ -98,6 +98,7 @@ export function ProfilePhoneHero({
             <h2 className="text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] wrap-anywhere">
               {authorName(profile) || t('apiState.student')}
             </h2>
+            <UIStaffBadge roles={profile.roles} size="lg" className="self-start" />
             {profile.email && (
               <p className="text-label font-medium wrap-anywhere text-white-80">{profile.email}</p>
             )}
@@ -157,12 +158,4 @@ export function ProfilePhoneHero({
       )}
     </div>
   );
-}
-
-function safeHost(url: string) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
 }

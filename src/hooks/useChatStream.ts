@@ -2,13 +2,16 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { CHAT_STREAM_EVENTS, type ChatStreamEvent, chatStreamEventSchema } from '@/schemas';
-import { chatKeys, clearChatTyping, patchChatPresence, setChatTyping } from '@/utils';
+import {
+  chatKeys,
+  clearChatTyping,
+  patchChatPresence,
+  setChatTyping,
+  CHAT_STREAM_RETRY_BASE_MS,
+  CHAT_STREAM_RETRY_MAX_MS,
+} from '@/utils';
 import { catchUpChatThread, forgetChatConversation, refetchChatConversation } from './useChat';
 import { myProfileQueryOptions } from './useMyProfile';
-
-// a refused stream (a 5xx or 429) is opened again after 1 s, then 2, 4… up to a minute, with jitter
-const RETRY_BASE_MS = 1000;
-const RETRY_MAX_MS = 60_000;
 
 /**
  * Keeps GET /chat/stream open while the tab is visible, and refetches what each event changed, so a
@@ -102,7 +105,7 @@ export function useChatStream(isEnabled: boolean) {
         if (source?.readyState !== EventSource.CLOSED) return;
         // A refused stream may be a lost session: the profile refetch's 401 signs the student out.
         void queryClient.invalidateQueries({ queryKey: myProfileQueryOptions().queryKey });
-        const delay = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** failures);
+        const delay = Math.min(CHAT_STREAM_RETRY_MAX_MS, CHAT_STREAM_RETRY_BASE_MS * 2 ** failures);
         failures += 1;
         openAfter(delay / 2 + Math.random() * (delay / 2));
       });

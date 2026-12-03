@@ -99,3 +99,20 @@ export const attachmentCardStyles = cva(
     },
   },
 );
+
+/** An album's grid by how many photos it has, five at most. */
+export const imageFrameLayouts: Record<number, string> = {
+  1: 'aspect-[4/3] grid-cols-1',
+  2: 'aspect-[2/1] grid-cols-2',
+  3: 'aspect-square grid-cols-2 grid-rows-2',
+  4: 'aspect-square grid-cols-[2fr_1fr] grid-rows-3',
+  5: 'aspect-square grid-cols-6 grid-rows-2',
+};
+
+/** Where one photo sits in its album's grid. */
+export function imageCellLayout(count: number, index: number): string {
+  if (count === 3 && index === 0) return 'row-span-2';
+  if (count === 4 && index === 0) return 'row-span-3';
+  if (count === 5) return index < 2 ? 'col-span-3' : 'col-span-2';
+  return '';
+}

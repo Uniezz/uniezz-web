@@ -332,7 +332,10 @@
     "settings": "Chat-Einstellungen"
   },
   "common": {
-    "appName": "uniezz"
+    "appName": "uniezz",
+    "staff": "uniezz-Team",
+    "roleAdmin": "Admin",
+    "roleModerator": "Moderator"
   },
   "connections": {
     "ageSubmitted": "Alter gespeichert",
@@ -711,7 +714,11 @@
       "title": "Was studierst du?"
     },
     "skip": "Überspringen",
-    "step": "Schritt {{current}} von {{total}}"
+    "step": "Schritt {{current}} von {{total}}",
+    "invite": {
+      "description": "Hat dich ein Freund eingeladen? Gib seinen Code ein: Du bekommst 50 Münzen, er 100. Du kannst das überspringen.",
+      "title": "Einladungscode?"
+    }
   },
   "postComposer": {
     "addPhoto": "Fügen Sie ein Foto hinzu",

@@ -3,18 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { apiErrorCode } from '@/api';
 import { useMyProfile, usePhoneViewport, useRedeemInvite } from '@/hooks';
 import { UIButton, UIPanel } from '@/ui/components';
-import { canRedeemInvite, clearInviteCode, getInviteCode, toast } from '@/utils';
-
-const CODE_LENGTH = 7;
-
-const ERROR_KEYS = {
-  invalid_referral_code: 'rewards.redeemInvalid',
-  referral_already_set: 'rewards.redeemAlreadySet',
-  referral_window_closed: 'rewards.redeemWindowClosed',
-} as const;
+import {
+  canRedeemInvite,
+  clearInviteCode,
+  getInviteCode,
+  toast,
+  INVITE_CODE_LENGTH,
+  INVITE_ERROR_KEYS,
+} from '@/utils';
 
 /** Lets a new student apply a friend's invite code; an /invite link opened while signed in prefills it. */
-export function RedeemInviteForm() {
+export function RedeemInviteForm({
+  isPlain = false,
+}: {
+  /** Just the field and the button, where the page's title asks for the code, as in onboarding. */
+  isPlain?: boolean;
+}) {
   const { t } = useTranslation();
   const { data: profile } = useMyProfile();
   const [code, setCode] = useState(() => getInviteCode() ?? '');
@@ -35,8 +39,8 @@ export function RedeemInviteForm() {
       const errorCode = apiErrorCode(error);
       toast.error(
         t(
-          errorCode && errorCode in ERROR_KEYS
-            ? ERROR_KEYS[errorCode as keyof typeof ERROR_KEYS]
+          errorCode && errorCode in INVITE_ERROR_KEYS
+            ? INVITE_ERROR_KEYS[errorCode as keyof typeof INVITE_ERROR_KEYS]
             : 'apiState.error',
         ),
       );
@@ -48,7 +52,33 @@ export function RedeemInviteForm() {
       value
         .replace(/[^a-z0-9]/gi, '')
         .toUpperCase()
-        .slice(0, CODE_LENGTH),
+        .slice(0, INVITE_CODE_LENGTH),
+    );
+  if (isPlain)
+    return (
+      <form onSubmit={(event) => void submit(event)} className="flex gap-2">
+        <input
+          id="redeem-invite-code"
+          aria-label={t('rewards.redeemTitle')}
+          className="app-control min-w-0 flex-1 font-mono tracking-widest uppercase"
+          value={code}
+          placeholder="A1B2C3D"
+          enterKeyHint="done"
+          onChange={(event) => handleCodeChange(event.target.value)}
+          maxLength={INVITE_CODE_LENGTH}
+          autoComplete="off"
+          spellCheck={false}
+          disabled={isPending}
+        />
+        <UIButton
+          type="submit"
+          bg="coin"
+          size="sm"
+          disabled={isPending || code.length !== INVITE_CODE_LENGTH}
+        >
+          {t('rewards.redeemSubmit')}
+        </UIButton>
+      </form>
     );
   if (isPhone) {
     // the mobile app's RedeemInviteCard: title and hint over a full-width field and button
@@ -68,17 +98,17 @@ export function RedeemInviteForm() {
           placeholder="A1B2C3D"
           enterKeyHint="done"
           onChange={(event) => handleCodeChange(event.target.value)}
-          maxLength={CODE_LENGTH}
+          maxLength={INVITE_CODE_LENGTH}
           autoComplete="off"
           spellCheck={false}
           disabled={isPending}
         />
         <UIButton
           type="submit"
-          bg="secondary"
+          bg="coin"
           size="sm"
           className="w-full rounded-xl"
-          disabled={isPending || code.length !== CODE_LENGTH}
+          disabled={isPending || code.length !== INVITE_CODE_LENGTH}
         >
           {t('rewards.redeemSubmit')}
         </UIButton>
@@ -105,19 +135,19 @@ export function RedeemInviteForm() {
                 event.target.value
                   .replace(/[^a-z0-9]/gi, '')
                   .toUpperCase()
-                  .slice(0, CODE_LENGTH),
+                  .slice(0, INVITE_CODE_LENGTH),
               )
             }
-            maxLength={CODE_LENGTH}
+            maxLength={INVITE_CODE_LENGTH}
             autoComplete="off"
             spellCheck={false}
             disabled={isPending}
           />
           <UIButton
             type="submit"
-            bg="secondary"
+            bg="coin"
             size="sm"
-            disabled={isPending || code.length !== CODE_LENGTH}
+            disabled={isPending || code.length !== INVITE_CODE_LENGTH}
           >
             {t('rewards.redeemSubmit')}
           </UIButton>

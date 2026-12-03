@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { isChatImage } from '@/schemas';
 import { UIButton } from '@/ui/components';
-import type { ChatAttachment } from '@/hooks';
+import type { ChatDraftAttachment } from '@/@types';
 import { ChatFileChip } from './ChatFileChip';
 import { ChatUploadState } from './ChatUploadState';
 
@@ -13,7 +13,7 @@ export function ChatDraftAttachments({
   onRetry,
   onRemove,
 }: {
-  drafts: ChatAttachment[];
+  drafts: ChatDraftAttachment[];
   onOpenImage: (id: string) => void;
   onRetry: (id: string) => void;
   onRemove: (id: string) => void;

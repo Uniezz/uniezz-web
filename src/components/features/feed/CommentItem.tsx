@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import type { FeedComment } from '@/@types';
 import { useCommentReplies, useDeleteFeedComment, useMyProfile } from '@/hooks';
 import { cn } from '@/ui/cn';
-import { UIAvatar, UIButton, UIDialog, UIUniversityLogo } from '@/ui/components';
-import { authorName, postDate, toast } from '@/utils';
+import { UIAvatar, UIButton, UIDialog, UIUniversityLogo, UIStaffName } from '@/ui/components';
+import { authorName, postDate, toast, staffLabel } from '@/utils';
 import { ReportButton } from '@/components/features/reports';
 import { FeedLikeButton } from './FeedLikeButton';
 
@@ -57,7 +57,9 @@ export function CommentItem({
   );
   const nameLine = (
     <>
-      <span className="min-w-0 truncate text-label font-semibold">{name}</span>
+      <UIStaffName roles={comment.author?.roles} className="text-label font-semibold">
+        {name}
+      </UIStaffName>
       {comment.author && <UIUniversityLogo universityId={comment.author.universityId} size="xs" />}
       <span className="shrink-0 text-micro text-secondary">
         ·{' '}
@@ -77,7 +79,7 @@ export function CommentItem({
         {profileLink ? (
           <Link
             {...profileLink}
-            aria-label={name}
+            aria-label={staffLabel(name, comment.author?.roles, t)}
             data-ph-capture-attribute-label="Open comment author profile"
             className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-blue"
           >
@@ -90,7 +92,7 @@ export function CommentItem({
           {profileLink ? (
             <Link
               {...profileLink}
-              aria-label={name}
+              aria-label={staffLabel(name, comment.author?.roles, t)}
               data-ph-capture-attribute-label="Open comment author profile"
               className="flex min-w-0 items-center gap-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-blue"
             >

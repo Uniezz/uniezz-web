@@ -2,7 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { StudentCardProps } from '@/@types';
-import { UIAvatar, UIUniversityLogo } from '@/ui/components';
+import { UIAvatar, UIUniversityLogo, UIStaffName } from '@/ui/components';
 import { authorName } from '@/utils';
 
 export function StudentCard({ student, search, university, action }: StudentCardProps) {
@@ -24,7 +24,9 @@ export function StudentCard({ student, search, university, action }: StudentCard
       />
       <div className="min-w-0 flex-1">
         <h3 className="text-body font-semibold wrap-anywhere text-white max-lg:truncate">
-          {authorName(student) || t('apiState.student')}
+          <UIStaffName roles={student.roles}>
+            {authorName(student) || t('apiState.student')}
+          </UIStaffName>
         </h3>
         <p className="mt-1 text-detail leading-relaxed wrap-anywhere text-secondary max-lg:hidden">
           {university ?? student.universityId.toUpperCase()}

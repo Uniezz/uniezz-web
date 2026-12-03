@@ -13,11 +13,8 @@ import {
 import { avatarImageSchema } from '@/schemas';
 import { UIButton, UIPanel } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { toast } from '@/utils';
+import { toast, MAX_PROFILE_PHOTOS } from '@/utils';
 import { PhotoViewer } from './PhotoViewer';
-
-// The backend counts the avatar toward this limit.
-const MAX_PHOTOS = 6;
 
 /** Profile photos, the avatar first; changes save right away. */
 export function ProfilePhotos() {
@@ -30,7 +27,7 @@ export function ProfilePhotos() {
   const photos = data?.photos ?? [];
   // The avatar is changed and removed through its own controls, so only these reorder.
   const extras = photos.filter((photo) => !photo.isAvatar);
-  const canAdd = photos.length < MAX_PHOTOS;
+  const canAdd = photos.length < MAX_PROFILE_PHOTOS;
   const busy = isUploading || isAdding || isDeleting || isReordering;
   const isPhone = usePhoneViewport();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -63,7 +60,7 @@ export function ProfilePhotos() {
 
   // on a phone, as the app: several photos at once, up to the free slots
   async function addMany(files: File[]) {
-    for (const file of files.slice(0, MAX_PHOTOS - photos.length)) await add(file);
+    for (const file of files.slice(0, MAX_PROFILE_PHOTOS - photos.length)) await add(file);
   }
 
   async function removePhoto(id: string) {
@@ -89,7 +86,7 @@ export function ProfilePhotos() {
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-section font-semibold">{t('students.photos')}</h2>
           <span className="text-micro text-secondary">
-            {photos.length} / {MAX_PHOTOS}
+            {photos.length} / {MAX_PROFILE_PHOTOS}
           </span>
         </div>
         <ul className="-mx-5 scrollbar-hidden flex gap-2 overflow-x-auto px-5">

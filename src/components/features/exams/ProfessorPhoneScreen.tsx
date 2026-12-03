@@ -11,14 +11,11 @@ import {
 } from '@/hooks';
 import { courseCommentSchema } from '@/schemas';
 import { UIButton, UICollapsingHeader, UIDialog, UIQueryError } from '@/ui/components';
-import { apiErrorKey, dateFormatter, toast } from '@/utils';
+import { apiErrorKey, dateFormatter, toast, HEADER_COMPACT_OFFSET } from '@/utils';
 import { ReportButton } from '@/components/features/reports';
 import { ProfessorPhoneRow } from './ProfessorPhoneRow';
 import { StudyRowSkeleton } from './StudyRowSkeleton';
 import { StudySkeletonText } from './StudySkeletonText';
-
-// as the mobile app's collapsing headers: compact once scrolled past this
-const HEADER_COMPACT_OFFSET = 24;
 
 /** The mobile app's professor screen: the professor's card, anonymous reviews, your review pinned below. */
 export function ProfessorPhoneScreen({ professorId, onClose }: ProfessorReviewsDialogProps) {

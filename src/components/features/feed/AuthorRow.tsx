@@ -2,8 +2,8 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { FeedPost } from '@/@types';
 import { cn } from '@/ui/cn';
-import { UIAvatar, UIUniversityLogo } from '@/ui/components';
-import { authorName } from '@/utils';
+import { UIAvatar, UIUniversityLogo, UIStaffName } from '@/ui/components';
+import { authorName, staffLabel } from '@/utils';
 
 /** The mobile app's author line: avatar, name, university logo and date, all opening the profile. */
 export function AuthorRow({
@@ -25,7 +25,9 @@ export function AuthorRow({
     <>
       <UIAvatar size="mobileSm" imgSrc={author.avatarUrl ?? '/app/avatar.png'} alt="" />
       {/* the name gives way first, so the university and date stay visible */}
-      <span className="min-w-0 truncate text-detail font-medium text-white">{name}</span>
+      <UIStaffName roles={author.roles} className="text-detail font-medium text-white">
+        {name}
+      </UIStaffName>
       <UIUniversityLogo universityId={author.universityId} size="xs" />
       {meta && <span className="shrink-0 text-detail text-secondary">· {meta}</span>}
     </>
@@ -38,7 +40,7 @@ export function AuthorRow({
       to="/connections/students/$profileId"
       params={{ profileId: author.id }}
       search={{ studentSearch: undefined, from: href }}
-      aria-label={name}
+      aria-label={staffLabel(name, author.roles, t)}
       data-ph-capture-attribute-label="Open post author profile"
       className={cn(
         rowClass,

@@ -9,3 +9,6 @@ export function dateFormatter(locale: string | undefined, options: Intl.DateTime
         .join(''),
   };
 }
+
+export const isSameDay = (a: string, b: string) =>
+  new Date(a).toDateString() === new Date(b).toDateString();

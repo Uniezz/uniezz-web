@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { ExamsSearch } from '@/@types';
 import { examsSearchSchema } from '@/schemas';
 import { useGoBack, useMyProfile, usePhoneViewport, useScrolledPast } from '@/hooks';
-import { toast } from '@/utils';
+import { toast, EXAMS_TABS, EXAMS_SWIPE_DISTANCE, HEADER_COMPACT_OFFSET } from '@/utils';
 import { UISearchOverlay, UISubTabs, UITopbar } from '@/ui/components';
 import {
   CourseList,
@@ -25,12 +25,7 @@ export const Route = createFileRoute('/_app/exams')({
   component: ExamsPage,
 });
 
-const phoneTabs = ['reviews', 'professors', 'mine'] as const;
-type ExamsTab = (typeof phoneTabs)[number];
-// a horizontal swipe longer than this flips the page, as the app's pager
-const SWIPE_DISTANCE = 60;
-// as the mobile app's collapsing headers: compact once scrolled past this
-const HEADER_COMPACT_OFFSET = 24;
+type ExamsTab = (typeof EXAMS_TABS)[number];
 
 function ExamsPage() {
   const isPhone = usePhoneViewport();
@@ -110,8 +105,8 @@ function ExamsPhonePage() {
     if (!start || !touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-    if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    const next = phoneTabs[phoneTabs.indexOf(tab) + (dx < 0 ? 1 : -1)];
+    if (Math.abs(dx) < EXAMS_SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const next = EXAMS_TABS[EXAMS_TABS.indexOf(tab) + (dx < 0 ? 1 : -1)];
     if (next) selectTab(next);
   };
   const searchPlaceholder = t(
@@ -176,7 +171,7 @@ function ExamsPhonePage() {
         ]}
       >
         <UISubTabs
-          tabs={phoneTabs.map((id) => ({ id, label: tabLabels[id] }))}
+          tabs={EXAMS_TABS.map((id) => ({ id, label: tabLabels[id] }))}
           value={tab}
           onChange={selectTab}
           label={t('tabs.exams')}

@@ -4,12 +4,7 @@ import { Virtuoso } from 'react-virtuoso';
 import { useMyFaqProposals } from '@/hooks';
 import { UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
-
-const statusLabels = {
-  proposed: 'faq.statusProposed',
-  published: 'faq.statusPublished',
-  rejected: 'faq.statusRejected',
-} as const;
+import { FAQ_STATUS_LABELS } from '@/utils';
 
 export function FaqProposals() {
   const { t } = useTranslation();
@@ -67,7 +62,7 @@ export function FaqProposals() {
                   {proposal.question}
                 </h3>
                 <span className="shrink-0 rounded-full border border-white-10 bg-white-5 px-2 py-1 text-micro font-semibold text-secondary">
-                  {t(statusLabels[proposal.status])}
+                  {t(FAQ_STATUS_LABELS[proposal.status])}
                 </span>
               </div>
               <p className="mt-3 whitespace-pre-line text-secondary max-lg:mt-2 max-lg:wrap-anywhere">

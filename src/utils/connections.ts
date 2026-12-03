@@ -1,4 +1,6 @@
-import type { ConnectionFilters, StudyLevel } from '@/@types';
+import type { ConnectionFilters, Gender, StudyLevel } from '@/@types';
+import { ApiRequestError, apiErrorCode } from '@/api/errors';
+import { apiErrorKey } from './apiErrorKey';
 import type { operations } from '@/@types/schema';
 
 export const defaultConnectionFilters: ConnectionFilters = {
@@ -79,3 +81,49 @@ export const toCalendarDay = (date: Date) =>
     String(date.getMonth() + 1).padStart(2, '0'),
     String(date.getDate()).padStart(2, '0'),
   ].join('-');
+
+export function toggleValue<T>(list: T[], value: T) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
+// "Show me", as the app's CONNECTION_GENDERS
+export const GENDER_FILTERS = [
+  [null, 'connections.everyone'],
+  ['female', 'connections.women'],
+  ['male', 'connections.men'],
+] as const satisfies readonly (readonly [Gender | null, string])[];
+
+// one Doctoral chip covers both PhD tracks
+export const STUDY_LEVEL_FILTERS = [
+  [['first_cycle'], 'app.studyLevelFirstCycle'],
+  [['second_cycle'], 'app.studyLevelSecondCycle'],
+  [['long_cycle'], 'app.studyLevelLongCycle'],
+  [['third_cycle', 'phd_school'], 'app.studyLevelDoctoral'],
+] as const satisfies readonly (readonly [readonly StudyLevel[], string])[];
+
+/** removes the values when all are selected, otherwise adds the missing ones */
+export const toggleValues = <T>(list: T[], values: readonly T[]) =>
+  values.every((value) => list.includes(value))
+    ? list.filter((item) => !values.includes(item))
+    : [...list, ...values.filter((value) => !list.includes(value))];
+
+/** The look of the match toast; react-hot-toast takes it with each `toast(…)` call. */
+export const MATCH_TOAST_OPTIONS = {
+  duration: 8000,
+  style: {
+    background: 'var(--color-surface)',
+    border: '1px solid color-mix(in srgb, var(--color-green) 30%, transparent)',
+    borderRadius: 16,
+    color: 'white',
+  },
+};
+
+/** The toast for a failed write here, as the app maps it. */
+export function meetErrorKey(error: unknown) {
+  const status = error instanceof ApiRequestError ? error.status : undefined;
+  const code = apiErrorCode(error);
+  if (status !== undefined && CANDIDATE_ERRORS[status]) return CANDIDATE_ERRORS[status];
+  if (code === 'dating_requires_adult') return 'connections.datingRequiresAdult';
+  if (code === 'dating_requires_profile') return 'connections.datingRequiresProfile';
+  return apiErrorKey(error);
+}

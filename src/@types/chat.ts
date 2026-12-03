@@ -42,3 +42,14 @@ export type ChatUnreadAtOpen = { count: number; lastReadSeq: number };
 export type ChatSettings = Schemas['Settings'];
 export type UpdateChatSettingsInput = Schemas['UpdateMyChatSettingsInputBody'];
 export type WhoCanMessage = ChatSettings['whoCanMessage'];
+
+/** An image of an unsent message, uploading as soon as it is picked. */
+export type ChatDraftAttachment = {
+  id: string;
+  file: File;
+  url: string;
+  state: 'uploading' | 'done' | 'error';
+  /** 0–100 while it uploads */
+  progress?: number;
+  mediaId?: string;
+};

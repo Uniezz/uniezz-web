@@ -43,3 +43,11 @@ const INVITE_REDEEM_DAYS = 7;
 export function canRedeemInvite(createdAt: string, now = Date.now()): boolean {
   return now - Date.parse(createdAt) < INVITE_REDEEM_DAYS * 24 * 60 * 60_000;
 }
+
+export const INVITE_CODE_LENGTH = 7;
+
+export const INVITE_ERROR_KEYS = {
+  invalid_referral_code: 'rewards.redeemInvalid',
+  referral_already_set: 'rewards.redeemAlreadySet',
+  referral_window_closed: 'rewards.redeemWindowClosed',
+} as const;

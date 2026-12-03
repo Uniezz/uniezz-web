@@ -63,6 +63,7 @@ export function ChatThread({
       <div className="relative">
         <ChatHeader
           title={chatTitle(conversation, t('app.accountDeleted'))}
+          roles={conversation.peer?.roles}
           avatarUrl={chatAvatar(conversation)}
           onBack={onBack}
           status={<ChatStatus conversation={conversation} />}

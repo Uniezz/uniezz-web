@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import type { ConnectionFilters } from '@/@types';
-import { ApiRequestError, apiErrorCode } from '@/api';
+import { ApiRequestError } from '@/api';
 import {
   useCandidateAction,
   useDiscovery,
@@ -14,27 +14,17 @@ import {
 } from '@/hooks';
 import { UIButton, UIEmpty, UIQueryError, UISubTabs, UITopbar } from '@/ui/components';
 import {
-  apiErrorKey,
-  CANDIDATE_ERRORS,
   CONNECTION_MODES,
   DAILY_LIKE_LIMIT,
   defaultConnectionFilters,
   toast,
+  meetErrorKey,
+  MATCH_TOAST_OPTIONS,
 } from '@/utils';
 import { BirthDateSheet } from './BirthDateSheet';
 import { ConnectionFiltersSheet, type ConnectionPreferencesValues } from './ConnectionFiltersSheet';
 import { DiscoverCard } from './DiscoverCard';
-import { MATCH_TOAST_OPTIONS, MatchToast } from './MatchToast';
-
-/** The toast for a failed write here, as the app maps it. */
-function meetErrorKey(error: unknown) {
-  const status = error instanceof ApiRequestError ? error.status : undefined;
-  const code = apiErrorCode(error);
-  if (status !== undefined && CANDIDATE_ERRORS[status]) return CANDIDATE_ERRORS[status];
-  if (code === 'dating_requires_adult') return 'connections.datingRequiresAdult';
-  if (code === 'dating_requires_profile') return 'connections.datingRequiresProfile';
-  return apiErrorKey(error);
-}
+import { MatchToast } from './MatchToast';
 
 /** Phone-only: the mobile app's Meet tab — mode tabs, one card, Pass and Connect under it. */
 export function MeetScreen() {

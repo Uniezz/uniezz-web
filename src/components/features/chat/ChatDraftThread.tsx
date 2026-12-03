@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import { chatRequestDraftKey, usePublicProfile, useSendChatRequest } from '@/hooks';
+import { usePublicProfile, useSendChatRequest } from '@/hooks';
 import { UIEmpty, UIPanel } from '@/ui/components';
-import { authorName } from '@/utils';
+import { authorName, chatRequestDraftKey } from '@/utils';
 import { ChatComposer } from './ChatComposer';
 import { ChatHeader } from './ChatHeader';
 

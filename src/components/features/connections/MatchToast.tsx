@@ -7,17 +7,6 @@ import { useOpenDirectChat } from '@/hooks';
 import { UIAvatar } from '@/ui/components';
 import { authorName, toast } from '@/utils';
 
-/** The look of the match toast; react-hot-toast takes it with each `toast(…)` call. */
-export const MATCH_TOAST_OPTIONS = {
-  duration: 8000,
-  style: {
-    background: 'var(--color-surface)',
-    border: '1px solid color-mix(in srgb, var(--color-green) 30%, transparent)',
-    borderRadius: 16,
-    color: 'white',
-  },
-};
-
 /**
  * A new mutual connection. With chat on, a click opens the chat with that student: the existing one
  * when a message request already started it, so a match never makes a second chat.

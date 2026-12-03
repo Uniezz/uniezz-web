@@ -6,9 +6,7 @@ import type { FaqEntry, FaqLanguage } from '@/@types';
 import { useApproveFaqProposal } from '@/hooks';
 import { faqTextsSchema, type FaqTextsFormSchema } from '@/schemas';
 import { UIButton, UIDialog, UIDialogFooter, UIField, UISubTabs } from '@/ui/components';
-import { LNG_OPTIONS, apiErrorKey, toast } from '@/utils';
-
-const empty = { question: '', answer: '' };
+import { LNG_OPTIONS, apiErrorKey, toast, EMPTY_FAQ_ENTRY } from '@/utils';
 
 /** A moderator writes the proposal in every language before it is published. */
 export function FaqApprovalDialog({
@@ -29,13 +27,13 @@ export function FaqApprovalDialog({
   } = useForm<FaqTextsFormSchema>({
     resolver: zodResolver(faqTextsSchema),
     defaultValues: {
-      pl: empty,
-      en: empty,
-      uk: empty,
-      ru: empty,
-      be: empty,
-      de: empty,
-      es: empty,
+      pl: EMPTY_FAQ_ENTRY,
+      en: EMPTY_FAQ_ENTRY,
+      uk: EMPTY_FAQ_ENTRY,
+      ru: EMPTY_FAQ_ENTRY,
+      be: EMPTY_FAQ_ENTRY,
+      de: EMPTY_FAQ_ENTRY,
+      es: EMPTY_FAQ_ENTRY,
       [proposal.language]: { question: proposal.question, answer: proposal.answer },
     },
   });

@@ -3,6 +3,7 @@ import { useId, useRef, useState, type MouseEvent, type PointerEvent, type React
 import type { Option } from '@/@types';
 import { cn } from '../../cn';
 import { UIMenu } from '../UIMenu';
+import { LONG_PRESS_MS } from '@/utils';
 
 export type UIContextMenuProps = {
   options: Option[];
@@ -14,8 +15,6 @@ export type UIContextMenuProps = {
   /** Content above the options; `close` hides the menu after a pick there. */
   header?: (close: () => void) => ReactNode;
 };
-
-const LONG_PRESS_MS = 500;
 
 /**
  * Right-clicking the content, or a long press on a touch screen, opens a menu of actions under it.

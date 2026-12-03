@@ -340,7 +340,10 @@
     "settings": "Налаштування чату"
   },
   "common": {
-    "appName": "uniezz"
+    "appName": "uniezz",
+    "staff": "Команда uniezz",
+    "roleAdmin": "Адмін",
+    "roleModerator": "Модератор"
   },
   "connections": {
     "ageSubmitted": "Вік збережено",
@@ -719,7 +722,11 @@
       "title": "Де навчаєшся?"
     },
     "skip": "Пропустити",
-    "step": "Крок {{current}} з {{total}}"
+    "step": "Крок {{current}} з {{total}}",
+    "invite": {
+      "description": "Прийшов від друга? Введи його код: тобі 50 монет, йому 100. Цей крок можна пропустити.",
+      "title": "Маєш код запрошення?"
+    }
   },
   "postComposer": {
     "addPhoto": "Додати фото",

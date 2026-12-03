@@ -15,7 +15,16 @@ import {
   UISegmented,
   UIUniversityLogo,
 } from '@/ui/components';
-import { apiErrorKey, captureAnalytics, programmeFormValues, toast } from '@/utils';
+import {
+  apiErrorKey,
+  captureAnalytics,
+  programmeFormValues,
+  toast,
+  STUDY_YEARS,
+  STUDY_MODES,
+  STUDY_STATUSES,
+  EMPTY_PROGRAMME,
+} from '@/utils';
 import { ProfileFormSheet } from './ProfileFormSheet';
 import { ProgrammePicker } from './ProgrammePicker';
 
@@ -28,24 +37,6 @@ export type ProgrammesSheetProps = {
 };
 
 const FORM_ID = 'programmes-sheet-form';
-const STUDY_YEARS = ['1', '2', '3', '4', '5', '6'];
-const STUDY_MODES = [
-  ['full_time', 'app.modeOfStudiesFullTime'],
-  ['part_time', 'app.modeOfStudiesPartTime'],
-] as const;
-const STUDY_STATUSES = [
-  ['active', 'app.studyStatusActive'],
-  ['graduated', 'app.studyStatusGraduated'],
-  ['suspended', 'app.studyStatusSuspended'],
-  ['cancelled', 'app.studyStatusCancelled'],
-] as const;
-const emptyProgramme: ProgrammeFormSchema = {
-  programmeId: '',
-  yearOfStudy: null,
-  isPrimary: false,
-  status: 'active',
-  modeOfStudies: null,
-};
 
 /** The mobile app's ProgrammesSheet: pick a programme from the list to edit it, or add one. */
 export function ProgrammesSheet({ open, onClose, programmes, universityId }: ProgrammesSheetProps) {
@@ -64,7 +55,7 @@ export function ProgrammesSheet({ open, onClose, programmes, universityId }: Pro
   } = useForm<ProgrammeFormSchema>({
     resolver: zodResolver(programmeSchema),
     // follows the picked programme, so switching or reopening starts from it
-    values: programme ? programmeFormValues(programme) : emptyProgramme,
+    values: programme ? programmeFormValues(programme) : EMPTY_PROGRAMME,
     mode: 'onChange',
   });
   const isPending = isSaving || isRemoving;

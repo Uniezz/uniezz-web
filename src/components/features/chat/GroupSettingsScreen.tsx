@@ -24,6 +24,7 @@ import {
   UIQueryError,
   UIRowGroup,
   UIUniversityLogo,
+  UIStaffName,
 } from '@/ui/components';
 import { apiErrorKey, authorName, toast } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
@@ -211,7 +212,9 @@ function GroupMember({
         className="shrink-0 [&>div]:size-10"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-base font-semibold">{name}</p>
+        <UIStaffName roles={student.roles} className="text-base font-semibold">
+          {name}
+        </UIStaffName>
         {student.universityId && (
           <p className="flex min-w-0 items-center gap-1.5 text-detail text-secondary">
             <UIUniversityLogo universityId={student.universityId} size="xs" />

@@ -2,12 +2,9 @@ import { lazy, memo, Suspense, useState } from 'react';
 import { Eye, FileText, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UIButton, UIDialog } from '@/ui/components';
+import { courseMaterialKey } from '@/utils';
 
 const CourseFileViewer = lazy(() => import('./CourseFileViewer'));
-
-export function courseMaterialKey(file: File) {
-  return `${file.name}-${file.size}-${file.lastModified}`;
-}
 
 export const CourseMaterialPreview = memo(function CourseMaterialPreview({
   file,

@@ -1,7 +1,6 @@
 import { useScroll } from '@react-spring/web';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-
-export const landingMotionQuery = '(min-height: 640px) and (prefers-reduced-motion: no-preference)';
+import { LANDING_MOTION_QUERY } from '@/utils';
 
 // React Spring tracks native scroll; section geometry determines the current scene.
 export function useLandingScroll(
@@ -21,7 +20,7 @@ export function useLandingScroll(
   useEffect(() => {
     const section = ref.current;
     if (!section) return;
-    const motion = matchMedia(landingMotionQuery);
+    const motion = matchMedia(LANDING_MOTION_QUERY);
     let previousProgress = -1;
     let previousPinned = false;
     // Geometry is measured on resize only: reading it on every scroll frame, after another

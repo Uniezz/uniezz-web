@@ -4,16 +4,7 @@ import { LoaderCircle } from 'lucide-react';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { apiErrorCode } from '@/api';
 import { myProfileQueryOptions, useRedeemInvite } from '@/hooks';
-import { clearInviteCode, saveInviteCode, toast } from '@/utils';
-
-// below Tailwind's `lg`, where the site mirrors the mobile app
-const PHONE_QUERY = '(max-width: 1023.98px)';
-
-const ERROR_KEYS = {
-  invalid_referral_code: 'rewards.redeemInvalid',
-  referral_already_set: 'rewards.redeemAlreadySet',
-  referral_window_closed: 'rewards.redeemWindowClosed',
-} as const;
+import { clearInviteCode, saveInviteCode, toast, INVITE_ERROR_KEYS, PHONE_QUERY } from '@/utils';
 
 export const Route = createFileRoute('/invite/$code')({
   beforeLoad: async ({ params, context }) => {
@@ -53,8 +44,8 @@ function InvitePage() {
         const errorCode = apiErrorCode(error);
         toast.error(
           t(
-            errorCode && errorCode in ERROR_KEYS
-              ? ERROR_KEYS[errorCode as keyof typeof ERROR_KEYS]
+            errorCode && errorCode in INVITE_ERROR_KEYS
+              ? INVITE_ERROR_KEYS[errorCode as keyof typeof INVITE_ERROR_KEYS]
               : 'apiState.error',
           ),
         );

@@ -78,6 +78,8 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     .filter(Boolean)
     .join(' ');
   const body = [
+    // a chat message keeps its body as `text`
+    snapshot.text,
     snapshot.content,
     snapshot.body,
     snapshot.description,
@@ -94,6 +96,8 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     heading: snapshotText(snapshot.title) ?? snapshotText(snapshot.name) ?? (name || undefined),
     body: body || undefined,
     tags,
+    // a chat message keeps only how many photos it had, not the photos
+    photos: typeof snapshot.attachments === 'number' ? snapshot.attachments : 0,
   };
 }
 
@@ -116,3 +120,5 @@ export function moderationActionLabel(type: string) {
     ? moderationActionLabels[type as keyof typeof moderationActionLabels]
     : 'moderation.actionOther';
 }
+
+export const MODERATION_NOTE_MAX_LENGTH = 500;

@@ -340,7 +340,10 @@
     "settings": "Налады чата"
   },
   "common": {
-    "appName": "uniezz"
+    "appName": "uniezz",
+    "staff": "Каманда uniezz",
+    "roleAdmin": "Адмін",
+    "roleModerator": "Мадэратар"
   },
   "connections": {
     "ageSubmitted": "Узрост захаваны",
@@ -719,7 +722,11 @@
       "title": "Дзе вучышся?"
     },
     "skip": "Прапусціць",
-    "step": "Крок {{current}} з {{total}}"
+    "step": "Крок {{current}} з {{total}}",
+    "invite": {
+      "description": "Прыйшлі ад сябра? Увядзіце яго код: вам 50 манет, яму 100. Гэты крок можна прапусціць.",
+      "title": "Ёсць код запрашэння?"
+    }
   },
   "postComposer": {
     "addPhoto": "Дадайце фота",

@@ -2,34 +2,13 @@ import type { ReactNode } from 'react';
 import { Controller, type Control, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import type { ConnectionFilters, Gender, StudyLevel } from '@/@types';
+import type { ConnectionFilters, StudyLevel } from '@/@types';
 import { useUniversities } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIButton, UIChip, UIDialog, UISwitch, UIUniversityLogo } from '@/ui/components';
-import { facultyKey } from '@/utils';
+import { facultyKey, GENDER_FILTERS, STUDY_LEVEL_FILTERS, toggleValues } from '@/utils';
 
 export type ConnectionPreferencesValues = { intent: string };
-
-// "Show me", as the app's CONNECTION_GENDERS
-const GENDERS = [
-  [null, 'connections.everyone'],
-  ['female', 'connections.women'],
-  ['male', 'connections.men'],
-] as const satisfies readonly (readonly [Gender | null, string])[];
-
-// one Doctoral chip covers both PhD tracks
-const LEVELS = [
-  [['first_cycle'], 'app.studyLevelFirstCycle'],
-  [['second_cycle'], 'app.studyLevelSecondCycle'],
-  [['long_cycle'], 'app.studyLevelLongCycle'],
-  [['third_cycle', 'phd_school'], 'app.studyLevelDoctoral'],
-] as const satisfies readonly (readonly [readonly StudyLevel[], string])[];
-
-/** removes the values when all are selected, otherwise adds the missing ones */
-const toggleValues = <T,>(list: T[], values: readonly T[]) =>
-  values.every((value) => list.includes(value))
-    ? list.filter((item) => !values.includes(item))
-    : [...list, ...values.filter((value) => !list.includes(value))];
 
 /**
  * Phone-only: the mobile app's Meet filters form sheet — chip rows, the shared-interests switch and
@@ -84,7 +63,7 @@ export function ConnectionFiltersSheet({
           name="gender"
           render={({ field }) => (
             <FilterRow label={t('connections.showMe')}>
-              {GENDERS.map(([gender, label]) => (
+              {GENDER_FILTERS.map(([gender, label]) => (
                 <FilterChip
                   key={label}
                   selected={field.value === gender}
@@ -144,7 +123,7 @@ export function ConnectionFiltersSheet({
               name="levels"
               render={({ field }) => (
                 <FilterRow label={t('app.studyLevel')}>
-                  {LEVELS.map(([levels, label]) => (
+                  {STUDY_LEVEL_FILTERS.map(([levels, label]) => (
                     <FilterChip
                       key={label}
                       selected={levels.every((level: StudyLevel) => field.value.includes(level))}

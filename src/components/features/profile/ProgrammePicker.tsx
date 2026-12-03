@@ -3,13 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useCatalogueProgrammes } from '@/hooks';
 import { rowstyles } from '@/ui/components/UIRow/variants';
-import { profileSearchQuery } from '@/utils';
-
-const LEVEL_LABELS = {
-  first_cycle: 'app.studyLevelFirstCycle',
-  second_cycle: 'app.studyLevelSecondCycle',
-  long_cycle: 'app.studyLevelLongCycle',
-} as const;
+import { profileSearchQuery, studyLevelLabels } from '@/utils';
 
 export type ProgrammePickerProps = {
   universityId: string;
@@ -70,7 +64,7 @@ export function ProgrammePicker({
                   {programme.name}
                 </span>
                 <span className="text-detail wrap-anywhere text-secondary">
-                  {[t(LEVEL_LABELS[programme.level]), programme.faculty]
+                  {[t(studyLevelLabels[programme.level]), programme.faculty]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>

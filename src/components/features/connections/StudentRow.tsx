@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { StudentSummary } from '@/@types';
 import { useMyProfile, useUniversities } from '@/hooks';
-import { UIAvatar, UIUniversityLogo } from '@/ui/components';
-import { authorName } from '@/utils';
+import { UIAvatar, UIUniversityLogo, UIStaffName } from '@/ui/components';
+import { authorName, staffLabel } from '@/utils';
 
 /** Phone-only: the mobile app's StudentRow, one glass card that opens the student (or your own profile). */
 export function StudentRow({ student }: { student: StudentSummary }) {
@@ -26,7 +26,9 @@ export function StudentRow({ student }: { student: StudentSummary }) {
         className="shrink-0 [&>div]:size-10 [&>div]:border-0"
       />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-body font-semibold">{name}</span>
+        <UIStaffName roles={student.roles} className="text-body font-semibold">
+          {name}
+        </UIStaffName>
         <span className="flex min-w-0 items-center gap-1.5">
           <UIUniversityLogo universityId={student.universityId} size="xs" />
           <span className="truncate text-detail text-secondary">{university}</span>
@@ -38,7 +40,7 @@ export function StudentRow({ student }: { student: StudentSummary }) {
   return student.id === me?.id ? (
     <Link
       to="/profile"
-      aria-label={name}
+      aria-label={staffLabel(name, student.roles, t)}
       data-ph-capture-attribute-label="Open own profile"
       className={className}
     >
@@ -49,7 +51,7 @@ export function StudentRow({ student }: { student: StudentSummary }) {
       to="/connections/students/$profileId"
       params={{ profileId: student.id }}
       search={{ studentSearch: undefined }}
-      aria-label={name}
+      aria-label={staffLabel(name, student.roles, t)}
       data-ph-capture-attribute-label="Open student profile"
       className={className}
     >

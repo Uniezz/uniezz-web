@@ -6,28 +6,13 @@ import { updateMyProfile } from '@/api';
 import { parseProfileInterests, profileFormSchema, type ProfileFormSchema } from '@/schemas';
 import { useUploadImage } from './useUploadImage';
 import i18n from '@/i18n';
-
-function defaults(profile: components['schemas']['Profile']): ProfileFormSchema {
-  return {
-    first: profile.firstName ?? '',
-    last: profile.lastName ?? '',
-    bio: profile.bio ?? '',
-    interests: profile.interests?.join(', ') ?? '',
-    privacy: { ...profile.privacy },
-    photo: profile.avatarUrl ?? '/app/avatar.png',
-    avatarFile: undefined,
-    banner: profile.bannerUrl ?? '',
-    bannerFile: undefined,
-    song: profile.songUrl ?? '',
-    gender: profile.gender,
-  };
-}
+import { profileFormDefaults } from '@/utils';
 
 export function useProfileForm(profile: components['schemas']['Profile']) {
   const queryClient = useQueryClient();
   const form = useForm<ProfileFormSchema>({
     resolver: zodResolver(profileFormSchema),
-    defaultValues: defaults(profile),
+    defaultValues: profileFormDefaults(profile),
     mode: 'onSubmit',
     reValidateMode: 'onSubmit',
   });
@@ -73,7 +58,7 @@ export function useProfileForm(profile: components['schemas']['Profile']) {
     },
     onSuccess: (saved) => {
       queryClient.setQueryData(['profile', 'me'], saved);
-      form.reset(defaults(saved), { keepFieldsRef: true });
+      form.reset(profileFormDefaults(saved), { keepFieldsRef: true });
       resetAvatarUpload();
       resetBannerUpload();
     },

@@ -5,7 +5,14 @@ import { BlockStudentButton } from '@/components/features/connections';
 import { useTranslation } from 'react-i18next';
 import type { PublicProfileProps } from '@/@types';
 import { useMyProfile, useOpenDirectChat, useUniversities } from '@/hooks';
-import { UIButton, UICopyLink, UIPanel, UITags, UIUniversityLogo } from '@/ui/components';
+import {
+  UIButton,
+  UICopyLink,
+  UIPanel,
+  UITags,
+  UIUniversityLogo,
+  UIStaffBadge,
+} from '@/ui/components';
 import { ReportButton } from '@/components/features/reports';
 import { BanButton, GrantModeratorButton } from '@/components/features/moderation';
 import { authorName, isAdmin, isStaff, profileUrl } from '@/utils';
@@ -91,6 +98,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
                 <span className="font-normal text-secondary">, {profile.age}</span>
               )}
             </h1>
+            <UIStaffBadge roles={profile.roles} size="lg" />
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label leading-relaxed text-white-80 max-lg:justify-center">
               <UIUniversityLogo universityId={profile.universityId} className="shrink-0" />
               <span className="min-w-0 wrap-anywhere">{university}</span>

@@ -1,6 +1,5 @@
 import { useRef, type MouseEvent, type PointerEvent } from 'react';
-
-const LONG_PRESS_MS = 500;
+import { LONG_PRESS_MS } from '@/utils';
 
 /**
  * Handlers for a long press, as the app's onLongPress: a touch held for 500ms runs `onLongPress` and

@@ -18,12 +18,8 @@ import {
   UIUniversityLogo,
 } from '@/ui/components';
 // TODO(api): Replace mock defaults with API-backed discovery filtering.
-import { defaultConnectionFilters, facultyKey } from '@/utils';
+import { defaultConnectionFilters, facultyKey, toggleValue } from '@/utils';
 import { ConnectionPreferences } from './ConnectionPreferences';
-
-function toggle<T>(list: T[], value: T) {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-}
 
 function FilterSection({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -115,7 +111,7 @@ export function ConnectionFilterPanel({
               selected={selectedUniversities.includes(id)}
               className="inline-flex items-center gap-1.5 py-1.5 pl-1.5"
               onClick={() =>
-                form.setValue('universities', toggle(selectedUniversities, id), {
+                form.setValue('universities', toggleValue(selectedUniversities, id), {
                   shouldDirty: true,
                 })
               }

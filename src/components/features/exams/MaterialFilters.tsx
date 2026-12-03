@@ -6,9 +6,9 @@ import type { ExamsSearch } from '@/@types';
 import { useUniversities } from '@/hooks';
 import { UIButton, UISearch, UISelect, UISubTabs } from '@/ui/components';
 import { CreateCourseButton } from './CreateCourseButton';
+import { EXAMS_TABS } from '@/utils';
 
-const tabIds = ['reviews', 'professors', 'mine'] as const;
-type ExamsTab = (typeof tabIds)[number];
+type ExamsTab = (typeof EXAMS_TABS)[number];
 const selectClass = 'app-control h-auto w-auto rounded-full text-label focus:border-white-10';
 
 export function MaterialFilters() {
@@ -49,7 +49,7 @@ export function MaterialFilters() {
   return (
     <div className="mb-5.5 space-y-4 max-lg:mb-3 max-lg:space-y-3">
       <UISubTabs
-        tabs={tabIds.map((id, index) => ({ id, label: tabs[index] }))}
+        tabs={EXAMS_TABS.map((id, index) => ({ id, label: tabs[index] }))}
         value={tab}
         onChange={selectTab}
         label={t('exams.title')}

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Ban, Check, CheckCheck, Clock } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { UIStaffName } from '@/ui/components/UIStaffName';
 
 import type { ChatMessageView } from '@/@types';
 import { useRefreshChatPhotos } from '@/hooks/useChat';
@@ -18,7 +19,8 @@ import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
-import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash } from './ChatMessageFlash';
+import { ChatMessageText } from './ChatMessageText';
 import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatMessageRow } from './ChatMessageRow';
 import { ChatReactionPicker } from './ChatReactionPicker';
@@ -168,7 +170,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             className="shrink-0 *:size-6"
             aria-hidden="true"
           />
-          <span className="truncate">{senderName}</span>
+          <UIStaffName roles={sender.roles}>{senderName}</UIStaffName>
         </Link>
       ) : null}
       <ChatReactionsDialog

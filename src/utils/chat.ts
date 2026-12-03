@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { ChatConversation, ChatMessage } from '@/@types';
+import type { ChatConversation, ChatDraftAttachment, ChatMessage } from '@/@types';
 import { getChatDraft } from './chatDrafts';
 import { dateFormatter } from './dateFormat';
 import { authorName } from './feed';
@@ -217,3 +217,13 @@ export function isThreadSearchValid(text: string) {
   const words = text.trim().split(/\s+/);
   return words.length <= 5 && words.every((word) => [...word].length >= 3);
 }
+
+export const NO_UNREAD = { count: 0, lastReadSeq: 0 };
+
+export const attachmentIds = (sent: ChatDraftAttachment[]) =>
+  sent.flatMap(({ mediaId }) => mediaId ?? []);
+
+// a refused stream (a 5xx or 429) is opened again after 1 s, then 2, 4… up to a minute, with jitter
+export const CHAT_STREAM_RETRY_BASE_MS = 1000;
+
+export const CHAT_STREAM_RETRY_MAX_MS = 60_000;

@@ -1,3 +1,4 @@
+import deburr from 'lodash/deburr';
 export type ChatTextPart = { kind: 'text' | 'link'; value: string };
 
 // a sentence's closing mark after a link is not part of it
@@ -35,4 +36,33 @@ export function shortChatLink(url: string): string {
   return chars.length > SHORT_LINK_LENGTH
     ? `${chars.slice(0, SHORT_LINK_LENGTH).join('')}…`
     : shown;
+}
+
+/** A thread search's words as highlightRuns matches them: case and accents folded. */
+export const highlightWords = (query: string) =>
+  deburr(query).toLowerCase().split(/\s+/).filter(Boolean);
+
+/**
+ * Splits a message into the runs a thread search marks and those it leaves: every word matches with
+ * case and accents ignored, and a combining mark stays with its letter.
+ */
+export function highlightRuns(value: string, words: string[]) {
+  const pieces = Array.from(value);
+  const folded = pieces.map((c) => deburr(c).toLowerCase());
+  const text = folded.join('');
+  const hits = new Set<number>();
+  for (const word of words) {
+    for (let start = text.indexOf(word); start !== -1; start = text.indexOf(word, start + 1))
+      for (let i = start; i < start + word.length; i++) hits.add(i);
+  }
+  const runs: { value: string; marked: boolean }[] = [];
+  let offset = 0;
+  pieces.forEach((c, i) => {
+    const last = runs.at(-1);
+    const marked = folded[i] ? hits.has(offset) : Boolean(last?.marked);
+    if (last && last.marked === marked) last.value += c;
+    else runs.push({ value: c, marked });
+    offset += folded[i].length;
+  });
+  return runs;
 }

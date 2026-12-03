@@ -65,3 +65,9 @@ export function challengeActionLabel(action: string) {
     ? challengeActionLabels[action as keyof typeof challengeActionLabels]
     : 'rewards.challengeActionOther';
 }
+
+export const CHALLENGE_PERIOD_LABELS = {
+  day: 'rewards.challengeDaily',
+  week: 'rewards.challengeWeekly',
+  once: null,
+} as const;

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { components } from '@/@types/schema';
 import { useProfileForm } from '@/hooks';
 import { UISwitch } from '@/ui/components';
-import { apiErrorKey, toast } from '@/utils';
+import { apiErrorKey, toast, PRIVACY_SETTINGS } from '@/utils';
 import { ProfileFormSheet } from './ProfileFormSheet';
 
 export type PrivacySheetProps = {
@@ -11,12 +11,6 @@ export type PrivacySheetProps = {
   open: boolean;
   onClose: () => void;
 };
-
-const PRIVACY_SETTINGS = [
-  ['showEmail', 'apiState.showEmail'],
-  ['showFaculty', 'apiState.showFaculty'],
-  ['showYear', 'apiState.showYear'],
-] as const;
 
 /** The mobile app's PrivacySheet: three switch rows with their own Save. */
 export function PrivacySheet({ profile, open, onClose }: PrivacySheetProps) {

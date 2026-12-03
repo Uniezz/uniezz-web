@@ -3,7 +3,7 @@ import { useEffect, useRef, type ChangeEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
-import type { ChatAttachment } from '@/hooks';
+import type { ChatDraftAttachment } from '@/@types';
 import { chatAttachmentAccept } from '@/schemas';
 import { CHAT_MESSAGE_MAX_LENGTH, MAX_CHAT_PHOTOS } from '@/utils';
 import { DraftPhotos } from './DraftPhotos';
@@ -27,7 +27,7 @@ export function MessageComposer({
 }: {
   text: string;
   onTextChange: (text: string) => void;
-  photos: ChatAttachment[];
+  photos: ChatDraftAttachment[];
   onAddPhotos: (files: File[]) => void;
   onRetryPhoto: (id: string) => void;
   onRemovePhoto: (id: string) => void;

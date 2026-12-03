@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
+import { PHONE_QUERY } from '@/utils';
 
-// below Tailwind's `lg`: the screens that mirror the mobile app
-const PHONE_QUERY = '(max-width: 1023.98px)';
 const subscribe = (callback: () => void): (() => void) => {
   const query = window.matchMedia(PHONE_QUERY);
   query.addEventListener('change', callback);

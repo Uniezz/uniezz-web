@@ -1,13 +1,7 @@
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UICoin } from '@/ui/components';
-
-// Targets and rewards mirror the backend: 3 likes, 1 reply, 1 post pay 10 coins a day.
-const quests = [
-  { key: 'questLike', progress: '3/3', done: true },
-  { key: 'questReply', progress: '1/1', done: true },
-  { key: 'questPost', progress: '0/1', done: false },
-] as const;
+import { LANDING_QUESTS } from '@/utils';
 
 export function LandingCoinsPreview() {
   const { t } = useTranslation();
@@ -23,7 +17,7 @@ export function LandingCoinsPreview() {
           </span>
         </p>
         <ul className="landing-faq-list">
-          {quests.map(({ key, progress, done }) => (
+          {LANDING_QUESTS.map(({ key, progress, done }) => (
             <li key={key}>
               <span className="flex items-center gap-2.5">
                 <span className="landing-coins-check" data-done={done}>

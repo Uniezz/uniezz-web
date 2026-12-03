@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatAttachment } from '@/hooks';
+import type { ChatDraftAttachment } from '@/@types';
 import { ChatUploadState } from './ChatUploadState';
 
 /** Phone-only: the mobile app's DraftPhotos, a fading row of 72px thumbs above the composer. */
@@ -11,7 +11,7 @@ export function DraftPhotos({
   onRetry,
   onRemove,
 }: {
-  photos: ChatAttachment[];
+  photos: ChatDraftAttachment[];
   onOpen: (index: number) => void;
   onRetry: (id: string) => void;
   onRemove: (id: string) => void;

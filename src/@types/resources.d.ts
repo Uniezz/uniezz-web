@@ -334,7 +334,10 @@ export default interface Resources {
       "youBlocked": "You blocked {{name}}. Unblock to send a message."
     },
     "common": {
-      "appName": "uniezz"
+      "appName": "uniezz",
+      "roleAdmin": "Admin",
+      "roleModerator": "Moderator",
+      "staff": "uniezz team"
     },
     "connections": {
       "ageSubmitted": "Age submitted",
@@ -731,6 +734,10 @@ export default interface Resources {
         "title": "Introduce yourself."
       },
       "finish": "Finish",
+      "invite": {
+        "description": "Came here from a friend? Enter their code: you get 50 coins, they get 100. You can skip this.",
+        "title": "Got an invite code?"
+      },
       "next": "Next",
       "photo": {
         "description": "It shows next to your posts and messages, so people know who they’re talking to.",

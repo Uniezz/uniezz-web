@@ -1,21 +1,12 @@
-import {
-  type InfiniteData,
-  useInfiniteQuery,
-  useMutation,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
-import type { AppNotification, ChatPage } from '@/@types';
 import { deleteMyNotification, deleteMyNotifications, getMyNotifications } from '@/api';
-
-const notificationsKey = ['notifications'] as const;
-
-type NotificationPages = InfiniteData<ChatPage<AppNotification>, string | undefined>;
+import { NOTIFICATIONS_KEY, type NotificationPages, withoutNotifications } from '@/utils';
 
 /** The student's notifications, newest first. */
 export function useMyNotifications() {
   return useInfiniteQuery({
-    queryKey: notificationsKey,
+    queryKey: NOTIFICATIONS_KEY,
     queryFn: ({ pageParam }) => getMyNotifications(pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
@@ -29,12 +20,6 @@ export function useHasNotifications() {
   return Boolean(data?.pages[0]?.items?.length);
 }
 
-const without = (data: NotificationPages | undefined, keep: (item: AppNotification) => boolean) =>
-  data && {
-    ...data,
-    pages: data.pages.map((page) => ({ ...page, items: page.items?.filter(keep) ?? null })),
-  };
-
 /** An opened notification leaves the list at once. */
 export function useDeleteNotification() {
   const queryClient = useQueryClient();
@@ -42,8 +27,8 @@ export function useDeleteNotification() {
     meta: { analyticsAction: 'notification_open' },
     mutationFn: deleteMyNotification,
     onMutate: (id) =>
-      queryClient.setQueryData<NotificationPages>(notificationsKey, (data) =>
-        without(data, (item) => item.id !== id),
+      queryClient.setQueryData<NotificationPages>(NOTIFICATIONS_KEY, (data) =>
+        withoutNotifications(data, (item) => item.id !== id),
       ),
   });
 }
@@ -55,9 +40,9 @@ export function useClearNotifications() {
     meta: { analyticsAction: 'notifications_clear' },
     mutationFn: deleteMyNotifications,
     onMutate: () =>
-      queryClient.setQueryData<NotificationPages>(notificationsKey, (data) =>
-        without(data, () => false),
+      queryClient.setQueryData<NotificationPages>(NOTIFICATIONS_KEY, (data) =>
+        withoutNotifications(data, () => false),
       ),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: notificationsKey }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY }),
   });
 }

@@ -6,8 +6,8 @@ import type { ChatMessageView, ChatReactionEmoji } from '@/@types';
 import { ReportButton } from '@/components/features/reports';
 import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
-import { UIAvatar } from '@/ui/components';
-import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
+import { UIAvatar, UIStaffName } from '@/ui/components';
+import { appChatDay, authorName, chatClock, chatMessageText, isSameDay } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
 import { ChatForwardDialog } from './ChatForwardDialog';
 import { ChatForwardedFrom } from './ChatForwardedFrom';
@@ -17,7 +17,8 @@ import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
 import { ChatReplyQuote } from './ChatReplyQuote';
 import type { ChatPreviewState } from './ChatImagePreview';
-import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash } from './ChatMessageFlash';
+import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
 
 export type MessageProps = {
@@ -39,9 +40,6 @@ export type MessageProps = {
   flash?: string;
   onFlashEnd?: (jump: string) => void;
 };
-
-const isSameDay = (a: string, b: string) =>
-  new Date(a).toDateString() === new Date(b).toDateString();
 
 /** Phone-only: the mobile app's Message — a bubble with its album, text and time, or a system line. */
 export const Message = memo(function Message({
@@ -141,7 +139,7 @@ export const Message = memo(function Message({
                 alt=""
                 className="shrink-0"
               />
-              <span className="truncate">{senderName}</span>
+              <UIStaffName roles={message.sender.roles}>{senderName}</UIStaffName>
             </Link>
           )}
         </>

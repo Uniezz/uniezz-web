@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { shortChatLink, splitChatText } from './chatText';
+import { highlightRuns, shortChatLink, splitChatText } from './chatText';
 
 test('plain text stays one part', () => {
   assert.deepEqual(splitChatText('hi there'), [{ kind: 'text', value: 'hi there' }]);
@@ -26,4 +26,12 @@ test('a long link is shown short, a short one whole', () => {
     shortChatLink('https://www.google.com/maps/place/Stokrotka/@51.2451639,22.5472106,463m/data'),
     'google.com/maps/place/Stokrotka/@51.2451…',
   );
+});
+
+test('highlightRuns marks every searched word, case and accents ignored', () => {
+  assert.deepEqual(highlightRuns('Zażółć gęślą', ['zazolc']), [
+    { value: 'Zażółć', marked: true },
+    { value: ' gęślą', marked: false },
+  ]);
+  assert.deepEqual(highlightRuns('no match', ['xyz']), [{ value: 'no match', marked: false }]);
 });

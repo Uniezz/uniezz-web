@@ -4,34 +4,25 @@ import { useState } from 'react';
 import { uploadImage } from '@/api';
 import i18n from '@/i18n';
 import { MAX_CHAT_ATTACHMENTS, chatAttachmentSchema } from '@/schemas';
+import type { ChatDraftAttachment } from '@/@types';
 import { toast } from '@/utils';
-
-export type ChatAttachment = {
-  id: string;
-  file: File;
-  url: string;
-  state: 'uploading' | 'done' | 'error';
-  /** 0–100 while it uploads */
-  progress?: number;
-  mediaId?: string;
-};
 
 /** The images of an unsent message. Each one uploads as soon as it is picked. */
 export function useChatAttachments() {
-  const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
+  const [attachments, setAttachments] = useState<ChatDraftAttachment[]>([]);
   // The strip shows each upload, so there is no loading toast here.
   const { mutateAsync: upload } = useMutation({
     meta: { analyticsAction: 'image_upload' },
     mutationKey: ['media', 'upload', 'chat'],
-    mutationFn: ({ id, file }: ChatAttachment) =>
+    mutationFn: ({ id, file }: ChatDraftAttachment) =>
       uploadImage(file, 'chat', (progress) => update(id, { progress })),
   });
 
   // An image removed during its upload is no longer in the list, so its result is dropped.
-  const update = (id: string, patch: Partial<ChatAttachment>) =>
+  const update = (id: string, patch: Partial<ChatDraftAttachment>) =>
     setAttachments((list) => list.map((item) => (item.id === id ? { ...item, ...patch } : item)));
 
-  function start(attachment: ChatAttachment) {
+  function start(attachment: ChatDraftAttachment) {
     const { id } = attachment;
     update(id, { state: 'uploading', progress: 0 });
     upload(attachment).then(
@@ -84,9 +75,11 @@ export function useChatAttachments() {
   }
 
   /** Images added since the send stay; otherwise the sent ones come back. */
-  const restore = (sent: ChatAttachment[]) => setAttachments((list) => (list.length ? list : sent));
+  const restore = (sent: ChatDraftAttachment[]) =>
+    setAttachments((list) => (list.length ? list : sent));
 
-  const release = (sent: ChatAttachment[]) => sent.forEach(({ url }) => URL.revokeObjectURL(url));
+  const release = (sent: ChatDraftAttachment[]) =>
+    sent.forEach(({ url }) => URL.revokeObjectURL(url));
 
   return {
     attachments,
@@ -99,6 +92,3 @@ export function useChatAttachments() {
     release,
   };
 }
-
-export const attachmentIds = (sent: ChatAttachment[]) =>
-  sent.flatMap(({ mediaId }) => mediaId ?? []);

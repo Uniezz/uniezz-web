@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ConfirmActionButtonProps, ModerationGround } from '@/@types';
 import { UIButton, UIDialog, UIField, UISelect } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { moderationGroundLabels, toast } from '@/utils';
-
-const NOTE_MAX_LENGTH = 500;
+import { moderationGroundLabels, toast, MODERATION_NOTE_MAX_LENGTH } from '@/utils';
 
 /** A destructive moderation action that asks for confirmation first. */
 export function ConfirmActionButton(props: ConfirmActionButtonProps) {
@@ -98,13 +96,13 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
             <UIField
               label={t('moderation.note')}
               hint={t('moderation.noteHint')}
-              maxLength={NOTE_MAX_LENGTH}
+              maxLength={MODERATION_NOTE_MAX_LENGTH}
               count={note.length}
             >
               <textarea
                 className="app-control h-24 resize-none"
                 value={note}
-                maxLength={NOTE_MAX_LENGTH}
+                maxLength={MODERATION_NOTE_MAX_LENGTH}
                 onChange={(event) => setNote(event.target.value)}
               />
             </UIField>

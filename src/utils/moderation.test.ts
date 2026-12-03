@@ -30,6 +30,13 @@ test('snapshot preview shows the content and leaves out ids', () => {
     heading: 'Hi',
     body: 'reported text',
     tags: [],
+    photos: 0,
+  });
+  assert.deepEqual(snapshotPreview({ text: 'hi', kind: 'text', attachments: 2 }), {
+    heading: undefined,
+    body: 'hi',
+    tags: [],
+    photos: 2,
   });
   assert.deepEqual(
     snapshotPreview({
@@ -39,7 +46,12 @@ test('snapshot preview shows the content and leaves out ids', () => {
       universityId: 'umcs',
       interests: ['Music', ' ', 3],
     }),
-    { heading: 'Ewa', body: 'bio', tags: ['Music'] },
+    { heading: 'Ewa', body: 'bio', tags: ['Music'], photos: 0 },
   );
-  assert.deepEqual(snapshotPreview({}), { heading: undefined, body: undefined, tags: [] });
+  assert.deepEqual(snapshotPreview({}), {
+    heading: undefined,
+    body: undefined,
+    tags: [],
+    photos: 0,
+  });
 });

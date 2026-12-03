@@ -41,3 +41,12 @@ export function canUploadCourseMaterial(
     primary.faculty.trim().toLocaleLowerCase('pl') === course.faculty.trim().toLocaleLowerCase('pl')
   );
 }
+
+export const EXAMS_TABS = ['reviews', 'professors', 'mine'] as const;
+
+// a horizontal swipe longer than this flips the page, as the app's pager
+export const EXAMS_SWIPE_DISTANCE = 60;
+
+export function courseMaterialKey(file: File) {
+  return `${file.name}-${file.size}-${file.lastModified}`;
+}

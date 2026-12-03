@@ -14,7 +14,7 @@ import {
 } from '@/hooks';
 import { courseCommentSchema } from '@/schemas';
 import { UIButton, UICollapsingHeader, UIDialog, UIQueryError } from '@/ui/components';
-import { apiErrorKey, chatTime, toast } from '@/utils';
+import { apiErrorKey, chatTime, toast, HEADER_COMPACT_OFFSET } from '@/utils';
 import { ReportButton } from '@/components/features/reports';
 import { CourseFormDialog } from './CourseFormDialog';
 import { DifficultyFlames } from './DifficultyFlames';
@@ -22,9 +22,6 @@ import { RatingInput } from './RatingInput';
 import { StudyFilePhoneRow } from './StudyFilePhoneRow';
 import { StudyRowSkeleton } from './StudyRowSkeleton';
 import { StudySkeletonText } from './StudySkeletonText';
-
-// as the mobile app's collapsing headers: compact once scrolled past this
-const HEADER_COMPACT_OFFSET = 24;
 
 /** The mobile app's course screen: the course card, its files, comments and a pinned comment field. */
 export function CoursePhoneScreen({ courseId, onClose }: CourseDetailsDialogProps) {

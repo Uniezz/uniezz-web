@@ -33,3 +33,5 @@ export * from './UIUnsavedChanges';
 export * from './UIEmojiPicker';
 export * from './UICopyLink';
 export * from './UISkeleton';
+export * from './UIStaffBadge';
+export * from './UIStaffName';

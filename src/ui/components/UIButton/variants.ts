@@ -22,6 +22,8 @@ export const buttonStyles = cva(
         // Icon-only actions: no surface, the icon lights up on hover.
         plain: 'border-transparent bg-transparent text-secondary enabled:hover:text-white',
         gradient: 'border-white bg-white text-ink enabled:hover:bg-white/85',
+        // coins to earn, such as applying an invite code, as the app's coin button
+        coin: 'border-amber bg-amber text-ink enabled:hover:bg-amber/85',
         // the mobile app's UIGlass: a frosted surface, dimmed while pressed
         glass:
           'border-white-10 bg-surface-60 text-white backdrop-blur-xl enabled:hover:bg-white-10 enabled:active:opacity-80',

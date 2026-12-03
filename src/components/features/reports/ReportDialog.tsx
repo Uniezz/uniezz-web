@@ -1,5 +1,4 @@
-import { ApiRequestError } from '@/api';
-import { captureAnalytics, toast } from '@/utils';
+import { captureAnalytics, toast, REPORT_REASONS, reportErrorKey } from '@/utils';
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -11,23 +10,7 @@ import { reportSchema, type ReportSchema } from '@/schemas';
 import { UIButton, UIDialog, UIField, UISelect } from '@/ui/components';
 import { ReportPhoneFields } from './ReportPhoneFields';
 
-const reasons = [
-  { value: 'spam', label: 'report.spam' },
-  { value: 'harassment', label: 'report.harassment' },
-  { value: 'inappropriate', label: 'report.inappropriate' },
-  { value: 'hate_speech', label: 'report.hateSpeech' },
-  { value: 'other', label: 'report.other' },
-] as const;
-
 export type ReportTargetType = components['schemas']['CreateReportInputBody']['targetType'];
-
-/** The message for a failed report: a repeat report, too many reports, or any other error. */
-function reportErrorKey(error: unknown) {
-  const status = error instanceof ApiRequestError ? error.status : undefined;
-  if (status === 409) return 'report.duplicate';
-  if (status === 429) return 'report.rateLimit';
-  return 'apiState.error';
-}
 
 export function ReportDialog({
   open,
@@ -134,7 +117,7 @@ export function ReportDialog({
                       onChange={field.onChange}
                       options={[
                         { value: '', label: t('report.selectReason') },
-                        ...reasons.map(({ value, label: reasonLabel }) => ({
+                        ...REPORT_REASONS.map(({ value, label: reasonLabel }) => ({
                           value,
                           label: t(reasonLabel),
                         })),
