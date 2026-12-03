@@ -664,7 +664,7 @@
     "targetUser": "Perfil",
     "title": "Moderación",
     "unban": "Desbloquear cuenta",
-    "unbanDescription": "Podrá volver a iniciar sesión.",
+    "unbanDescription": "Podrá volver a iniciar sesión y recibirá un correo avisándole.",
     "unbanned": "Bloqueo levantado.",
     "targetCourseComment": "Comentario de asignatura",
     "targetMessage": "Mensaje de chat",

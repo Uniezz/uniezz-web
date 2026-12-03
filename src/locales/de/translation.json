@@ -663,7 +663,7 @@
     "targetUser": "Profil",
     "title": "Moderation",
     "unban": "Sperre aufheben",
-    "unbanDescription": "Die Person kann sich wieder anmelden.",
+    "unbanDescription": "Die Person kann sich wieder anmelden und erhält darüber eine E-Mail.",
     "unbanned": "Sperre aufgehoben.",
     "targetCourseComment": "Kurskommentar",
     "targetMessage": "Chatnachricht",

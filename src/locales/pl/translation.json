@@ -671,7 +671,7 @@
     "targetUser": "Profil",
     "title": "Moderacja",
     "unban": "Odblokuj konto",
-    "unbanDescription": "Student będzie mógł znów się zalogować.",
+    "unbanDescription": "Student będzie mógł znów się zalogować i dostanie o tym e-mail.",
     "unbanned": "Blokada zdjęta.",
     "targetCourseComment": "Komentarz do przedmiotu",
     "targetMessage": "Wiadomość na czacie",

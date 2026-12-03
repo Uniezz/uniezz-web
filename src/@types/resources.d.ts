@@ -705,7 +705,7 @@ export default interface Resources {
       "targetUser": "Profile",
       "title": "Moderation",
       "unban": "Lift ban",
-      "unbanDescription": "The student can sign in again.",
+      "unbanDescription": "The student can sign in again and is told by email.",
       "unbanned": "Ban lifted."
     },
     "notifications": {
