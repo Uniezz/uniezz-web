@@ -1029,5 +1029,22 @@
   },
   "language": {
     "title": "Idioma"
+  },
+  "notifications": {
+    "empty": "No hay notificaciones nuevas",
+    "andOthers_one": "{{name}} y {{others}} persona más",
+    "andOthers_other": "{{name}} y {{others}} personas más",
+    "match": "Hiciste match con {{who}}",
+    "comment": "{{who}} comentó tu publicación",
+    "reply": "{{who}} respondió a tu comentario",
+    "follow": "{{who}} empezó a seguirte",
+    "post_like": "A {{who}} le gustó tu publicación",
+    "comment_like": "A {{who}} le gustó tu comentario",
+    "course_comment": "{{who}} comentó tu curso",
+    "referral": "{{who}} se unió con tu invitación",
+    "new": "Notificaciones nuevas",
+    "clearAll": "Borrar todas",
+    "clearAllTitle": "¿Borrar todas las notificaciones?",
+    "title": "Notificaciones"
   }
 }

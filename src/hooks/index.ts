@@ -29,6 +29,7 @@ export * from './useUploadImage';
 export * from './useUploadPostImages';
 export * from './useRewards';
 export * from './useModeration';
+export * from './useNotifications';
 export * from './useLeaveWhenGone';
 export * from './usePhoneViewport';
 export * from './useEndReached';

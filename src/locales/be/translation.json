@@ -1036,5 +1036,24 @@
   },
   "language": {
     "title": "Мова"
+  },
+  "notifications": {
+    "empty": "Новых апавяшчэнняў няма",
+    "andOthers_one": "{{name}} і яшчэ {{others}}",
+    "andOthers_few": "{{name}} і яшчэ {{others}}",
+    "andOthers_many": "{{name}} і яшчэ {{others}}",
+    "andOthers_other": "{{name}} і яшчэ {{others}}",
+    "match": "У вас мэтч: {{who}}",
+    "comment": "{{who}}: каментарый да вашага паста",
+    "reply": "{{who}}: адказ на ваш каментарый",
+    "follow": "{{who}}: падпіска на вас",
+    "post_like": "{{who}}: лайк вашага паста",
+    "comment_like": "{{who}}: лайк вашага каментарыя",
+    "course_comment": "{{who}}: каментарый да вашага курса",
+    "referral": "{{who}}: рэгістрацыя па вашым запрашэнні",
+    "new": "Новыя апавяшчэнні",
+    "clearAll": "Ачысціць усе",
+    "clearAllTitle": "Ачысціць усе апавяшчэнні?",
+    "title": "Апавяшчэнні"
   }
 }

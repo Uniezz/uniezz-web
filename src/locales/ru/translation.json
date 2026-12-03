@@ -1036,5 +1036,24 @@
   },
   "language": {
     "title": "Язык"
+  },
+  "notifications": {
+    "empty": "Новых уведомлений нет",
+    "andOthers_one": "{{name}} и ещё {{others}}",
+    "andOthers_few": "{{name}} и ещё {{others}}",
+    "andOthers_many": "{{name}} и ещё {{others}}",
+    "andOthers_other": "{{name}} и ещё {{others}}",
+    "match": "У вас мэтч: {{who}}",
+    "comment": "{{who}}: комментарий к вашему посту",
+    "reply": "{{who}}: ответ на ваш комментарий",
+    "follow": "{{who}}: подписка на вас",
+    "post_like": "{{who}}: лайк вашего поста",
+    "comment_like": "{{who}}: лайк вашего комментария",
+    "course_comment": "{{who}}: комментарий к вашему курсу",
+    "referral": "{{who}}: регистрация по вашему приглашению",
+    "new": "Новые уведомления",
+    "clearAll": "Очистить все",
+    "clearAllTitle": "Очистить все уведомления?",
+    "title": "Уведомления"
   }
 }

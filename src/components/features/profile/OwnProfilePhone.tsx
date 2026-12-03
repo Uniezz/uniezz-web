@@ -24,6 +24,7 @@ import { cn } from '@/ui/cn';
 import {
   UIAvatar,
   UIButton,
+  UINotificationsLink,
   UICoin,
   UIDialog,
   UIEmpty,
@@ -205,6 +206,7 @@ export function OwnProfilePhone({ profile }: { profile: Profile }) {
         profile={profile}
         action={
           <>
+            <UINotificationsLink appearance="glass" />
             <CoinBalance coins={profile.coins} />
             <ProfileMenu
               items={items}

@@ -26,6 +26,7 @@ import { Route as AppFeedRouteRouteImport } from './routes/_app/feed/route'
 import { Route as AppFollowsRouteImport } from './routes/_app/follows'
 import { Route as AppGuideRouteImport } from './routes/_app/guide'
 import { Route as AppModerationRouteImport } from './routes/_app/moderation'
+import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppRewardsRouteImport } from './routes/_app/rewards'
 import { Route as AuthDoneRouteImport } from './routes/auth/done'
@@ -126,6 +127,11 @@ const AppGuideRoute = AppGuideRouteImport.update({
 const AppModerationRoute = AppModerationRouteImport.update({
   id: '/moderation',
   path: '/moderation',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProfileRoute = AppProfileRouteImport.update({
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/follows': typeof AppFollowsRoute
   '/guide': typeof AppGuideRoute
   '/moderation': typeof AppModerationRoute
+  '/notifications': typeof AppNotificationsRoute
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
@@ -274,6 +281,7 @@ export interface FileRoutesByTo {
   '/follows': typeof AppFollowsRoute
   '/guide': typeof AppGuideRoute
   '/moderation': typeof AppModerationRoute
+  '/notifications': typeof AppNotificationsRoute
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/_app/follows': typeof AppFollowsRoute
   '/_app/guide': typeof AppGuideRoute
   '/_app/moderation': typeof AppModerationRoute
+  '/_app/notifications': typeof AppNotificationsRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/follows'
     | '/guide'
     | '/moderation'
+    | '/notifications'
     | '/profile'
     | '/rewards'
     | '/auth/done'
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/follows'
     | '/guide'
     | '/moderation'
+    | '/notifications'
     | '/profile'
     | '/rewards'
     | '/auth/done'
@@ -419,6 +430,7 @@ export interface FileRouteTypes {
     | '/_app/follows'
     | '/_app/guide'
     | '/_app/moderation'
+    | '/_app/notifications'
     | '/_app/profile'
     | '/_app/rewards'
     | '/auth/done'
@@ -570,6 +582,13 @@ declare module '@tanstack/react-router' {
       path: '/moderation'
       fullPath: '/moderation'
       preLoaderRoute: typeof AppModerationRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/notifications': {
+      id: '/_app/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/profile': {
@@ -786,6 +805,7 @@ interface AppRouteChildren {
   AppFollowsRoute: typeof AppFollowsRoute
   AppGuideRoute: typeof AppGuideRoute
   AppModerationRoute: typeof AppModerationRoute
+  AppNotificationsRoute: typeof AppNotificationsRoute
   AppProfileRoute: typeof AppProfileRoute
   AppRewardsRoute: typeof AppRewardsRoute
   AppConnectionsIndexRoute: typeof AppConnectionsIndexRoute
@@ -801,6 +821,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFollowsRoute: AppFollowsRoute,
   AppGuideRoute: AppGuideRoute,
   AppModerationRoute: AppModerationRoute,
+  AppNotificationsRoute: AppNotificationsRoute,
   AppProfileRoute: AppProfileRoute,
   AppRewardsRoute: AppRewardsRoute,
   AppConnectionsIndexRoute: AppConnectionsIndexRoute,

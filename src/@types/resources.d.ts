@@ -708,6 +708,23 @@ export default interface Resources {
       "unbanDescription": "The student can sign in again.",
       "unbanned": "Ban lifted."
     },
+    "notifications": {
+      "andOthers_one": "{{name}} and {{others}} other",
+      "andOthers_other": "{{name}} and {{others}} others",
+      "clearAll": "Clear all",
+      "clearAllTitle": "Clear all notifications?",
+      "comment": "{{who}} commented on your post",
+      "comment_like": "{{who}} liked your comment",
+      "course_comment": "{{who}} commented on your course",
+      "empty": "No new notifications",
+      "follow": "{{who}} started following you",
+      "match": "You matched with {{who}}",
+      "new": "New notifications",
+      "post_like": "{{who}} liked your post",
+      "referral": "{{who}} joined with your invite",
+      "reply": "{{who}} replied to your comment",
+      "title": "Notifications"
+    },
     "onboarding": {
       "details": {
         "description": "Your name, a few words about you and what you’re into.",

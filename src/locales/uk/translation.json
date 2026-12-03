@@ -1036,5 +1036,24 @@
   },
   "language": {
     "title": "Мова"
+  },
+  "notifications": {
+    "empty": "Нових сповіщень немає",
+    "andOthers_one": "{{name}} і ще {{others}}",
+    "andOthers_few": "{{name}} і ще {{others}}",
+    "andOthers_many": "{{name}} і ще {{others}}",
+    "andOthers_other": "{{name}} і ще {{others}}",
+    "match": "У вас метч: {{who}}",
+    "comment": "{{who}}: коментар до вашого допису",
+    "reply": "{{who}}: відповідь на ваш коментар",
+    "follow": "{{who}}: підписка на вас",
+    "post_like": "{{who}}: вподобання вашого допису",
+    "comment_like": "{{who}}: вподобання вашого коментаря",
+    "course_comment": "{{who}}: коментар до вашого курсу",
+    "referral": "{{who}}: реєстрація за вашим запрошенням",
+    "new": "Нові сповіщення",
+    "clearAll": "Очистити всі",
+    "clearAllTitle": "Очистити всі сповіщення?",
+    "title": "Сповіщення"
   }
 }

@@ -35,6 +35,7 @@ export * from './rewards';
 export * from './numberFormat';
 export * from './roles';
 export * from './moderation';
+export * from './notifications';
 export * from './dateFormat';
 export * from './shareLinks';
 export * from './apiErrorKey';

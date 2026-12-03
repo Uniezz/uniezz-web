@@ -1036,5 +1036,24 @@
   },
   "language": {
     "title": "Język"
+  },
+  "notifications": {
+    "empty": "Brak nowych powiadomień",
+    "andOthers_one": "{{name}} i {{others}} inna osoba",
+    "andOthers_few": "{{name}} i {{others}} inne osoby",
+    "andOthers_many": "{{name}} i {{others}} innych osób",
+    "andOthers_other": "{{name}} i {{others}} innych osób",
+    "match": "Masz dopasowanie: {{who}}",
+    "comment": "{{who}}: komentarz do Twojego posta",
+    "reply": "{{who}}: odpowiedź na Twój komentarz",
+    "follow": "{{who}}: obserwuje Cię",
+    "post_like": "{{who}}: polubienie Twojego posta",
+    "comment_like": "{{who}}: polubienie Twojego komentarza",
+    "course_comment": "{{who}}: komentarz do Twojego kursu",
+    "referral": "{{who}}: rejestracja z Twojego zaproszenia",
+    "new": "Nowe powiadomienia",
+    "clearAll": "Wyczyść wszystkie",
+    "clearAllTitle": "Wyczyścić wszystkie powiadomienia?",
+    "title": "Powiadomienia"
   }
 }

@@ -4,6 +4,7 @@ export * from './UIButton';
 export * from './UIInput';
 export * from './UIMenu';
 export * from './UINavItem';
+export * from './UINotificationsLink';
 export * from './UISidebar';
 export * from './UIText';
 export * from './UITopbar';

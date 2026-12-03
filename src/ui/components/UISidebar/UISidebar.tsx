@@ -6,6 +6,7 @@ import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
+import { UINotificationsLink } from '../UINotificationsLink';
 import { useChatUnread, useMyProfile } from '@/hooks';
 import { getNavigationGroups, isStaff } from '@/utils';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
@@ -138,13 +139,16 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
 
   return (
     <aside className={cn(sidebarStyles(), className)} {...props}>
-      <Link
-        to="/feed"
-        data-ph-capture-attribute-label={t('common.appName')}
-        className="mb-5.5 px-2.5 text-lg font-semibold tracking-[-0.6px]"
-      >
-        {t('common.appName')}
-      </Link>
+      <div className="mb-5.5 flex items-center justify-between pr-1 pl-2.5">
+        <Link
+          to="/feed"
+          data-ph-capture-attribute-label={t('common.appName')}
+          className="text-lg font-semibold tracking-[-0.6px]"
+        >
+          {t('common.appName')}
+        </Link>
+        <UINotificationsLink />
+      </div>
       <nav ref={navRef} aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
         {navigationGroups.map(({ section, items }) => (
           <div
