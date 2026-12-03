@@ -180,7 +180,7 @@ export function useReactToMessage({ id, conversationId }: ChatMessage) {
     onError: () => toast.error(i18n.t('apiState.error')),
     onSettled: () =>
       queryClient.isMutating({ mutationKey }) === 1
-        ? catchUpChatThread(queryClient, conversationId)
+        ? catchUpChatThread(queryClient, conversationId, id)
         : undefined,
   });
 }
@@ -251,8 +251,16 @@ export function useMarkChatRead() {
  * A thread asks only for what changed since its newest change (changedAfter) instead of reloading its
  * pages. A failed catch-up falls back to a reload. This is the only place a thread's cursor moves.
  */
-export async function catchUpChatThread(queryClient: QueryClient, conversationId: string) {
+export async function catchUpChatThread(
+  queryClient: QueryClient,
+  conversationId: string,
+  /** a message whose last queued reaction just settled: the server's state applies to it */
+  settledId?: string,
+) {
   const queryKey = chatKeys.messages(conversationId);
+  const isReacting = (messageId: string) =>
+    messageId !== settledId &&
+    queryClient.isMutating({ mutationKey: [...queryKey, 'reaction', messageId] }) > 0;
   const data = queryClient.getQueryData<ChatMessagePages>(queryKey);
   if (!data) return queryClient.invalidateQueries({ queryKey });
   try {
@@ -268,7 +276,7 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
     }
     if (cursor) return queryClient.invalidateQueries({ queryKey });
     queryClient.setQueryData<ChatMessagePages>(queryKey, (current) =>
-      mergeFetchedMessages(current, fetched),
+      mergeFetchedMessages(current, fetched, isReacting),
     );
     // the pages around an older match take only changes to messages they hold: their first page is not the newest
     queryClient.setQueriesData<ChatMessagePages>(
@@ -278,6 +286,7 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
         return mergeFetchedMessages(
           current,
           fetched.filter(({ id }) => ids.has(id)),
+          isReacting,
         );
       },
     );

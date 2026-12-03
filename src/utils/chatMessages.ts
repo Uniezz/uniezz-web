@@ -74,6 +74,8 @@ export function upsertMessage(data: ChatMessagePages | undefined, message: ChatM
 export function mergeFetchedMessages(
   data: ChatMessagePages | undefined,
   fetched: ChatMessageView[],
+  /** a message with a reaction still queued: the server's in-between state would flip it back */
+  isReacting: (messageId: string) => boolean = () => false,
 ) {
   if (!data || fetched.length === 0) return data;
   const loaded = data.pages.flatMap((page) => page.items ?? []);
@@ -83,7 +85,15 @@ export function mergeFetchedMessages(
     ...pages,
     pages: pages.pages.map((page) => ({
       ...page,
-      items: page.items?.map((item) => (isSame(item, message) ? message : item)) ?? page.items,
+      items:
+        page.items?.map((item) =>
+          !isSame(item, message)
+            ? item
+            : // its changeSeq stays too, so the catch-up after the last reaction fetches it again
+              isReacting(item.id)
+              ? { ...message, reactions: item.reactions, changeSeq: item.changeSeq }
+              : message,
+        ) ?? page.items,
     })),
   });
   const merged = fetched.reduce<ChatMessagePages>((pages, message) => {
