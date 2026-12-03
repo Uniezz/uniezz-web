@@ -19,6 +19,8 @@ export type ChatPage<T> = { items: T[] | null; nextCursor: string | null };
 /** A message as the UI holds it. `sending` exists only on the client, before the server answers. */
 export type ChatMessageView = ChatMessage & { status?: 'sending' };
 
+export type UpdateMyChatConversationInput = Schemas['UpdateMyChatConversationInputBody'];
+
 export type SendChatMessageBody = Pick<
   Schemas['SendChatMessageInputBody'],
   'body' | 'attachmentIds' | 'replyToId' | 'forwardOfId'

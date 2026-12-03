@@ -135,7 +135,11 @@ export function ConversationScreen({
     isLoaded,
     loadOlderMessages,
     followNewMessages,
-  } = useChatMessageList(id, NO_UNREAD, { withSystem: true, target });
+  } = useChatMessageList(id, NO_UNREAD, {
+    withSystem: true,
+    target,
+    clearedSeq: conversation?.clearedSeq,
+  });
   // A match in the loaded history scrolls into view, without remounting the list.
   useEffect(() => {
     if (target && targetIndex >= 0)

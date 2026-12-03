@@ -32,9 +32,11 @@ export function ChatMessageList({
   unreadAtOpen,
   target,
   jump,
+  clearedSeq,
   onPreview,
 }: {
   conversationId: string;
+  clearedSeq: number;
   isGroup: boolean;
   unreadAtOpen: ChatUnreadAtOpen;
   target?: string;
@@ -63,7 +65,7 @@ export function ChatMessageList({
     isScrolledUp,
     newCount,
     getRow,
-  } = useChatMessageList(conversationId, unreadAtOpen, { target });
+  } = useChatMessageList(conversationId, unreadAtOpen, { target, clearedSeq });
 
   // A match in the loaded history scrolls into view; remounting the list here made it flash empty.
   useEffect(() => {

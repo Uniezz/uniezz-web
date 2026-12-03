@@ -16,6 +16,7 @@ import {
   createChatGroup,
   createChatRequest,
   declineChatRequest,
+  deleteChatConversation,
   deleteChatMessage,
   getChatConversation,
   getChatConversations,
@@ -33,6 +34,7 @@ import {
   removeChatMember,
   renameChatGroup,
   sendChatMessage,
+  updateMyChatConversation,
   updateMyChatSettings,
 } from '@/api';
 import {
@@ -59,6 +61,7 @@ import type {
   ChatPage,
   ChatReactionEmoji,
   SendMessageInput,
+  UpdateMyChatConversationInput,
 } from '@/@types';
 import type { ChatMessagePages } from '@/utils';
 import i18n from '@/i18n';
@@ -420,6 +423,48 @@ export function useRemoveChatMember(conversationId: string) {
     meta: { analyticsAction: 'chat_member_remove' },
     mutationFn: (userId: string) => removeChatMember(conversationId, userId),
     onSuccess: () => refetchChatConversation(queryClient, conversationId),
+  });
+}
+
+/**
+ * Pins or mutes a chat for me at once. Changes queue up, and the list refetches after the last one,
+ * so a refused pin (at most 3) goes back there.
+ */
+export function useUpdateMyChatConversation(conversationId: string) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.conversation(conversationId), 'me'];
+  return useMutation({
+    meta: { analyticsAction: 'chat_conversation_me_update' },
+    mutationKey,
+    scope: { id: `chat-me-${conversationId}` },
+    mutationFn: (body: UpdateMyChatConversationInput) =>
+      updateMyChatConversation(conversationId, body),
+    onMutate: async (body) => {
+      await queryClient.cancelQueries({ queryKey: chatKeys.conversations() });
+      const patch = 'muted' in body ? { ...body, mutedUntil: body.mutedUntil ?? null } : body;
+      patchCachedItem(queryClient, chatKeys.conversations(), conversationId, patch);
+      patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, patch);
+    },
+    onError: (error) =>
+      toast.error(
+        i18n.t(apiErrorCode(error) === 'pin_limit_reached' ? 'chat.pinLimit' : 'apiState.error'),
+      ),
+    onSettled: () => {
+      if (queryClient.isMutating({ mutationKey }) > 1) return;
+      void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
+      void queryClient.invalidateQueries({ queryKey: chatKeys.conversation(conversationId) });
+    },
+  });
+}
+
+/** Deletes a chat for me, or a direct one for both of us; its cache goes and the list refetches. */
+export function useDeleteChatConversation(conversationId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_delete' },
+    mutationFn: (forEveryone: boolean) => deleteChatConversation(conversationId, forEveryone),
+    onSuccess: () => forgetChatConversation(queryClient, conversationId),
+    onError: () => toast.error(i18n.t('apiState.error')),
   });
 }
 

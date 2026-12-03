@@ -81,6 +81,7 @@ export function ChatThread({
             target={search.query ? search.target : quote?.id}
             jump={search.jump + (quote?.jumps ?? 0)}
             conversationId={conversation.id}
+            clearedSeq={conversation.clearedSeq}
             isGroup={conversation.kind === 'group'}
             unreadAtOpen={unreadAtOpen}
             onPreview={setPreview}

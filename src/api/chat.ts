@@ -1,4 +1,9 @@
-import type { ChatReactionEmoji, SendChatMessageBody, UpdateChatSettingsInput } from '@/@types';
+import type {
+  ChatReactionEmoji,
+  SendChatMessageBody,
+  UpdateChatSettingsInput,
+  UpdateMyChatConversationInput,
+} from '@/@types';
 import { api } from './client';
 
 export const CHAT_PAGE_SIZE = 50;
@@ -116,6 +121,25 @@ export async function getChatReactions(
     params: { path: { id: messageId }, query: { emoji, cursor, limit: CHAT_PAGE_SIZE } },
   });
   return data!;
+}
+
+/** Pins or mutes a chat for the student only. */
+export async function updateMyChatConversation(
+  conversationId: string,
+  body: UpdateMyChatConversationInput,
+) {
+  const { data } = await api.PATCH('/chat/conversations/{id}/me', {
+    params: { path: { id: conversationId } },
+    body,
+  });
+  return data!;
+}
+
+/** Deletes a chat for the student, or a direct one for both students. */
+export async function deleteChatConversation(conversationId: string, forEveryone: boolean) {
+  await api.DELETE('/chat/conversations/{id}', {
+    params: { path: { id: conversationId }, query: forEveryone ? { forEveryone } : undefined },
+  });
 }
 
 export async function getMyChatSettings() {
