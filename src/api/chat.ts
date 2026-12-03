@@ -1,4 +1,4 @@
-import type { ChatReactionEmoji, UpdateChatSettingsInput } from '@/@types';
+import type { ChatReactionEmoji, SendChatMessageBody, UpdateChatSettingsInput } from '@/@types';
 import { api } from './client';
 
 export const CHAT_PAGE_SIZE = 50;
@@ -38,12 +38,12 @@ export async function searchChatMessages(id: string, q: string, cursor?: string)
  */
 export async function sendChatMessage(
   conversationId: string,
-  { body, attachmentIds }: { body?: string; attachmentIds?: string[] },
+  body: SendChatMessageBody,
   idempotencyKey: string,
 ) {
   const { data } = await api.POST('/chat/conversations/{id}/messages', {
     params: { path: { id: conversationId }, header: { 'Idempotency-Key': idempotencyKey } },
-    body: { body, attachmentIds },
+    body,
   });
   return data!;
 }

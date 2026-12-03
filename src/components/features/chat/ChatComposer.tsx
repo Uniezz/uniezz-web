@@ -1,7 +1,21 @@
-import { captureAnalytics, getChatDraft, setChatDraft, toast } from '@/utils';
+import {
+  authorName,
+  captureAnalytics,
+  chatMessageText,
+  getChatDraft,
+  setChatDraft,
+  toast,
+} from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
-import { type ChangeEvent, type FormEvent, type KeyboardEvent, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { useController, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,7 +29,9 @@ import {
   textFormSchema,
   type TextFormSchema,
 } from '@/schemas';
+import type { ChatMessageView } from '@/@types';
 import { useSendDraft } from '@/hooks';
+import { ChatComposerBar } from './ChatComposerBar';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
 import type { ChatPreviewState } from './ChatImagePreview';
 
@@ -24,6 +40,8 @@ export function ChatComposer({
   onPreview,
   onSend,
   onSendText,
+  reply,
+  onReplyChange,
 }: {
   /** The conversation, or the draft key of a first message. */
   conversationId: string;
@@ -31,6 +49,9 @@ export function ChatComposer({
   onSend?: () => void;
   /** A first message goes out as a request instead, text only; resolves true once sent. */
   onSendText?: (text: string) => Promise<boolean>;
+  /** The message being answered, quoted over the field. */
+  reply?: ChatMessageView | null;
+  onReplyChange?: (message: ChatMessageView | null) => void;
 }) {
   const { t } = useTranslation();
   const { control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
@@ -49,6 +70,12 @@ export function ChatComposer({
     field: { ref: textRef, value: messageDraft, onChange: onTextChange, onBlur: onTextBlur },
   } = useController({ control, name: 'text' });
   const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
+  const textArea = useRef<HTMLTextAreaElement | null>(null);
+
+  // picking Reply moves the caret here, as in the app
+  useEffect(() => {
+    if (reply) textArea.current?.focus();
+  }, [reply]);
 
   function sendMessage(text: string) {
     // Offline, TanStack Query would pause the send without an error. The text and images stay here instead.
@@ -63,7 +90,9 @@ export function ChatComposer({
     }
     // The message shows at once. When the send fails, the text and images come back to the composer.
     onSend?.();
-    send(text);
+    const quoted = reply ?? undefined;
+    onReplyChange?.(null);
+    send(text, quoted, () => onReplyChange?.(quoted ?? null));
     setIsMultiline(false);
   }
 
@@ -121,10 +150,22 @@ export function ChatComposer({
     <form
       className={cn(
         'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
-        isMultiline || attachments.length > 0 ? 'rounded-2xl' : 'rounded-full',
+        isMultiline || attachments.length > 0 || reply ? 'rounded-2xl' : 'rounded-full',
       )}
       onSubmit={submit}
     >
+      {reply && (
+        <ChatComposerBar
+          title={t('chat.replyTo', {
+            name: reply.sender.deleted
+              ? t('app.accountDeleted')
+              : authorName(reply.sender) || t('apiState.student'),
+          })}
+          text={chatMessageText(reply, t)}
+          cancelLabel={t('chat.replyCancel')}
+          onCancel={() => onReplyChange?.(null)}
+        />
+      )}
       <ChatDraftAttachments
         drafts={attachments}
         onOpenImage={handleOpenImage}
@@ -158,7 +199,10 @@ export function ChatComposer({
         <textarea
           autoComplete="off"
           aria-label={t('app.message')}
-          ref={textRef}
+          ref={(element) => {
+            textRef(element);
+            textArea.current = element;
+          }}
           name="text"
           value={messageDraft}
           onChange={handleTextChange}

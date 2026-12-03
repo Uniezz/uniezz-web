@@ -1,3 +1,4 @@
+import type { ChatMessage } from '@/@types';
 import { setChatDraft } from '@/utils';
 import { attachmentIds, useChatAttachments } from './useChatAttachments';
 import { useSendMessage } from './useChat';
@@ -13,7 +14,8 @@ export function useSendDraft(
   const { attachments, isReady, add, remove, retry, take, restore, release } = useChatAttachments();
   const { mutate } = useSendMessage();
 
-  function send(body: string) {
+  /** `onFailed` puts back what only the caller holds, such as the quote of a reply. */
+  function send(body: string, replyTo?: ChatMessage, onFailed?: () => void) {
     const sent = take();
     text.set('');
     setChatDraft(conversationId, '');
@@ -22,6 +24,7 @@ export function useSendDraft(
         conversationId,
         body: body || undefined,
         attachmentIds: sent.length ? attachmentIds(sent) : undefined,
+        replyTo,
         clientId: crypto.randomUUID(),
       },
       {
@@ -30,6 +33,7 @@ export function useSendDraft(
         onError: () => {
           if (!text.get().trim()) text.set(body);
           restore(sent);
+          onFailed?.();
         },
       },
     );

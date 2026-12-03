@@ -14,6 +14,7 @@ export * from './useSendDraft';
 export * from './useChatMessageDialogs';
 export * from './useChatMessageList';
 export * from './useChatMessageMenu';
+export * from './useChatThreadActions';
 export * from './useConnections';
 export * from './useStudy';
 export * from './useCreateFeedPost';

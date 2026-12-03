@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ChatAttachment, ChatMessageView, ChatPage } from '@/@types';
+import type { ChatAttachment, ChatMessageView, ChatPage, SendMessageInput } from '@/@types';
 
 export type ChatMessagePages = InfiniteData<ChatPage<ChatMessageView>, string | undefined>;
 
@@ -141,7 +141,7 @@ export const markMessageDeleted = (data: ChatMessagePages | undefined, messageId
 
 /** The message the student sees right after pressing send, before the server answers. */
 export function createPendingMessage(
-  { conversationId, body, clientId }: { conversationId: string; body?: string; clientId: string },
+  { conversationId, body, clientId, replyTo }: SendMessageInput,
   me: Sender | undefined,
 ): ChatMessageView {
   return {
@@ -164,6 +164,13 @@ export function createPendingMessage(
     attachments: null,
     createdAt: new Date().toISOString(),
     deletedAt: null,
+    replyTo: replyTo && {
+      id: replyTo.id,
+      available: true,
+      body: replyTo.body?.slice(0, 100) ?? null,
+      kind: replyTo.kind,
+      sender: replyTo.sender,
+    },
     editedAt: null,
     reactions: null,
     status: 'sending',

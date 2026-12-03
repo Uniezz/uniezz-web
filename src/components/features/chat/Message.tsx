@@ -9,10 +9,13 @@ import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
 import { appChatDay, authorName, chatClock, chatMessageText, shownChatReactions } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
+import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
+import { ChatReplyQuote } from './ChatReplyQuote';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
@@ -149,13 +152,22 @@ function BubbleWithMenu({
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { message, isMine } = props;
-  const { options, selectAction, canReact, myEmoji, react, isReactionsOpen, setIsReactionsOpen } =
-    useChatMessageMenu(
-      message,
-      isMine,
-      () => onReport?.(),
-      (deleted) => onDelete?.(deleted),
-    );
+  const {
+    options,
+    selectAction,
+    canReact,
+    myEmoji,
+    react,
+    isReactionsOpen,
+    setIsReactionsOpen,
+    isForwardOpen,
+    setIsForwardOpen,
+  } = useChatMessageMenu(
+    message,
+    isMine,
+    () => onReport?.(),
+    (deleted) => onDelete?.(deleted),
+  );
   const longPress = useLongPress(() => setIsMenuOpen(options.length > 0));
   return (
     <>
@@ -202,6 +214,7 @@ function BubbleWithMenu({
         open={isReactionsOpen}
         onOpenChange={setIsReactionsOpen}
       />
+      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
     </>
   );
 }
@@ -227,6 +240,12 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
         message.status === 'sending' && 'opacity-60',
       )}
     >
+      {(message.forward || message.replyTo) && !message.deletedAt && (
+        <div className={cn('max-w-63', hasPhotos ? 'px-2 pt-1.5' : 'px-2.5 pt-2.5')}>
+          {message.forward && <ChatForwardedFrom forward={message.forward} />}
+          {message.replyTo && <ChatReplyQuote preview={message.replyTo} outgoing={isMine} />}
+        </div>
+      )}
       {hasPhotos && (
         <div className="relative">
           <MessagePhotos attachments={photos} onOpen={handleOpen} onError={handlePhotoError} />
@@ -243,6 +262,7 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           className={cn(
             'flex flex-col gap-0.5 pb-2',
             hasPhotos ? 'max-w-63 px-2.75 pt-1.5' : 'px-3.5 pt-2.5',
+            !hasPhotos && (message.forward || message.replyTo) && 'pt-1',
           )}
         >
           <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>

@@ -111,8 +111,8 @@ export function useSendMessage() {
   const { data: me } = useMyProfile();
   return useMutation({
     meta: { analyticsAction: 'message_send' },
-    mutationFn: ({ conversationId, body, attachmentIds, clientId }: SendMessageInput) =>
-      sendChatMessage(conversationId, { body, attachmentIds }, clientId),
+    mutationFn: ({ conversationId, body, attachmentIds, replyTo, clientId }: SendMessageInput) =>
+      sendChatMessage(conversationId, { body, attachmentIds, replyToId: replyTo?.id }, clientId),
     onMutate: async (input) => {
       const queryKey = chatKeys.messages(input.conversationId);
       await queryClient.cancelQueries({ queryKey });
@@ -188,6 +188,18 @@ export function useChatReactions(messageId: string, emoji?: ChatReactionEmoji) {
     queryFn: ({ pageParam }) => getChatReactions(messageId, emoji, pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
+  });
+}
+
+/** Forwards a message to another chat; it shows there once the server has it. */
+export function useForwardMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_message_forward' },
+    mutationFn: ({ conversationId, messageId }: { conversationId: string; messageId: string }) =>
+      sendChatMessage(conversationId, { forwardOfId: messageId }, crypto.randomUUID()),
+    onSuccess: (_message, { conversationId }) =>
+      refetchChatConversation(queryClient, conversationId),
   });
 }
 

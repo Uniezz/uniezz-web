@@ -19,10 +19,17 @@ export type ChatPage<T> = { items: T[] | null; nextCursor: string | null };
 /** A message as the UI holds it. `sending` exists only on the client, before the server answers. */
 export type ChatMessageView = ChatMessage & { status?: 'sending' };
 
+export type SendChatMessageBody = Pick<
+  Schemas['SendChatMessageInputBody'],
+  'body' | 'attachmentIds' | 'replyToId' | 'forwardOfId'
+>;
+
 export type SendMessageInput = {
   conversationId: string;
   body?: string;
   attachmentIds?: string[];
+  /** The message this one answers, shown as its quote while sending. */
+  replyTo?: ChatMessage;
   /** A new UUID per send. It is the `Idempotency-Key`, and the server returns it as `clientId`. */
   clientId: string;
 };

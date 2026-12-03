@@ -1,5 +1,5 @@
 import { ArrowUp, Plus } from 'lucide-react';
-import { useRef, type ChangeEvent } from 'react';
+import { useEffect, useRef, type ChangeEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { UIButton } from '@/ui/components';
@@ -23,6 +23,7 @@ export function MessageComposer({
   isSendDisabled,
   onSend,
   onOpenPhoto,
+  bar,
 }: {
   text: string;
   onTextChange: (text: string) => void;
@@ -35,9 +36,16 @@ export function MessageComposer({
   isSendDisabled: boolean;
   onSend: () => void;
   onOpenPhoto: (index: number) => void;
+  /** A line over the field, such as the quote of a reply; showing one focuses the field. */
+  bar?: ReactNode;
 }) {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const hasBar = Boolean(bar);
+  useEffect(() => {
+    if (hasBar) field.current?.focus();
+  }, [hasBar]);
   const isAttachDisabled = photos.length >= MAX_CHAT_PHOTOS;
 
   const handlePick = (event: ChangeEvent<HTMLInputElement>) => {
@@ -49,6 +57,7 @@ export function MessageComposer({
 
   return (
     <div>
+      {bar && <div className="mb-2 rounded-2xl glass">{bar}</div>}
       {photos.length > 0 && (
         <DraftPhotos
           photos={photos}
@@ -84,6 +93,7 @@ export function MessageComposer({
         )}
         <div className="flex max-h-30 min-h-11 min-w-0 flex-1 items-center rounded-[22px] px-4 glass">
           <textarea
+            ref={field}
             autoComplete="off"
             aria-label={t('app.message')}
             placeholder={t('app.message')}

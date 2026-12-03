@@ -14,6 +14,8 @@ import { shownChatReactions } from '@/utils/chatReactions';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
+import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
@@ -22,6 +24,7 @@ import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatMessageRow } from './ChatMessageRow';
 import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
+import { ChatReplyQuote } from './ChatReplyQuote';
 
 export type ChatMessageBubbleProps = {
   message: ChatMessageView;
@@ -46,8 +49,17 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
 }: ChatMessageBubbleProps) {
   const { t } = useTranslation();
   const { sender, body } = message;
-  const { options, selectAction, canReact, myEmoji, react, isReactionsOpen, setIsReactionsOpen } =
-    useChatMessageMenu(message, outgoing, onReport, onDelete);
+  const {
+    options,
+    selectAction,
+    canReact,
+    myEmoji,
+    react,
+    isReactionsOpen,
+    setIsReactionsOpen,
+    isForwardOpen,
+    setIsForwardOpen,
+  } = useChatMessageMenu(message, outgoing, onReport, onDelete);
   const refreshPhotos = useRefreshChatPhotos();
 
   const isDeleted = message.deletedAt !== null;
@@ -101,6 +113,10 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
               {t('chat.messageDeleted')}
             </p>
           ) : null}
+          {message.forward && !isDeleted ? <ChatForwardedFrom forward={message.forward} /> : null}
+          {message.replyTo && !isDeleted ? (
+            <ChatReplyQuote preview={message.replyTo} outgoing={outgoing} />
+          ) : null}
           {images.length > 0 ? (
             <ChatMessageImages
               images={images}
@@ -148,6 +164,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
         open={isReactionsOpen}
         onOpenChange={setIsReactionsOpen}
       />
+      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
     </ChatMessageRow>
   );
 });
