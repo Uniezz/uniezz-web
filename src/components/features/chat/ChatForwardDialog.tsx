@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 
 import type { ChatMessage } from '@/@types';
 import { useConversations, useEndReached, useForwardMessage } from '@/hooks';
-import { UIAvatar, UIButton, UIDialog, UIEmpty, UIQueryError } from '@/ui/components';
+import {
+  UIAvatar,
+  UIButton,
+  UIDialog,
+  UIDialogFooter,
+  UIEmpty,
+  UIQueryError,
+} from '@/ui/components';
 import { apiErrorKey, chatAvatar, chatTitle, initials, toast } from '@/utils';
 import { ChatPickerRow } from './ChatPickerRow';
 
@@ -45,19 +52,20 @@ export function ChatForwardDialog({
       open={open}
       onOpenChange={close}
       dismissible={!isPending}
-      placement="bottom"
+      placement="right"
       title={t('chat.forward')}
-      className="max-lg:rounded-t-feature max-lg:px-4"
+      footer={
+        <UIDialogFooter>
+          <UIButton bg="secondary" disabled={isPending} onClick={() => close(false)}>
+            {t('app.cancel')}
+          </UIButton>
+          <UIButton disabled={!picked || isPending} onClick={send}>
+            {t('app.send')}
+          </UIButton>
+        </UIDialogFooter>
+      }
     >
       {open && <ChatPicker picked={picked} onPick={setPicked} />}
-      <div className="flex justify-end gap-3 pt-4">
-        <UIButton bg="secondary" disabled={isPending} onClick={() => close(false)}>
-          {t('app.cancel')}
-        </UIButton>
-        <UIButton disabled={!picked || isPending} onClick={send}>
-          {t('app.send')}
-        </UIButton>
-      </div>
     </UIDialog>
   );
 }
@@ -80,7 +88,7 @@ function ChatPicker({ picked, onPick }: { picked?: string; onPick: (id: string) 
       role="radiogroup"
       aria-label={t('chat.forward')}
       aria-busy={isPending}
-      className="flex max-h-[50dvh] flex-col gap-1.5 overflow-y-auto"
+      className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto"
     >
       {chats.map((chat) => {
         const title = chatTitle(chat, t('app.accountDeleted'));
