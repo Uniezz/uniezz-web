@@ -1099,6 +1099,7 @@
   --color-sky: #a9baff;
   --color-violet-0: #8b5cf600;
   --color-violet-20: #8b5cf633;
+  --color-violet-dark: #4c1d95;
   --color-amber: #ffc24d;
   --color-amber-10: #ffc24d1a;
   --color-amber-30: #ffc24d4d;
@@ -1461,15 +1462,17 @@ html:has([data-dropdown-open])
   --animate-sheet-up: sheet-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-upload-done: upload-done 1200ms ease-in forwards;
   --animate-typing-dot: typing-dot 480ms ease-in-out infinite alternate;
-  --animate-message-flash: message-flash 1400ms ease-out both;
+  --animate-message-flash: message-flash 1750ms ease-out both;
 
-  /* the app's jump to a message: it lights up, holds, and fades back */
+  /* the app's MESSAGE_HIGHLIGHT_IN and _OUT: 300ms for the scroll to land, in over 150ms, held 600ms,
+     out over 700ms */
   @keyframes message-flash {
     0%,
+    17%,
     100% {
       opacity: 0;
     }
-    20%,
+    26%,
     60% {
       opacity: 1;
     }

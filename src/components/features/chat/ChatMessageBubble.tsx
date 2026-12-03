@@ -37,7 +37,8 @@ export type ChatMessageBubbleProps = {
   onReport: (message: ChatMessageView) => void;
   onDelete: (message: ChatMessageView) => void;
   /** set on the message a quote or search jumped to: it lights up once per jump */
-  flash?: number;
+  flash?: string;
+  onFlashEnd?: (jump: string) => void;
 };
 
 /** One message row. It is memoized, so loading older pages does not re-render the rows on screen. */
@@ -51,6 +52,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   onReport,
   onDelete,
   flash,
+  onFlashEnd,
 }: ChatMessageBubbleProps) {
   const { t } = useTranslation();
   const { sender, body } = message;
@@ -121,7 +123,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             )
           }
         >
-          {flash !== undefined && <ChatMessageFlash jump={flash} />}
+          {flash !== undefined && <ChatMessageFlash jump={flash} onEnd={onFlashEnd} />}
           {isDeleted ? (
             <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
               <Ban size={13} aria-hidden="true" />

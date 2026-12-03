@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
@@ -81,6 +81,10 @@ export function ChatMessageList({
       ? `${t('chat.jumpToLatest')}, ${t('chat.newMessages', { count: newCount })}`
       : t('chat.jumpToLatest');
 
+  // as in the app, the message jumped to lights up once per jump, not again when it scrolls back in
+  const flashKey = `${target}:${jump ?? 0}`;
+  const [flashedKey, setFlashedKey] = useState<string>();
+
   const renderMessage = (itemIndex: number, message: ChatMessageView) => {
     const { outgoing, firstOfDay, firstUnread, position } = getRow(itemIndex, message);
     return (
@@ -104,7 +108,8 @@ export function ChatMessageList({
           onPreview={onPreview}
           onReport={openReport}
           onDelete={openDelete}
-          flash={message.id === target ? (jump ?? 0) : undefined}
+          flash={message.id === target && flashKey !== flashedKey ? flashKey : undefined}
+          onFlashEnd={setFlashedKey}
         />
       </>
     );

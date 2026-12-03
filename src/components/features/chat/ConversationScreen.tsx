@@ -132,6 +132,9 @@ export function ConversationScreen({
     },
   };
   const target = search.query ? search.target : quote?.id;
+  // as in the app, the message jumped to lights up once per jump, not again when it scrolls back in
+  const flashKey = `${target}:${search.jump + (quote?.jumps ?? 0)}`;
+  const [flashedKey, setFlashedKey] = useState<string>();
   const [composerHeight, setComposerHeight] = useState(0);
   const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const { mutate: markRead } = useMarkChatRead();
@@ -369,8 +372,9 @@ export function ConversationScreen({
                         onPhotoError={handlePhotoError}
                         onPreview={setPreview}
                         flash={
-                          message.id === target ? search.jump + (quote?.jumps ?? 0) : undefined
+                          message.id === target && flashKey !== flashedKey ? flashKey : undefined
                         }
+                        onFlashEnd={setFlashedKey}
                       />
                     </div>
                   );
