@@ -13,6 +13,7 @@ import { ChatJumpToLatest } from './ChatJumpToLatest';
 import { ChatMarker } from './ChatMarker';
 import { ChatMessageBubble } from './ChatMessageBubble';
 import type { ChatPreviewState } from './ChatImagePreview';
+import { chatThreadVirtuosoProps } from './chatThreadVirtuoso';
 import { ChatThreadSkeleton } from './ChatThreadSkeleton';
 
 function EmptyThread() {
@@ -144,8 +145,7 @@ export function ChatMessageList({
           atBottomThreshold={100}
           atBottomStateChange={handleAtBottomChange}
           // Rows are drawn and measured before they reach the screen, and size fixes land in the same frame.
-          increaseViewportBy={{ top: 800, bottom: 400 }}
-          skipAnimationFrameInResizeObserver
+          {...chatThreadVirtuosoProps}
           components={messageListComponents}
           className="min-h-0 flex-1"
           style={{ height: '100%' }}

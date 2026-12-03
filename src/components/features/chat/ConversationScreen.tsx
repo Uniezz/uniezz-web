@@ -56,6 +56,7 @@ import { ChatConfirm } from './ChatConfirm';
 import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatRequestBar } from './ChatRequestBar';
 import { ChatStatus } from './ChatStatus';
+import { chatThreadVirtuosoProps } from './chatThreadVirtuoso';
 import { Message } from './Message';
 import { MessageComposer } from './MessageComposer';
 
@@ -342,6 +343,9 @@ export function ConversationScreen({
                   }
                   alignToBottom
                   followOutput={followNewMessages}
+                  // a small height correction still counts as the bottom, so the list does not snap mid-scroll
+                  atBottomThreshold={100}
+                  {...chatThreadVirtuosoProps}
                   components={listComponents}
                   className="scrollbar-hidden h-full"
                   itemContent={(itemIndex, message) => {

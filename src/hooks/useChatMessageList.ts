@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ListRange } from 'react-virtuoso';
 
 import type { ChatMessageView, ChatUnreadAtOpen } from '@/@types';
@@ -75,14 +75,16 @@ export function useChatMessageList(
     isFetchingPreviousPage,
     fetchPreviousPage,
   } = anchor ? around : live;
-  // Pages are newest first, but the thread reads oldest first.
-  const pages = (data?.pages ?? []).map((page) =>
-    (page.items ?? []).filter(
-      // a message still sending has no seq yet; desktop hides system lines until it has markers for them
-      ({ kind, seq }) => (withSystem || kind !== 'system') && (seq > clearedSeq || seq === 0),
-    ),
-  );
-  const messages: ChatMessageView[] = pages.flat().reverse();
+  const messages = useMemo(() => {
+    // Pages are newest first, but the thread reads oldest first.
+    const pages = (data?.pages ?? []).map((page) =>
+      (page.items ?? []).filter(
+        // a message still sending has no seq yet; desktop hides system lines until it has markers for them
+        ({ kind, seq }) => (withSystem || kind !== 'system') && (seq > clearedSeq || seq === 0),
+      ),
+    );
+    return pages.flat().reverse();
+  }, [data, clearedSeq, withSystem]);
   // Virtuoso keeps its place when the index moves by the messages added above the oldest one shown.
   const [firstItemIndex, setFirstItemIndex] = useState(MESSAGE_START_INDEX);
   const [oldestId, setOldestId] = useState<string>();

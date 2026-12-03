@@ -299,9 +299,12 @@ function Bubble({
       index,
     });
   const handlePhotoError = () => onPhotoError(message);
-  const reactions = onReact && (
-    <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
-  );
+  const reactions =
+    onReact != null ? (
+      <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
+    ) : isMine && !message.deletedAt ? (
+      <span className="mr-auto h-5 shrink-0" aria-hidden="true" />
+    ) : null;
   return (
     <div
       className={cn(
@@ -337,10 +340,8 @@ function Bubble({
           </div>
         )}
         {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
-        {hasPhotos && !hasText && onReact && (
-          <div className="flex min-h-5 px-2 pt-1.5 pb-0.75">
-            <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
-          </div>
+        {hasPhotos && !hasText && reactions && (
+          <div className="flex min-h-5 px-2 pt-1.5 pb-0.75">{reactions}</div>
         )}
         {hasText && (
           <div
