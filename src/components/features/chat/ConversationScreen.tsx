@@ -157,18 +157,7 @@ export function ConversationScreen({
     target,
     clearedSeq: conversation?.clearedSeq,
   });
-  // "Read" goes under my newest message once the other student of a direct chat has read it
   const peerReadSeq = conversation?.peerLastReadSeq ?? null;
-  const readMessageId = (() => {
-    if (peerReadSeq === null) return undefined;
-    const newestMine = [...messages]
-      .reverse()
-      .find(
-        (message) =>
-          isOwnMessage(message, me?.id) && !message.deletedAt && message.status !== 'sending',
-      );
-    return newestMine && newestMine.seq <= peerReadSeq ? newestMine.id : undefined;
-  })();
   // A match in the loaded history scrolls into view, without remounting the list.
   useEffect(() => {
     if (target && targetIndex >= 0)
@@ -365,7 +354,11 @@ export function ConversationScreen({
                           next={messages[index + 1]}
                           isMine={isOwnMessage(message, me?.id)}
                           isGroup={isGroup}
-                          isReadShown={message.id === readMessageId}
+                          isRead={
+                            isOwnMessage(message, me?.id) &&
+                            peerReadSeq !== null &&
+                            message.seq <= peerReadSeq
+                          }
                           names={names}
                           onDelete={setDeleting}
                           onPhotoError={handlePhotoError}

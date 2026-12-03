@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { Check, CheckCheck, Clock } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -39,8 +40,8 @@ export type MessageProps = {
   next?: ChatMessageView;
   isMine: boolean;
   isGroup: boolean;
-  /** my newest message, read by the other student: "Read" shows under it, as in the app */
-  isReadShown?: boolean;
+  /** the other student has read this one: two ticks beside the time instead of one */
+  isRead?: boolean;
   /** names for the ids system messages carry */
   names?: ReadonlyMap<string, string>;
   onDelete: (message: ChatMessageView) => void;
@@ -58,7 +59,7 @@ export const Message = memo(function Message({
   next,
   isMine,
   isGroup,
-  isReadShown = false,
+  isRead = false,
   names,
   onDelete,
   onPhotoError,
@@ -98,6 +99,7 @@ export const Message = memo(function Message({
             <Bubble
               message={message}
               isMine={isMine}
+              isRead={isRead}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
               flash={flash}
@@ -107,6 +109,7 @@ export const Message = memo(function Message({
             <BubbleWithMenu
               message={message}
               isMine
+              isRead={isRead}
               onDelete={onDelete}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
@@ -122,6 +125,7 @@ export const Message = memo(function Message({
                 <BubbleWithMenu
                   message={message}
                   isMine={false}
+                  isRead={isRead}
                   onReport={onOpen}
                   onPhotoError={onPhotoError}
                   onPreview={onPreview}
@@ -130,9 +134,6 @@ export const Message = memo(function Message({
                 />
               )}
             />
-          )}
-          {isReadShown && (
-            <span className="self-end pt-0.5 text-micro text-secondary">{t('chat.read')}</span>
           )}
           {isSenderShown && (
             <Link
@@ -161,6 +162,7 @@ export const Message = memo(function Message({
 type BubbleProps = {
   message: ChatMessageView;
   isMine: boolean;
+  isRead?: boolean;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
   flash?: string;
@@ -242,9 +244,39 @@ function BubbleWithMenu({
   );
 }
 
+/** as in the app: one tick once sent, two once the other student read it */
+function MessageTicks({
+  message,
+  isMine,
+  isRead,
+}: {
+  message: ChatMessageView;
+  isMine: boolean;
+  isRead: boolean;
+}) {
+  const { t } = useTranslation();
+  if (!isMine || message.deletedAt) return null;
+  if (message.status === 'sending') {
+    return (
+      <>
+        <Clock size={14} className="text-white-60" aria-hidden="true" />
+        <span className="sr-only">{t('chat.sending')}</span>
+      </>
+    );
+  }
+  const StatusIcon = isRead ? CheckCheck : Check;
+  return (
+    <>
+      <StatusIcon size={14} className="text-white-60" aria-hidden="true" />
+      <span className="sr-only">{t(isRead ? 'chat.read' : 'chat.sent')}</span>
+    </>
+  );
+}
+
 function Bubble({
   message,
   isMine,
+  isRead = false,
   onPhotoError,
   onPreview,
   onReact,
@@ -297,8 +329,9 @@ function Bubble({
             />
             {/* a photo without text carries its time over the album, as in Telegram */}
             {!hasText && (
-              <span className="absolute right-2 bottom-2 rounded-[10px] bg-ink-40 px-1.5 py-0.5 text-micro">
+              <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-[10px] bg-ink-40 px-1.5 py-0.5 text-micro text-white">
                 {time}
+                <MessageTicks message={message} isMine={isMine} isRead={isRead} />
               </span>
             )}
           </div>
@@ -334,11 +367,12 @@ function Bubble({
               {reactions}
               <span
                 className={cn(
-                  'ml-auto shrink-0 pl-1 text-micro',
+                  'ml-auto flex shrink-0 items-center gap-1 pl-1 text-micro',
                   isMine ? 'text-white-60' : 'text-white-40',
                 )}
               >
                 {time}
+                <MessageTicks message={message} isMine={isMine} isRead={isRead} />
               </span>
             </div>
           </div>
