@@ -77,7 +77,12 @@ export const apiMiddleware: Middleware = {
               '/profiles/{id}/follow',
             ].includes(schemaPath)) ||
           (request.method === 'POST' &&
-            ['/auth/otp/request', '/auth/otp/verify', '/auth/exchange'].includes(schemaPath)) ||
+            [
+              '/auth/otp/request',
+              '/auth/otp/verify',
+              '/auth/exchange',
+              '/chat/conversations/{id}/typing',
+            ].includes(schemaPath)) ||
           (request.method === 'DELETE' &&
             [
               '/chat/messages/{id}',
@@ -109,6 +114,13 @@ export const apiMiddleware: Middleware = {
               '/chat/requests/{id}',
               '/chat/conversations/{id}/members/me',
               '/chat/conversations/{id}/members/{userId}',
+              '/chat/messages/{id}/reaction',
+              '/chat/conversations/{id}',
+              '/push/notifications/me',
+              '/push/notifications/{id}',
+              '/study/courses/{id}/rating',
+              '/study/professors/{id}/rating',
+              '/moderation/messages/{id}',
             ].includes(schemaPath));
         if (!allowsNoContent) {
           throw apiError(`${request.method} ${schemaPath}`, response);
