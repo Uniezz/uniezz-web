@@ -304,6 +304,7 @@ export default interface Resources {
       "selected_other": "{{count}} selected",
       "sending": "Sending",
       "sent": "Sent",
+      "settings": "Chat settings",
       "showLastSeen": "Show when I’m online",
       "showLastSeenHint": "Chat partners see that you’re online and when you were last seen.",
       "someone": "someone",

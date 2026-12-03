@@ -30,7 +30,7 @@ import {
   type TextFormSchema,
 } from '@/schemas';
 import type { ChatMessageView } from '@/@types';
-import { useEditMessage, useSendDraft } from '@/hooks';
+import { useEditMessage, useSendChatTyping, useSendDraft } from '@/hooks';
 import { ChatComposerBar } from './ChatComposerBar';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
 import type { ChatPreviewState } from './ChatImagePreview';
@@ -78,6 +78,7 @@ export function ChatComposer({
   const textArea = useRef<HTMLTextAreaElement | null>(null);
 
   const { mutate: editMessage, isPending: isEditing } = useEditMessage();
+  const sendTyping = useSendChatTyping(onSendText ? '' : conversationId);
 
   // picking Reply moves the caret here, as in the app
   useEffect(() => {
@@ -158,7 +159,9 @@ export function ChatComposer({
   // Typed text stays when the student opens another chat and comes back.
   function handleTextChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onTextChange(event);
-    if (!editing) setChatDraft(conversationId, event.target.value);
+    if (editing) return;
+    setChatDraft(conversationId, event.target.value);
+    if (event.target.value.trim()) sendTyping();
   }
 
   // Enter sends; Shift+Enter adds a line

@@ -33,10 +33,13 @@ export function ChatMessageList({
   target,
   jump,
   clearedSeq,
+  peerLastReadSeq,
   onPreview,
 }: {
   conversationId: string;
   clearedSeq: number;
+  /** How far the other student of a direct chat has read; null for groups. */
+  peerLastReadSeq: number | null;
   isGroup: boolean;
   unreadAtOpen: ChatUnreadAtOpen;
   target?: string;
@@ -97,6 +100,7 @@ export function ChatMessageList({
           outgoing={outgoing}
           position={position}
           isGroup={isGroup}
+          isRead={outgoing && peerLastReadSeq !== null && message.seq <= peerLastReadSeq}
           onPreview={onPreview}
           onReport={openReport}
           onDelete={openDelete}

@@ -1460,6 +1460,15 @@ html:has([data-dropdown-open])
   --animate-swipe-right: swipe-right 280ms ease-in forwards;
   --animate-sheet-up: sheet-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-upload-done: upload-done 1200ms ease-in forwards;
+  --animate-typing-dot: typing-dot 480ms ease-in-out infinite alternate;
+
+  /* the app's TypingDots: each dot brightens and grows, one after another */
+  @keyframes typing-dot {
+    from {
+      opacity: 0.3;
+      scale: 0.7;
+    }
+  }
 
   @keyframes rise-in {
     from {

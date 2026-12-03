@@ -336,7 +336,8 @@
     "lastSeenAt": "ostatnio o {{time}}",
     "lastSeenYesterday": "ostatnio wczoraj o {{time}}",
     "lastSeenOn": "ostatnio {{date}}",
-    "lastSeenRecently": "ostatnio niedawno"
+    "lastSeenRecently": "ostatnio niedawno",
+    "settings": "Ustawienia czatu"
   },
   "common": {
     "appName": "uniezz"

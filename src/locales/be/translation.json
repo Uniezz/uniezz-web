@@ -336,7 +336,8 @@
     "lastSeenAt": "быў(-ла) у {{time}}",
     "lastSeenYesterday": "быў(-ла) учора ў {{time}}",
     "lastSeenOn": "быў(-ла) {{date}}",
-    "lastSeenRecently": "быў(-ла) нядаўна"
+    "lastSeenRecently": "быў(-ла) нядаўна",
+    "settings": "Налады чата"
   },
   "common": {
     "appName": "uniezz"

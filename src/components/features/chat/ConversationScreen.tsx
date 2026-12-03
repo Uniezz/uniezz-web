@@ -15,6 +15,7 @@ import {
   useChatMessageList,
   useDeleteChatMessage,
   useEditMessage,
+  useSendChatTyping,
   useMarkChatRead,
   useMyProfile,
   usePublicProfile,
@@ -45,6 +46,7 @@ import { ChatComposerBar } from './ChatComposerBar';
 import { ChatConfirm } from './ChatConfirm';
 import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatRequestBar } from './ChatRequestBar';
+import { ChatStatus } from './ChatStatus';
 import { Message } from './Message';
 import { MessageComposer } from './MessageComposer';
 
@@ -111,6 +113,7 @@ export function ConversationScreen({
   const [reply, setReply] = useState<ChatMessageView | null>(null);
   const [editing, setEditing] = useState<ChatMessageView | null>(null);
   const { mutate: editMessage, isPending: isEditing } = useEditMessage();
+  const sendTyping = useSendChatTyping(id);
   // a quote's message to scroll to; `jumps` counts taps, so the same quote scrolls back again
   const [quote, setQuote] = useState<{ id: string; jumps: number }>();
   const threadActions = {
@@ -151,6 +154,18 @@ export function ConversationScreen({
     target,
     clearedSeq: conversation?.clearedSeq,
   });
+  // "Read" goes under my newest message once the other student of a direct chat has read it
+  const peerReadSeq = conversation?.peerLastReadSeq ?? null;
+  const readMessageId = (() => {
+    if (peerReadSeq === null) return undefined;
+    const newestMine = [...messages]
+      .reverse()
+      .find(
+        (message) =>
+          isOwnMessage(message, me?.id) && !message.deletedAt && message.status !== 'sending',
+      );
+    return newestMine && newestMine.seq <= peerReadSeq ? newestMine.id : undefined;
+  })();
   // A match in the loaded history scrolls into view, without remounting the list.
   useEffect(() => {
     if (target && targetIndex >= 0)
@@ -287,11 +302,7 @@ export function ConversationScreen({
             <UIAvatar size="mobileSm" imgSrc={avatar} alt="" className="shrink-0" />
             <span className="flex min-w-0 flex-1 flex-col gap-px">
               <span className="truncate text-base font-semibold">{title}</span>
-              {isGroup && (
-                <span className="text-micro text-secondary">
-                  {t('chat.members', { count: conversation.memberCount ?? 0 })}
-                </span>
-              )}
+              {conversation && <ChatStatus conversation={conversation} />}
             </span>
           </button>
         ) : (
@@ -352,6 +363,7 @@ export function ConversationScreen({
                         next={messages[index + 1]}
                         isMine={isOwnMessage(message, me?.id)}
                         isGroup={isGroup}
+                        isReadShown={message.id === readMessageId}
                         names={names}
                         onDelete={setDeleting}
                         onPhotoError={handlePhotoError}
@@ -397,6 +409,7 @@ export function ConversationScreen({
                       setValue('text', next);
                       // Typed text stays when the student opens another chat and comes back.
                       if (draftKey && !editing) setChatDraft(draftKey, next);
+                      if (!isDraft && !editing && next.trim()) sendTyping();
                     }}
                     photos={editing ? [] : attachments}
                     onAddPhotos={add}

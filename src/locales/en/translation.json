@@ -328,7 +328,8 @@
     "lastSeenAt": "last seen at {{time}}",
     "lastSeenYesterday": "last seen yesterday at {{time}}",
     "lastSeenOn": "last seen {{date}}",
-    "lastSeenRecently": "last seen recently"
+    "lastSeenRecently": "last seen recently",
+    "settings": "Chat settings"
   },
   "common": {
     "appName": "uniezz"

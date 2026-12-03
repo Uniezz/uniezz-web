@@ -151,6 +151,11 @@ export async function deleteChatConversation(conversationId: string, forEveryone
   });
 }
 
+/** Tells the other members the student is typing; nothing is stored. */
+export async function sendChatTyping(conversationId: string) {
+  await api.POST('/chat/conversations/{id}/typing', { params: { path: { id: conversationId } } });
+}
+
 export async function getMyChatSettings() {
   const { data } = await api.GET('/chat/settings/me');
   return data!;

@@ -28,6 +28,8 @@ export type MessageProps = {
   next?: ChatMessageView;
   isMine: boolean;
   isGroup: boolean;
+  /** my newest message, read by the other student: "Read" shows under it, as in the app */
+  isReadShown?: boolean;
   /** names for the ids system messages carry */
   names?: ReadonlyMap<string, string>;
   onDelete: (message: ChatMessageView) => void;
@@ -45,6 +47,7 @@ export const Message = memo(function Message({
   next,
   isMine,
   isGroup,
+  isReadShown = false,
   names,
   onDelete,
   onPhotoError,
@@ -108,6 +111,9 @@ export const Message = memo(function Message({
                 />
               )}
             />
+          )}
+          {isReadShown && (
+            <span className="self-end pt-0.5 text-micro text-secondary">{t('chat.read')}</span>
           )}
           {isSenderShown && (
             <Link

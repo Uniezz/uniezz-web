@@ -15,6 +15,7 @@ import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageList } from './ChatMessageList';
 import { ChatOfflineBanner } from './ChatOfflineBanner';
 import { ChatRequestBar } from './ChatRequestBar';
+import { ChatStatus } from './ChatStatus';
 
 export function ChatThread({
   conversation,
@@ -64,6 +65,7 @@ export function ChatThread({
           title={chatTitle(conversation, t('app.accountDeleted'))}
           avatarUrl={chatAvatar(conversation)}
           onBack={onBack}
+          status={<ChatStatus conversation={conversation} />}
         >
           <UIButton
             ref={searchButton}
@@ -91,6 +93,7 @@ export function ChatThread({
             jump={search.jump + (quote?.jumps ?? 0)}
             conversationId={conversation.id}
             clearedSeq={conversation.clearedSeq}
+            peerLastReadSeq={conversation.peerLastReadSeq}
             isGroup={conversation.kind === 'group'}
             unreadAtOpen={unreadAtOpen}
             onPreview={setPreview}

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Ban, Check, Clock } from 'lucide-react';
+import { Ban, Check, CheckCheck, Clock } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +32,8 @@ export type ChatMessageBubbleProps = {
   position: ChatMessagePosition;
   /** In a group chat, incoming messages show who wrote them. */
   isGroup: boolean;
+  /** My message the other student has read. */
+  isRead?: boolean;
   onPreview: (preview: ChatPreviewState) => void;
   onReport: (message: ChatMessageView) => void;
   onDelete: (message: ChatMessageView) => void;
@@ -43,6 +45,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   outgoing,
   position,
   isGroup,
+  isRead = false,
   onPreview,
   onReport,
   onDelete,
@@ -105,7 +108,9 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
-          meta={isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} />}
+          meta={
+            isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
+          }
         >
           {isDeleted ? (
             <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
@@ -170,9 +175,17 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
 });
 
 /** The time, and for your own messages the sending or sent status. */
-function MessageMeta({ message, outgoing }: { message: ChatMessageView; outgoing: boolean }) {
+function MessageMeta({
+  message,
+  outgoing,
+  isRead,
+}: {
+  message: ChatMessageView;
+  outgoing: boolean;
+  isRead: boolean;
+}) {
   const { t, i18n } = useTranslation();
-  const StatusIcon = message.status === 'sending' ? Clock : Check;
+  const StatusIcon = message.status === 'sending' ? Clock : isRead ? CheckCheck : Check;
   return (
     <>
       <span>
@@ -184,7 +197,11 @@ function MessageMeta({ message, outgoing }: { message: ChatMessageView; outgoing
         <>
           <StatusIcon size={14} className="text-white" aria-hidden="true" />
           <span className="sr-only">
-            {message.status === 'sending' ? t('chat.sending') : t('chat.sent')}
+            {message.status === 'sending'
+              ? t('chat.sending')
+              : isRead
+                ? t('chat.read')
+                : t('chat.sent')}
           </span>
         </>
       ) : null}

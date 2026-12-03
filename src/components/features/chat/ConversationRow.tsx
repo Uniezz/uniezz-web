@@ -2,7 +2,7 @@ import { BellOff, Pin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ChatConversation } from '@/@types';
-import { useConversationMenu } from '@/hooks';
+import { useChatTyping, useConversationMenu } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar, UIContextMenu } from '@/ui/components';
 import {
@@ -33,7 +33,8 @@ export function ConversationRow({
   const { t, i18n } = useTranslation();
   const { options, selectAction, confirming, setConfirming, confirm, isConfirmPending } =
     useConversationMenu(conversation);
-  const { lastMessage, unreadCount, pinned, muted } = conversation;
+  const { lastMessage, unreadCount, pinned, muted, presence } = conversation;
+  const isTyping = useChatTyping(conversation.id).length > 0;
   const title = chatTitle(conversation, t('app.accountDeleted'));
   const preview = lastMessage ? chatMessageText(lastMessage, t) : '';
   const handleClick = () => onOpen(conversation.id);
@@ -51,12 +52,20 @@ export function ConversationRow({
               'border-white-10 bg-white-10 max-lg:border-transparent max-lg:bg-transparent',
           )}
         >
-          <UIAvatar
-            imgSrc={chatAvatar(conversation)}
-            avatarSymbols={initials(title)}
-            alt=""
-            className="shrink-0 max-lg:*:size-12"
-          />
+          <span className="relative shrink-0">
+            <UIAvatar
+              imgSrc={chatAvatar(conversation)}
+              avatarSymbols={initials(title)}
+              alt=""
+              className="max-lg:*:size-12"
+            />
+            {presence?.online && (
+              <span
+                aria-label={t('chat.online')}
+                className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-ink bg-green"
+              />
+            )}
+          </span>
           <span className="flex min-w-0 flex-1 flex-col gap-0.75">
             <span className="flex items-center gap-2">
               <strong className="min-w-0 truncate text-body font-semibold max-lg:text-base">
@@ -81,7 +90,9 @@ export function ConversationRow({
                   unreadCount > 0 ? 'text-white' : 'text-secondary',
                 )}
               >
-                {isSelected ? (
+                {isTyping ? (
+                  <span className="text-sky">{t('chat.typing')}</span>
+                ) : isSelected ? (
                   preview
                 ) : (
                   <ChatDraftPreview conversationId={conversation.id}>{preview}</ChatDraftPreview>

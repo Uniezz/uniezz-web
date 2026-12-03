@@ -8,9 +8,12 @@ export function ChatHeader({
   title,
   avatarUrl,
   onBack,
+  status,
   children,
 }: {
   title: string;
+  /** A line under the title, such as who is typing. */
+  status?: React.ReactNode;
   avatarUrl?: string;
   onBack: () => void;
   children?: React.ReactNode;
@@ -28,9 +31,12 @@ export function ChatHeader({
         <ArrowLeft size={18} />
       </UIButton>
       <UIAvatar imgSrc={avatarUrl} avatarSymbols={initials(title)} className="max-lg:*:size-8" />
-      <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
-        {title}
-      </h2>
+      <div className="flex min-w-0 flex-col">
+        <h2 className="text-section font-semibold max-lg:min-w-0 max-lg:truncate max-lg:text-base">
+          {title}
+        </h2>
+        {status}
+      </div>
       {children}
     </div>
   );

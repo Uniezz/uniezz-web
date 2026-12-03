@@ -329,7 +329,8 @@
     "lastSeenAt": "últ. vez a las {{time}}",
     "lastSeenYesterday": "últ. vez ayer a las {{time}}",
     "lastSeenOn": "últ. vez el {{date}}",
-    "lastSeenRecently": "últ. vez recientemente"
+    "lastSeenRecently": "últ. vez recientemente",
+    "settings": "Ajustes del chat"
   },
   "common": {
     "appName": "uniezz"

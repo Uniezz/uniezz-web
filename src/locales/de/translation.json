@@ -328,7 +328,8 @@
     "lastSeenAt": "zuletzt online um {{time}}",
     "lastSeenYesterday": "zuletzt online gestern um {{time}}",
     "lastSeenOn": "zuletzt online am {{date}}",
-    "lastSeenRecently": "kürzlich online"
+    "lastSeenRecently": "kürzlich online",
+    "settings": "Chat-Einstellungen"
   },
   "common": {
     "appName": "uniezz"
