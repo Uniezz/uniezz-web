@@ -175,7 +175,11 @@ function MessageMeta({ message, outgoing }: { message: ChatMessageView; outgoing
   const StatusIcon = message.status === 'sending' ? Clock : Check;
   return (
     <>
-      <span>{chatClock(message.createdAt, i18n.language)}</span>
+      <span>
+        {message.editedAt
+          ? t('chat.editedAt', { time: chatClock(message.createdAt, i18n.language) })
+          : chatClock(message.createdAt, i18n.language)}
+      </span>
       {outgoing ? (
         <>
           <StatusIcon size={14} className="text-white" aria-hidden="true" />

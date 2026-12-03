@@ -18,6 +18,7 @@ import {
   declineChatRequest,
   deleteChatConversation,
   deleteChatMessage,
+  editChatMessage,
   getChatConversation,
   getChatConversations,
   getChatMembers,
@@ -191,6 +192,19 @@ export function useChatReactions(messageId: string, emoji?: ChatReactionEmoji) {
     queryFn: ({ pageParam }) => getChatReactions(messageId, emoji, pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
+  });
+}
+
+/** Changes my message's text; the thread shows it with the catch-up, as a sent message. */
+export function useEditMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_message_edit' },
+    mutationFn: ({ id, body }: { id: string; conversationId: string; body: string }) =>
+      editChatMessage(id, body),
+    onSuccess: (_message, { conversationId }) =>
+      refetchChatConversation(queryClient, conversationId),
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
   });
 }
 

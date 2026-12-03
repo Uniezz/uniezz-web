@@ -1,4 +1,4 @@
-import { Copy, Flag, Forward, Reply, SmilePlus, Trash2 } from 'lucide-react';
+import { Copy, Flag, Forward, Pencil, Reply, SmilePlus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -27,6 +27,7 @@ export function useChatMessageMenu(
   const menuOptions: Partial<Record<ChatMessageAction, Option>> = {
     reply: thread ? { value: 'reply', label: t('chat.reply'), Icon: Reply } : undefined,
     copy: { value: 'copy', label: t('chat.copyText'), Icon: Copy },
+    edit: thread ? { value: 'edit', label: t('chat.edit'), Icon: Pencil } : undefined,
     forward: { value: 'forward', label: t('chat.forward'), Icon: Forward },
     reactions: { value: 'reactions', label: t('chat.reactions'), Icon: SmilePlus },
     report: { value: 'report', label: t('chat.report'), Icon: Flag, danger: true },
@@ -48,6 +49,7 @@ export function useChatMessageMenu(
   function selectAction(action: string) {
     if (action === 'reply') thread?.reply(message);
     if (action === 'copy') void copyText();
+    if (action === 'edit') thread?.edit(message);
     if (action === 'forward') setIsForwardOpen(true);
     if (action === 'reactions') setIsReactionsOpen(true);
     if (action === 'report') onReport(message);

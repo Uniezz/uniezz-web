@@ -14,6 +14,7 @@ import {
   useChatMembers,
   useChatMessageList,
   useDeleteChatMessage,
+  useEditMessage,
   useMarkChatRead,
   useMyProfile,
   usePublicProfile,
@@ -108,10 +109,20 @@ export function ConversationScreen({
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const [deleting, setDeleting] = useState<ChatMessageView | null>(null);
   const [reply, setReply] = useState<ChatMessageView | null>(null);
+  const [editing, setEditing] = useState<ChatMessageView | null>(null);
+  const { mutate: editMessage, isPending: isEditing } = useEditMessage();
   // a quote's message to scroll to; `jumps` counts taps, so the same quote scrolls back again
   const [quote, setQuote] = useState<{ id: string; jumps: number }>();
   const threadActions = {
-    reply: setReply,
+    // a reply and an edit share the composer: starting one ends the other
+    reply: (message: ChatMessageView) => {
+      setEditing(null);
+      setReply(message);
+    },
+    edit: (message: ChatMessageView) => {
+      setReply(null);
+      setEditing(message);
+    },
     openMessage: (messageId: string) => {
       search.selectQuery('');
       setQuote({ id: messageId, jumps: (quote?.jumps ?? 0) + 1 });
@@ -205,7 +216,22 @@ export function ConversationScreen({
       });
   };
 
+  // Editing borrows the field, and the draft comes back when it ends.
+  useEffect(() => {
+    reset({ text: editing ? (editing.body ?? '') : getChatDraft(draftKey) });
+  }, [editing, draftKey, reset]);
+
   const handleSend = async () => {
+    if (editing) {
+      const body = getValues('text').trim();
+      if (body === editing.body?.trim()) setEditing(null);
+      else
+        editMessage(
+          { id: editing.id, conversationId: editing.conversationId, body },
+          { onSuccess: () => setEditing(null) },
+        );
+      return;
+    }
     if (isDraft) {
       if (await sendRequest(getValues('text'))) reset({ text: '' });
       return;
@@ -370,28 +396,39 @@ export function ConversationScreen({
                     onTextChange={(next) => {
                       setValue('text', next);
                       // Typed text stays when the student opens another chat and comes back.
-                      if (draftKey) setChatDraft(draftKey, next);
+                      if (draftKey && !editing) setChatDraft(draftKey, next);
                     }}
-                    photos={attachments}
+                    photos={editing ? [] : attachments}
                     onAddPhotos={add}
                     onRetryPhoto={retry}
                     onRemovePhoto={remove}
-                    isAttachHidden={isDraft}
-                    isSendDisabled={!isValid || isCreatingRequest}
+                    isAttachHidden={isDraft || Boolean(editing)}
+                    isSendDisabled={
+                      editing ? !text.trim() || isEditing : !isValid || isCreatingRequest
+                    }
                     onSend={() => void handleSend()}
                     onOpenPhoto={handleOpenDraftPhoto}
                     bar={
-                      reply && (
+                      editing ? (
                         <ChatComposerBar
-                          title={t('chat.replyTo', {
-                            name: reply.sender.deleted
-                              ? t('app.accountDeleted')
-                              : authorName(reply.sender) || t('apiState.student'),
-                          })}
-                          text={chatMessageText(reply, t)}
-                          cancelLabel={t('chat.replyCancel')}
-                          onCancel={() => setReply(null)}
+                          title={t('chat.editing')}
+                          text={chatMessageText(editing, t)}
+                          cancelLabel={t('chat.editCancel')}
+                          onCancel={() => setEditing(null)}
                         />
+                      ) : (
+                        reply && (
+                          <ChatComposerBar
+                            title={t('chat.replyTo', {
+                              name: reply.sender.deleted
+                                ? t('app.accountDeleted')
+                                : authorName(reply.sender) || t('apiState.student'),
+                            })}
+                            text={chatMessageText(reply, t)}
+                            cancelLabel={t('chat.replyCancel')}
+                            onCancel={() => setReply(null)}
+                          />
+                        )
                       )
                     }
                   />

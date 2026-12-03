@@ -99,6 +99,15 @@ export async function getChatMessage(messageId: string) {
   return data!;
 }
 
+/** Changes the text of my text message; everyone sees when it was edited. */
+export async function editChatMessage(messageId: string, body: string) {
+  const { data } = await api.PATCH('/chat/messages/{id}', {
+    params: { path: { id: messageId } },
+    body: { body },
+  });
+  return data!;
+}
+
 /** A deleted message stays as a "Message deleted" tombstone. */
 export async function deleteChatMessage(messageId: string) {
   await api.DELETE('/chat/messages/{id}', { params: { path: { id: messageId } } });

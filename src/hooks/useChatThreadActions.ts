@@ -5,6 +5,8 @@ import type { ChatMessageView } from '@/@types';
 export type ChatThreadActions = {
   /** Quotes the message in the composer. */
   reply: (message: ChatMessageView) => void;
+  /** Puts my message's text in the composer to change it. */
+  edit: (message: ChatMessageView) => void;
   /** Scrolls to a message, loading its history when it is not loaded yet. */
   openMessage: (messageId: string) => void;
 };

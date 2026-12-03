@@ -224,7 +224,8 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
   const photos = message.attachments ?? [];
   const hasPhotos = photos.length > 0;
   const hasText = Boolean(message.deletedAt || message.body);
-  const time = chatClock(message.createdAt, i18n.language);
+  const clock = chatClock(message.createdAt, i18n.language);
+  const time = message.editedAt ? t('chat.editedAt', { time: clock }) : clock;
   const handleOpen = (index: number) =>
     onPreview({
       images: photos.map(({ url }) => ({ url, name: t('app.attachedImage') })),

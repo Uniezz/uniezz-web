@@ -29,10 +29,19 @@ export function ChatThread({
   const focusSearchButton = () => searchButton.current?.focus();
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
   const [reply, setReply] = useState<ChatMessageView | null>(null);
+  const [editing, setEditing] = useState<ChatMessageView | null>(null);
   // a quote's message to scroll to; `jumps` counts clicks, so the same quote scrolls back again
   const [quote, setQuote] = useState<{ id: string; jumps: number }>();
   const threadActions = {
-    reply: setReply,
+    // a reply and an edit share the composer: starting one ends the other
+    reply: (message: ChatMessageView) => {
+      setEditing(null);
+      setReply(message);
+    },
+    edit: (message: ChatMessageView) => {
+      setReply(null);
+      setEditing(message);
+    },
     openMessage: (messageId: string) => {
       search.selectQuery('');
       setQuote({ id: messageId, jumps: (quote?.jumps ?? 0) + 1 });
@@ -102,6 +111,8 @@ export function ChatThread({
           }}
           reply={reply}
           onReplyChange={setReply}
+          editing={editing}
+          onEditingChange={setEditing}
         />
       )}
       <ChatImagePreview

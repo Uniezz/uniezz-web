@@ -1,7 +1,8 @@
 import type { ChatMessageView } from '@/@types';
 import { shownChatReactions } from './chatReactions';
 
-export type ChatMessageAction = 'reply' | 'copy' | 'forward' | 'reactions' | 'report' | 'delete';
+export type ChatMessageAction =
+  'reply' | 'copy' | 'edit' | 'forward' | 'reactions' | 'report' | 'delete';
 
 /** A message that is still sending, deleted, or a system line takes no actions or reactions. */
 export const canActOnMessage = ({ status, deletedAt, kind }: ChatMessageView) =>
@@ -13,6 +14,8 @@ export function messageActions(message: ChatMessageView, outgoing: boolean): Cha
   const { body, sender } = message;
   const actions: ChatMessageAction[] = ['reply'];
   if (body) actions.push('copy');
+  // the server edits the text of my own text messages, not forwarded ones
+  if (outgoing && body && message.kind === 'text' && !message.forward) actions.push('edit');
   // the server forwards text with its images, not polls or events
   if (!message.poll && !message.event) actions.push('forward');
   if (shownChatReactions(message).length > 0) actions.push('reactions');
