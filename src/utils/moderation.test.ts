@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
   isRemovableTarget,
   moderationActionLabel,
+  moderationGroundLabel,
   reportReasonLabel,
   reportTargetLabel,
   snapshotPreview,
@@ -17,6 +18,10 @@ test('report labels map known codes and fall back for unknown targets', () => {
   assert.equal(moderationActionLabel('mute'), 'moderation.actionOther');
   assert.equal(isRemovableTarget('course'), true);
   assert.equal(isRemovableTarget('professor_review'), true);
+  assert.equal(isRemovableTarget('message'), true);
+  assert.equal(moderationGroundLabel('csae'), 'moderation.groundCsae');
+  assert.equal(moderationGroundLabel('toString'), null);
+  assert.equal(moderationGroundLabel(null), null);
   assert.equal(isRemovableTarget('user'), false);
 });
 

@@ -1,10 +1,14 @@
-import { Copy, Flag, Trash2 } from 'lucide-react';
+import { Copy, Flag, Forward, Pencil, Reply, SmilePlus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatMessageView, Option } from '@/@types';
+import type { ChatMessageView, ChatReactionEmoji, Option } from '@/@types';
 import { captureAnalytics } from '@/utils/analytics';
-import { messageActions, type ChatMessageAction } from '@/utils/chatActions';
+import { canActOnMessage, messageActions, type ChatMessageAction } from '@/utils/chatActions';
+import { myChatReaction } from '@/utils/chatReactions';
 import { toast } from '@/utils/mutationProgress';
+import { useReactToMessage } from './useChat';
+import { useChatThreadActions } from './useChatThreadActions';
 
 /** The menu of one message. An action is shown only when it has an option here. */
 export function useChatMessageMenu(
@@ -14,8 +18,18 @@ export function useChatMessageMenu(
   onDelete: (message: ChatMessageView) => void,
 ) {
   const { t } = useTranslation();
+  const thread = useChatThreadActions();
+  const [isReactionsOpen, setIsReactionsOpen] = useState(false);
+  const [isForwardOpen, setIsForwardOpen] = useState(false);
+  const { mutate: setReaction } = useReactToMessage(message);
+  const myEmoji = myChatReaction(message);
+  const canReact = canActOnMessage(message);
   const menuOptions: Partial<Record<ChatMessageAction, Option>> = {
+    reply: thread ? { value: 'reply', label: t('chat.reply'), Icon: Reply } : undefined,
     copy: { value: 'copy', label: t('chat.copyText'), Icon: Copy },
+    edit: thread ? { value: 'edit', label: t('chat.edit'), Icon: Pencil } : undefined,
+    forward: { value: 'forward', label: t('chat.forward'), Icon: Forward },
+    reactions: { value: 'reactions', label: t('chat.reactions'), Icon: SmilePlus },
     report: { value: 'report', label: t('chat.report'), Icon: Flag, danger: true },
     delete: { value: 'delete', label: t('chat.delete'), Icon: Trash2, danger: true },
   };
@@ -33,10 +47,27 @@ export function useChatMessageMenu(
   }
 
   function selectAction(action: string) {
+    if (action === 'reply') thread?.reply(message);
     if (action === 'copy') void copyText();
+    if (action === 'edit') thread?.edit(message);
+    if (action === 'forward') setIsForwardOpen(true);
+    if (action === 'reactions') setIsReactionsOpen(true);
     if (action === 'report') onReport(message);
     if (action === 'delete') onDelete(message);
   }
 
-  return { options, selectAction };
+  /** Picking the viewer's current emoji takes it back. */
+  const react = (emoji: ChatReactionEmoji) => setReaction(emoji === myEmoji ? null : emoji);
+
+  return {
+    options,
+    selectAction,
+    canReact,
+    myEmoji,
+    react,
+    isReactionsOpen,
+    setIsReactionsOpen,
+    isForwardOpen,
+    setIsForwardOpen,
+  };
 }

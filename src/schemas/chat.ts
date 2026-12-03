@@ -44,8 +44,27 @@ const conversationEventData = z.object({ conversationId: z.string() });
 export const chatStreamEventSchema = z.discriminatedUnion('event', [
   z.object({ event: z.literal('ready') }),
   z.object({
-    event: z.enum(['message.created', 'message.updated', 'conversation.updated']),
+    event: z.literal('message.created'),
+    // the new message; its sender stops typing
+    data: conversationEventData.extend({
+      message: z.object({ sender: z.object({ id: z.string().nullable() }).optional() }).optional(),
+    }),
+  }),
+  z.object({
+    event: z.enum(['message.updated', 'conversation.updated']),
     data: conversationEventData,
+  }),
+  z.object({
+    event: z.literal('typing'),
+    data: conversationEventData.extend({ userId: z.string() }),
+  }),
+  z.object({
+    event: z.literal('presence.updated'),
+    data: z.object({
+      userId: z.string(),
+      online: z.boolean(),
+      lastSeenAt: z.string().nullable().optional(),
+    }),
   }),
   z.object({ event: z.literal('conversation.removed'), data: conversationEventData }),
   z.object({
@@ -66,6 +85,8 @@ export const CHAT_STREAM_EVENTS: ChatStreamEvent['event'][] = [
   'conversation.updated',
   'conversation.removed',
   'read.updated',
+  'typing',
+  'presence.updated',
   'reconnect',
   'auth_expired',
 ];

@@ -9,6 +9,12 @@ test('chatStreamEventSchema reads known events and skips unknown ones', () => {
       data: { conversationId: 'c1', changeSeq: 3, message: {} },
     }).success,
   );
+  assert.ok(
+    chatStreamEventSchema.safeParse({
+      event: 'typing',
+      data: { conversationId: 'c1', userId: 'u1' },
+    }).success,
+  );
   assert.ok(!chatStreamEventSchema.safeParse({ event: 'typing.started', data: {} }).success);
   assert.ok(!chatStreamEventSchema.safeParse({ event: 'message.created', data: {} }).success);
 });
@@ -20,8 +26,10 @@ test('CHAT_STREAM_EVENTS lists every event the stream sends', () => {
     'conversation.updated',
     'message.created',
     'message.updated',
+    'presence.updated',
     'read.updated',
     'ready',
     'reconnect',
+    'typing',
   ]);
 });

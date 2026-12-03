@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ChatAttachment, ChatMessageView, ChatPage } from '@/@types';
+import type { ChatAttachment, ChatMessageView, ChatPage, SendMessageInput } from '@/@types';
 
 export type ChatMessagePages = InfiniteData<ChatPage<ChatMessageView>, string | undefined>;
 
@@ -74,6 +74,8 @@ export function upsertMessage(data: ChatMessagePages | undefined, message: ChatM
 export function mergeFetchedMessages(
   data: ChatMessagePages | undefined,
   fetched: ChatMessageView[],
+  /** a message with a reaction still queued: the server's in-between state would flip it back */
+  isReacting: (messageId: string) => boolean = () => false,
 ) {
   if (!data || fetched.length === 0) return data;
   const loaded = data.pages.flatMap((page) => page.items ?? []);
@@ -83,7 +85,15 @@ export function mergeFetchedMessages(
     ...pages,
     pages: pages.pages.map((page) => ({
       ...page,
-      items: page.items?.map((item) => (isSame(item, message) ? message : item)) ?? page.items,
+      items:
+        page.items?.map((item) =>
+          !isSame(item, message)
+            ? item
+            : // its changeSeq stays too, so the catch-up after the last reaction fetches it again
+              isReacting(item.id)
+              ? { ...message, reactions: item.reactions, changeSeq: item.changeSeq }
+              : message,
+        ) ?? page.items,
     })),
   });
   const merged = fetched.reduce<ChatMessagePages>((pages, message) => {
@@ -113,29 +123,35 @@ export function removeMessage(data: ChatMessagePages | undefined, clientId: stri
   };
 }
 
-/** Empties a message and marks it as deleted, as the server does. */
-export function markMessageDeleted(data: ChatMessagePages | undefined, messageId: string) {
+/** Changes one message wherever the loaded pages hold it. */
+export function patchMessage(
+  data: ChatMessagePages | undefined,
+  messageId: string,
+  patch: (message: ChatMessageView) => ChatMessageView,
+) {
   if (!data) return data;
-  const deleted = {
-    deletedAt: new Date().toISOString(),
-    body: null,
-    attachments: null,
-    payload: {},
-  };
   return {
     ...data,
     pages: data.pages.map((page) => ({
       ...page,
-      items:
-        page.items?.map((item) => (item.id === messageId ? { ...item, ...deleted } : item)) ??
-        page.items,
+      items: page.items?.map((item) => (item.id === messageId ? patch(item) : item)) ?? page.items,
     })),
   };
 }
 
+/** Empties a message and marks it as deleted, as the server does. */
+export const markMessageDeleted = (data: ChatMessagePages | undefined, messageId: string) =>
+  patchMessage(data, messageId, (message) => ({
+    ...message,
+    deletedAt: new Date().toISOString(),
+    body: null,
+    attachments: null,
+    payload: {},
+  }));
+
 /** The message the student sees right after pressing send, before the server answers. */
 export function createPendingMessage(
-  { conversationId, body, clientId }: { conversationId: string; body?: string; clientId: string },
+  { conversationId, body, clientId, replyTo }: SendMessageInput,
   me: Sender | undefined,
 ): ChatMessageView {
   return {
@@ -158,6 +174,15 @@ export function createPendingMessage(
     attachments: null,
     createdAt: new Date().toISOString(),
     deletedAt: null,
+    replyTo: replyTo && {
+      id: replyTo.id,
+      available: true,
+      body: replyTo.body?.slice(0, 100) ?? null,
+      kind: replyTo.kind,
+      sender: replyTo.sender,
+    },
+    editedAt: null,
+    reactions: null,
     status: 'sending',
   };
 }

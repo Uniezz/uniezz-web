@@ -21,7 +21,16 @@ export function useChatMessageList(
   conversationId: string,
   unreadAtOpen: ChatUnreadAtOpen,
   /** The phone thread shows system lines and "Message deleted" bubbles, as the app does. */
-  { withSystem = false, target }: { withSystem?: boolean; target?: string } = {},
+  {
+    withSystem = false,
+    target,
+    clearedSeq = 0,
+  }: {
+    withSystem?: boolean;
+    target?: string;
+    /** Messages up to here were deleted for the student, maybe on another device, and stay out. */
+    clearedSeq?: number;
+  } = {},
 ) {
   const { data: me } = useMyProfile();
   const live = useMessages(conversationId);
@@ -68,7 +77,10 @@ export function useChatMessageList(
   } = anchor ? around : live;
   // Pages are newest first, but the thread reads oldest first. System messages are not shown yet.
   const pages = (data?.pages ?? []).map((page) =>
-    (page.items ?? []).filter(({ kind }) => withSystem || kind === 'text'),
+    (page.items ?? []).filter(
+      // a message still sending has no seq yet
+      ({ kind, seq }) => (withSystem || kind === 'text') && (seq > clearedSeq || seq === 0),
+    ),
   );
   const messages: ChatMessageView[] = pages.flat().reverse();
   // Virtuoso keeps its place when the index moves by the messages added above the oldest one shown.

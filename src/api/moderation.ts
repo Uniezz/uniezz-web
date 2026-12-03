@@ -1,4 +1,4 @@
-import type { ReportDecisionInput } from '@/@types';
+import type { BanUserInput, ModerationDecision, ReportDecisionInput } from '@/@types';
 import { api } from './client';
 
 export async function getPendingReports(cursor?: string) {
@@ -14,28 +14,33 @@ export async function updateReport({ id, status }: ReportDecisionInput) {
   return data!;
 }
 
-export async function removePost(id: string) {
-  await api.DELETE('/moderation/posts/{id}', { params: { path: { id } } });
+export async function removePost(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/posts/{id}', { params: { path: { id }, query } });
 }
 
-export async function removeComment(id: string) {
-  await api.DELETE('/moderation/comments/{id}', { params: { path: { id } } });
+export async function removeComment(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/comments/{id}', { params: { path: { id }, query } });
 }
 
-export async function removeFile(id: string) {
-  await api.DELETE('/moderation/files/{id}', { params: { path: { id } } });
+export async function removeFile(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/files/{id}', { params: { path: { id }, query } });
 }
 
-export async function removeCourse(id: string) {
-  await api.DELETE('/moderation/courses/{id}', { params: { path: { id } } });
+export async function removeCourse(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/courses/{id}', { params: { path: { id }, query } });
 }
 
-export async function removeCourseComment(id: string) {
-  await api.DELETE('/moderation/course-comments/{id}', { params: { path: { id } } });
+export async function removeCourseComment(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/course-comments/{id}', { params: { path: { id }, query } });
 }
 
-export async function removeProfessorReview(id: string) {
-  await api.DELETE('/moderation/professor-reviews/{id}', { params: { path: { id } } });
+export async function removeProfessorReview(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/professor-reviews/{id}', { params: { path: { id }, query } });
+}
+
+/** Leaves a "Message deleted" tombstone in the chat, as the sender's delete does. */
+export async function removeChatMessage(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/messages/{id}', { params: { path: { id }, query } });
 }
 
 export async function getBan(id: string) {
@@ -43,8 +48,8 @@ export async function getBan(id: string) {
   return data!;
 }
 
-export async function banUser(id: string) {
-  await api.PUT('/moderation/users/{id}/ban', { params: { path: { id } } });
+export async function banUser({ id, ...query }: BanUserInput) {
+  await api.PUT('/moderation/users/{id}/ban', { params: { path: { id }, query } });
 }
 
 export async function unbanUser(id: string) {

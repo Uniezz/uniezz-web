@@ -8,7 +8,7 @@ import { UIButton } from '../UIButton';
 import { UISearch } from '../UISearch';
 import { UIAvatar } from '../UIAvatar';
 import { UICoin } from '../UICoin';
-import { useMyProfile } from '@/hooks';
+import { useHasNotifications, useMyProfile } from '@/hooks';
 import { formatCompactNumber } from '@/utils';
 export type UITopbarProps = {
   title: string;
@@ -40,6 +40,7 @@ export function UITopbar({
 }: UITopbarProps) {
   const { t, i18n } = useTranslation();
   const { data: profile } = useMyProfile();
+  const hasNotifications = useHasNotifications();
   const coinsEnabled = useFeatureFlagEnabled('coins') !== false;
   return (
     <header
@@ -140,6 +141,13 @@ export function UITopbar({
           imgSrc={profile?.avatarUrl ?? '/app/avatar.png'}
           className="[&>div]:size-10"
         />
+        {/* new notifications wait on the profile, as the app's ProfileButton dot */}
+        {hasNotifications && (
+          <span
+            aria-hidden="true"
+            className="absolute top-0 right-0 size-2.5 rounded-full border-2 border-ink bg-blue"
+          />
+        )}
         {profile && coinsEnabled && (
           <span className="absolute -bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-amber-30 bg-ink px-[5px] py-px text-[10px] leading-[13px] font-semibold">
             <UICoin className="size-3.5" />

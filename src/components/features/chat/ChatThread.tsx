@@ -5,8 +5,8 @@ import { Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatConversation } from '@/@types';
-import { useMarkChatRead } from '@/hooks';
+import type { ChatConversation, ChatMessageView } from '@/@types';
+import { ChatThreadActionsContext, useMarkChatRead } from '@/hooks';
 import { UIButton, UIPanel } from '@/ui/components';
 import { chatAvatar, chatTitle, isChatRequestBlocking } from '@/utils';
 import { ChatComposer } from './ChatComposer';
@@ -15,6 +15,7 @@ import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageList } from './ChatMessageList';
 import { ChatOfflineBanner } from './ChatOfflineBanner';
 import { ChatRequestBar } from './ChatRequestBar';
+import { ChatStatus } from './ChatStatus';
 
 export function ChatThread({
   conversation,
@@ -28,6 +29,25 @@ export function ChatThread({
   const searchButton = useRef<HTMLButtonElement>(null);
   const focusSearchButton = () => searchButton.current?.focus();
   const [preview, setPreview] = useState<ChatPreviewState | null>(null);
+  const [reply, setReply] = useState<ChatMessageView | null>(null);
+  const [editing, setEditing] = useState<ChatMessageView | null>(null);
+  // a quote's message to scroll to; `jumps` counts clicks, so the same quote scrolls back again
+  const [quote, setQuote] = useState<{ id: string; jumps: number }>();
+  const threadActions = {
+    // a reply and an edit share the composer: starting one ends the other
+    reply: (message: ChatMessageView) => {
+      setEditing(null);
+      setReply(message);
+    },
+    edit: (message: ChatMessageView) => {
+      setReply(null);
+      setEditing(message);
+    },
+    openMessage: (messageId: string) => {
+      search.selectQuery('');
+      setQuote({ id: messageId, jumps: (quote?.jumps ?? 0) + 1 });
+    },
+  };
   const { mutate: markRead } = useMarkChatRead();
   const { id, unreadCount, lastReadSeq, lastSeq } = conversation;
   // Saved once, because opening the chat marks it as read. Each chat mounts its own thread.
@@ -45,6 +65,7 @@ export function ChatThread({
           title={chatTitle(conversation, t('app.accountDeleted'))}
           avatarUrl={chatAvatar(conversation)}
           onBack={onBack}
+          status={<ChatStatus conversation={conversation} />}
         >
           <UIButton
             ref={searchButton}
@@ -66,14 +87,18 @@ export function ChatThread({
       </div>
       <ChatOfflineBanner />
       <ChatHighlight.Provider value={search.query}>
-        <ChatMessageList
-          target={search.target}
-          jump={search.jump}
-          conversationId={conversation.id}
-          isGroup={conversation.kind === 'group'}
-          unreadAtOpen={unreadAtOpen}
-          onPreview={setPreview}
-        />
+        <ChatThreadActionsContext.Provider value={threadActions}>
+          <ChatMessageList
+            target={search.query ? search.target : quote?.id}
+            jump={search.jump + (quote?.jumps ?? 0)}
+            conversationId={conversation.id}
+            clearedSeq={conversation.clearedSeq}
+            peerLastReadSeq={conversation.peerLastReadSeq}
+            isGroup={conversation.kind === 'group'}
+            unreadAtOpen={unreadAtOpen}
+            onPreview={setPreview}
+          />
+        </ChatThreadActionsContext.Provider>
       </ChatHighlight.Provider>
       {isChatRequestBlocking(conversation) ? (
         <div className="p-4">
@@ -83,7 +108,14 @@ export function ChatThread({
         <ChatComposer
           conversationId={conversation.id}
           onPreview={setPreview}
-          onSend={search.leaveMatch}
+          onSend={() => {
+            search.leaveMatch();
+            setQuote(undefined);
+          }}
+          reply={reply}
+          onReplyChange={setReply}
+          editing={editing}
+          onEditingChange={setEditing}
         />
       )}
       <ChatImagePreview

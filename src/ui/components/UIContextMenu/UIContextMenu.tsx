@@ -1,4 +1,4 @@
-import { useId, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 
 import type { Option } from '@/@types';
 import { cn } from '../../cn';
@@ -11,6 +11,8 @@ export type UIContextMenuProps = {
   align?: 'start' | 'end';
   children: ReactNode;
   className?: string;
+  /** Content above the options; `close` hides the menu after a pick there. */
+  header?: (close: () => void) => ReactNode;
 };
 
 const LONG_PRESS_MS = 500;
@@ -18,6 +20,7 @@ const LONG_PRESS_MS = 500;
 /**
  * Right-clicking the content, or a long press on a touch screen, opens a menu of actions under it.
  * Without options there is no menu. The menu is a native popover, like the one in `UISelect`.
+ * While it is open, the content carries `data-menu-open`.
  */
 export const UIContextMenu = ({
   options,
@@ -25,6 +28,7 @@ export const UIContextMenu = ({
   align = 'start',
   children,
   className,
+  header,
 }: UIContextMenuProps) => {
   const id = useId();
   const menuId = `context-menu-${id}`;
@@ -32,6 +36,9 @@ export const UIContextMenu = ({
   const hasOptions = options.length > 0;
   const pressTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const isPressed = useRef(false);
+  // Chrome does not always restyle `:has(+ :popover-open)` when the menu closes, so the open state
+  // marks the content as `data-menu-open` instead
+  const [isOpen, setIsOpen] = useState(false);
 
   const open = () => document.getElementById(menuId)?.togglePopover(true);
 
@@ -81,8 +88,10 @@ export const UIContextMenu = ({
     event.stopPropagation();
   }
 
+  const close = () => document.getElementById(menuId)?.hidePopover();
+
   function selectOption(value: string) {
-    document.getElementById(menuId)?.hidePopover();
+    close();
     onSelect(value);
   }
 
@@ -95,6 +104,7 @@ export const UIContextMenu = ({
           className,
         )}
         style={{ anchorName: anchor }}
+        data-menu-open={isOpen || undefined}
         {...(hasOptions && {
           onContextMenu: openMenu,
           onPointerDown: startPress,
@@ -110,6 +120,7 @@ export const UIContextMenu = ({
           id={menuId}
           popover="auto"
           options={options}
+          header={header?.(close)}
           value=""
           size="compact"
           style={{
@@ -123,6 +134,7 @@ export const UIContextMenu = ({
           }}
           className="max-h-72 overflow-y-auto bg-surface not-open:hidden"
           onSelect={selectOption}
+          onToggle={(event) => setIsOpen(event.newState === 'open')}
         />
       ) : null}
     </>

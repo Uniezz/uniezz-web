@@ -16,7 +16,9 @@ import {
   createChatGroup,
   createChatRequest,
   declineChatRequest,
+  deleteChatConversation,
   deleteChatMessage,
+  editChatMessage,
   getChatConversation,
   getChatConversations,
   getChatMembers,
@@ -24,13 +26,16 @@ import {
   getChatMessageChanges,
   getChatMessages,
   getChatRequests,
+  getChatReactions,
   getMyChatSettings,
   leaveChatGroup,
   markChatRead,
   openDirectConversation,
+  reactToChatMessage,
   removeChatMember,
   renameChatGroup,
   sendChatMessage,
+  updateMyChatConversation,
   updateMyChatSettings,
 } from '@/api';
 import {
@@ -44,12 +49,21 @@ import {
   mergeFetchedMessages,
   newestChangeSeq,
   patchCachedItem,
+  patchMessage,
+  reactedMessage,
   removeMessage,
   setChatDraft,
   toast,
   upsertMessage,
 } from '@/utils';
-import type { ChatConversation, ChatMessage, ChatPage, SendMessageInput } from '@/@types';
+import type {
+  ChatConversation,
+  ChatMessage,
+  ChatPage,
+  ChatReactionEmoji,
+  SendMessageInput,
+  UpdateMyChatConversationInput,
+} from '@/@types';
 import type { ChatMessagePages } from '@/utils';
 import i18n from '@/i18n';
 import { useMyProfile } from './useMyProfile';
@@ -101,8 +115,8 @@ export function useSendMessage() {
   const { data: me } = useMyProfile();
   return useMutation({
     meta: { analyticsAction: 'message_send' },
-    mutationFn: ({ conversationId, body, attachmentIds, clientId }: SendMessageInput) =>
-      sendChatMessage(conversationId, { body, attachmentIds }, clientId),
+    mutationFn: ({ conversationId, body, attachmentIds, replyTo, clientId }: SendMessageInput) =>
+      sendChatMessage(conversationId, { body, attachmentIds, replyToId: replyTo?.id }, clientId),
     onMutate: async (input) => {
       const queryKey = chatKeys.messages(input.conversationId);
       await queryClient.cancelQueries({ queryKey });
@@ -144,6 +158,68 @@ export function useDeleteMessage() {
   });
 }
 
+/**
+ * Sets or takes back my reaction at once. Taps on one message queue up, and only the last one settled
+ * catches the thread up, so a quick second tap is not undone by the first answer.
+ */
+export function useReactToMessage({ id, conversationId }: ChatMessage) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.messages(conversationId), 'reaction', id];
+  return useMutation({
+    meta: { analyticsAction: 'chat_reaction' },
+    mutationKey,
+    scope: { id: `chat-reaction-${id}` },
+    mutationFn: (emoji: ChatReactionEmoji | null) => reactToChatMessage(id, emoji),
+    onMutate: async (emoji) => {
+      const queryKey = chatKeys.messages(conversationId);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueriesData<ChatMessagePages>({ queryKey }, (data) =>
+        patchMessage(data, id, (message) => reactedMessage(message, emoji)),
+      );
+    },
+    onError: () => toast.error(i18n.t('apiState.error')),
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey }) === 1
+        ? catchUpChatThread(queryClient, conversationId, id)
+        : undefined,
+  });
+}
+
+/** Who reacted to a message, latest first; `emoji` keeps one emoji. */
+export function useChatReactions(messageId: string, emoji?: ChatReactionEmoji) {
+  return useInfiniteQuery({
+    queryKey: [...chatKeys.all, 'reactions', messageId, emoji ?? 'all'],
+    queryFn: ({ pageParam }) => getChatReactions(messageId, emoji, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
+  });
+}
+
+/** Changes my message's text; the thread shows it with the catch-up, as a sent message. */
+export function useEditMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_message_edit' },
+    mutationFn: ({ id, body }: { id: string; conversationId: string; body: string }) =>
+      editChatMessage(id, body),
+    onSuccess: (_message, { conversationId }) =>
+      refetchChatConversation(queryClient, conversationId),
+    onError: (error) => toast.error(i18n.t(apiErrorKey(error))),
+  });
+}
+
+/** Forwards a message to another chat; it shows there once the server has it. */
+export function useForwardMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_message_forward' },
+    mutationFn: ({ conversationId, messageId }: { conversationId: string; messageId: string }) =>
+      sendChatMessage(conversationId, { forwardOfId: messageId }, crypto.randomUUID()),
+    onSuccess: (_message, { conversationId }) =>
+      refetchChatConversation(queryClient, conversationId),
+  });
+}
+
 export function useCreateChatGroup() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -175,8 +251,16 @@ export function useMarkChatRead() {
  * A thread asks only for what changed since its newest change (changedAfter) instead of reloading its
  * pages. A failed catch-up falls back to a reload. This is the only place a thread's cursor moves.
  */
-export async function catchUpChatThread(queryClient: QueryClient, conversationId: string) {
+export async function catchUpChatThread(
+  queryClient: QueryClient,
+  conversationId: string,
+  /** a message whose last queued reaction just settled: the server's state applies to it */
+  settledId?: string,
+) {
   const queryKey = chatKeys.messages(conversationId);
+  const isReacting = (messageId: string) =>
+    messageId !== settledId &&
+    queryClient.isMutating({ mutationKey: [...queryKey, 'reaction', messageId] }) > 0;
   const data = queryClient.getQueryData<ChatMessagePages>(queryKey);
   if (!data) return queryClient.invalidateQueries({ queryKey });
   try {
@@ -192,7 +276,7 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
     }
     if (cursor) return queryClient.invalidateQueries({ queryKey });
     queryClient.setQueryData<ChatMessagePages>(queryKey, (current) =>
-      mergeFetchedMessages(current, fetched),
+      mergeFetchedMessages(current, fetched, isReacting),
     );
     // the pages around an older match take only changes to messages they hold: their first page is not the newest
     queryClient.setQueriesData<ChatMessagePages>(
@@ -202,6 +286,7 @@ export async function catchUpChatThread(queryClient: QueryClient, conversationId
         return mergeFetchedMessages(
           current,
           fetched.filter(({ id }) => ids.has(id)),
+          isReacting,
         );
       },
     );
@@ -361,6 +446,48 @@ export function useRemoveChatMember(conversationId: string) {
     meta: { analyticsAction: 'chat_member_remove' },
     mutationFn: (userId: string) => removeChatMember(conversationId, userId),
     onSuccess: () => refetchChatConversation(queryClient, conversationId),
+  });
+}
+
+/**
+ * Pins or mutes a chat for me at once. Changes queue up, and the list refetches after the last one,
+ * so a refused pin (at most 3) goes back there.
+ */
+export function useUpdateMyChatConversation(conversationId: string) {
+  const queryClient = useQueryClient();
+  const mutationKey = [...chatKeys.conversation(conversationId), 'me'];
+  return useMutation({
+    meta: { analyticsAction: 'chat_conversation_me_update' },
+    mutationKey,
+    scope: { id: `chat-me-${conversationId}` },
+    mutationFn: (body: UpdateMyChatConversationInput) =>
+      updateMyChatConversation(conversationId, body),
+    onMutate: async (body) => {
+      await queryClient.cancelQueries({ queryKey: chatKeys.conversations() });
+      const patch = 'muted' in body ? { ...body, mutedUntil: body.mutedUntil ?? null } : body;
+      patchCachedItem(queryClient, chatKeys.conversations(), conversationId, patch);
+      patchCachedItem(queryClient, chatKeys.conversation(conversationId), conversationId, patch);
+    },
+    onError: (error) =>
+      toast.error(
+        i18n.t(apiErrorCode(error) === 'pin_limit_reached' ? 'chat.pinLimit' : 'apiState.error'),
+      ),
+    onSettled: () => {
+      if (queryClient.isMutating({ mutationKey }) > 1) return;
+      void queryClient.invalidateQueries({ queryKey: chatKeys.conversations() });
+      void queryClient.invalidateQueries({ queryKey: chatKeys.conversation(conversationId) });
+    },
+  });
+}
+
+/** Deletes a chat for me, or a direct one for both of us; its cache goes and the list refetches. */
+export function useDeleteChatConversation(conversationId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'chat_delete' },
+    mutationFn: (forEveryone: boolean) => deleteChatConversation(conversationId, forEveryone),
+    onSuccess: () => forgetChatConversation(queryClient, conversationId),
+    onError: () => toast.error(i18n.t('apiState.error')),
   });
 }
 

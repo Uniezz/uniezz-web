@@ -1,6 +1,6 @@
 import { useFeatureFlagEnabled } from '@posthog/react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
@@ -13,6 +13,8 @@ export type UISidebarProps = ComponentProps<'aside'> & {
   /** `coins`: the student's Uniezz coin balance, shown beside their name. */
   user: { initials: string; name: string; meta: string; avatar?: string; coins?: number };
   counts?: Record<string, number>;
+  /** Beside the app's name, such as the notifications bell. */
+  brandAction?: ReactNode;
 };
 const CAT_SIZE = 24;
 
@@ -88,7 +90,7 @@ function jumpCat(cat: HTMLElement, fromOffset: number) {
   );
 }
 
-export function UISidebar({ user, counts, className, ...props }: UISidebarProps) {
+export function UISidebar({ user, counts, brandAction, className, ...props }: UISidebarProps) {
   const { t, i18n } = useTranslation();
   const chatEnabled = useFeatureFlagEnabled('chat') === true;
   const { data: me } = useMyProfile();
@@ -138,13 +140,16 @@ export function UISidebar({ user, counts, className, ...props }: UISidebarProps)
 
   return (
     <aside className={cn(sidebarStyles(), className)} {...props}>
-      <Link
-        to="/feed"
-        data-ph-capture-attribute-label={t('common.appName')}
-        className="mb-5.5 px-2.5 text-lg font-semibold tracking-[-0.6px]"
-      >
-        {t('common.appName')}
-      </Link>
+      <div className="mb-5.5 flex items-center justify-between pr-1 pl-2.5">
+        <Link
+          to="/feed"
+          data-ph-capture-attribute-label={t('common.appName')}
+          className="text-lg font-semibold tracking-[-0.6px]"
+        >
+          {t('common.appName')}
+        </Link>
+        {brandAction}
+      </div>
       <nav ref={navRef} aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
         {navigationGroups.map(({ section, items }) => (
           <div

@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { CHAT_STREAM_EVENTS, type ChatStreamEvent, chatStreamEventSchema } from '@/schemas';
-import { chatKeys } from '@/utils';
+import { chatKeys, clearChatTyping, patchChatPresence, setChatTyping } from '@/utils';
 import { catchUpChatThread, forgetChatConversation, refetchChatConversation } from './useChat';
 import { myProfileQueryOptions } from './useMyProfile';
 
@@ -53,7 +53,18 @@ export function useChatStream(isEnabled: boolean) {
             [...new Set(threadIds)].map((id) => catchUpChatThread(queryClient, id)),
           );
         }
-        case 'message.created':
+        case 'message.created': {
+          const senderId = event.data.message?.sender?.id;
+          if (senderId) clearChatTyping(event.data.conversationId, senderId);
+          return void refetchChatConversation(queryClient, event.data.conversationId);
+        }
+        // Typing and presence write the event into the cache: they come too often to refetch.
+        case 'typing':
+          return setChatTyping(event.data.conversationId, event.data.userId);
+        case 'presence.updated': {
+          const { userId, online, lastSeenAt = null } = event.data;
+          return patchChatPresence(queryClient, userId, { online, lastSeenAt });
+        }
         case 'message.updated':
         case 'conversation.updated':
           return void refetchChatConversation(queryClient, event.data.conversationId);

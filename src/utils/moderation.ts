@@ -1,4 +1,4 @@
-import type { QueuedReport, RemovableTarget } from '@/@types';
+import type { ModerationGround, QueuedReport, RemovableTarget } from '@/@types';
 
 const reportReasonLabels = {
   spam: 'report.spam',
@@ -7,6 +7,25 @@ const reportReasonLabels = {
   hate_speech: 'report.hateSpeech',
   other: 'report.other',
 } as const satisfies Record<QueuedReport['reason'], string>;
+
+// In the order the moderator picks from.
+export const moderationGroundLabels = {
+  spam: 'moderation.groundSpam',
+  harassment: 'moderation.groundHarassment',
+  hate_speech: 'moderation.groundHateSpeech',
+  sexual_content: 'moderation.groundSexualContent',
+  csae: 'moderation.groundCsae',
+  illegal_content: 'moderation.groundIllegalContent',
+  impersonation: 'moderation.groundImpersonation',
+  intellectual_property: 'moderation.groundIntellectualProperty',
+  other: 'moderation.groundOther',
+} as const satisfies Record<ModerationGround, string>;
+
+/** The ground of a logged removal or ban; null for other actions and grounds this version lacks. */
+export const moderationGroundLabel = (reason: string | null) =>
+  reason && Object.hasOwn(moderationGroundLabels, reason)
+    ? moderationGroundLabels[reason as ModerationGround]
+    : null;
 
 // Keys are the backend's report target types; an unknown type falls back to moderation.targetOther.
 const reportTargetLabels = {
@@ -29,6 +48,7 @@ const removableTargets: readonly string[] = [
   'course',
   'course_comment',
   'professor_review',
+  'message',
 ] satisfies readonly RemovableTarget[];
 
 export function isRemovableTarget(type: string): type is RemovableTarget {

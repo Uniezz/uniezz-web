@@ -1,7 +1,21 @@
-import { captureAnalytics, getChatDraft, setChatDraft, toast } from '@/utils';
+import {
+  authorName,
+  captureAnalytics,
+  chatMessageText,
+  getChatDraft,
+  setChatDraft,
+  toast,
+} from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
 import { Paperclip, Send } from 'lucide-react';
-import { type ChangeEvent, type FormEvent, type KeyboardEvent, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { useController, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,7 +29,9 @@ import {
   textFormSchema,
   type TextFormSchema,
 } from '@/schemas';
-import { useSendDraft } from '@/hooks';
+import type { ChatMessageView } from '@/@types';
+import { useEditMessage, useSendChatTyping, useSendDraft } from '@/hooks';
+import { ChatComposerBar } from './ChatComposerBar';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
 import type { ChatPreviewState } from './ChatImagePreview';
 
@@ -24,6 +40,10 @@ export function ChatComposer({
   onPreview,
   onSend,
   onSendText,
+  reply,
+  onReplyChange,
+  editing,
+  onEditingChange,
 }: {
   /** The conversation, or the draft key of a first message. */
   conversationId: string;
@@ -31,6 +51,12 @@ export function ChatComposer({
   onSend?: () => void;
   /** A first message goes out as a request instead, text only; resolves true once sent. */
   onSendText?: (text: string) => Promise<boolean>;
+  /** The message being answered, quoted over the field. */
+  reply?: ChatMessageView | null;
+  onReplyChange?: (message: ChatMessageView | null) => void;
+  /** My message whose text the field holds instead of the draft. */
+  editing?: ChatMessageView | null;
+  onEditingChange?: (message: ChatMessageView | null) => void;
 }) {
   const { t } = useTranslation();
   const { control, handleSubmit, reset, getValues } = useForm<TextFormSchema>({
@@ -48,9 +74,33 @@ export function ChatComposer({
   const {
     field: { ref: textRef, value: messageDraft, onChange: onTextChange, onBlur: onTextBlur },
   } = useController({ control, name: 'text' });
-  const hasContent = Boolean(messageDraft?.trim()) || attachments.length > 0;
+  const hasContent = Boolean(messageDraft?.trim()) || (attachments.length > 0 && !editing);
+  const textArea = useRef<HTMLTextAreaElement | null>(null);
+
+  const { mutate: editMessage, isPending: isEditing } = useEditMessage();
+  const sendTyping = useSendChatTyping(onSendText ? '' : conversationId);
+
+  // picking Reply moves the caret here, as in the app
+  useEffect(() => {
+    if (reply) textArea.current?.focus();
+  }, [reply]);
+
+  // Editing borrows the field, and the draft comes back when it ends.
+  useEffect(() => {
+    reset({ text: editing ? (editing.body ?? '') : getChatDraft(conversationId) });
+    if (editing) textArea.current?.focus();
+  }, [editing, conversationId, reset]);
 
   function sendMessage(text: string) {
+    if (editing) {
+      if (text.trim() === editing.body?.trim()) onEditingChange?.(null);
+      else
+        editMessage(
+          { id: editing.id, conversationId: editing.conversationId, body: text },
+          { onSuccess: () => onEditingChange?.(null) },
+        );
+      return;
+    }
     // Offline, TanStack Query would pause the send without an error. The text and images stay here instead.
     if (!onlineManager.isOnline()) {
       captureAnalytics('message_send_failed', { stage: 'offline' });
@@ -63,7 +113,9 @@ export function ChatComposer({
     }
     // The message shows at once. When the send fails, the text and images come back to the composer.
     onSend?.();
-    send(text);
+    const quoted = reply ?? undefined;
+    onReplyChange?.(null);
+    send(text, quoted, () => onReplyChange?.(quoted ?? null));
     setIsMultiline(false);
   }
 
@@ -75,7 +127,8 @@ export function ChatComposer({
     event?.preventDefault();
     // an image still uploading, or failed, keeps the message here
     if (!isReady) return;
-    if (attachments.length && !messageDraft?.trim()) {
+    // the draft's images wait while a message is edited
+    if (attachments.length && !messageDraft?.trim() && !editing) {
       sendMessage('');
       return;
     }
@@ -106,7 +159,9 @@ export function ChatComposer({
   // Typed text stays when the student opens another chat and comes back.
   function handleTextChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onTextChange(event);
+    if (editing) return;
     setChatDraft(conversationId, event.target.value);
+    if (event.target.value.trim()) sendTyping();
   }
 
   // Enter sends; Shift+Enter adds a line
@@ -121,16 +176,38 @@ export function ChatComposer({
     <form
       className={cn(
         'mx-5 mb-5 border border-white-10 bg-white-5 max-lg:mx-4 max-lg:mb-3',
-        isMultiline || attachments.length > 0 ? 'rounded-2xl' : 'rounded-full',
+        isMultiline || attachments.length > 0 || reply || editing ? 'rounded-2xl' : 'rounded-full',
       )}
       onSubmit={submit}
     >
-      <ChatDraftAttachments
-        drafts={attachments}
-        onOpenImage={handleOpenImage}
-        onRetry={retry}
-        onRemove={remove}
-      />
+      {editing && (
+        <ChatComposerBar
+          title={t('chat.editing')}
+          text={chatMessageText(editing, t)}
+          cancelLabel={t('chat.editCancel')}
+          onCancel={() => onEditingChange?.(null)}
+        />
+      )}
+      {reply && (
+        <ChatComposerBar
+          title={t('chat.replyTo', {
+            name: reply.sender.deleted
+              ? t('app.accountDeleted')
+              : authorName(reply.sender) || t('apiState.student'),
+          })}
+          text={chatMessageText(reply, t)}
+          cancelLabel={t('chat.replyCancel')}
+          onCancel={() => onReplyChange?.(null)}
+        />
+      )}
+      {!editing && (
+        <ChatDraftAttachments
+          drafts={attachments}
+          onOpenImage={handleOpenImage}
+          onRetry={retry}
+          onRemove={remove}
+        />
+      )}
       <div className="flex items-end gap-2 p-2 pl-4">
         <input
           ref={fileInput}
@@ -142,7 +219,7 @@ export function ChatComposer({
           aria-hidden="true"
           onChange={handlePickFiles}
         />
-        {!onSendText && (
+        {!onSendText && !editing && (
           <UIButton
             type="button"
             size="icon"
@@ -158,7 +235,10 @@ export function ChatComposer({
         <textarea
           autoComplete="off"
           aria-label={t('app.message')}
-          ref={textRef}
+          ref={(element) => {
+            textRef(element);
+            textArea.current = element;
+          }}
           name="text"
           value={messageDraft}
           onChange={handleTextChange}
@@ -179,7 +259,7 @@ export function ChatComposer({
             bg="transparent"
             leftIcon={Send}
             aria-label={t('app.send')}
-            disabled={!isReady}
+            disabled={!isReady || isEditing}
             className="shrink-0 border-transparent enabled:hover:bg-transparent max-lg:rounded-full max-lg:bg-white max-lg:text-ink max-lg:enabled:hover:bg-white"
           >
             {''}

@@ -128,7 +128,8 @@ export function ReportItem({ report }: ReportItemProps) {
             label={t('moderation.remove')}
             description={t('moderation.removeDescription')}
             success={t('moderation.removed')}
-            onConfirm={() => removeContent({ type: targetType, id: targetId })}
+            askGround
+            onConfirm={(decision) => removeContent({ type: targetType, id: targetId, ...decision })}
             icon={Trash2}
             danger
           />

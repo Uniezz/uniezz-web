@@ -2,16 +2,22 @@ import { Link } from '@tanstack/react-router';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ChatMessageView } from '@/@types';
+import type { ChatMessageView, ChatReactionEmoji } from '@/@types';
 import { ReportButton } from '@/components/features/reports';
 import { useChatMessageMenu, useLongPress } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { UIAvatar } from '@/ui/components';
 import { appChatDay, authorName, chatClock, chatMessageText } from '@/utils';
 import { ChatActionSheet } from './ChatActionSheet';
+import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
+import { ChatMessageReactions } from './ChatMessageReactions';
+import { ChatReactionPicker } from './ChatReactionPicker';
+import { ChatReactionsDialog } from './ChatReactionsDialog';
+import { ChatReplyQuote } from './ChatReplyQuote';
 import type { ChatPreviewState } from './ChatImagePreview';
-import { ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
 import { MessagePhotos } from './MessagePhotos';
 
 export type MessageProps = {
@@ -22,11 +28,16 @@ export type MessageProps = {
   next?: ChatMessageView;
   isMine: boolean;
   isGroup: boolean;
+  /** my newest message, read by the other student: "Read" shows under it, as in the app */
+  isReadShown?: boolean;
   /** names for the ids system messages carry */
   names?: ReadonlyMap<string, string>;
   onDelete: (message: ChatMessageView) => void;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
+  /** set on the message a quote or search jumped to: it lights up once per jump */
+  flash?: string;
+  onFlashEnd?: (jump: string) => void;
 };
 
 const isSameDay = (a: string, b: string) =>
@@ -39,10 +50,13 @@ export const Message = memo(function Message({
   next,
   isMine,
   isGroup,
+  isReadShown = false,
   names,
   onDelete,
   onPhotoError,
   onPreview,
+  flash,
+  onFlashEnd,
 }: MessageProps) {
   const { t, i18n } = useTranslation();
   const isNewDay = !previous || !isSameDay(previous.createdAt, message.createdAt);
@@ -78,6 +92,8 @@ export const Message = memo(function Message({
               isMine={isMine}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
+              flash={flash}
+              onFlashEnd={onFlashEnd}
             />
           ) : isMine ? (
             <BubbleWithMenu
@@ -86,6 +102,8 @@ export const Message = memo(function Message({
               onDelete={onDelete}
               onPhotoError={onPhotoError}
               onPreview={onPreview}
+              flash={flash}
+              onFlashEnd={onFlashEnd}
             />
           ) : (
             <ReportButton
@@ -99,9 +117,14 @@ export const Message = memo(function Message({
                   onReport={onOpen}
                   onPhotoError={onPhotoError}
                   onPreview={onPreview}
+                  flash={flash}
+                  onFlashEnd={onFlashEnd}
                 />
               )}
             />
+          )}
+          {isReadShown && (
+            <span className="self-end pt-0.5 text-micro text-secondary">{t('chat.read')}</span>
           )}
           {isSenderShown && (
             <Link
@@ -132,6 +155,10 @@ type BubbleProps = {
   isMine: boolean;
   onPhotoError: (message: ChatMessageView) => void;
   onPreview: (preview: ChatPreviewState) => void;
+  flash?: string;
+  onFlashEnd?: (jump: string) => void;
+  /** toggles a reaction chip; a pending or deleted message has none */
+  onReact?: (emoji: ChatReactionEmoji) => void;
 };
 
 /** Long press opens the shared message menu (see useChatMessageMenu) as a bottom sheet. */
@@ -146,7 +173,17 @@ function BubbleWithMenu({
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { message, isMine } = props;
-  const { options, selectAction } = useChatMessageMenu(
+  const {
+    options,
+    selectAction,
+    canReact,
+    myEmoji,
+    react,
+    isReactionsOpen,
+    setIsReactionsOpen,
+    isForwardOpen,
+    setIsForwardOpen,
+  } = useChatMessageMenu(
     message,
     isMine,
     () => onReport?.(),
@@ -162,7 +199,7 @@ function BubbleWithMenu({
           props.isMine ? 'self-end' : 'self-start',
         )}
       >
-        <Bubble {...props} />
+        <Bubble {...props} onReact={react} />
       </div>
       <ChatActionSheet
         open={isMenuOpen}
@@ -170,32 +207,69 @@ function BubbleWithMenu({
         title={t('app.moreOptions')}
         options={options}
         onSelect={selectAction}
+        header={
+          canReact && (
+            <ChatReactionPicker
+              selected={myEmoji}
+              onPick={(emoji) => {
+                setIsMenuOpen(false);
+                react(emoji);
+              }}
+              className="mt-2 gap-1 rounded-2xl border border-white-10 bg-white-5 p-1.5"
+            />
+          )
+        }
       />
+      <ChatReactionsDialog
+        message={message}
+        open={isReactionsOpen}
+        onOpenChange={setIsReactionsOpen}
+      />
+      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
     </>
   );
 }
 
-function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
+function Bubble({
+  message,
+  isMine,
+  onPhotoError,
+  onPreview,
+  onReact,
+  flash,
+  onFlashEnd,
+}: BubbleProps) {
   const { t, i18n } = useTranslation();
   const photos = message.attachments ?? [];
   const hasPhotos = photos.length > 0;
   const hasText = Boolean(message.deletedAt || message.body);
-  const time = chatClock(message.createdAt, i18n.language);
+  const clock = chatClock(message.createdAt, i18n.language);
+  const time = message.editedAt ? t('chat.editedAt', { time: clock }) : clock;
   const handleOpen = (index: number) =>
     onPreview({
       images: photos.map(({ url }) => ({ url, name: t('app.attachedImage') })),
       index,
     });
   const handlePhotoError = () => onPhotoError(message);
+  const reactions = onReact && (
+    <ChatMessageReactions message={message} outgoing={isMine} onToggle={onReact} />
+  );
   return (
     <div
       className={cn(
-        'flex flex-col rounded-2xl wrap-break-word whitespace-pre-wrap',
+        'relative isolate flex flex-col rounded-2xl wrap-break-word whitespace-pre-wrap',
         isMine ? 'self-end bg-blue' : 'self-start border border-white-10 bg-surface-60',
         hasPhotos ? 'p-0.75' : 'max-w-65',
         message.status === 'sending' && 'opacity-60',
       )}
     >
+      {flash !== undefined && <ChatMessageFlash jump={flash} onEnd={onFlashEnd} />}
+      {(message.forward || message.replyTo) && !message.deletedAt && (
+        <div className={cn('max-w-63', hasPhotos ? 'px-2 pt-1.5' : 'px-2.5 pt-2.5')}>
+          {message.forward && <ChatForwardedFrom forward={message.forward} />}
+          {message.replyTo && <ChatReplyQuote preview={message.replyTo} outgoing={isMine} />}
+        </div>
+      )}
       {hasPhotos && (
         <div className="relative">
           <MessagePhotos attachments={photos} onOpen={handleOpen} onError={handlePhotoError} />
@@ -207,11 +281,16 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           )}
         </div>
       )}
+      {/* a photo without text has its time on the album, so its chips go under it, as in the app */}
+      {hasPhotos && !hasText && reactions && (
+        <div className="flex px-2 pt-1.5 pb-0.75">{reactions}</div>
+      )}
       {hasText && (
         <div
           className={cn(
             'flex flex-col gap-0.5 pb-2',
             hasPhotos ? 'max-w-63 px-2.75 pt-1.5' : 'px-3.5 pt-2.5',
+            !hasPhotos && (message.forward || message.replyTo) && 'pt-1',
           )}
         >
           <p className={cn('text-body', message.deletedAt ? 'text-secondary' : 'text-white')}>
@@ -224,9 +303,17 @@ function Bubble({ message, isMine, onPhotoError, onPreview }: BubbleProps) {
           {message.linkPreview && !message.deletedAt && (
             <ChatLinkPreview preview={message.linkPreview} className="mt-1.5" />
           )}
-          <span className={cn('self-end text-micro', isMine ? 'text-white-60' : 'text-white-40')}>
-            {time}
-          </span>
+          <div className="flex items-end gap-1">
+            {reactions}
+            <span
+              className={cn(
+                'ml-auto shrink-0 pl-1 text-micro',
+                isMine ? 'text-white-60' : 'text-white-40',
+              )}
+            >
+              {time}
+            </span>
+          </div>
         </div>
       )}
     </div>

@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import type { ChatSettings } from '@/@types';
 import { useMyChatSettings, useUpdateMyChatSettings } from '@/hooks';
 import { ProfileFormSheet } from '@/components/features/profile/ProfileFormSheet';
-import { UIRowGroup } from '@/ui/components';
+import { UIRowGroup, UISwitch } from '@/ui/components';
 import { apiErrorKey, toast, WHO_CAN_MESSAGE } from '@/utils';
 import { ChatPickerRow } from './ChatPickerRow';
 
-/** Phone-only: the mobile app's chat settings sheet: who may send the student a message request. */
+/** Phone-only: the mobile app's chat settings sheet: who may message the student, and their online status. */
 export function ChatSettingsSheet({
   open,
   onOpenChange,
@@ -45,7 +45,7 @@ export function ChatSettingsSheet({
     <ProfileFormSheet
       open={open}
       onClose={handleClose}
-      title={t('chat.whoCanMessage')}
+      title={t('chat.settings')}
       isDirty={isDirty}
       actionLabel={t('apiState.save')}
       isActionDisabled={!isDirty || isPending}
@@ -69,6 +69,20 @@ export function ChatSettingsSheet({
                 </ChatPickerRow>
               ))}
             </UIRowGroup>
+          )}
+        />
+        <Controller
+          control={control}
+          name="lastSeenVisible"
+          render={({ field }) => (
+            <div className="flex flex-col gap-1.5">
+              <UISwitch
+                label={t('chat.showLastSeen')}
+                checked={field.value}
+                onChange={field.onChange}
+              />
+              <p className="text-detail text-secondary">{t('chat.showLastSeenHint')}</p>
+            </div>
           )}
         />
       </div>

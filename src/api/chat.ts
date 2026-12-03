@@ -1,4 +1,9 @@
-import type { UpdateChatSettingsInput } from '@/@types';
+import type {
+  ChatReactionEmoji,
+  SendChatMessageBody,
+  UpdateChatSettingsInput,
+  UpdateMyChatConversationInput,
+} from '@/@types';
 import { api } from './client';
 
 export const CHAT_PAGE_SIZE = 50;
@@ -38,12 +43,12 @@ export async function searchChatMessages(id: string, q: string, cursor?: string)
  */
 export async function sendChatMessage(
   conversationId: string,
-  { body, attachmentIds }: { body?: string; attachmentIds?: string[] },
+  body: SendChatMessageBody,
   idempotencyKey: string,
 ) {
   const { data } = await api.POST('/chat/conversations/{id}/messages', {
     params: { path: { id: conversationId }, header: { 'Idempotency-Key': idempotencyKey } },
-    body: { body, attachmentIds },
+    body,
   });
   return data!;
 }
@@ -94,9 +99,61 @@ export async function getChatMessage(messageId: string) {
   return data!;
 }
 
+/** Changes the text of my text message; everyone sees when it was edited. */
+export async function editChatMessage(messageId: string, body: string) {
+  const { data } = await api.PATCH('/chat/messages/{id}', {
+    params: { path: { id: messageId } },
+    body: { body },
+  });
+  return data!;
+}
+
 /** A deleted message stays as a "Message deleted" tombstone. */
 export async function deleteChatMessage(messageId: string) {
   await api.DELETE('/chat/messages/{id}', { params: { path: { id: messageId } } });
+}
+
+/** Sets the viewer's reaction to a message; null takes it back. */
+export async function reactToChatMessage(messageId: string, emoji: ChatReactionEmoji | null) {
+  const params = { path: { id: messageId } };
+  if (emoji) await api.PUT('/chat/messages/{id}/reaction', { params, body: { emoji } });
+  else await api.DELETE('/chat/messages/{id}/reaction', { params });
+}
+
+/** Who reacted to a message, latest first; `emoji` keeps one emoji. */
+export async function getChatReactions(
+  messageId: string,
+  emoji?: ChatReactionEmoji,
+  cursor?: string,
+) {
+  const { data } = await api.GET('/chat/messages/{id}/reactions', {
+    params: { path: { id: messageId }, query: { emoji, cursor, limit: CHAT_PAGE_SIZE } },
+  });
+  return data!;
+}
+
+/** Pins or mutes a chat for the student only. */
+export async function updateMyChatConversation(
+  conversationId: string,
+  body: UpdateMyChatConversationInput,
+) {
+  const { data } = await api.PATCH('/chat/conversations/{id}/me', {
+    params: { path: { id: conversationId } },
+    body,
+  });
+  return data!;
+}
+
+/** Deletes a chat for the student, or a direct one for both students. */
+export async function deleteChatConversation(conversationId: string, forEveryone: boolean) {
+  await api.DELETE('/chat/conversations/{id}', {
+    params: { path: { id: conversationId }, query: forEveryone ? { forEveryone } : undefined },
+  });
+}
+
+/** Tells the other members the student is typing; nothing is stored. */
+export async function sendChatTyping(conversationId: string) {
+  await api.POST('/chat/conversations/{id}/typing', { params: { path: { id: conversationId } } });
 }
 
 export async function getMyChatSettings() {

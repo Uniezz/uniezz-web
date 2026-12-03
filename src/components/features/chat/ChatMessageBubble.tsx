@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Ban, Check, Clock } from 'lucide-react';
+import { Ban, Check, CheckCheck, Clock } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,11 +13,17 @@ import { chatClock, initials } from '@/utils/chat';
 import type { ChatMessagePosition } from '@/utils/chatGroups';
 import { authorName } from '@/utils/feed';
 import { ChatBubble } from './ChatBubble';
+import { ChatForwardDialog } from './ChatForwardDialog';
+import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
 import type { ChatPreviewState } from './ChatImagePreview';
 import { ChatMessageImages } from './ChatMessageImages';
-import { ChatMessageText } from './ChatMessageText';
+import { ChatMessageFlash, ChatMessageText } from './ChatMessageText';
+import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatMessageRow } from './ChatMessageRow';
+import { ChatReactionPicker } from './ChatReactionPicker';
+import { ChatReactionsDialog } from './ChatReactionsDialog';
+import { ChatReplyQuote } from './ChatReplyQuote';
 
 export type ChatMessageBubbleProps = {
   message: ChatMessageView;
@@ -25,9 +31,14 @@ export type ChatMessageBubbleProps = {
   position: ChatMessagePosition;
   /** In a group chat, incoming messages show who wrote them. */
   isGroup: boolean;
+  /** My message the other student has read. */
+  isRead?: boolean;
   onPreview: (preview: ChatPreviewState) => void;
   onReport: (message: ChatMessageView) => void;
   onDelete: (message: ChatMessageView) => void;
+  /** set on the message a quote or search jumped to: it lights up once per jump */
+  flash?: string;
+  onFlashEnd?: (jump: string) => void;
 };
 
 /** One message row. It is memoized, so loading older pages does not re-render the rows on screen. */
@@ -36,13 +47,26 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
   outgoing,
   position,
   isGroup,
+  isRead = false,
   onPreview,
   onReport,
   onDelete,
+  flash,
+  onFlashEnd,
 }: ChatMessageBubbleProps) {
   const { t } = useTranslation();
   const { sender, body } = message;
-  const { options, selectAction } = useChatMessageMenu(message, outgoing, onReport, onDelete);
+  const {
+    options,
+    selectAction,
+    canReact,
+    myEmoji,
+    react,
+    isReactionsOpen,
+    setIsReactionsOpen,
+    isForwardOpen,
+    setIsForwardOpen,
+  } = useChatMessageMenu(message, outgoing, onReport, onDelete);
   const refreshPhotos = useRefreshChatPhotos();
 
   const isDeleted = message.deletedAt !== null;
@@ -62,6 +86,20 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
       <UIContextMenu
         options={options}
         onSelect={selectAction}
+        header={
+          canReact
+            ? (close) => (
+                <ChatReactionPicker
+                  selected={myEmoji}
+                  onPick={(emoji) => {
+                    close();
+                    react(emoji);
+                  }}
+                  className="mb-1 border-b border-white-10 pb-1.5"
+                />
+              )
+            : undefined
+        }
         align={outgoing ? 'end' : 'start'}
         className="group/message w-fit max-w-[80%] min-w-0"
       >
@@ -69,18 +107,32 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           variant={outgoing ? 'out' : 'in'}
           tail={endsGroup && !isDeleted}
           className={cn(
-            'max-w-full min-w-0 ring-inset group-has-[+:popover-open]/message:ring-2',
+            'relative isolate max-w-full min-w-0 ring-inset group-data-menu-open/message:ring-2',
             outgoing ? 'ring-sky' : 'ring-blue',
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}
-          meta={isDeleted ? null : <MessageMeta message={message} outgoing={outgoing} />}
+          meta={
+            isDeleted ? null : (
+              <>
+                <ChatMessageReactions message={message} outgoing={outgoing} onToggle={react} />
+                <span className="flex items-center gap-1 self-end">
+                  <MessageMeta message={message} outgoing={outgoing} isRead={isRead} />
+                </span>
+              </>
+            )
+          }
         >
+          {flash !== undefined && <ChatMessageFlash jump={flash} onEnd={onFlashEnd} />}
           {isDeleted ? (
             <p className="flex items-center gap-1.5 text-detail text-white-60 italic">
               <Ban size={13} aria-hidden="true" />
               {t('chat.messageDeleted')}
             </p>
+          ) : null}
+          {message.forward && !isDeleted ? <ChatForwardedFrom forward={message.forward} /> : null}
+          {message.replyTo && !isDeleted ? (
+            <ChatReplyQuote preview={message.replyTo} outgoing={outgoing} />
           ) : null}
           {images.length > 0 ? (
             <ChatMessageImages
@@ -119,22 +171,44 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           <span className="truncate">{senderName}</span>
         </Link>
       ) : null}
+      <ChatReactionsDialog
+        message={message}
+        open={isReactionsOpen}
+        onOpenChange={setIsReactionsOpen}
+      />
+      <ChatForwardDialog message={message} open={isForwardOpen} onOpenChange={setIsForwardOpen} />
     </ChatMessageRow>
   );
 });
 
 /** The time, and for your own messages the sending or sent status. */
-function MessageMeta({ message, outgoing }: { message: ChatMessageView; outgoing: boolean }) {
+function MessageMeta({
+  message,
+  outgoing,
+  isRead,
+}: {
+  message: ChatMessageView;
+  outgoing: boolean;
+  isRead: boolean;
+}) {
   const { t, i18n } = useTranslation();
-  const StatusIcon = message.status === 'sending' ? Clock : Check;
+  const StatusIcon = message.status === 'sending' ? Clock : isRead ? CheckCheck : Check;
   return (
     <>
-      <span>{chatClock(message.createdAt, i18n.language)}</span>
+      <span>
+        {message.editedAt
+          ? t('chat.editedAt', { time: chatClock(message.createdAt, i18n.language) })
+          : chatClock(message.createdAt, i18n.language)}
+      </span>
       {outgoing ? (
         <>
           <StatusIcon size={14} className="text-white" aria-hidden="true" />
           <span className="sr-only">
-            {message.status === 'sending' ? t('chat.sending') : t('chat.sent')}
+            {message.status === 'sending'
+              ? t('chat.sending')
+              : isRead
+                ? t('chat.read')
+                : t('chat.sent')}
           </span>
         </>
       ) : null}

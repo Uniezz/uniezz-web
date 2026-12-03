@@ -31,6 +31,7 @@ import {
   UISubTabs,
   UIUniversityLogo,
 } from '@/ui/components';
+import { NotificationsButton } from '@/components/features/notifications';
 import { authorName, formatCompactNumber, isStaff, toast } from '@/utils';
 import { PersonalDetailsSheet } from './PersonalDetailsSheet';
 import { PrivacySheet } from './PrivacySheet';
@@ -205,6 +206,7 @@ export function OwnProfilePhone({ profile }: { profile: Profile }) {
         profile={profile}
         action={
           <>
+            <NotificationsButton appearance="glass" />
             <CoinBalance coins={profile.coins} />
             <ProfileMenu
               items={items}

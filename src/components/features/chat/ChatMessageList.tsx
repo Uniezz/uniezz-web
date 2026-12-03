@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
@@ -32,9 +32,14 @@ export function ChatMessageList({
   unreadAtOpen,
   target,
   jump,
+  clearedSeq,
+  peerLastReadSeq,
   onPreview,
 }: {
   conversationId: string;
+  clearedSeq: number;
+  /** How far the other student of a direct chat has read; null for groups. */
+  peerLastReadSeq: number | null;
   isGroup: boolean;
   unreadAtOpen: ChatUnreadAtOpen;
   target?: string;
@@ -63,7 +68,7 @@ export function ChatMessageList({
     isScrolledUp,
     newCount,
     getRow,
-  } = useChatMessageList(conversationId, unreadAtOpen, { target });
+  } = useChatMessageList(conversationId, unreadAtOpen, { target, clearedSeq });
 
   // A match in the loaded history scrolls into view; remounting the list here made it flash empty.
   useEffect(() => {
@@ -75,6 +80,10 @@ export function ChatMessageList({
     newCount > 0
       ? `${t('chat.jumpToLatest')}, ${t('chat.newMessages', { count: newCount })}`
       : t('chat.jumpToLatest');
+
+  // as in the app, the message jumped to lights up once per jump, not again when it scrolls back in
+  const flashKey = `${target}:${jump ?? 0}`;
+  const [flashedKey, setFlashedKey] = useState<string>();
 
   const renderMessage = (itemIndex: number, message: ChatMessageView) => {
     const { outgoing, firstOfDay, firstUnread, position } = getRow(itemIndex, message);
@@ -95,9 +104,12 @@ export function ChatMessageList({
           outgoing={outgoing}
           position={position}
           isGroup={isGroup}
+          isRead={outgoing && peerLastReadSeq !== null && message.seq <= peerLastReadSeq}
           onPreview={onPreview}
           onReport={openReport}
           onDelete={openDelete}
+          flash={message.id === target && flashKey !== flashedKey ? flashKey : undefined}
+          onFlashEnd={setFlashedKey}
         />
       </>
     );
