@@ -648,7 +648,20 @@
     "openImage": "Адкрыць выяву ў поўным памеры",
     "openOwner": "Адкрыць профіль аўтара",
     "removeImage": "Выдаліць выяву",
-    "removeImageDescription": "Выява знікне ўсюды, дзе яна паказваецца, а яе файл будзе выдалены."
+    "removeImageDescription": "Выява знікне ўсюды, дзе яна паказваецца, а яе файл будзе выдалены.",
+    "ground": "Падстава",
+    "selectGround": "Абярыце падставу",
+    "note": "Нататка для студэнта",
+    "noteHint": "Студэнт атрымае падставу і гэту нататку па пошце. Не ўказвайце імёны і іншыя асабістыя даныя.",
+    "groundSpam": "Спам",
+    "groundHarassment": "Цкаванне або абразы",
+    "groundHateSpeech": "Мова варожасці",
+    "groundSexualContent": "Сэксуальны кантэнт",
+    "groundCsae": "Матэрыялы сэксуальнага гвалту над дзецьмі",
+    "groundIllegalContent": "Незаконны кантэнт",
+    "groundImpersonation": "Выдача сябе за іншага",
+    "groundIntellectualProperty": "Парушэнне інтэлектуальнай уласнасці",
+    "groundOther": "Іншае"
   },
   "onboarding": {
     "details": {

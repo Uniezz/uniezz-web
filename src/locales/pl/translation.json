@@ -648,7 +648,20 @@
     "openImage": "Otwórz zdjęcie w pełnym rozmiarze",
     "openOwner": "Otwórz profil autora",
     "removeImage": "Usuń zdjęcie",
-    "removeImageDescription": "Zdjęcie zniknie wszędzie, gdzie jest widoczne, a jego plik zostanie usunięty."
+    "removeImageDescription": "Zdjęcie zniknie wszędzie, gdzie jest widoczne, a jego plik zostanie usunięty.",
+    "ground": "Podstawa",
+    "selectGround": "Wybierz podstawę",
+    "note": "Notatka dla studenta",
+    "noteHint": "Student dostanie podstawę i tę notatkę e-mailem. Nie podawaj imion ani innych danych osobowych.",
+    "groundSpam": "Spam",
+    "groundHarassment": "Nękanie lub zastraszanie",
+    "groundHateSpeech": "Mowa nienawiści",
+    "groundSexualContent": "Treści seksualne",
+    "groundCsae": "Materiały przedstawiające wykorzystywanie seksualne dzieci",
+    "groundIllegalContent": "Treści nielegalne",
+    "groundImpersonation": "Podszywanie się",
+    "groundIntellectualProperty": "Naruszenie własności intelektualnej",
+    "groundOther": "Inne"
   },
   "onboarding": {
     "details": {

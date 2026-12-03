@@ -1,4 +1,4 @@
-import type { QueuedReport, RemovableTarget } from '@/@types';
+import type { ModerationGround, QueuedReport, RemovableTarget } from '@/@types';
 
 const reportReasonLabels = {
   spam: 'report.spam',
@@ -7,6 +7,19 @@ const reportReasonLabels = {
   hate_speech: 'report.hateSpeech',
   other: 'report.other',
 } as const satisfies Record<QueuedReport['reason'], string>;
+
+// In the order the moderator picks from.
+export const moderationGroundLabels = {
+  spam: 'moderation.groundSpam',
+  harassment: 'moderation.groundHarassment',
+  hate_speech: 'moderation.groundHateSpeech',
+  sexual_content: 'moderation.groundSexualContent',
+  csae: 'moderation.groundCsae',
+  illegal_content: 'moderation.groundIllegalContent',
+  impersonation: 'moderation.groundImpersonation',
+  intellectual_property: 'moderation.groundIntellectualProperty',
+  other: 'moderation.groundOther',
+} as const satisfies Record<ModerationGround, string>;
 
 // Keys are the backend's report target types; an unknown type falls back to moderation.targetOther.
 const reportTargetLabels = {

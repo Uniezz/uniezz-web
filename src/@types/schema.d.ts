@@ -260,7 +260,11 @@ export interface paths {
         get: operations["getChatConversation"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete a direct or group conversation for the caller, or a direct conversation for both students
+         * @description For the caller only, the messages so far disappear and the conversation leaves the list until a new message arrives; group membership stays. forEveryone deletes a direct conversation for both students, and opening it again starts a new one; groups answer 400. A conversation that is already gone succeeds.
+         */
+        delete: operations["deleteChatConversation"];
         options?: never;
         head?: never;
         /**
@@ -268,6 +272,26 @@ export interface paths {
          * @description Only the owner may rename a group; the other members get a system message. Sending the current name again changes nothing.
          */
         patch: operations["updateChatConversation"];
+        trace?: never;
+    };
+    "/chat/conversations/{id}/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Pin or mute a direct or group conversation for the caller
+         * @description Changes only the caller's own view: other members see nothing. Pinning a 4th conversation answers 409 pin_limit_reached; sending the current value again changes nothing.
+         */
+        patch: operations["updateMyChatConversation"];
         trace?: never;
     };
     "/chat/conversations/{id}/members": {
@@ -285,7 +309,7 @@ export interface paths {
         put?: never;
         /**
          * Add students to a group conversation
-         * @description Any member may add their own Connections. A group holds at most 50 members.
+         * @description Any member may add their own Connections, and students they follow who follow them back and whose whoCanMessage setting lets the member message them. A group holds at most 50 members.
          */
         post: operations["addChatMembers"];
         delete?: never;
@@ -348,7 +372,7 @@ export interface paths {
         get: operations["listChatMessages"];
         put?: never;
         /**
-         * Send a text message with up to 5 images, a poll, an event, a location or a card
+         * Send, answer or forward a text message with up to 5 images, a poll, an event, a location or a card
          * @description Same key and body: 201 with the stored message. Same key, other body: 422. Same key after the message was deleted: 410. At most 30 messages per minute.
          */
         post: operations["sendChatMessage"];
@@ -398,6 +422,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat/conversations/{id}/typing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the other members that the caller is typing in a conversation
+         * @description Send it about every 5 seconds while typing; other members receive a typing event and should hide the indicator 6 seconds after the last one. Nothing is stored; repeats within 3 seconds and message requests not yet accepted are ignored.
+         */
+        post: operations["sendChatTyping"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/chat/messages/{id}": {
         parameters: {
             query?: never;
@@ -416,7 +460,11 @@ export interface paths {
         delete: operations["deleteChatMessage"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Change the text of one of the caller's messages
+         * @description Text messages only, forwarded ones excluded, with no time limit; editedAt tells everyone when. Sending the current text again changes nothing. Edits count towards the 30 messages per minute.
+         */
+        patch: operations["editChatMessage"];
         trace?: never;
     };
     "/chat/messages/{id}/event/cancel": {
@@ -512,6 +560,50 @@ export interface paths {
          * @description Sending the current choice again changes nothing. A closed poll refuses votes with 409 poll_closed.
          */
         put: operations["voteChatPoll"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/messages/{id}/reaction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the viewer's reaction to a message
+         * @description One reaction per student and message; sending the current emoji again changes nothing. The message's author gets a push. At most 60 reactions per minute.
+         */
+        put: operations["reactToChatMessage"];
+        post?: never;
+        /**
+         * Take back the viewer's reaction to a message
+         * @description Taking back a missing reaction succeeds.
+         */
+        delete: operations["deleteMyChatReaction"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/messages/{id}/reactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List who reacted to a message
+         * @description Latest reaction first. Students blocked either way or banned are left out here but still counted in the message's reactions.
+         */
+        get: operations["listChatReactions"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -637,7 +729,7 @@ export interface paths {
         };
         /**
          * Open the live event stream of the logged-in student
-         * @description Server-Sent Events for every conversation of the student, without subscribing: ready, message.created, message.updated, conversation.updated, conversation.removed, read.updated, reconnect and auth_expired, plus a ping comment every 20 seconds. The stream is not a delivery guarantee: after every (re)connect, catch up through listChatConversations and listChatMessages with changedAfter. A student has at most 5 streams; opening another closes the oldest.
+         * @description Server-Sent Events for every conversation of the student, without subscribing: ready, message.created, message.updated, conversation.updated, conversation.removed, read.updated, typing, presence.updated, reconnect and auth_expired, plus a ping comment every 20 seconds. The stream is not a delivery guarantee: after every (re)connect, catch up through listChatConversations and listChatMessages with changedAfter. A student has at most 5 streams; opening another closes the oldest.
          */
         get: operations["openChatStream"];
         put?: never;
@@ -1327,6 +1419,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/moderation/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove any student's chat message
+         * @description Leaves an empty tombstone in place of the message, as a sender delete does, and marks its pending reports reviewed. Removing a message that is already deleted succeeds. Moderators and admins only.
+         */
+        delete: operations["removeChatMessage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/moderation/moderators": {
         parameters: {
             query?: never;
@@ -1475,7 +1587,7 @@ export interface paths {
         post?: never;
         /**
          * Lift a student's ban
-         * @description The student can sign in again, and sessions from before the ban work again until they expire. Unbanning a student who is not banned succeeds.
+         * @description The student can sign in again, sessions from before the ban work again until they expire, and the student is told by email. Unbanning a student who is not banned succeeds and tells nobody.
          */
         delete: operations["unbanUser"];
         options?: never;
@@ -1808,6 +1920,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/push/notifications/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the logged-in student's notifications: matches, comments, replies, likes, followers and invites
+         * @description Newest first. Likes of one post or comment and repeated follows by one student share a single entry that moves to the top. Entries are kept until removed or for 30 days; chat messages are not listed here.
+         */
+        get: operations["listMyPushNotifications"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove all of the logged-in student's notifications
+         * @description Call it when the student has seen the whole list.
+         */
+        delete: operations["deleteMyPushNotifications"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/push/notifications/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove one of the logged-in student's notifications
+         * @description Call it when the student opens the notification, from the list or from the push (data.notificationId). Removing one that is already gone succeeds.
+         */
+        delete: operations["deleteMyPushNotification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/push/settings/me": {
         parameters: {
             query?: never;
@@ -1824,7 +1980,7 @@ export interface paths {
         head?: never;
         /**
          * Update the logged-in student's push notification settings
-         * @description Fields left out keep their value.
+         * @description Fields left out keep their value. A category only matters while enabled is true; the in-app notification list is kept either way.
          */
         patch: operations["updateMyPushSettings"];
         trace?: never;
@@ -2139,7 +2295,11 @@ export interface paths {
          */
         put: operations["rateCourse"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete the student's own rating of a course
+         * @description Removes the rating from the course's average. A rating or course that is already gone is left as it is and the call still succeeds.
+         */
+        delete: operations["deleteMyCourseRating"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2243,7 +2403,11 @@ export interface paths {
          */
         put: operations["rateProfessor"];
         post?: never;
-        delete?: never;
+        /**
+         * Delete the student's own rating of a professor
+         * @description Removes the rating from the professor's average, also for a professor who left the POL-on list. A rating or professor that is already gone is left as it is and the call still succeeds.
+         */
+        delete: operations["deleteMyProfessorRating"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2333,6 +2497,10 @@ export interface components {
             createdAt: string;
             /** Format: uuid */
             id: string;
+            /** @description The explanation given to the student; null when there was none */
+            note: string | null;
+            /** @description The ground given for a removal or ban; null for other actions and for ones taken before grounds were recorded */
+            reason: string | null;
             /** Format: uuid */
             targetId: string;
             /** @description Reports are the target of review_report and dismiss_report, students of grant_moderator, revoke_moderator, ban and unban, and the named content of the remove actions */
@@ -2343,8 +2511,24 @@ export interface components {
             connection?: components["schemas"]["Connection"];
             matched: boolean;
         };
+        Actor: {
+            /** @description Null when the student has no avatar */
+            avatarUrl: string | null;
+            /**
+             * @description Null when the student has not set it
+             * @example Anna
+             */
+            firstName: string | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Null when the student has not set it
+             * @example Kowalska
+             */
+            lastName: string | null;
+        };
         AddChatMembersInputBody: {
-            /** @description Students to add, each one of your own Connections you have not blocked; members already in the group are skipped */
+            /** @description Students to add, each one of your own Connections or students you and they follow whose whoCanMessage lets you message them, not blocked; members already in the group are skipped */
             userIds: string[] | null;
         };
         AddChatMembersOutputBody: {
@@ -2572,6 +2756,11 @@ export interface components {
              * @description Sync cursor: pass the highest value you hold as changedAfter to list what changed since
              */
             changeSeq: number;
+            /**
+             * Format: int64
+             * @description The viewer deleted the messages up to this position for themselves; drop them from the cache. 0 when never
+             */
+            clearedSeq: number;
             /** Format: date-time */
             createdAt: string;
             /** Format: uuid */
@@ -2594,6 +2783,13 @@ export interface components {
              * @description Null for direct conversations
              */
             memberCount: number | null;
+            /** @description The caller muted the conversation: its messages send the caller no push, but still count as unread */
+            muted: boolean;
+            /**
+             * Format: date-time
+             * @description When the caller's mute ends; null when not muted or muted until unmuted
+             */
+            mutedUntil: string | null;
             /**
              * @description Null for direct conversations
              * @enum {string|null}
@@ -2608,6 +2804,15 @@ export interface components {
             origin: "match" | "request" | null;
             /** @description The other student of a direct conversation; omitted for groups */
             peer?: components["schemas"]["Student"];
+            /**
+             * Format: int64
+             * @description Newest position the other student of a direct conversation has read; read.updated events keep it current. Null for groups and when the other student deleted their account
+             */
+            peerLastReadSeq: number | null;
+            /** @description The caller pinned the conversation; pinned conversations come first in the caller's list */
+            pinned: boolean;
+            /** @description Whether the other student of a direct conversation is online; omitted for groups. presence.updated events on the stream keep it current */
+            presence?: components["schemas"]["Presence"];
             /**
              * @description pending until the recipient accepts or replies; a declined request still shows pending to its sender. Null for groups
              * @enum {string|null}
@@ -2938,6 +3143,12 @@ export interface components {
         DiscoverOutputBody: {
             items: components["schemas"]["Card"][] | null;
         };
+        EditChatMessageInputBody: {
+            /** @description The new text, up to 4000 characters after HTML is stripped; may be empty only when the message has images */
+            body: string;
+            /** @description Do not preview the first link of the new text */
+            noPreview?: boolean;
+        };
         Entry: {
             answer: string;
             /** Format: date-time */
@@ -3089,6 +3300,12 @@ export interface components {
         FeaturedPostsOutputBody: {
             items: components["schemas"]["FeaturedPost"][] | null;
         };
+        Forward: {
+            /** @description False in stream events; fetch the message to learn the original author */
+            available: boolean;
+            /** @description Who wrote the original message; omitted when not available, when the author deleted their account, or when the author and the viewer have blocked each other */
+            sender?: components["schemas"]["Student"];
+        };
         GeoPoint: {
             /**
              * Format: double
@@ -3116,7 +3333,7 @@ export interface components {
             unreadConversations: number;
         };
         GroupRequest: {
-            /** @description Students to add, each one of your Connections you have not blocked */
+            /** @description Students to add, each one of your Connections or students you and they follow whose whoCanMessage lets you message them, not blocked */
             memberIds: string[] | null;
             /**
              * @description 1–80 characters after HTML is stripped
@@ -3222,6 +3439,11 @@ export interface components {
             /** @description Pass as cursor to get older messages (or the next catch-up page); null when there are none */
             nextCursor: string | null;
         };
+        ListChatReactionsOutputBody: {
+            items: components["schemas"]["Reaction"][] | null;
+            /** @description Pass as cursor to get earlier reactions; null on the last page */
+            nextCursor: string | null;
+        };
         ListChatRequestsOutputBody: {
             items: components["schemas"]["Conversation"][] | null;
             /** @description Pass as cursor to get the next page; null on the last page */
@@ -3275,6 +3497,11 @@ export interface components {
         ListMyCoinGrantsOutputBody: {
             items: components["schemas"]["CoinGrant"][] | null;
             /** @description Pass as cursor to get the next page; null on the last page */
+            nextCursor: string | null;
+        };
+        ListMyPushNotificationsOutputBody: {
+            items: components["schemas"]["Notification"][] | null;
+            /** @description Pass as cursor to get older notifications; null on the last page */
             nextCursor: string | null;
         };
         ListPendingProposalsOutputBody: {
@@ -3435,11 +3662,18 @@ export interface components {
             createdAt: string;
             /**
              * Format: date-time
-             * @description Set when the sender deleted the message; body, payload and attachments are then empty
+             * @description Set when the sender or a moderator deleted the message; body, payload and attachments are then empty
              */
             deletedAt: string | null;
+            /**
+             * Format: date-time
+             * @description When the sender last changed the text; null when it was never edited
+             */
+            editedAt: string | null;
             /** @description Set when kind is event and the message is not deleted */
             event?: components["schemas"]["Event"];
+            /** @description Set when the message was forwarded from another conversation */
+            forward?: components["schemas"]["Forward"];
             /** Format: uuid */
             id: string;
             /** @description More kinds may be added; show an unknown kind as its body text */
@@ -3448,12 +3682,16 @@ export interface components {
             linkPreview?: components["schemas"]["LinkPreview"];
             /** @description Set when kind is location and the message is not deleted */
             location?: components["schemas"]["Location"];
-            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code */
+            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code: group_created, renamed, member_added, member_removed, member_left, owner_changed, or connected when the two students of a direct conversation became a Connection */
             payload: {
                 [key: string]: unknown;
             };
             /** @description Set when kind is poll and the message is not deleted */
             poll?: components["schemas"]["Poll"];
+            /** @description Emojis students reacted with, most used first; empty for deleted messages */
+            reactions: components["schemas"]["ReactionCount"][] | null;
+            /** @description Set when the message answers another message of the conversation */
+            replyTo?: components["schemas"]["ReplyPreview"];
             sender: components["schemas"]["Student"];
             /**
              * Format: int64
@@ -3516,9 +3754,52 @@ export interface components {
                 [key: string]: components["schemas"]["ChallengeText"];
             };
         };
+        Notification: {
+            /** @description Who did it; for likes, the latest student */
+            actor: components["schemas"]["Actor"];
+            /**
+             * Format: uuid
+             * @description The new comment of comment, reply and course_comment, or the liked comment of comment_like; null otherwise
+             */
+            commentId: string | null;
+            /**
+             * Format: uuid
+             * @description The course of course_comment; null otherwise
+             */
+            courseId: string | null;
+            /** @description More events may be added; skip an unknown one */
+            event: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: int64
+             * @description How many other students liked it as well; 0 for other events
+             */
+            others: number;
+            /**
+             * Format: uuid
+             * @description The post of comment, reply, post_like and comment_like; null otherwise
+             */
+            postId: string | null;
+            /** @description The first 150 characters of the comment; null for events without text */
+            preview: string | null;
+            /**
+             * Format: date-time
+             * @description When it last happened
+             */
+            updatedAt: string;
+        };
         NotificationSettings: {
             /** @description false stops every push notification to the student's devices */
             enabled: boolean;
+            /** @description New matches */
+            matches: boolean;
+            /** @description Messages, chat requests, reactions to the student's messages and being added to a group */
+            messages: boolean;
+            /** @description Friends who joined with the student's invite */
+            rewards: boolean;
+            /** @description Comments, replies, likes, new followers and comments on the student's courses */
+            social: boolean;
         };
         OpenDirectConversationInputBody: {
             /**
@@ -3666,6 +3947,15 @@ export interface components {
             intent: string | null;
             /** @description Who the student can discover and be discovered as */
             openTo: ("friends" | "studyBuddy" | "dating")[] | null;
+        };
+        Presence: {
+            /**
+             * Format: date-time
+             * @description When the student was last online; null while online, when never seen, or when the student hides it (show "last seen recently")
+             */
+            lastSeenAt: string | null;
+            /** @description true while the student has the app open */
+            online: boolean;
         };
         Professor: {
             /**
@@ -3835,6 +4125,8 @@ export interface components {
             id: string;
             /** @example Kowalski */
             lastName: string | null;
+            /** @description Staff roles of the student; empty for students without one. Set by Uniezz, never by the student */
+            roles: string[] | null;
             /** @example umcs */
             universityId: string;
         };
@@ -3929,6 +4221,8 @@ export interface components {
             photos: string[] | null;
             /** @description Primary first */
             programmes: components["schemas"]["PublicProgramme"][] | null;
+            /** @description Staff roles of the student; empty for students without one. Set by Uniezz, never by the student */
+            roles: string[] | null;
             /** @description Link to the song the student associates with themselves. Null when unset. Always visible, with no privacy toggle. */
             songUrl: string | null;
             /** @example umcs */
@@ -4004,6 +4298,30 @@ export interface components {
              */
             rating: number;
         };
+        ReactToChatMessageInputBody: {
+            /**
+             * @description Replaces the viewer's earlier reaction to this message
+             * @enum {string}
+             */
+            emoji: "👍" | "👎" | "❤️" | "🔥" | "😂" | "😮" | "😢" | "🙏" | "👏" | "🎉" | "🤔" | "💯";
+        };
+        Reaction: {
+            emoji: string;
+            /** Format: date-time */
+            reactedAt: string;
+            student: components["schemas"]["Student"];
+        };
+        ReactionCount: {
+            /**
+             * Format: int64
+             * @description Students who reacted with this emoji
+             */
+            count: number;
+            /** @description More emojis may be added; skip an unknown one */
+            emoji: string;
+            /** @description True when it is the viewer's reaction; false in stream events, so keep the value from your own reaction */
+            mine: boolean;
+        };
         RedeemInviteInputBody: {
             /**
              * @description Seven-character invitation code from an /invite/{code} link
@@ -4029,6 +4347,21 @@ export interface components {
         ReorderProfilePhotosInputBody: {
             /** @description All profile photo IDs in the desired order */
             mediaIds: string[] | null;
+        };
+        ReplyPreview: {
+            /** @description False when the answered message was deleted or is hidden from the viewer, and in stream events; then render it from the client's cache or getChatMessage */
+            available: boolean;
+            /** @description The first 100 characters; null for images only and when the answered message is not available */
+            body: string | null;
+            /**
+             * Format: uuid
+             * @description The answered message
+             */
+            id: string;
+            /** @description Null when the answered message is not available */
+            kind: string | null;
+            /** @description Omitted when the answered message is not available */
+            sender?: components["schemas"]["Student"];
         };
         Report: {
             /** Format: date-time */
@@ -4106,14 +4439,26 @@ export interface components {
             card?: components["schemas"]["CardRequest"];
             /** @description Send an event that members answer with going, maybe or no; groups only, and body and attachmentIds must then be empty */
             event?: components["schemas"]["EventRequest"];
+            /**
+             * Format: uuid
+             * @description Forward this message from any conversation of the sender: text with its images, a card or a location (a live one as its last place). Body, attachments and cards must then be empty; polls, events and system messages cannot be forwarded
+             */
+            forwardOfId?: string;
             /** @description Send a place, or a live location for one hour; body and attachmentIds must then be empty */
             location?: components["schemas"]["LocationRequest"];
             /** @description Do not preview the first link of the body */
             noPreview?: boolean;
             /** @description Send a poll instead of text; body and attachmentIds must then be empty */
             poll?: components["schemas"]["PollRequest"];
+            /**
+             * Format: uuid
+             * @description Answer this message of the same conversation (400 otherwise); a deleted message or one the sender cannot see is 404
+             */
+            replyToId?: string;
         };
         Settings: {
+            /** @description Whether chat partners see when the student is online and was last seen */
+            lastSeenVisible: boolean;
             /**
              * @description Who may send the student a message request: everyone, students of the same university, or only Connections
              * @enum {string}
@@ -4446,7 +4791,20 @@ export interface components {
             /** @example umcs */
             universityId: string;
         };
+        UpdateMyChatConversationInputBody: {
+            /** @description true stops pushes for its messages, false turns them back on */
+            muted?: boolean;
+            /**
+             * Format: date-time
+             * @description With muted true, the time pushes come back by themselves; must be in the future. Left out, the mute lasts until unmuted
+             */
+            mutedUntil?: string;
+            /** @description true pins the conversation at the top of the caller's list, at most 3 at a time; false unpins it */
+            pinned?: boolean;
+        };
         UpdateMyChatSettingsInputBody: {
+            /** @description false hides the online status and last seen time from every chat partner */
+            lastSeenVisible?: boolean;
             /**
              * @description Changes only new message requests; existing conversations stay
              * @enum {string}
@@ -4456,6 +4814,14 @@ export interface components {
         UpdateMyPushSettingsInputBody: {
             /** @description false stops every push notification to the student's devices */
             enabled?: boolean;
+            /** @description New matches */
+            matches?: boolean;
+            /** @description Messages, chat requests, reactions and group invites */
+            messages?: boolean;
+            /** @description Friends who joined with the student's invite */
+            rewards?: boolean;
+            /** @description Comments, replies, likes, followers and course comments */
+            social?: boolean;
         };
         UpdatePostInputBody: {
             content?: string;
@@ -5442,6 +5808,65 @@ export interface operations {
             };
         };
     };
+    deleteChatConversation: {
+        parameters: {
+            query?: {
+                /** @description Delete a direct conversation with all its messages and images for both students instead of only for the caller */
+                forEveryone?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     updateChatConversation: {
         parameters: {
             query?: never;
@@ -5495,6 +5920,86 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    updateMyChatConversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMyChatConversationInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6137,6 +6642,62 @@ export interface operations {
             };
         };
     };
+    sendChatTyping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     getChatMessage: {
         parameters: {
             query?: never;
@@ -6242,6 +6803,104 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    editChatMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditChatMessageInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6610,6 +7269,207 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    reactToChatMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReactToChatMessageInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteMyChatReaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listChatReactions: {
+        parameters: {
+            query?: {
+                /** @description Only students who reacted with this emoji */
+                emoji?: "👍" | "👎" | "❤️" | "🔥" | "😂" | "😮" | "😢" | "🙏" | "👏" | "🎉" | "🤔" | "💯";
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListChatReactionsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9753,7 +10613,12 @@ export interface operations {
     };
     removeComment: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9768,6 +10633,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -9809,7 +10683,12 @@ export interface operations {
     };
     removeCourseComment: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9824,6 +10703,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -9865,7 +10753,12 @@ export interface operations {
     };
     removeCourse: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9880,6 +10773,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -9921,7 +10823,12 @@ export interface operations {
     };
     removeCourseFile: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9936,6 +10843,85 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    removeChatMessage: {
+        parameters: {
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -10168,7 +11154,12 @@ export interface operations {
     };
     removePost: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -10183,6 +11174,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -10224,7 +11224,12 @@ export interface operations {
     };
     removeProfessorReview: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -10239,6 +11244,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -10564,7 +11578,12 @@ export interface operations {
     };
     banUser: {
         parameters: {
-            query?: never;
+            query: {
+                /** @description The ground of the ban, named in the statement of reasons the student gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the student; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -10579,6 +11598,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
             };
             /** @description Unauthorized */
             401: {
@@ -11879,6 +12907,150 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listMyPushNotifications: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListMyPushNotificationsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteMyPushNotifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteMyPushNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -13489,6 +14661,53 @@ export interface operations {
             };
         };
     };
+    deleteMyCourseRating: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     searchFiles: {
         parameters: {
             query?: {
@@ -13828,6 +15047,53 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteMyProfessorRating: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

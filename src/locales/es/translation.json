@@ -643,7 +643,20 @@
     "openImage": "Abrir la imagen a tamaño completo",
     "openOwner": "Abrir el perfil de quien la subió",
     "removeImage": "Eliminar imagen",
-    "removeImageDescription": "La imagen desaparece de todos los lugares donde se muestra y su archivo se elimina."
+    "removeImageDescription": "La imagen desaparece de todos los lugares donde se muestra y su archivo se elimina.",
+    "ground": "Motivo",
+    "selectGround": "Elige un motivo",
+    "note": "Nota para el estudiante",
+    "noteHint": "El estudiante recibirá el motivo y esta nota por correo. No incluyas nombres ni otros datos personales.",
+    "groundSpam": "Spam",
+    "groundHarassment": "Acoso o intimidación",
+    "groundHateSpeech": "Discurso de odio",
+    "groundSexualContent": "Contenido sexual",
+    "groundCsae": "Material de abuso sexual infantil",
+    "groundIllegalContent": "Contenido ilegal",
+    "groundImpersonation": "Suplantación de identidad",
+    "groundIntellectualProperty": "Infracción de propiedad intelectual",
+    "groundOther": "Otro"
   },
   "onboarding": {
     "details": {

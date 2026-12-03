@@ -158,6 +158,8 @@ export function createPendingMessage(
     attachments: null,
     createdAt: new Date().toISOString(),
     deletedAt: null,
+    editedAt: null,
+    reactions: null,
     status: 'sending',
   };
 }

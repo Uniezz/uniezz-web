@@ -129,7 +129,7 @@ export function useRemoveContent() {
   const queryClient = useQueryClient();
   return useMutation({
     meta: { analyticsAction: 'content_remove', progress: () => i18n.t('progress.contentRemove') },
-    mutationFn: ({ type, id }: RemoveContentInput) => {
+    mutationFn: ({ type, id, ...decision }: RemoveContentInput) => {
       const remove = {
         post: removePost,
         comment: removeComment,
@@ -137,8 +137,8 @@ export function useRemoveContent() {
         course: removeCourse,
         course_comment: removeCourseComment,
         professor_review: removeProfessorReview,
-      } satisfies Record<RemovableTarget, (id: string) => Promise<void>>;
-      return remove[type](id);
+      } satisfies Record<RemovableTarget, typeof removePost>;
+      return remove[type](id, decision);
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['moderation'] });

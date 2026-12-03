@@ -642,7 +642,20 @@
     "openImage": "Open image in full size",
     "openOwner": "Open the uploader’s profile",
     "removeImage": "Remove image",
-    "removeImageDescription": "The image disappears everywhere it is shown and its file is deleted."
+    "removeImageDescription": "The image disappears everywhere it is shown and its file is deleted.",
+    "ground": "Ground",
+    "selectGround": "Choose a ground",
+    "note": "Note for the student",
+    "noteHint": "The student gets the ground and this note by email. Leave out names and other personal data.",
+    "groundSpam": "Spam",
+    "groundHarassment": "Harassment or bullying",
+    "groundHateSpeech": "Hate speech",
+    "groundSexualContent": "Sexual content",
+    "groundCsae": "Child sexual abuse material",
+    "groundIllegalContent": "Illegal content",
+    "groundImpersonation": "Impersonation",
+    "groundIntellectualProperty": "Intellectual property violation",
+    "groundOther": "Other"
   },
   "onboarding": {
     "details": {

@@ -1,11 +1,15 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ChallengeFormSchema } from './rewards';
-import type { components } from './schema';
+import type { components, operations } from './schema';
 
 export type QueuedReport = components['schemas']['QueuedReport'];
 export type ModerationAction = components['schemas']['Action'];
 export type Moderator = components['schemas']['Moderator'];
+
+/** The ground of a removal or ban, named in the statement of reasons the student is emailed. */
+export type ModerationGround = operations['removePost']['parameters']['query']['reason'];
+export type ModerationDecision = { reason: ModerationGround; note?: string };
 
 export type ReportItemProps = { report: QueuedReport };
 
@@ -20,8 +24,6 @@ export type BanButtonProps = {
 export type ConfirmActionButtonProps = {
   label: string;
   description: string;
-  /** Resolves on success; a rejection shows the generic error toast and keeps the dialog open. */
-  onConfirm: () => Promise<void>;
   success: string;
   disabled?: boolean;
   children?: ReactNode;
@@ -31,7 +33,15 @@ export type ConfirmActionButtonProps = {
   danger?: boolean;
   /** With `icon`, shows the icon and label as a text link instead of an icon button. */
   inline?: boolean;
-};
+} & (
+  | {
+      /** Asks for the ground and an optional note, which the student is emailed. */
+      askGround: true;
+      /** Resolves on success; a rejection shows the generic error toast and keeps the dialog open. */
+      onConfirm: (decision: ModerationDecision) => Promise<void>;
+    }
+  | { askGround?: false; onConfirm: () => Promise<void> }
+);
 
 export type ChallengeFormDialogProps = {
   open: boolean;
@@ -59,7 +69,8 @@ export type RemovableTarget =
   | 'course'
   | 'course_comment'
   | 'professor_review';
-export type RemoveContentInput = { type: RemovableTarget; id: string };
+export type RemoveContentInput = { type: RemovableTarget; id: string } & ModerationDecision;
+export type BanUserInput = { id: string } & ModerationDecision;
 
 export type ModerationTab = 'reports' | 'images' | 'faq' | 'moderators' | 'log' | 'challenges';
 

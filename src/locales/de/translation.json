@@ -642,7 +642,20 @@
     "openImage": "Bild in voller Größe öffnen",
     "openOwner": "Profil der hochladenden Person öffnen",
     "removeImage": "Bild entfernen",
-    "removeImageDescription": "Das Bild verschwindet überall, wo es angezeigt wird, und seine Datei wird gelöscht."
+    "removeImageDescription": "Das Bild verschwindet überall, wo es angezeigt wird, und seine Datei wird gelöscht.",
+    "ground": "Grund",
+    "selectGround": "Grund auswählen",
+    "note": "Hinweis für die Person",
+    "noteHint": "Die Person erhält den Grund und diesen Hinweis per E-Mail. Lass Namen und andere personenbezogene Daten weg.",
+    "groundSpam": "Spam",
+    "groundHarassment": "Belästigung oder Mobbing",
+    "groundHateSpeech": "Hassrede",
+    "groundSexualContent": "Sexuelle Inhalte",
+    "groundCsae": "Darstellungen sexuellen Kindesmissbrauchs",
+    "groundIllegalContent": "Rechtswidrige Inhalte",
+    "groundImpersonation": "Identitätsvortäuschung",
+    "groundIntellectualProperty": "Verletzung geistigen Eigentums",
+    "groundOther": "Sonstiges"
   },
   "onboarding": {
     "details": {

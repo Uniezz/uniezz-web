@@ -27,7 +27,8 @@ export function BanButton({ userId, iconOnly, inline }: BanButtonProps) {
       description={t('moderation.banDescription')}
       success={t('moderation.banned')}
       disabled={isPending}
-      onConfirm={() => banUser(userId)}
+      askGround
+      onConfirm={(decision) => banUser({ id: userId, ...decision })}
       icon={showIcon ? Ban : undefined}
       inline={inline}
       danger
