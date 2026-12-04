@@ -1,4 +1,5 @@
-import { isStaff } from '@/utils';
+import i18n from '@/i18n';
+import { isStaff, toast } from '@/utils';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -10,13 +11,14 @@ import { LandingTour } from '@/components/features/landing';
 import { LandingUnicat } from '@/components/features/landing';
 import { useUniversities } from '@/hooks';
 import { UILanguageSwitcher } from '@/ui/components';
-import { ApiRequestError } from '@/api';
+import { ApiRequestError, signOut } from '@/api';
 import { myProfileQueryOptions } from '@/hooks';
 import { homeRouteHead } from '@/utils/routeHead';
 
 export const Route = createFileRoute('/')({
   head: () => homeRouteHead(),
-  // Moderators and admins go on to moderation; students, signed in or not, stay on the landing.
+  // Moderators and admins go on to moderation. Every closed page sends a signed-in student here,
+  // just after sign-in or with a session from before the web was staff-only: they are signed out.
   beforeLoad: async ({ context }) => {
     try {
       const profile = await context.queryClient.ensureQueryData({
@@ -24,6 +26,9 @@ export const Route = createFileRoute('/')({
         retry: false,
       });
       if (isStaff(profile)) throw redirect({ to: '/moderation', replace: true });
+      await signOut().catch(() => undefined);
+      context.queryClient.clear();
+      toast.error(i18n.t('auth.staffOnly'));
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) return;
       throw error;
