@@ -9,3 +9,4 @@ export * from './ModeratorList';
 export * from './ModeratorSearch';
 export * from './ReportItem';
 export * from './ReportQueue';
+export * from './ReviewQueues';

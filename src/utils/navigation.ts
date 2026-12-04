@@ -1,7 +1,6 @@
 import {
   CircleHelp,
   Flag,
-  Image,
   MessageCircle,
   ScrollText,
   ShieldCheck,
@@ -13,7 +12,6 @@ import { type NavGroup, type NavItem } from '@/@types';
 // The web is for moderators and admins only; students use the mobile app.
 const MODERATION_NAV: NavItem[] = [
   { to: '/moderation', labelKey: 'moderation.reports', leftIcon: Flag, exact: true },
-  { to: '/moderation/images', labelKey: 'moderation.images', leftIcon: Image },
   { to: '/moderation/faq', labelKey: 'faq.title', leftIcon: CircleHelp },
 ];
 

@@ -35,7 +35,6 @@ import { Route as AppFeedIndexRouteImport } from './routes/_app/feed/index'
 import { Route as AppModerationIndexRouteImport } from './routes/_app/moderation/index'
 import { Route as AppModerationChallengesRouteImport } from './routes/_app/moderation/challenges'
 import { Route as AppModerationFaqRouteImport } from './routes/_app/moderation/faq'
-import { Route as AppModerationImagesRouteImport } from './routes/_app/moderation/images'
 import { Route as AppModerationLogRouteImport } from './routes/_app/moderation/log'
 import { Route as AppModerationModeratorsRouteImport } from './routes/_app/moderation/moderators'
 import { Route as AppChatGroupConversationIdRouteImport } from './routes/_app/chat/group/$conversationId'
@@ -177,11 +176,6 @@ const AppModerationFaqRoute = AppModerationFaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => AppModerationRouteRoute,
 } as any)
-const AppModerationImagesRoute = AppModerationImagesRouteImport.update({
-  id: '/images',
-  path: '/images',
-  getParentRoute: () => AppModerationRouteRoute,
-} as any)
 const AppModerationLogRoute = AppModerationLogRouteImport.update({
   id: '/log',
   path: '/log',
@@ -270,7 +264,6 @@ export interface FileRoutesByFullPath {
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
   '/moderation/faq': typeof AppModerationFaqRoute
-  '/moderation/images': typeof AppModerationImagesRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat/': typeof AppChatIndexRoute
@@ -306,7 +299,6 @@ export interface FileRoutesByTo {
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
   '/moderation/faq': typeof AppModerationFaqRoute
-  '/moderation/images': typeof AppModerationImagesRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat': typeof AppChatIndexRoute
@@ -348,7 +340,6 @@ export interface FileRoutesById {
   '/_app/chat/new-group': typeof AppChatNewGroupRoute
   '/_app/moderation/challenges': typeof AppModerationChallengesRoute
   '/_app/moderation/faq': typeof AppModerationFaqRoute
-  '/_app/moderation/images': typeof AppModerationImagesRoute
   '/_app/moderation/log': typeof AppModerationLogRoute
   '/_app/moderation/moderators': typeof AppModerationModeratorsRoute
   '/_app/chat/': typeof AppChatIndexRoute
@@ -389,7 +380,6 @@ export interface FileRouteTypes {
     | '/chat/new-group'
     | '/moderation/challenges'
     | '/moderation/faq'
-    | '/moderation/images'
     | '/moderation/log'
     | '/moderation/moderators'
     | '/chat/'
@@ -425,7 +415,6 @@ export interface FileRouteTypes {
     | '/chat/new-group'
     | '/moderation/challenges'
     | '/moderation/faq'
-    | '/moderation/images'
     | '/moderation/log'
     | '/moderation/moderators'
     | '/chat'
@@ -466,7 +455,6 @@ export interface FileRouteTypes {
     | '/_app/chat/new-group'
     | '/_app/moderation/challenges'
     | '/_app/moderation/faq'
-    | '/_app/moderation/images'
     | '/_app/moderation/log'
     | '/_app/moderation/moderators'
     | '/_app/chat/'
@@ -679,13 +667,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppModerationFaqRouteImport
       parentRoute: typeof AppModerationRouteRoute
     }
-    '/_app/moderation/images': {
-      id: '/_app/moderation/images'
-      path: '/images'
-      fullPath: '/moderation/images'
-      preLoaderRoute: typeof AppModerationImagesRouteImport
-      parentRoute: typeof AppModerationRouteRoute
-    }
     '/_app/moderation/log': {
       id: '/_app/moderation/log'
       path: '/log'
@@ -835,7 +816,6 @@ const AppFeedRouteRouteWithChildren = AppFeedRouteRoute._addFileChildren(
 interface AppModerationRouteRouteChildren {
   AppModerationChallengesRoute: typeof AppModerationChallengesRoute
   AppModerationFaqRoute: typeof AppModerationFaqRoute
-  AppModerationImagesRoute: typeof AppModerationImagesRoute
   AppModerationLogRoute: typeof AppModerationLogRoute
   AppModerationModeratorsRoute: typeof AppModerationModeratorsRoute
   AppModerationIndexRoute: typeof AppModerationIndexRoute
@@ -844,7 +824,6 @@ interface AppModerationRouteRouteChildren {
 const AppModerationRouteRouteChildren: AppModerationRouteRouteChildren = {
   AppModerationChallengesRoute: AppModerationChallengesRoute,
   AppModerationFaqRoute: AppModerationFaqRoute,
-  AppModerationImagesRoute: AppModerationImagesRoute,
   AppModerationLogRoute: AppModerationLogRoute,
   AppModerationModeratorsRoute: AppModerationModeratorsRoute,
   AppModerationIndexRoute: AppModerationIndexRoute,
