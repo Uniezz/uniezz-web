@@ -40,16 +40,21 @@ export function PublicProfile({ profile }: PublicProfileProps) {
 
   return (
     <UIPanel className="profile-page overflow-hidden p-2">
-      <div className="relative isolate">
+      <div className="relative isolate overflow-hidden rounded-2xl">
         {/* One banner runs down to the divider, so more of the photo shows. */}
         {profile.bannerUrl && (
           <img
             src={profile.bannerUrl}
             alt=""
-            className="absolute -inset-x-2 -top-2 bottom-0 -z-10 h-[calc(100%+0.5rem)] w-[calc(100%+1rem)] max-w-none object-cover"
+            className="absolute inset-0 -z-10 size-full object-cover"
           />
         )}
-        <div className="profile-cover relative h-40 overflow-hidden rounded-2xl sm:h-52">
+        <div
+          className={cn(
+            'relative h-40 overflow-hidden rounded-2xl sm:h-52',
+            !profile.bannerUrl && 'profile-cover',
+          )}
+        >
           {!profile.bannerUrl && (
             <>
               <div className="profile-cover-orbit" />
@@ -90,7 +95,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
           {profile.bannerUrl && (
             <div
               aria-hidden="true"
-              className="absolute -inset-x-2 inset-y-0 -z-10 bg-black/45 backdrop-blur-2xl"
+              className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-black/70 backdrop-blur-2xl"
             />
           )}
           {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
