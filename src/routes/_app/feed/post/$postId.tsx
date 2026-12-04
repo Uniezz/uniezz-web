@@ -23,6 +23,7 @@ import {
   UIEmpty,
   UIPanel,
   UIQueryError,
+  UIStaffName,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { Virtuoso } from 'react-virtuoso';
@@ -172,9 +173,9 @@ function FeedPostPage() {
   const author = (
     <>
       <UIAvatar size="md" imgSrc={post.author.avatarUrl ?? '/app/avatar.png'} alt="" />
-      <p className="text-label font-medium text-white max-md:truncate">
+      <UIStaffName roles={post.author.roles} className="text-label font-medium text-white">
         {authorName(post.author) || t('apiState.student')}
-      </p>
+      </UIStaffName>
     </>
   );
   const postHeader = (

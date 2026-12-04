@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useBlocker } from '@tanstack/react-router';
 
 import { Virtuoso } from 'react-virtuoso';
-import { UIButton, UIAvatar, UIField, UIDialog } from '@/ui/components';
+import { UIButton, UIAvatar, UIField, UIDialog, UIStaffName } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { authorName } from '@/utils';
 import { groupSchema, type GroupSchema } from '@/schemas';
@@ -154,8 +154,8 @@ export function CreateGroup({
               <div className="flex min-w-0 items-center gap-3">
                 <UIAvatar size="md" imgSrc={s.avatarUrl ?? undefined} alt="" aria-hidden="true" />
                 <div className="min-w-0">
-                  <strong className="text-label font-medium max-lg:block max-lg:truncate">
-                    {authorName(s)}
+                  <strong className="block text-label font-medium">
+                    <UIStaffName roles={s.roles}>{authorName(s)}</UIStaffName>
                   </strong>
                   <p className="text-micro text-muted max-lg:truncate">
                     {universities.find((university) => university.id === s.universityId)?.name}

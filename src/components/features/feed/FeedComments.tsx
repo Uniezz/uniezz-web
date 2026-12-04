@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Skeleton } from 'skullet/react';
 import type { FeedComment } from '@/@types';
 import { useCommentReplies, useDeleteFeedComment, useMyProfile } from '@/hooks';
-import { UIAvatar, UIButton, UIDialog, UIQueryError } from '@/ui/components';
+import { UIAvatar, UIButton, UIDialog, UIQueryError, UIStaffName } from '@/ui/components';
 import { authorName, toast } from '@/utils';
 import { sampleComment } from '@/utils';
 import { FeedLikeButton } from './FeedLikeButton';
@@ -42,15 +42,17 @@ export function FeedCommentItem({
       <div className="min-w-0 flex-1">
         <strong className="block text-label font-semibold max-lg:truncate">
           {!comment.deleted && comment.author ? (
-            <Link
-              to="/connections/students/$profileId"
-              data-ph-capture-attribute-label="Open comment author profile"
-              params={{ profileId: comment.author.id }}
-              search={{ studentSearch: undefined, from: href }}
-              className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-blue"
-            >
-              {authorName(comment.author) || t('apiState.student')}
-            </Link>
+            <UIStaffName roles={comment.author.roles}>
+              <Link
+                to="/connections/students/$profileId"
+                data-ph-capture-attribute-label="Open comment author profile"
+                params={{ profileId: comment.author.id }}
+                search={{ studentSearch: undefined, from: href }}
+                className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+              >
+                {authorName(comment.author) || t('apiState.student')}
+              </Link>
+            </UIStaffName>
           ) : comment.deleted ? (
             t('apiState.deletedComment')
           ) : (

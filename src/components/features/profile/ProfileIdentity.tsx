@@ -10,6 +10,7 @@ import {
   UIDialog,
   UILanguageSwitcher,
   UIPanel,
+  UIStaffBadge,
   UISwitch,
   UIUniversityLogo,
 } from '@/ui/components';
@@ -191,6 +192,7 @@ export function ProfileIdentity({
           <h2 className="text-[21px] leading-[1.2] font-bold max-lg:text-[34px] max-lg:leading-[1.1] max-lg:font-semibold max-lg:tracking-[-1.2px] max-lg:wrap-anywhere">
             {defaultValues?.first} {defaultValues?.last}
           </h2>
+          <UIStaffBadge roles={me?.roles} size="lg" className="mx-auto mt-2" />
           <p className="mt-1.25 text-detail font-medium text-balance text-secondary max-lg:mt-2 max-lg:text-label">
             <UIUniversityLogo
               universityId={universityId}

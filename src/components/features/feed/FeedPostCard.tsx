@@ -2,7 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { Images } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { FeedPostCardProps } from '@/@types';
-import { UIAvatar, UIPanel, UITags, UIUniversityLogo } from '@/ui/components';
+import { UIAvatar, UIPanel, UIStaffName, UITags, UIUniversityLogo } from '@/ui/components';
 import { cn } from '@/ui/cn';
 import { AuthorRow } from './AuthorRow';
 import { authorName, isAuthorProfilePath, postDate } from '@/utils';
@@ -71,20 +71,22 @@ export function FeedPostCard({ post, filters, source = 'posts' }: FeedPostCardPr
             {/* On a phone, name, university logo and date share one line; the name truncates first. */}
             <div className="min-w-0 max-lg:flex max-lg:items-center max-lg:gap-2">
               <p className="text-label font-medium text-white-80 max-lg:truncate max-lg:text-detail max-lg:text-white">
-                {/* Already on the author's profile: a link would only reload this page. */}
-                {isOnAuthorProfile ? (
-                  authorName(post.author) || t('apiState.student')
-                ) : (
-                  <Link
-                    to="/connections/students/$profileId"
-                    data-ph-capture-attribute-label="Open post author profile"
-                    params={{ profileId: post.author.id }}
-                    search={{ studentSearch: undefined, from: href }}
-                    className="relative z-20 rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-blue"
-                  >
-                    {authorName(post.author) || t('apiState.student')}
-                  </Link>
-                )}
+                <UIStaffName roles={post.author.roles}>
+                  {/* Already on the author's profile: a link would only reload this page. */}
+                  {isOnAuthorProfile ? (
+                    authorName(post.author) || t('apiState.student')
+                  ) : (
+                    <Link
+                      to="/connections/students/$profileId"
+                      data-ph-capture-attribute-label="Open post author profile"
+                      params={{ profileId: post.author.id }}
+                      search={{ studentSearch: undefined, from: href }}
+                      className="relative z-20 rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+                    >
+                      {authorName(post.author) || t('apiState.student')}
+                    </Link>
+                  )}
+                </UIStaffName>
               </p>
               <p className="mt-1 flex items-center gap-1.5 text-detail text-secondary max-lg:mt-0 max-lg:shrink-0 max-lg:gap-2">
                 <UIUniversityLogo universityId={post.author.universityId} size="xs" />

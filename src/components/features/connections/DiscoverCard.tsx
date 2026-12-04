@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { DiscoveryCard } from '@/@types';
 import { ReportButton } from '@/components/features/reports';
 import { cn } from '@/ui/cn';
-import { UIButton } from '@/ui/components';
+import { UIButton, UIStaffName } from '@/ui/components';
 import { studyLevelLabels, UNIVERSITY_SHORT_NAMES } from '@/utils';
 import { DiscoverCardDetails } from './DiscoverCardDetails';
 import { DiscoverDetailsDialog } from './DiscoverDetailsDialog';
@@ -37,8 +37,10 @@ export function DiscoverCard({
     <div className="flex items-center gap-2">
       {/* lets a tap on the name over the photo still flip it */}
       <div className="pointer-events-none flex min-w-0 flex-1 flex-col gap-0.5">
-        <h2 className="truncate text-[21px] font-bold">
-          {card.student.firstName ?? t('apiState.student')}
+        <h2 className="text-[21px] font-bold">
+          <UIStaffName roles={card.student.roles} badgeSize="md">
+            {card.student.firstName ?? t('apiState.student')}
+          </UIStaffName>
         </h2>
         <p className="text-label font-medium text-white-80">{facts.join(' · ')}</p>
       </div>

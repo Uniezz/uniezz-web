@@ -25,7 +25,12 @@ export function ChatDraftThread({
   const { sendRequest, isUnavailable } = useSendChatRequest(userId, title, onCreated);
   return (
     <UIPanel className="flex h-full min-h-0 flex-col p-0">
-      <ChatHeader title={title} avatarUrl={student?.avatarUrl ?? undefined} onBack={onBack} />
+      <ChatHeader
+        title={title}
+        roles={student?.roles}
+        avatarUrl={student?.avatarUrl ?? undefined}
+        onBack={onBack}
+      />
       <div className="flex min-h-0 flex-1 items-center justify-center px-7">
         <UIEmpty>
           <p>
