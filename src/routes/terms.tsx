@@ -44,6 +44,7 @@ function TermsPage() {
           paragraphs: [
             'Możesz pisać do swoich połączeń oraz wysłać prośbę o wiadomość do innego studenta, jeśli jego ustawienie „Kto może do mnie pisać” na to pozwala. Do czasu przyjęcia prośby możesz wysłać jedną wiadomość tekstową bez linków i zdjęć; odbiorca może ją przyjąć, odrzucić, zablokować nadawcę lub ją zgłosić.',
             'Liczba wiadomości i próśb o wiadomość jest ograniczona. Nie wysyłaj spamu, reklam ani niechcianych lub powtarzających się próśb, nie nękaj innych i nie próbuj obchodzić blokad ani ustawień innych osób. Za naruszenia możemy ograniczyć wysyłanie wiadomości lub zawiesić konto.',
+            'Do rozmowy grupowej możesz dodać swoje połączenia oraz osoby, które obserwujecie się nawzajem, jeśli ich ustawienie „Kto może do mnie pisać” na to pozwala; osoby pełnoletnie nie mogą w ten sposób dodawać osób niepełnoletnich. Przekazana dalej wiadomość pokazuje jej pierwotnego autora; nie przekazuj cudzych wiadomości, jeśli może to komuś zaszkodzić. Lokalizację, w tym lokalizację na żywo, wysyłasz na własną odpowiedzialność; udostępniaj ją tylko osobom, którym ufasz.',
           ],
         },
         {
@@ -55,14 +56,14 @@ function TermsPage() {
         {
           title: '7. Zgłoszenia i moderacja',
           paragraphs: [
-            'Możesz zgłaszać profile, karty w funkcji Poznaj, posty, komentarze i wiadomości naruszające te zasady lub prawo, korzystając z funkcji zgłoszenia, a także zablokować innego użytkownika. Możemy sprawdzić zgłoszoną treść i ograniczyć jej widoczność, usunąć ją lub zawiesić konto. Podejmujemy działania proporcjonalnie do rodzaju naruszenia i dostępnych informacji. Decyzje podejmują moderatorzy.',
+            'Możesz zgłaszać profile, karty w funkcji Poznaj, posty, komentarze i wiadomości naruszające te zasady lub prawo, korzystając z funkcji zgłoszenia, a także zablokować innego użytkownika. Możemy sprawdzić zgłoszoną treść, w tym wiadomość z czatu, i ograniczyć jej widoczność, usunąć ją lub zawiesić konto. Podejmujemy działania proporcjonalnie do rodzaju naruszenia i dostępnych informacji. Decyzje podejmują moderatorzy.',
             'Gdy usuniemy lub ograniczymy Twoją treść albo konto, wyślemy Ci uzasadnienie: co zrobiliśmy, z jakiego powodu i na podstawie której zasady lub przepisu, a także jak możesz się odwołać. Możesz zakwestionować decyzję, pisząc na info@madis.it.com w ciągu 6 miesięcy; rozpatrzymy ją ponownie. Możesz także skorzystać z pozasądowego rozstrzygania sporów lub drogi sądowej.',
           ],
         },
         {
           title: '8. Monety i funkcje serwisu',
           paragraphs: [
-            'Monety i nagrody są elementami funkcji uniezz, nie mają wartości pieniężnej, nie są pieniędzmi elektronicznymi i nie można ich wypłacić ani przenieść poza konto. Możemy zmieniać lub wycofywać funkcje, o ile pozwala na to prawo.',
+            'Monety i nagrody są elementami funkcji uniezz, nie mają wartości pieniężnej, nie są pieniędzmi elektronicznymi i nie można ich wypłacić ani przenieść poza konto. Za założenie konta z Twoim kodem zaproszenia otrzymujecie oboje monety; nie twórz fałszywych kont, aby je zdobyć — takie monety możemy odebrać. Możemy zmieniać lub wycofywać funkcje, o ile pozwala na to prawo.',
           ],
         },
         {
@@ -110,6 +111,7 @@ function TermsPage() {
           paragraphs: [
             'You can message your connections and send a message request to another student if their “Who can message me” setting allows it. Until the request is accepted, you can send one text message without links or photos; the recipient can accept or decline it, block the sender or report it.',
             'Messages and message requests are rate-limited. Do not send spam, advertising, or unwanted or repeated requests, do not harass others, and do not try to get around blocks or other people’s settings. We may restrict messaging or suspend an account for violations.',
+            'You can add your connections to a group conversation, and people you follow mutually if their “Who can message me” setting allows it; adults cannot add people under 18 this way. A forwarded message shows its original author; do not forward other people’s messages where it could harm someone. You share a location, including a live location, at your own risk; share it only with people you trust.',
           ],
         },
         {
@@ -121,14 +123,14 @@ function TermsPage() {
         {
           title: '7. Reports and moderation',
           paragraphs: [
-            'You can report profiles, Meet cards, posts, comments and messages that violate these rules or the law using the in-service reporting feature, and you can block another user. We may review reported content and limit its visibility, remove it or suspend an account. We take action in proportion to the type of issue and information available. Moderators make these decisions.',
+            'You can report profiles, Meet cards, posts, comments and messages that violate these rules or the law using the in-service reporting feature, and you can block another user. We may review reported content, including a chat message, and limit its visibility, remove it or suspend an account. We take action in proportion to the type of issue and information available. Moderators make these decisions.',
             'When we remove or restrict your content or account, we send you a statement of reasons: what we did, why, under which rule or law, and how you can contest it. You can contest a decision by emailing info@madis.it.com within 6 months, and we will review it again. You can also use out-of-court dispute settlement or the courts.',
           ],
         },
         {
           title: '8. Coins and service features',
           paragraphs: [
-            'Coins and rewards are features of uniezz. They have no cash value, are not electronic money, and cannot be withdrawn or transferred outside your account. We may change or withdraw features where permitted by law.',
+            'Coins and rewards are features of uniezz. They have no cash value, are not electronic money, and cannot be withdrawn or transferred outside your account. When someone creates an account with your invite code, you both receive coins; do not create fake accounts to earn them — we may take such coins back. We may change or withdraw features where permitted by law.',
           ],
         },
         {
@@ -154,7 +156,7 @@ function TermsPage() {
           : 'These Terms explain the rules for using the uniezz service.'
       }
       sections={sections}
-      updatedAt="2026-11-25"
+      updatedAt="2026-12-04"
     />
   );
 }
