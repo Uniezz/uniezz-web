@@ -2,7 +2,8 @@ import { NotificationsButton } from '@/components/features/notifications';
 import { BrandBackground, UIBottomTabs, UISidebar } from '@/ui/components';
 import { Outlet, createFileRoute, redirect, retainSearchParams } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useMyProfile } from '@/hooks';
+import { useChatStream, useMyProfile } from '@/hooks';
+import { useFeatureFlagEnabled } from '@posthog/react';
 import { myProfileQueryOptions } from '@/hooks';
 import { ApiRequestError } from '@/api';
 import { authorName } from '@/utils';
@@ -59,6 +60,8 @@ export const Route = createFileRoute('/_app')({
 function AppLayout() {
   const { t } = useTranslation();
   const { data: profile } = useMyProfile();
+  // live chat: new messages, reads and chat changes arrive without a reload, on every page
+  useChatStream(useFeatureFlagEnabled('chat') === true);
   return (
     <>
       <BrandBackground variant="app" className="app-shell-background flex min-h-svh">

@@ -6,7 +6,8 @@ import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
 import { getNavigationGroups, isAdmin } from '@/utils';
-import { useMyProfile } from '@/hooks';
+import { useChatUnread, useMyProfile } from '@/hooks';
+import { useFeatureFlagEnabled } from '@posthog/react';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
 export type UISidebarProps = ComponentProps<'aside'> & {
   /** `coins`: the student's Uniezz coin balance, shown beside their name. */
@@ -92,6 +93,10 @@ function jumpCat(cat: HTMLElement, fromOffset: number) {
 export function UISidebar({ user, counts, brandAction, className, ...props }: UISidebarProps) {
   const { t, i18n } = useTranslation();
   const { data: me } = useMyProfile();
+  const chatEnabled = useFeatureFlagEnabled('chat') === true;
+  // read here, so its 30-second poll re-renders only the sidebar, not the page beside it
+  const { data: unread } = useChatUnread(chatEnabled);
+  const navCounts: Record<string, number> = { ...counts, '/chat': unread?.totalUnread ?? 0 };
   const navRef = useRef<HTMLElement>(null);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [highlight, setHighlight] = useState<{ top: number; height: number } | null>(null);
@@ -145,13 +150,13 @@ export function UISidebar({ user, counts, brandAction, className, ...props }: UI
         {brandAction}
       </div>
       <nav ref={navRef} aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
-        {getNavigationGroups(isAdmin(me)).map(({ section, items }) => (
+        {getNavigationGroups(isAdmin(me), chatEnabled).map(({ section, items }) => (
           <div
             key={section ?? 'main'}
             className={sidebarGroupStyles({ section: Boolean(section) })}
           >
             {items.map(({ labelKey, ...item }) => (
-              <UINavItem key={item.to} {...item} label={t(labelKey)} count={counts?.[item.to]} />
+              <UINavItem key={item.to} {...item} label={t(labelKey)} count={navCounts[item.to]} />
             ))}
           </div>
         ))}

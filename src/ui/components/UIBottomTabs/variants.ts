@@ -15,6 +15,11 @@ export const bottomTabStyles = cva(
 
 export const bottomTabLabelStyles = cva('max-w-full truncate');
 
+// the unread count over the icon's top right corner (mobile UIBadge)
+export const bottomTabBadgeStyles = cva(
+  'absolute -top-1.5 left-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue px-1 text-micro font-bold text-white',
+);
+
 export const bottomTabStateStyles = cva('', {
   variants: {
     active: {

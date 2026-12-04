@@ -1,4 +1,13 @@
-import { CircleHelp, Flag, Image, ScrollText, ShieldCheck, Trophy, Users } from 'lucide-react';
+import {
+  CircleHelp,
+  Flag,
+  Image,
+  MessageCircle,
+  ScrollText,
+  ShieldCheck,
+  Trophy,
+  Users,
+} from 'lucide-react';
 import { type NavGroup, type NavItem } from '@/@types';
 
 // The web is for moderators and admins only; students use the mobile app.
@@ -20,18 +29,22 @@ const STUDENTS_NAV: NavItem = {
   leftIcon: Users,
 };
 
+const CHAT_NAV: NavItem = { to: '/chat', labelKey: 'chat.title', leftIcon: MessageCircle };
+
 /** The moderation tools a moderator gets; an admin also gets the admin-only ones. */
 export const moderationNav = (admin: boolean) =>
   admin ? [...MODERATION_NAV, ...ADMIN_NAV] : MODERATION_NAV;
 
-export const getNavigationGroups = (admin: boolean): NavGroup[] => [
+/** `chatEnabled`: the `chat` feature flag. */
+export const getNavigationGroups = (admin: boolean, chatEnabled: boolean): NavGroup[] => [
   { items: moderationNav(admin) },
-  { section: 'students', items: [STUDENTS_NAV] },
+  { section: 'people', items: chatEnabled ? [CHAT_NAV, STUDENTS_NAV] : [STUDENTS_NAV] },
 ];
 
 // A phone has no sidebar: its tab bar opens moderation, whose tabs switch the tools.
-export const BOTTOM_TABS: NavItem[] = [
+export const getBottomTabs = (chatEnabled: boolean): NavItem[] => [
   { to: '/moderation', labelKey: 'moderation.title', leftIcon: ShieldCheck },
+  ...(chatEnabled ? [CHAT_NAV] : []),
   STUDENTS_NAV,
 ];
 
