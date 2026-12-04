@@ -46,7 +46,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
           <img
             src={profile.bannerUrl}
             alt=""
-            className="absolute inset-0 -z-10 size-full scale-110 object-cover blur-xl"
+            className="absolute inset-0 -z-10 size-full scale-105 object-cover blur-md"
           />
         )}
         <div
@@ -90,7 +90,13 @@ export function PublicProfile({ profile }: PublicProfileProps) {
             </div>
           )}
         </div>
-        <div className="px-4 pb-8 sm:px-8">
+        <div
+          className={cn(
+            'px-4 pb-8 sm:px-8',
+            // the app's shadow for text over the photo
+            profile.bannerUrl && 'text-shadow-[0_1px_8px_rgb(12_13_20/0.5)]',
+          )}
+        >
           {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
           <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6">
             <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
