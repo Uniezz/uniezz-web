@@ -9,6 +9,8 @@ export type NavItem = {
   leftIcon: ComponentType<{ size?: number; className?: string }>;
   /** `amber`: the label turns amber while the item is active (Rewards). */
   tone?: 'amber';
+  /** Active only on this exact page, not on the pages under it. */
+  exact?: boolean;
 };
 
 export type NavGroup = {

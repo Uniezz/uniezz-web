@@ -73,7 +73,5 @@ export type RemovableTarget =
 export type RemoveContentInput = { type: RemovableTarget; id: string } & ModerationDecision;
 export type BanUserInput = { id: string } & ModerationDecision;
 
-export type ModerationTab = 'reports' | 'images' | 'faq' | 'moderators' | 'log' | 'challenges';
-
 /** Anything carrying staff roles, such as the signed-in profile while it loads. */
 export type WithRoles = { roles: string[] | null } | undefined;

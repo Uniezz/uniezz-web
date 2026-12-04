@@ -24,7 +24,7 @@ import { Route as AppFaqRouteImport } from './routes/_app/faq'
 import { Route as AppFeedRouteRouteImport } from './routes/_app/feed/route'
 import { Route as AppFollowsRouteImport } from './routes/_app/follows'
 import { Route as AppGuideRouteImport } from './routes/_app/guide'
-import { Route as AppModerationRouteImport } from './routes/_app/moderation'
+import { Route as AppModerationRouteRouteImport } from './routes/_app/moderation/route'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppRewardsRouteImport } from './routes/_app/rewards'
 import { Route as AuthDoneRouteImport } from './routes/auth/done'
@@ -32,6 +32,12 @@ import { Route as AppChatIndexRouteImport } from './routes/_app/chat/index'
 import { Route as AppChatNewGroupRouteImport } from './routes/_app/chat/new-group'
 import { Route as AppConnectionsIndexRouteImport } from './routes/_app/connections/index'
 import { Route as AppFeedIndexRouteImport } from './routes/_app/feed/index'
+import { Route as AppModerationIndexRouteImport } from './routes/_app/moderation/index'
+import { Route as AppModerationChallengesRouteImport } from './routes/_app/moderation/challenges'
+import { Route as AppModerationFaqRouteImport } from './routes/_app/moderation/faq'
+import { Route as AppModerationImagesRouteImport } from './routes/_app/moderation/images'
+import { Route as AppModerationLogRouteImport } from './routes/_app/moderation/log'
+import { Route as AppModerationModeratorsRouteImport } from './routes/_app/moderation/moderators'
 import { Route as AppChatGroupConversationIdRouteImport } from './routes/_app/chat/group/$conversationId'
 import { Route as AppConnectionsStudentsIndexRouteImport } from './routes/_app/connections/students/index'
 import { Route as AppConnectionsStudentsProfileIdRouteImport } from './routes/_app/connections/students/$profileId'
@@ -116,7 +122,7 @@ const AppGuideRoute = AppGuideRouteImport.update({
   path: '/guide',
   getParentRoute: () => AppRoute,
 } as any)
-const AppModerationRoute = AppModerationRouteImport.update({
+const AppModerationRouteRoute = AppModerationRouteRouteImport.update({
   id: '/moderation',
   path: '/moderation',
   getParentRoute: () => AppRoute,
@@ -155,6 +161,36 @@ const AppFeedIndexRoute = AppFeedIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppFeedRouteRoute,
+} as any)
+const AppModerationIndexRoute = AppModerationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationChallengesRoute = AppModerationChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationFaqRoute = AppModerationFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationImagesRoute = AppModerationImagesRouteImport.update({
+  id: '/images',
+  path: '/images',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationLogRoute = AppModerationLogRouteImport.update({
+  id: '/log',
+  path: '/log',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationModeratorsRoute = AppModerationModeratorsRouteImport.update({
+  id: '/moderators',
+  path: '/moderators',
+  getParentRoute: () => AppModerationRouteRoute,
 } as any)
 const AppChatGroupConversationIdRoute =
   AppChatGroupConversationIdRouteImport.update({
@@ -220,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/chat': typeof AppChatRouteRouteWithChildren
   '/feed': typeof AppFeedRouteRouteWithChildren
+  '/moderation': typeof AppModerationRouteRouteWithChildren
   '/finish': typeof authFinishRoute
   '/login': typeof authLoginRoute
   '/otp': typeof authOtpRoute
@@ -227,14 +264,19 @@ export interface FileRoutesByFullPath {
   '/faq': typeof AppFaqRoute
   '/follows': typeof AppFollowsRoute
   '/guide': typeof AppGuideRoute
-  '/moderation': typeof AppModerationRoute
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
+  '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/faq': typeof AppModerationFaqRoute
+  '/moderation/images': typeof AppModerationImagesRoute
+  '/moderation/log': typeof AppModerationLogRoute
+  '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat/': typeof AppChatIndexRoute
   '/connections/': typeof AppConnectionsIndexRoute
   '/feed/': typeof AppFeedIndexRoute
+  '/moderation/': typeof AppModerationIndexRoute
   '/chat/group/$conversationId': typeof AppChatGroupConversationIdRoute
   '/connections/students/$profileId': typeof AppConnectionsStudentsProfileIdRoute
   '/exams/courses/new': typeof AppExamsCoursesNewRoute
@@ -258,14 +300,19 @@ export interface FileRoutesByTo {
   '/faq': typeof AppFaqRoute
   '/follows': typeof AppFollowsRoute
   '/guide': typeof AppGuideRoute
-  '/moderation': typeof AppModerationRoute
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
+  '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/faq': typeof AppModerationFaqRoute
+  '/moderation/images': typeof AppModerationImagesRoute
+  '/moderation/log': typeof AppModerationLogRoute
+  '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat': typeof AppChatIndexRoute
   '/connections': typeof AppConnectionsIndexRoute
   '/feed': typeof AppFeedIndexRoute
+  '/moderation': typeof AppModerationIndexRoute
   '/chat/group/$conversationId': typeof AppChatGroupConversationIdRoute
   '/connections/students/$profileId': typeof AppConnectionsStudentsProfileIdRoute
   '/exams/courses/new': typeof AppExamsCoursesNewRoute
@@ -287,6 +334,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_app/chat': typeof AppChatRouteRouteWithChildren
   '/_app/feed': typeof AppFeedRouteRouteWithChildren
+  '/_app/moderation': typeof AppModerationRouteRouteWithChildren
   '/(auth)/finish': typeof authFinishRoute
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/otp': typeof authOtpRoute
@@ -294,14 +342,19 @@ export interface FileRoutesById {
   '/_app/faq': typeof AppFaqRoute
   '/_app/follows': typeof AppFollowsRoute
   '/_app/guide': typeof AppGuideRoute
-  '/_app/moderation': typeof AppModerationRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/_app/chat/new-group': typeof AppChatNewGroupRoute
+  '/_app/moderation/challenges': typeof AppModerationChallengesRoute
+  '/_app/moderation/faq': typeof AppModerationFaqRoute
+  '/_app/moderation/images': typeof AppModerationImagesRoute
+  '/_app/moderation/log': typeof AppModerationLogRoute
+  '/_app/moderation/moderators': typeof AppModerationModeratorsRoute
   '/_app/chat/': typeof AppChatIndexRoute
   '/_app/connections/': typeof AppConnectionsIndexRoute
   '/_app/feed/': typeof AppFeedIndexRoute
+  '/_app/moderation/': typeof AppModerationIndexRoute
   '/_app/chat/group/$conversationId': typeof AppChatGroupConversationIdRoute
   '/_app/connections/students/$profileId': typeof AppConnectionsStudentsProfileIdRoute
   '/_app/exams/courses/new': typeof AppExamsCoursesNewRoute
@@ -322,6 +375,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/chat'
     | '/feed'
+    | '/moderation'
     | '/finish'
     | '/login'
     | '/otp'
@@ -329,14 +383,19 @@ export interface FileRouteTypes {
     | '/faq'
     | '/follows'
     | '/guide'
-    | '/moderation'
     | '/profile'
     | '/rewards'
     | '/auth/done'
     | '/chat/new-group'
+    | '/moderation/challenges'
+    | '/moderation/faq'
+    | '/moderation/images'
+    | '/moderation/log'
+    | '/moderation/moderators'
     | '/chat/'
     | '/connections/'
     | '/feed/'
+    | '/moderation/'
     | '/chat/group/$conversationId'
     | '/connections/students/$profileId'
     | '/exams/courses/new'
@@ -360,14 +419,19 @@ export interface FileRouteTypes {
     | '/faq'
     | '/follows'
     | '/guide'
-    | '/moderation'
     | '/profile'
     | '/rewards'
     | '/auth/done'
     | '/chat/new-group'
+    | '/moderation/challenges'
+    | '/moderation/faq'
+    | '/moderation/images'
+    | '/moderation/log'
+    | '/moderation/moderators'
     | '/chat'
     | '/connections'
     | '/feed'
+    | '/moderation'
     | '/chat/group/$conversationId'
     | '/connections/students/$profileId'
     | '/exams/courses/new'
@@ -388,6 +452,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_app/chat'
     | '/_app/feed'
+    | '/_app/moderation'
     | '/(auth)/finish'
     | '/(auth)/login'
     | '/(auth)/otp'
@@ -395,14 +460,19 @@ export interface FileRouteTypes {
     | '/_app/faq'
     | '/_app/follows'
     | '/_app/guide'
-    | '/_app/moderation'
     | '/_app/profile'
     | '/_app/rewards'
     | '/auth/done'
     | '/_app/chat/new-group'
+    | '/_app/moderation/challenges'
+    | '/_app/moderation/faq'
+    | '/_app/moderation/images'
+    | '/_app/moderation/log'
+    | '/_app/moderation/moderators'
     | '/_app/chat/'
     | '/_app/connections/'
     | '/_app/feed/'
+    | '/_app/moderation/'
     | '/_app/chat/group/$conversationId'
     | '/_app/connections/students/$profileId'
     | '/_app/exams/courses/new'
@@ -536,7 +606,7 @@ declare module '@tanstack/react-router' {
       id: '/_app/moderation'
       path: '/moderation'
       fullPath: '/moderation'
-      preLoaderRoute: typeof AppModerationRouteImport
+      preLoaderRoute: typeof AppModerationRouteRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/profile': {
@@ -587,6 +657,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/feed/'
       preLoaderRoute: typeof AppFeedIndexRouteImport
       parentRoute: typeof AppFeedRouteRoute
+    }
+    '/_app/moderation/': {
+      id: '/_app/moderation/'
+      path: '/'
+      fullPath: '/moderation/'
+      preLoaderRoute: typeof AppModerationIndexRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/challenges': {
+      id: '/_app/moderation/challenges'
+      path: '/challenges'
+      fullPath: '/moderation/challenges'
+      preLoaderRoute: typeof AppModerationChallengesRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/faq': {
+      id: '/_app/moderation/faq'
+      path: '/faq'
+      fullPath: '/moderation/faq'
+      preLoaderRoute: typeof AppModerationFaqRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/images': {
+      id: '/_app/moderation/images'
+      path: '/images'
+      fullPath: '/moderation/images'
+      preLoaderRoute: typeof AppModerationImagesRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/log': {
+      id: '/_app/moderation/log'
+      path: '/log'
+      fullPath: '/moderation/log'
+      preLoaderRoute: typeof AppModerationLogRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/moderators': {
+      id: '/_app/moderation/moderators'
+      path: '/moderators'
+      fullPath: '/moderation/moderators'
+      preLoaderRoute: typeof AppModerationModeratorsRouteImport
+      parentRoute: typeof AppModerationRouteRoute
     }
     '/_app/chat/group/$conversationId': {
       id: '/_app/chat/group/$conversationId'
@@ -720,6 +832,27 @@ const AppFeedRouteRouteWithChildren = AppFeedRouteRoute._addFileChildren(
   AppFeedRouteRouteChildren,
 )
 
+interface AppModerationRouteRouteChildren {
+  AppModerationChallengesRoute: typeof AppModerationChallengesRoute
+  AppModerationFaqRoute: typeof AppModerationFaqRoute
+  AppModerationImagesRoute: typeof AppModerationImagesRoute
+  AppModerationLogRoute: typeof AppModerationLogRoute
+  AppModerationModeratorsRoute: typeof AppModerationModeratorsRoute
+  AppModerationIndexRoute: typeof AppModerationIndexRoute
+}
+
+const AppModerationRouteRouteChildren: AppModerationRouteRouteChildren = {
+  AppModerationChallengesRoute: AppModerationChallengesRoute,
+  AppModerationFaqRoute: AppModerationFaqRoute,
+  AppModerationImagesRoute: AppModerationImagesRoute,
+  AppModerationLogRoute: AppModerationLogRoute,
+  AppModerationModeratorsRoute: AppModerationModeratorsRoute,
+  AppModerationIndexRoute: AppModerationIndexRoute,
+}
+
+const AppModerationRouteRouteWithChildren =
+  AppModerationRouteRoute._addFileChildren(AppModerationRouteRouteChildren)
+
 interface AppExamsRouteChildren {
   AppExamsCoursesNewRoute: typeof AppExamsCoursesNewRoute
   AppExamsCoursesCourseIdEditRoute: typeof AppExamsCoursesCourseIdEditRoute
@@ -741,11 +874,11 @@ const AppExamsRouteWithChildren = AppExamsRoute._addFileChildren(
 interface AppRouteChildren {
   AppChatRouteRoute: typeof AppChatRouteRouteWithChildren
   AppFeedRouteRoute: typeof AppFeedRouteRouteWithChildren
+  AppModerationRouteRoute: typeof AppModerationRouteRouteWithChildren
   AppExamsRoute: typeof AppExamsRouteWithChildren
   AppFaqRoute: typeof AppFaqRoute
   AppFollowsRoute: typeof AppFollowsRoute
   AppGuideRoute: typeof AppGuideRoute
-  AppModerationRoute: typeof AppModerationRoute
   AppProfileRoute: typeof AppProfileRoute
   AppRewardsRoute: typeof AppRewardsRoute
   AppConnectionsIndexRoute: typeof AppConnectionsIndexRoute
@@ -756,11 +889,11 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppChatRouteRoute: AppChatRouteRouteWithChildren,
   AppFeedRouteRoute: AppFeedRouteRouteWithChildren,
+  AppModerationRouteRoute: AppModerationRouteRouteWithChildren,
   AppExamsRoute: AppExamsRouteWithChildren,
   AppFaqRoute: AppFaqRoute,
   AppFollowsRoute: AppFollowsRoute,
   AppGuideRoute: AppGuideRoute,
-  AppModerationRoute: AppModerationRoute,
   AppProfileRoute: AppProfileRoute,
   AppRewardsRoute: AppRewardsRoute,
   AppConnectionsIndexRoute: AppConnectionsIndexRoute,

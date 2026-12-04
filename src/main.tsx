@@ -97,6 +97,12 @@ const routeMasks = [
   createRouteMask({ routeTree, from: '/follows', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/guide', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/moderation', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/images', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/faq', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/moderators', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/log', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/challenges', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/profile', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/rewards', to: '/', search: () => ({}) }),
 ];
