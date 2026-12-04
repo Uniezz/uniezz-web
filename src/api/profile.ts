@@ -13,10 +13,6 @@ export async function updateMyProfile(body: UpdateMeBody) {
   return data!;
 }
 
-export async function completeMyOnboarding() {
-  await api.PUT('/profile/onboarding');
-}
-
 export async function deleteMyProfile() {
   await api.DELETE('/profile/me');
 }

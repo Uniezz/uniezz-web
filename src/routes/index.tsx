@@ -1,5 +1,6 @@
 import i18n from '@/i18n';
-import { isStaff, toast } from '@/utils';
+import posthog from 'posthog-js';
+import { clearChatDrafts, isStaff, toast } from '@/utils';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +29,8 @@ export const Route = createFileRoute('/')({
       if (isStaff(profile)) throw redirect({ to: '/moderation', replace: true });
       await signOut().catch(() => undefined);
       context.queryClient.clear();
+      clearChatDrafts();
+      posthog.reset();
       toast.error(i18n.t('auth.staffOnly'));
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) return;

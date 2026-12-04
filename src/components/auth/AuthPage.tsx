@@ -4,11 +4,9 @@ import { AuthBrand } from './AuthBrand';
 
 type AuthLayoutProps = {
   children: ReactNode;
-  /** Replaces the brand column, e.g. with step copy during onboarding */
-  aside?: ReactNode;
 };
 
-export const AuthLayout = ({ children, aside }: AuthLayoutProps) => {
+export const AuthLayout = ({ children }: AuthLayoutProps) => {
   return (
     <main className="min-h-svh">
       <BrandBackground
@@ -16,7 +14,7 @@ export const AuthLayout = ({ children, aside }: AuthLayoutProps) => {
         className="relative flex min-h-svh flex-col overflow-hidden max-lg:overflow-clip lg:flex-row"
       >
         <div className="relative flex flex-1 px-6 py-8 max-lg:flex-none max-lg:px-5 max-lg:pt-[calc(env(safe-area-inset-top)+12px)] max-lg:pb-0 lg:px-16">
-          {aside ?? <AuthBrand />}
+          <AuthBrand />
         </div>
         <div className="absolute top-6 right-6 z-10 max-lg:top-[calc(env(safe-area-inset-top)+16px)] max-lg:right-5 lg:top-8 lg:right-12">
           <UILanguageSwitcher />
