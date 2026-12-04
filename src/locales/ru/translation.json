@@ -209,6 +209,7 @@
     "university": "вуз",
     "passwordPrivacy": "uniezz не видит ваш пароль от вуза.",
     "signInError": "Не удалось войти.",
+    "staffOnly": "Этот сайт только для модераторов uniezz. Войдите в приложении uniezz.",
     "logOut": "Выйти",
     "deleteAccount": "Удалить аккаунт",
     "deleteAccountTitle": "Удалить аккаунт?",

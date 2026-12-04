@@ -214,6 +214,7 @@ export default interface Resources {
       "passwordPrivacy": "uniezz never sees your university password.",
       "reauthenticateToDelete": "Sign in again, then try deleting your account.",
       "signInError": "Couldn’t sign in.",
+      "staffOnly": "This website is for uniezz moderators only. Use the uniezz app to sign in.",
       "universitiesLoadError": "Couldn’t load universities. Try again.",
       "university": "university"
     },

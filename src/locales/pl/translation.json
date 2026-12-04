@@ -209,6 +209,7 @@
     "university": "uczelnię",
     "passwordPrivacy": "uniezz nigdy nie widzi Twojego hasła do uczelni.",
     "signInError": "Nie udało się zalogować.",
+    "staffOnly": "Ta strona jest tylko dla moderatorów uniezz. Zaloguj się w aplikacji uniezz.",
     "logOut": "Wyloguj",
     "deleteAccount": "Usuń konto",
     "deleteAccountTitle": "Usunąć konto?",

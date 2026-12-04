@@ -209,6 +209,7 @@
     "university": "Hochschule",
     "passwordPrivacy": "uniezz sieht dein Uni-Passwort nie.",
     "signInError": "Anmeldung fehlgeschlagen.",
+    "staffOnly": "Diese Website ist nur für Moderatoren von uniezz. Melden Sie sich in der uniezz-App an.",
     "logOut": "Abmelden",
     "deleteAccount": "Konto löschen",
     "deleteAccountTitle": "Konto löschen?",

@@ -1,6 +1,10 @@
 import type { components } from '@/@types/schema';
 import type { UpdateMeBody } from '@/@types';
+import i18n from '@/i18n';
+import { toast } from '@/utils/mutationProgress';
+import { isStaff } from '@/utils/roles';
 import { takeReturnPath } from '@/utils/shareLinks';
+import { signOut } from './auth';
 import { api } from './client';
 
 export async function getMyProfile() {
@@ -108,7 +112,14 @@ export async function getMyFollowing(cursor?: string) {
   return data!;
 }
 
-/** Where a just-signed-in moderator or admin lands: the page they opened as a guest, or moderation. No onboarding: students use the mobile app. */
+/** Where a just-signed-in moderator or admin lands: the page they opened as a guest, or moderation. A student is signed out again: the web is for staff, students use the mobile app. */
 export async function homeAfterSignIn(): Promise<string> {
+  const profile = await getMyProfile().catch(() => undefined);
+  // an unreadable profile is left to the app layout's own check
+  if (profile && !isStaff(profile)) {
+    await signOut().catch(() => undefined);
+    toast.error(i18n.t('auth.staffOnly'));
+    return '/';
+  }
   return takeReturnPath() ?? '/moderation';
 }

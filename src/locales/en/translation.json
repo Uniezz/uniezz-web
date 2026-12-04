@@ -209,6 +209,7 @@
     "university": "university",
     "passwordPrivacy": "uniezz never sees your university password.",
     "signInError": "Couldn’t sign in.",
+    "staffOnly": "This website is for uniezz moderators only. Use the uniezz app to sign in.",
     "logOut": "Log out",
     "deleteAccount": "Delete account",
     "deleteAccountTitle": "Delete account?",

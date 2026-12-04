@@ -209,6 +209,7 @@
     "university": "universidad",
     "passwordPrivacy": "uniezz nunca ve tu contraseña de la universidad.",
     "signInError": "No se pudo iniciar sesión.",
+    "staffOnly": "Este sitio es solo para moderadores de uniezz. Inicia sesión en la app uniezz.",
     "logOut": "Cerrar sesión",
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountTitle": "¿Eliminar cuenta?",
