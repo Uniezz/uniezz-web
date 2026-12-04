@@ -106,7 +106,14 @@ export function PublicProfile({ profile }: PublicProfileProps) {
                 className="size-24 rounded-full bg-surface object-cover max-lg:size-28 lg:size-32"
               />
             </div>
-            <div className="col-span-2 mt-4 min-w-0 space-y-3 max-lg:col-span-1 max-lg:w-full max-lg:text-center lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-2">
+            <div
+              className={cn(
+                'col-span-2 mt-4 min-w-0 space-y-3 max-lg:col-span-1 max-lg:w-full max-lg:text-center lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-2',
+                // a darker glass card keeps the text readable on a light photo
+                profile.bannerUrl &&
+                  'rounded-2xl border border-white-10 bg-black/40 p-4 backdrop-blur-xl lg:w-fit lg:max-w-full lg:px-6',
+              )}
+            >
               <h1
                 title={authorName(profile) || undefined}
                 className="line-clamp-2 text-xxl leading-tight font-semibold tracking-tight wrap-anywhere lg:text-4xl"
