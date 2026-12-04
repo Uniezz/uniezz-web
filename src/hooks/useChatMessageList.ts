@@ -75,7 +75,7 @@ export function useChatMessageList(
     isFetchingPreviousPage,
     fetchPreviousPage,
   } = anchor ? around : live;
-  const messages = useMemo(() => {
+  const messages = useMemo((): ChatMessageView[] => {
     // Pages are newest first, but the thread reads oldest first.
     const pages = (data?.pages ?? []).map((page) =>
       (page.items ?? []).filter(
