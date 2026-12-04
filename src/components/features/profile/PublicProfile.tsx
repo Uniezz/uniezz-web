@@ -40,126 +40,145 @@ export function PublicProfile({ profile }: PublicProfileProps) {
 
   return (
     <UIPanel className="profile-page overflow-hidden p-2">
-      <div className="profile-cover relative h-40 overflow-hidden rounded-2xl sm:h-52">
-        {profile.bannerUrl ? (
-          <img src={profile.bannerUrl} alt="" className="absolute inset-0 size-full object-cover" />
-        ) : (
-          <>
-            <div className="profile-cover-orbit" />
-            <div className="profile-cover-glass pointer-events-none absolute inset-0 rounded-2xl border border-white-10 bg-white-5 backdrop-blur-sm" />
-          </>
+      <div className="relative isolate">
+        {/* One banner runs down to the divider, so more of the photo shows. */}
+        {profile.bannerUrl && (
+          <img
+            src={profile.bannerUrl}
+            alt=""
+            className="absolute -inset-x-2 -top-2 bottom-0 -z-10 h-[calc(100%+0.5rem)] w-[calc(100%+1rem)] max-w-none object-cover"
+          />
         )}
-        <img
-          src="/favicon.png"
-          alt=""
-          aria-hidden="true"
-          className="absolute top-3 right-3 size-12 rounded-xl object-contain max-lg:hidden sm:top-4 sm:right-4"
-        />
-        <UICopyLink
-          url={profileUrl(profile.id)}
-          analyticsLabel="Copy profile link"
-          iconOnly
-          className="absolute top-3 left-3 z-10 size-10 justify-center rounded-full border border-white-10 bg-surface/75 text-white backdrop-blur-md enabled:hover:bg-surface sm:top-4 sm:left-4"
-        />
-        {me && !isMe && (
-          <div className="absolute right-2 bottom-2 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md max-lg:top-3 max-lg:right-3 max-lg:bottom-auto lg:right-3 lg:bottom-3">
-            <ReportButton targetType="user" targetId={profile.id} danger />
-            {isStaff(me) && <BanButton userId={profile.id} inline />}
-            {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
-            <BlockStudentButton
-              studentId={profile.id}
-              onBlocked={() =>
-                void navigate({
-                  to: '/connections/students',
-                  search: { studentSearch: undefined },
-                })
-              }
-            />
-          </div>
-        )}
-      </div>
-      <div className="px-4 pb-6 sm:px-8 sm:pb-8">
-        {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
-        <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6">
-          <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
-            <img
-              src={profile.avatarUrl ?? '/app/avatar.png'}
-              alt=""
-              className="size-24 rounded-full bg-surface object-cover max-lg:size-28 lg:size-32"
-            />
-          </div>
-          <div className="col-span-2 mt-4 min-w-0 space-y-3 max-lg:col-span-1 max-lg:w-full max-lg:text-center lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-2">
-            <h1
-              title={authorName(profile) || undefined}
-              className="line-clamp-2 text-xxl leading-tight font-semibold tracking-tight wrap-anywhere lg:text-4xl"
-            >
-              {authorName(profile) || t('apiState.student')}
-              {profile.age !== null && (
-                <span className="font-normal text-secondary">, {profile.age}</span>
-              )}
-            </h1>
-            <UIStaffBadge roles={profile.roles} size="lg" />
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label leading-relaxed text-white-80 max-lg:justify-center">
-              <UIUniversityLogo universityId={profile.universityId} className="shrink-0" />
-              <span className="min-w-0 wrap-anywhere">{university}</span>
-              {profile.gender && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="flex items-center gap-1.5">
-                    {profile.gender === 'female' ? (
-                      <Venus className="size-4 text-pink" aria-hidden="true" />
-                    ) : (
-                      <Mars className="size-4 text-blue" aria-hidden="true" />
-                    )}
-                    {t(
-                      profile.gender === 'female' ? 'students.genderFemale' : 'students.genderMale',
-                    )}
-                  </span>
-                </>
-              )}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 max-lg:justify-between max-lg:text-left">
-              <ProfileFollows
-                profileId={profile.id}
-                name={authorName(profile) || t('apiState.student')}
-                followersCount={profile.followersCount}
-                followingCount={profile.followingCount}
-                // On a phone each count sits on one line with its label, as in the app.
-                className="max-lg:gap-4 max-lg:[&>button]:flex max-lg:[&>button]:items-baseline max-lg:[&>button]:gap-1 max-lg:[&>button>span:first-child]:text-sm"
+        <div className="profile-cover relative h-40 overflow-hidden rounded-2xl sm:h-52">
+          {!profile.bannerUrl && (
+            <>
+              <div className="profile-cover-orbit" />
+              <div className="profile-cover-glass pointer-events-none absolute inset-0 rounded-2xl border border-white-10 bg-white-5 backdrop-blur-sm" />
+            </>
+          )}
+          <img
+            src="/favicon.png"
+            alt=""
+            aria-hidden="true"
+            className="absolute top-3 right-3 size-12 rounded-xl object-contain max-lg:hidden sm:top-4 sm:right-4"
+          />
+          <UICopyLink
+            url={profileUrl(profile.id)}
+            analyticsLabel="Copy profile link"
+            iconOnly
+            className="absolute top-3 left-3 z-10 size-10 justify-center rounded-full border border-white-10 bg-surface/75 text-white backdrop-blur-md enabled:hover:bg-surface sm:top-4 sm:left-4"
+          />
+          {me && !isMe && (
+            <div className="absolute right-2 bottom-2 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md max-lg:top-3 max-lg:right-3 max-lg:bottom-auto lg:right-3 lg:bottom-3">
+              <ReportButton targetType="user" targetId={profile.id} danger />
+              {isStaff(me) && <BanButton userId={profile.id} inline />}
+              {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
+              <BlockStudentButton
+                studentId={profile.id}
+                onBlocked={() =>
+                  void navigate({
+                    to: '/connections/students',
+                    search: { studentSearch: undefined },
+                  })
+                }
               />
-              {me && !isMe && (
-                <div className="flex flex-col items-stretch gap-2">
-                  <FollowButton profile={profile} />
-                  {isChatEnabled && (
-                    <UIButton
-                      size="sm"
-                      bg="secondary"
-                      leftIcon={MessageCircle}
-                      disabled={isPending}
-                      className="h-9 min-h-9 px-4 py-0 text-detail max-lg:h-[31px] max-lg:min-h-[31px] max-lg:px-3.5"
-                      onClick={() => void openChat(profile.id)}
-                    >
-                      {t('app.writeMessage')}
-                    </UIButton>
-                  )}
-                </div>
+            </div>
+          )}
+        </div>
+        <div className="relative px-4 pb-8 sm:px-8">
+          {/* Under the name the banner is blurred and dimmed, so the text stays readable. */}
+          {profile.bannerUrl && (
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-2 inset-y-0 -z-10 bg-black/45 backdrop-blur-2xl"
+            />
+          )}
+          {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
+          <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6">
+            <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
+              <img
+                src={profile.avatarUrl ?? '/app/avatar.png'}
+                alt=""
+                className="size-24 rounded-full bg-surface object-cover max-lg:size-28 lg:size-32"
+              />
+            </div>
+            <div className="col-span-2 mt-4 min-w-0 space-y-3 max-lg:col-span-1 max-lg:w-full max-lg:text-center lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-2">
+              <h1
+                title={authorName(profile) || undefined}
+                className="line-clamp-2 text-xxl leading-tight font-semibold tracking-tight wrap-anywhere lg:text-4xl"
+              >
+                {authorName(profile) || t('apiState.student')}
+                {profile.age !== null && (
+                  <span className="font-normal text-secondary">, {profile.age}</span>
+                )}
+              </h1>
+              <UIStaffBadge roles={profile.roles} size="lg" />
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label leading-relaxed text-white-80 max-lg:justify-center">
+                <UIUniversityLogo universityId={profile.universityId} className="shrink-0" />
+                <span className="min-w-0 wrap-anywhere">{university}</span>
+                {profile.gender && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="flex items-center gap-1.5">
+                      {profile.gender === 'female' ? (
+                        <Venus className="size-4 text-pink" aria-hidden="true" />
+                      ) : (
+                        <Mars className="size-4 text-blue" aria-hidden="true" />
+                      )}
+                      {t(
+                        profile.gender === 'female'
+                          ? 'students.genderFemale'
+                          : 'students.genderMale',
+                      )}
+                    </span>
+                  </>
+                )}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 max-lg:justify-between max-lg:text-left">
+                <ProfileFollows
+                  profileId={profile.id}
+                  name={authorName(profile) || t('apiState.student')}
+                  followersCount={profile.followersCount}
+                  followingCount={profile.followingCount}
+                  // On a phone each count sits on one line with its label, as in the app.
+                  className="max-lg:gap-4 max-lg:[&>button]:flex max-lg:[&>button]:items-baseline max-lg:[&>button]:gap-1 max-lg:[&>button>span:first-child]:text-sm"
+                />
+                {me && !isMe && (
+                  <div className="flex flex-col items-stretch gap-2">
+                    <FollowButton profile={profile} />
+                    {isChatEnabled && (
+                      <UIButton
+                        size="sm"
+                        bg="secondary"
+                        leftIcon={MessageCircle}
+                        disabled={isPending}
+                        className="h-9 min-h-9 px-4 py-0 text-detail max-lg:h-[31px] max-lg:min-h-[31px] max-lg:px-3.5"
+                        onClick={() => void openChat(profile.id)}
+                      >
+                        {t('app.writeMessage')}
+                      </UIButton>
+                    )}
+                  </div>
+                )}
+              </div>
+              {profile.email && (
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-block max-w-full rounded-sm text-detail wrap-anywhere text-secondary hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-sky"
+                >
+                  {profile.email}
+                </a>
               )}
             </div>
-            {profile.email && (
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-block max-w-full rounded-sm text-detail wrap-anywhere text-secondary hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-sky"
-              >
-                {profile.email}
-              </a>
-            )}
           </div>
         </div>
+      </div>
 
+      <div className="px-4 pb-6 sm:px-8 sm:pb-8">
         {(hasPersonalDetails || hasStudyDetails) && (
           <div
             className={cn(
-              'mt-8 grid gap-8 border-t border-white-10 pt-8',
+              'grid gap-8 border-t border-white-10 pt-8',
               hasPersonalDetails &&
                 hasStudyDetails &&
                 'md:grid-cols-[minmax(0,1fr)_minmax(240px,0.8fr)]',
