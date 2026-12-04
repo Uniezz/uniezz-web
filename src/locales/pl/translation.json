@@ -598,7 +598,8 @@
       "question": "Ktoś się dziś wieczorem uczy?",
       "reply": "Biblioteka o 18?"
     },
-    "signIn": "Zaloguj się",
+    "getApp": "Pobierz aplikację",
+    "scanQr": "Zeskanuj aparatem telefonu, aby pobrać aplikację",
     "steps": {
       "connectBody": "Dodaj zainteresowania, przejrzyj profile studentów i opublikuj pierwszy post.",
       "connectTitle": "Pokaż, co cię interesuje",

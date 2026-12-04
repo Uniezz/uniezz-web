@@ -586,7 +586,8 @@
       "question": "Anyone studying tonight?",
       "reply": "Library at 6?"
     },
-    "signIn": "Sign in",
+    "getApp": "Get the app",
+    "scanQr": "Scan with your phone camera to get the app",
     "steps": {
       "connectBody": "Add your interests, explore student profiles, and share your first post.",
       "connectTitle": "Make it yours",

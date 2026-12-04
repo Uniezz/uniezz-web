@@ -122,7 +122,7 @@ function UnknownRouteRedirect() {
   if (isPending) return null;
   return (
     <Navigate
-      to={error instanceof ApiRequestError && error.status === 401 ? '/' : '/feed'}
+      to={error instanceof ApiRequestError && error.status === 401 ? '/' : '/moderation'}
       replace
     />
   );

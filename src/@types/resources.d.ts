@@ -557,6 +557,7 @@ export default interface Resources {
         "copyright": "© 2026 uniezz. See you around.",
         "statement": "Built by students, for students."
       },
+      "getApp": "Get the app",
       "hero": {
         "caption": "See what students are talking about, or post something of your own.",
         "description": "Meet students from Lublin universities. Ask questions, share events, and find people beyond your class.",
@@ -597,7 +598,7 @@ export default interface Resources {
         "question": "Anyone studying tonight?",
         "reply": "Library at 6?"
       },
-      "signIn": "Sign in",
+      "scanQr": "Scan with your phone camera to get the app",
       "steps": {
         "connectBody": "Add your interests, explore student profiles, and share your first post.",
         "connectTitle": "Make it yours",

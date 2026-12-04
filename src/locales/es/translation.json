@@ -587,7 +587,8 @@
       "question": "¿Alguien estudia esta noche?",
       "reply": "¿Biblioteca a las 6?"
     },
-    "signIn": "Iniciar sesión",
+    "getApp": "Descargar la app",
+    "scanQr": "Escanea con la cámara del móvil para descargar la app",
     "steps": {
       "connectBody": "Agregue sus intereses, explore perfiles de estudiantes y comparta su primera publicación.",
       "connectTitle": "Hazlo tuyo",

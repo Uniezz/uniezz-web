@@ -586,7 +586,8 @@
       "question": "Lernt heute Abend jemand?",
       "reply": "Bibliothek um 6?"
     },
-    "signIn": "anmelden",
+    "getApp": "App laden",
+    "scanQr": "Mit der Handykamera scannen, um die App zu laden",
     "steps": {
       "connectBody": "Fügen Sie Ihre Interessen hinzu, erkunden Sie Studentenprofile und teilen Sie Ihren ersten Beitrag.",
       "connectTitle": "Machen Sie es zu Ihrem",

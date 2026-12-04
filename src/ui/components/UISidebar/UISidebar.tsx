@@ -1,4 +1,3 @@
-import { useFeatureFlagEnabled } from '@posthog/react';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,8 +5,7 @@ import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
-import { useChatUnread, useMyProfile } from '@/hooks';
-import { getNavigationGroups, isStaff } from '@/utils';
+import { NAV_GROUPS } from '@/utils';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
 export type UISidebarProps = ComponentProps<'aside'> & {
   /** `coins`: the student's Uniezz coin balance, shown beside their name. */
@@ -92,12 +90,6 @@ function jumpCat(cat: HTMLElement, fromOffset: number) {
 
 export function UISidebar({ user, counts, brandAction, className, ...props }: UISidebarProps) {
   const { t, i18n } = useTranslation();
-  const chatEnabled = useFeatureFlagEnabled('chat') === true;
-  const { data: me } = useMyProfile();
-  // read here, so its 30-second poll re-renders only the sidebar, not the page beside it
-  const { data: unread } = useChatUnread(chatEnabled);
-  const navCounts: Record<string, number> = { ...counts, '/chat': unread?.totalUnread ?? 0 };
-  const navigationGroups = getNavigationGroups(chatEnabled, isStaff(me));
   const navRef = useRef<HTMLElement>(null);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [highlight, setHighlight] = useState<{ top: number; height: number } | null>(null);
@@ -142,7 +134,7 @@ export function UISidebar({ user, counts, brandAction, className, ...props }: UI
     <aside className={cn(sidebarStyles(), className)} {...props}>
       <div className="mb-5.5 flex items-center justify-between pr-1 pl-2.5">
         <Link
-          to="/feed"
+          to="/moderation"
           data-ph-capture-attribute-label={t('common.appName')}
           className="text-lg font-semibold tracking-[-0.6px]"
         >
@@ -151,13 +143,13 @@ export function UISidebar({ user, counts, brandAction, className, ...props }: UI
         {brandAction}
       </div>
       <nav ref={navRef} aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
-        {navigationGroups.map(({ section, items }) => (
+        {NAV_GROUPS.map(({ section, items }) => (
           <div
             key={section ?? 'main'}
             className={sidebarGroupStyles({ section: Boolean(section) })}
           >
             {items.map(({ labelKey, ...item }) => (
-              <UINavItem key={item.to} {...item} label={t(labelKey)} count={navCounts[item.to]} />
+              <UINavItem key={item.to} {...item} label={t(labelKey)} count={counts?.[item.to]} />
             ))}
           </div>
         ))}

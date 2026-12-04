@@ -1,26 +1,29 @@
-import type { MouseEvent } from 'react';
-import { captureAnalytics } from '@/utils';
+import { isStaff } from '@/utils';
 import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UniversityMap } from '@/components/landing';
 import { LandingProgress } from '@/components/features/landing';
 import { LandingJoin } from '@/components/features/landing';
-import { LandingHero } from '@/components/features/landing';
+import { LandingGetAppButton, LandingHero } from '@/components/features/landing';
 import { LandingTour } from '@/components/features/landing';
 import { LandingUnicat } from '@/components/features/landing';
 import { useUniversities } from '@/hooks';
-import { UIButton, UILanguageSwitcher } from '@/ui/components';
+import { UILanguageSwitcher } from '@/ui/components';
 import { ApiRequestError } from '@/api';
 import { myProfileQueryOptions } from '@/hooks';
 import { homeRouteHead } from '@/utils/routeHead';
 
 export const Route = createFileRoute('/')({
   head: () => homeRouteHead(),
+  // Moderators and admins go on to moderation; students, signed in or not, stay on the landing.
   beforeLoad: async ({ context }) => {
     try {
-      await context.queryClient.ensureQueryData({ ...myProfileQueryOptions(), retry: false });
-      throw redirect({ to: '/feed', replace: true });
+      const profile = await context.queryClient.ensureQueryData({
+        ...myProfileQueryOptions(),
+        retry: false,
+      });
+      if (isStaff(profile)) throw redirect({ to: '/moderation', replace: true });
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) return;
       throw error;
@@ -32,11 +35,6 @@ export const Route = createFileRoute('/')({
 function LandingPage() {
   const { t } = useTranslation();
   const { data: universities = [], isPending, isError } = useUniversities();
-
-  const handleSignInClick = (event: MouseEvent<HTMLElement>) => {
-    if (event.button !== 0 && event.button !== 1) return;
-    captureAnalytics('landing_sign_in_clicked', { cta: 'landing-sign-in-header' });
-  };
 
   return (
     <div className="landing-page bg-app min-h-svh overflow-x-clip text-white">
@@ -79,17 +77,10 @@ function LandingPage() {
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
           <UILanguageSwitcher />
-          <UIButton
-            onClick={handleSignInClick}
-            onAuxClick={handleSignInClick}
-            id="landing-sign-in-header"
-            navigateTo="/login"
-            bg="secondary"
-            size="sm"
-          >
-            {t('landing.signIn')}
+          <LandingGetAppButton id="landing-get-app-header" bg="secondary" size="sm">
+            {t('landing.getApp')}
             <ArrowUpRight size={16} aria-hidden />
-          </UIButton>
+          </LandingGetAppButton>
         </div>
       </header>
       <LandingProgress />

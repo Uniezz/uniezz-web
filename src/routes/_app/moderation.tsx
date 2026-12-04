@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { ModerationTab } from '@/@types';
 import { FaqPending } from '@/components/features/faq';
@@ -9,18 +9,13 @@ import {
   ModeratorList,
   ReportQueue,
 } from '@/components/features/moderation';
-import { myProfileQueryOptions, useMyProfile } from '@/hooks';
+import { useMyProfile } from '@/hooks';
 import { moderationSearchSchema } from '@/schemas';
 import { UISubTabs, UITopbar } from '@/ui/components';
-import { isAdmin, isStaff } from '@/utils';
+import { isAdmin } from '@/utils';
 
 export const Route = createFileRoute('/_app/moderation')({
   validateSearch: (search: Record<string, unknown>) => moderationSearchSchema.parse(search),
-  // Students never see the moderation tools; the backend answers them 403 anyway.
-  beforeLoad: async ({ context }) => {
-    const profile = await context.queryClient.ensureQueryData(myProfileQueryOptions());
-    if (!isStaff(profile)) throw redirect({ to: '/feed', replace: true });
-  },
   component: ModerationPage,
 });
 

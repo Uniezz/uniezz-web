@@ -13,8 +13,10 @@ export const APP_STORES = [
 ];
 
 // shared pages the app opens itself (see public/.well-known/apple-app-site-association); on a phone
-// they reach the web only without the app, so they go to its store instead
-const APP_LINK_PATH = /^\/(feed\/post|connections\/students|exams\/courses)\/[0-9a-f-]{36}\/?$/i;
+// they reach the web only without the app, so they go to its store instead. /get is the landing's
+// QR code: one link that opens the phone's own store.
+const APP_LINK_PATH =
+  /^\/((feed\/post|connections\/students|exams\/courses)\/[0-9a-f-]{36}|invite\/[^/]+|get)\/?$/i;
 
 export function appStoreFor(userAgent: string, pathname: string): string | undefined {
   if (!APP_LINK_PATH.test(pathname)) return undefined;
@@ -25,3 +27,6 @@ export function appStoreFor(userAgent: string, pathname: string): string | undef
       : undefined;
   return APP_STORES.find(({ name }) => name === store)?.href;
 }
+
+/** The store for this phone, or undefined on a computer: the landing's buttons open it directly. */
+export const phoneAppStore = () => appStoreFor(navigator.userAgent, '/get');

@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as ChildSafetyRouteImport } from './routes/child-safety'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as authFinishRouteImport } from './routes/(auth)/finish'
@@ -29,7 +28,6 @@ import { Route as AppModerationRouteImport } from './routes/_app/moderation'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppRewardsRouteImport } from './routes/_app/rewards'
 import { Route as AuthDoneRouteImport } from './routes/auth/done'
-import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 import { Route as AppChatIndexRouteImport } from './routes/_app/chat/index'
 import { Route as AppChatNewGroupRouteImport } from './routes/_app/chat/new-group'
 import { Route as AppConnectionsIndexRouteImport } from './routes/_app/connections/index'
@@ -61,11 +59,6 @@ const AppRoute = AppRouteImport.update({
 const ChildSafetyRoute = ChildSafetyRouteImport.update({
   id: '/child-safety',
   path: '/child-safety',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -141,11 +134,6 @@ const AppRewardsRoute = AppRewardsRouteImport.update({
 const AuthDoneRoute = AuthDoneRouteImport.update({
   id: '/auth/done',
   path: '/auth/done',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InviteCodeRoute = InviteCodeRouteImport.update({
-  id: '/invite/$code',
-  path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppChatIndexRoute = AppChatIndexRouteImport.update({
@@ -228,7 +216,6 @@ const AppFeedPostPostIdEditRoute = AppFeedPostPostIdEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/child-safety': typeof ChildSafetyRoute
-  '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/chat': typeof AppChatRouteRouteWithChildren
@@ -244,7 +231,6 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
-  '/invite/$code': typeof InviteCodeRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/chat/': typeof AppChatIndexRoute
   '/connections/': typeof AppConnectionsIndexRoute
@@ -263,7 +249,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/child-safety': typeof ChildSafetyRoute
-  '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/finish': typeof authFinishRoute
@@ -277,7 +262,6 @@ export interface FileRoutesByTo {
   '/profile': typeof AppProfileRoute
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
-  '/invite/$code': typeof InviteCodeRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/chat': typeof AppChatIndexRoute
   '/connections': typeof AppConnectionsIndexRoute
@@ -299,7 +283,6 @@ export interface FileRoutesById {
   '/(auth)': typeof authRouteRouteWithChildren
   '/_app': typeof AppRouteWithChildren
   '/child-safety': typeof ChildSafetyRoute
-  '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_app/chat': typeof AppChatRouteRouteWithChildren
@@ -315,7 +298,6 @@ export interface FileRoutesById {
   '/_app/profile': typeof AppProfileRoute
   '/_app/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
-  '/invite/$code': typeof InviteCodeRoute
   '/_app/chat/new-group': typeof AppChatNewGroupRoute
   '/_app/chat/': typeof AppChatIndexRoute
   '/_app/connections/': typeof AppConnectionsIndexRoute
@@ -336,7 +318,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/child-safety'
-    | '/onboarding'
     | '/privacy'
     | '/terms'
     | '/chat'
@@ -352,7 +333,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rewards'
     | '/auth/done'
-    | '/invite/$code'
     | '/chat/new-group'
     | '/chat/'
     | '/connections/'
@@ -371,7 +351,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/child-safety'
-    | '/onboarding'
     | '/privacy'
     | '/terms'
     | '/finish'
@@ -385,7 +364,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rewards'
     | '/auth/done'
-    | '/invite/$code'
     | '/chat/new-group'
     | '/chat'
     | '/connections'
@@ -406,7 +384,6 @@ export interface FileRouteTypes {
     | '/(auth)'
     | '/_app'
     | '/child-safety'
-    | '/onboarding'
     | '/privacy'
     | '/terms'
     | '/_app/chat'
@@ -422,7 +399,6 @@ export interface FileRouteTypes {
     | '/_app/profile'
     | '/_app/rewards'
     | '/auth/done'
-    | '/invite/$code'
     | '/_app/chat/new-group'
     | '/_app/chat/'
     | '/_app/connections/'
@@ -444,11 +420,9 @@ export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   ChildSafetyRoute: typeof ChildSafetyRoute
-  OnboardingRoute: typeof OnboardingRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   AuthDoneRoute: typeof AuthDoneRoute
-  InviteCodeRoute: typeof InviteCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -479,13 +453,6 @@ declare module '@tanstack/react-router' {
       path: '/child-safety'
       fullPath: '/child-safety'
       preLoaderRoute: typeof ChildSafetyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -591,13 +558,6 @@ declare module '@tanstack/react-router' {
       path: '/auth/done'
       fullPath: '/auth/done'
       preLoaderRoute: typeof AuthDoneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/invite/$code': {
-      id: '/invite/$code'
-      path: '/invite/$code'
-      fullPath: '/invite/$code'
-      preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/chat/': {
@@ -815,11 +775,9 @@ const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   ChildSafetyRoute: ChildSafetyRoute,
-  OnboardingRoute: OnboardingRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   AuthDoneRoute: AuthDoneRoute,
-  InviteCodeRoute: InviteCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
