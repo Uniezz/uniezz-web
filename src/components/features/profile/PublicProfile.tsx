@@ -98,7 +98,14 @@ export function PublicProfile({ profile }: PublicProfileProps) {
           )}
         >
           {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
-          <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6">
+          <div
+            className={cn(
+              'relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6',
+              // a darker glass card under the avatar and name keeps them readable on a light photo
+              profile.bannerUrl &&
+                'rounded-2xl border border-white-10 bg-black/40 px-4 pb-5 backdrop-blur-xl sm:px-6',
+            )}
+          >
             <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
               <img
                 src={profile.avatarUrl ?? '/app/avatar.png'}
@@ -109,9 +116,6 @@ export function PublicProfile({ profile }: PublicProfileProps) {
             <div
               className={cn(
                 'col-span-2 mt-4 min-w-0 space-y-3 max-lg:col-span-1 max-lg:w-full max-lg:text-center lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-2',
-                // a darker glass card keeps the text readable on a light photo
-                profile.bannerUrl &&
-                  'rounded-2xl border border-white-10 bg-black/40 p-4 backdrop-blur-xl lg:w-fit lg:max-w-full lg:px-6',
               )}
             >
               <h1
