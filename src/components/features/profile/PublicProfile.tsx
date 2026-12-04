@@ -92,7 +92,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
         </div>
         <div
           className={cn(
-            'px-4 pb-8 sm:px-8',
+            profile.bannerUrl ? 'p-2' : 'px-4 pb-8 sm:px-8',
             // the app's shadow for text over the photo
             profile.bannerUrl && 'text-shadow-[0_1px_8px_rgb(12_13_20/0.5)]',
           )}
@@ -103,10 +103,18 @@ export function PublicProfile({ profile }: PublicProfileProps) {
               'relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6',
               // a darker glass card under the avatar and name keeps them readable on a light photo
               profile.bannerUrl &&
-                'rounded-2xl border border-white-10 bg-black/40 px-4 pb-5 backdrop-blur-xl sm:px-6',
+                'rounded-2xl border border-white-10 bg-black/40 px-4 py-5 backdrop-blur-xl sm:px-6',
             )}
           >
-            <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
+            <div
+              className={cn(
+                'rounded-full lg:row-span-2',
+                // inside the glass card the avatar sits whole; without a banner it overlaps the cover
+                profile.bannerUrl
+                  ? 'self-center'
+                  : '-mt-10 self-start max-lg:-mt-14 max-lg:self-center lg:-mt-12',
+              )}
+            >
               <img
                 src={profile.avatarUrl ?? '/app/avatar.png'}
                 alt=""
