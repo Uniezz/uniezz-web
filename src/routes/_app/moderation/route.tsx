@@ -21,14 +21,16 @@ function ModerationLayout() {
   return (
     <div className="flex h-[calc(100svh-136px)] min-h-0 flex-col lg:h-[calc(100svh-56px)]">
       <UITopbar title={t(current.labelKey)} />
-      <UISubTabs
-        tabs={tabs.map(({ to, labelKey }) => ({ id: to, label: t(labelKey) }))}
-        value={current.to}
-        onChange={(to) => void navigate({ to, replace: true })}
-        label={t('moderation.title')}
-        idPrefix="moderation"
-        className="mb-4 scrollbar-hidden shrink-0 gap-4 overflow-x-auto lg:hidden [&>button]:whitespace-nowrap"
-      />
+      {tabs.length > 1 && (
+        <UISubTabs
+          tabs={tabs.map(({ to, labelKey }) => ({ id: to, label: t(labelKey) }))}
+          value={current.to}
+          onChange={(to) => void navigate({ to, replace: true })}
+          label={t('moderation.title')}
+          idPrefix="moderation"
+          className="mb-4 scrollbar-hidden shrink-0 gap-4 overflow-x-auto lg:hidden [&>button]:whitespace-nowrap"
+        />
+      )}
       <div className="flex min-h-0 flex-1 flex-col">
         <Outlet />
       </div>

@@ -1,18 +1,9 @@
-import {
-  CircleHelp,
-  Flag,
-  MessageCircle,
-  ScrollText,
-  ShieldCheck,
-  Trophy,
-  Users,
-} from 'lucide-react';
+import { Flag, MessageCircle, ScrollText, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { type NavGroup, type NavItem } from '@/@types';
 
 // The web is for moderators and admins only; students use the mobile app.
 const MODERATION_NAV: NavItem[] = [
   { to: '/moderation', labelKey: 'moderation.reports', leftIcon: Flag, exact: true },
-  { to: '/moderation/faq', labelKey: 'faq.title', leftIcon: CircleHelp },
 ];
 
 const ADMIN_NAV: NavItem[] = [
