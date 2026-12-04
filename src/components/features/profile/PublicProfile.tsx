@@ -41,12 +41,12 @@ export function PublicProfile({ profile }: PublicProfileProps) {
   return (
     <UIPanel className="profile-page overflow-hidden p-2">
       <div className="relative isolate overflow-hidden rounded-2xl">
-        {/* One banner runs down to the divider, so more of the photo shows. */}
+        {/* One banner runs down to the divider, lightly blurred as in the app; scaled so the blur leaves no pale edge. */}
         {profile.bannerUrl && (
           <img
             src={profile.bannerUrl}
             alt=""
-            className="absolute inset-0 -z-10 size-full object-cover"
+            className="absolute inset-0 -z-10 size-full scale-110 object-cover blur-xl"
           />
         )}
         <div
@@ -90,14 +90,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
             </div>
           )}
         </div>
-        <div className="relative px-4 pb-8 sm:px-8">
-          {/* Under the name the banner is blurred and dimmed, so the text stays readable. */}
-          {profile.bannerUrl && (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 to-black/70 backdrop-blur-2xl"
-            />
-          )}
+        <div className="px-4 pb-8 sm:px-8">
           {/* On a phone the avatar and name centre under the cover, as in the app's profile hero. */}
           <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 max-lg:grid-cols-1 max-lg:justify-items-center lg:gap-x-6">
             <div className="-mt-10 self-start rounded-full max-lg:-mt-14 max-lg:self-center lg:row-span-2 lg:-mt-12">
