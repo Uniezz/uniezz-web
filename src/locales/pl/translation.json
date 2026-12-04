@@ -171,8 +171,8 @@
   "auth": {
     "backToUniversities": "Wróć do wyboru uczelni",
     "brand": {
-      "description": "Aktualności, czat, zadania z poprzednich egzaminów i studenci lubelskich uczelni. Zaloguj się swoim kontem uczelnianym.",
-      "headline": "Wszyscy studenci Lublina w jednym miejscu.",
+      "description": "Panel dla moderatorów i administratorów uniezz. Studentów zapraszamy do aplikacji uniezz w App Store i Google Play.",
+      "headline": "Moderacja uniezz.",
       "privacy": "uniezz nie ma dostępu do twojego hasła uczelnianego i go nie przechowuje."
     },
     "errors": {
@@ -604,7 +604,7 @@
       "connectBody": "Dodaj zainteresowania, przejrzyj profile studentów i opublikuj pierwszy post.",
       "connectTitle": "Pokaż, co cię interesuje",
       "title": "Dołącz do uniezz.",
-      "universityBody": "Znajdź swoją uczelnię na stronie logowania.",
+      "universityBody": "Pobierz aplikację uniezz i wybierz w niej swoją uczelnię.",
       "universityTitle": "Wybierz uczelnię",
       "verifyBody": "Użyj metody dostępnej dla twojej uczelni: USOS lub kodu wysłanego na uczelniany e-mail.",
       "verifyTitle": "Zaloguj się"

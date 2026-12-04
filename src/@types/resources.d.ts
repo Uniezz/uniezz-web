@@ -173,8 +173,8 @@ export default interface Resources {
     "auth": {
       "backToUniversities": "Back to universities",
       "brand": {
-        "description": "Feed, chat, past exams and people from Lublin universities. Sign in with the account your university already gave you.",
-        "headline": "Every student in Lublin, one place.",
+        "description": "For uniezz moderators and admins. Students, get the uniezz app from the App Store or Google Play.",
+        "headline": "uniezz moderation.",
         "privacy": "uniezz never sees or stores your university password."
       },
       "deleteAccount": "Delete account",
@@ -603,7 +603,7 @@ export default interface Resources {
         "connectBody": "Add your interests, explore student profiles, and share your first post.",
         "connectTitle": "Make it yours",
         "title": "Join uniezz.",
-        "universityBody": "Find your university on the sign-in page.",
+        "universityBody": "Download the uniezz app and find your university there.",
         "universityTitle": "Choose your university",
         "verifyBody": "Use the sign-in method offered by your university: USOS or a code sent to your university email.",
         "verifyTitle": "Sign in"

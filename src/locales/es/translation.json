@@ -171,8 +171,8 @@
   "auth": {
     "backToUniversities": "Regreso a las universidades",
     "brand": {
-      "description": "Feed, chat, exámenes anteriores y gente de las universidades de Lublin. Inicia sesión con la cuenta que te dio tu universidad.",
-      "headline": "Cada estudiante de Lublin, un solo lugar.",
+      "description": "Panel para moderadores y administradores de uniezz. Si eres estudiante, descarga la app uniezz en App Store o Google Play.",
+      "headline": "Moderación de uniezz.",
       "privacy": "uniezz nunca ve ni almacena la contraseña de su universidad."
     },
     "errors": {
@@ -593,7 +593,7 @@
       "connectBody": "Agregue sus intereses, explore perfiles de estudiantes y comparta su primera publicación.",
       "connectTitle": "Hazlo tuyo",
       "title": "Únase a uniezz.",
-      "universityBody": "Encuentra tu universidad en la página de inicio de sesión.",
+      "universityBody": "Descarga la app uniezz y elige tu universidad en ella.",
       "universityTitle": "Elige tu universidad",
       "verifyBody": "Utilice el método de inicio de sesión que ofrece su universidad: USOS o un código enviado al correo electrónico de su universidad.",
       "verifyTitle": "Iniciar sesión"
