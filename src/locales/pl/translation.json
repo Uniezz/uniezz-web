@@ -560,8 +560,7 @@
     },
     "hero": {
       "headline": "Stare egzaminy, notatki i ludzie z twojej uczelni.",
-      "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci.",
-      "scroll": "Przewiń dalej"
+      "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci."
     },
     "map": {
       "count": "Uczelnie w uniezz: {{total}}.",

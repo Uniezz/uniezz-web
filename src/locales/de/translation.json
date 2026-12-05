@@ -548,8 +548,7 @@
     },
     "hero": {
       "headline": "Alte Prüfungen, Mitschriften und Leute von Ihrer Hochschule.",
-      "description": "Eine kostenlose App für Studierende der Lubliner Hochschulen. Anmeldung nur über USOS oder die Hochschul-E-Mail – hier sind nur Studierende.",
-      "scroll": "SCROLLEN SIE ZUM ENTDECKEN"
+      "description": "Eine kostenlose App für Studierende der Lubliner Hochschulen. Anmeldung nur über USOS oder die Hochschul-E-Mail – hier sind nur Studierende."
     },
     "map": {
       "count": "Hochschulen bei uniezz: {{total}}.",

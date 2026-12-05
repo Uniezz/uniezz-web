@@ -95,19 +95,6 @@
   background: transparent;
   color: var(--color-sky);
 }
-.landing-hero-bottom {
-  position: absolute;
-  bottom: 25px;
-  inset-inline: clamp(22px, 5vw, 80px);
-  display: flex;
-  justify-content: flex-end;
-  gap: 20px;
-  font-family: monospace;
-  font-size: 10px;
-  line-height: 1.5;
-  letter-spacing: 0.1em;
-  color: var(--color-secondary);
-}
 .landing-opening-stage {
   position: relative;
   isolation: isolate;
@@ -360,9 +347,6 @@
   }
 }
 @media (max-width: 639px) {
-  .landing-hero-bottom {
-    font-size: 9px;
-  }
   .landing-opening-intro {
     font-size: 16px;
   }

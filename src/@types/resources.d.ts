@@ -560,8 +560,7 @@ export default interface Resources {
       "getApp": "Get the app",
       "hero": {
         "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student.",
-        "headline": "Past exams, notes and people from your university.",
-        "scroll": "SCROLL TO EXPLORE"
+        "headline": "Past exams, notes and people from your university."
       },
       "map": {
         "count": "Universities on uniezz: {{total}}.",

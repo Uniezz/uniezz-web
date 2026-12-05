@@ -548,8 +548,7 @@
     },
     "hero": {
       "headline": "Past exams, notes and people from your university.",
-      "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student.",
-      "scroll": "SCROLL TO EXPLORE"
+      "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student."
     },
     "map": {
       "count": "Universities on uniezz: {{total}}.",

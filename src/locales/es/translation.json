@@ -549,8 +549,7 @@
     },
     "hero": {
       "headline": "Exámenes anteriores, apuntes y gente de tu universidad.",
-      "description": "Una app gratuita para estudiantes de las universidades de Lublin. Solo se entra con USOS o el correo de la universidad: aquí todos son estudiantes.",
-      "scroll": "DESPLÁCETE PARA EXPLORAR"
+      "description": "Una app gratuita para estudiantes de las universidades de Lublin. Solo se entra con USOS o el correo de la universidad: aquí todos son estudiantes."
     },
     "map": {
       "count": "Universidades en uniezz: {{total}}.",
