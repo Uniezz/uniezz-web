@@ -17,6 +17,21 @@
 .landing-page {
   --landing-line: #ffffff18;
 }
+/* No text selection or image dragging anywhere; fields stay editable and selectable. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img {
+  -webkit-user-drag: none;
+}
+input,
+textarea,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
 .landing-container {
   width: min(100%, 1440px);
   margin-inline: auto;
