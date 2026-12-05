@@ -8,7 +8,7 @@ import { UniversityMap } from '@/components/landing';
 import { LandingJoin } from '@/components/features/landing';
 import { LandingGetAppButton, LandingHero } from '@/components/features/landing';
 import { LandingTour } from '@/components/features/landing';
-import { useUniversities } from '@/hooks';
+import { useScrolledPast, useUniversities } from '@/hooks';
 import { UILanguageSwitcher } from '@/ui/components';
 import { ApiRequestError, signOut } from '@/api';
 import { myProfileQueryOptions } from '@/hooks';
@@ -38,13 +38,17 @@ export const Route = createFileRoute('/')({
   component: LandingPage,
 });
 
+/** Past the hero's headline, the capsule narrows to its content. */
+const HEADER_COMPACT_OFFSET = 160;
+
 function LandingPage() {
   const { t } = useTranslation();
   const { data: universities = [], isPending, isError } = useUniversities();
+  const isCompact = useScrolledPast(HEADER_COMPACT_OFFSET);
 
   return (
     <div className="landing-page bg-app min-h-svh overflow-x-clip text-white">
-      <header className="landing-header">
+      <header className="landing-header" data-compact={isCompact || undefined}>
         <Link
           to="/"
           className="flex items-center gap-0.5 text-xl font-semibold tracking-tight"
@@ -75,7 +79,9 @@ function LandingPage() {
           </a>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          <UILanguageSwitcher />
+          <div className="landing-lang">
+            <UILanguageSwitcher />
+          </div>
           <LandingGetAppButton id="landing-get-app-header" bg="secondary" size="sm">
             {t('landing.getApp')}
             <ArrowUpRight size={16} aria-hidden />

@@ -577,8 +577,8 @@ export default interface Resources {
         "zoomIn": "Zoom in",
         "zoomOut": "Zoom out"
       },
-      "navCommunity": "Explore uniezz",
-      "navJoin": "How to join",
+      "navCommunity": "Features",
+      "navJoin": "Join",
       "navigation": "Page sections",
       "scanQr": "Scan with your phone camera to get the app",
       "steps": {
