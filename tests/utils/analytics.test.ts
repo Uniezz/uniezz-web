@@ -3,6 +3,7 @@ import { QueryClient } from '@tanstack/react-query';
 import {
   analyticsPath,
   createAnalyticsMutationCache,
+  isTrackedPage,
   sanitizeAnalyticsEvent,
 } from '../../src/utils/analytics';
 
@@ -114,4 +115,16 @@ test('analytics errors never change the action result', async () => {
   });
   await expect(failure.execute(undefined)).rejects.toBe(original);
   client.clear();
+});
+
+test('only the landing and the legal pages are tracked, masked staff pages are not', () => {
+  for (const path of ['/', '/privacy', '/terms/', '/child-safety']) {
+    expect(isTrackedPage(null, path)).toBe(true);
+  }
+  for (const path of ['/moderation', '/login', '/feed/post/1', '/termsx']) {
+    expect(isTrackedPage(null, path)).toBe(false);
+  }
+  // a masked page: the address bar says `/`, history state holds the real page
+  expect(isTrackedPage({ __tempLocation: { pathname: '/moderation' } }, '/')).toBe(false);
+  expect(isTrackedPage({ __TSR_key: 'a' }, '/')).toBe(true);
 });

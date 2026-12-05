@@ -6,7 +6,11 @@ import { SkulletProvider } from 'skullet/react';
 import posthog from 'posthog-js';
 import { PostHogProvider } from '@posthog/react';
 import './schemas/env';
-import { createAnalyticsMutationCache, sanitizeAnalyticsEvent } from './utils/analytics';
+import {
+  createAnalyticsMutationCache,
+  isTrackedPage,
+  sanitizeAnalyticsEvent,
+} from './utils/analytics';
 import { showMutationProgress } from './utils/mutationProgress';
 import { showCoinRewards } from './utils/coinRewards';
 import { hideSplashWhenReady } from './utils/splash';
@@ -152,7 +156,11 @@ posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   mask_all_text: true,
   mask_all_element_attributes: true,
   disable_session_recording: true,
-  before_send: sanitizeAnalyticsEvent,
+  // feature flags still load everywhere; events leave only from the landing and the legal pages
+  before_send: [
+    (event) => (isTrackedPage(history.state, location.pathname) ? event : null),
+    sanitizeAnalyticsEvent,
+  ],
   // dev sends nothing; init still runs so feature flags resolve
   opt_out_capturing_by_default: import.meta.env.DEV,
 });

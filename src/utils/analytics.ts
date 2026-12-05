@@ -1,4 +1,4 @@
-import posthog, { type PostHog, type PostHogConfig } from 'posthog-js';
+import posthog, { type BeforeSendFn, type PostHog } from 'posthog-js';
 import { MutationCache } from '@tanstack/react-query';
 
 export function captureAnalytics(
@@ -30,7 +30,19 @@ function safeUrl(value: string): string {
   }
 }
 
-export const sanitizeAnalyticsEvent: NonNullable<PostHogConfig['before_send']> = (event) => {
+// The landing and the legal pages; the staff pages send nothing.
+const TRACKED_PATH = /^\/(privacy|terms|child-safety)?\/?$/;
+
+/**
+ * The page's real path. A masked page shows `/` in the address bar; TanStack Router keeps its real
+ * location in history state, already there when PostHog captures a page view on the history change.
+ */
+export function isTrackedPage(state: unknown, pathname: string): boolean {
+  const masked = (state as { __tempLocation?: { pathname?: unknown } } | null)?.__tempLocation;
+  return TRACKED_PATH.test(typeof masked?.pathname === 'string' ? masked.pathname : pathname);
+}
+
+export const sanitizeAnalyticsEvent: BeforeSendFn = (event) => {
   if (!event) return null;
   // SDK attribution properties may also contain the original callback URL.
   for (const properties of [event.properties, event.properties.$set, event.properties.$set_once]) {
