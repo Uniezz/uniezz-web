@@ -9,6 +9,8 @@ import { LandingFaqPreview } from './LandingFaqPreview';
 import { LandingCoinsPreview } from './LandingCoinsPreview';
 
 const chapters = [
+  { id: 'study', label: 'exams.title', Preview: LandingStudyPreview },
+  { id: 'faq', label: 'faq.title', Preview: LandingFaqPreview },
   { id: 'coins', label: 'rewards.title', Preview: LandingCoinsPreview },
   { id: 'feed', label: 'feed.title', Preview: LandingFeedPreview },
   {
@@ -22,8 +24,6 @@ const chapters = [
     Preview: LandingProfilePreview,
   },
   { id: 'chat', label: 'chat.title', Preview: LandingChatPreview },
-  { id: 'study', label: 'exams.title', Preview: LandingStudyPreview },
-  { id: 'faq', label: 'faq.title', Preview: LandingFaqPreview },
 ] as const;
 
 export function LandingTour() {
