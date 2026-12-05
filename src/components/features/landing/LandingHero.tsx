@@ -15,26 +15,21 @@ export function LandingHero() {
           </h1>
           <div className="landing-opening-intro">
             <p>{t('landing.hero.description')}</p>
+            {/* pills, not a dotted line: they wrap cleanly at any width */}
             <nav
               aria-label={t('landing.tour.navigation')}
-              className="mt-4 flex flex-wrap justify-center gap-x-2 gap-y-1 text-body text-white"
+              className="mt-5 flex flex-wrap justify-center gap-2"
             >
               {TOUR_CHAPTERS.map(({ id, label }, index) => (
-                <span key={id} className="flex items-center gap-x-2">
-                  {index > 0 && (
-                    <span aria-hidden className="text-white/40">
-                      ·
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => goToTourChapter(index)}
-                    data-ph-capture-attribute-label={t(label)}
-                    className="landing-text-link"
-                  >
-                    {t(label)}
-                  </button>
-                </span>
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => goToTourChapter(index)}
+                  data-ph-capture-attribute-label={t(label)}
+                  className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-detail text-white transition-colors hover:border-sky hover:text-sky focus-visible:outline-2 focus-visible:outline-blue"
+                >
+                  {t(label)}
+                </button>
               ))}
             </nav>
             <LandingGetAppButton
