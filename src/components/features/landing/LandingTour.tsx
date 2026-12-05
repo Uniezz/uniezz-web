@@ -57,7 +57,7 @@ export function LandingTour() {
     >
       <div className="landing-tour-stage landing-container">
         <div className="landing-tour-scenes">
-          {TOUR_CHAPTERS.map(({ id, label, Preview }, index) => (
+          {TOUR_CHAPTERS.map(({ id, Preview }, index) => (
             <article
               key={id}
               id={`tour-${id}`}
@@ -67,9 +67,6 @@ export function LandingTour() {
               inert={isPinned && activeStep !== index}
             >
               <div className="landing-tour-copy">
-                <p className="mb-5 flex flex-wrap items-center gap-3 text-xs">
-                  <span className="font-mono tracking-widest text-sky">{t(label)}</span>
-                </p>
                 <h2 className="landing-display">{t(`landing.tour.${id}.title`)}</h2>
                 <p className="mt-6 max-w-100 text-base leading-relaxed text-secondary">
                   {t(`landing.tour.${id}.body`)}
