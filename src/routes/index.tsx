@@ -57,7 +57,7 @@ function LandingPage() {
         >
           {/* The icon is the "u", so the wordmark reads as one word: [u]niezz. */}
           <img src="/favicon.png" alt="" className="size-9 rounded-lg" />
-          <span className="hidden sm:inline">{t('common.appName').toLowerCase().slice(1)}</span>
+          <span>{t('common.appName').toLowerCase().slice(1)}</span>
         </Link>
         <nav
           aria-label={t('landing.navigation')}
