@@ -547,14 +547,16 @@
       "statement": "Von Studenten für Studenten gebaut."
     },
     "hero": {
-      "caption": "Sehen Sie, worüber Studierende sprechen, oder posten Sie etwas Eigenes.",
-      "description": "Aufgaben aus früheren Prüfungen, Mitschriften und Antworten auf häufige Fragen – von Studierenden der Lubliner Hochschulen. Dazu Chat und neue Kontakte.",
+      "caption": "Eine Frage zu einer Prüfung, einer Lehrkraft oder dem Wohnheim – die Antworten bleiben unter dem Beitrag, auch für andere.",
+      "headline": "Alte Prüfungen, Mitschriften und Leute von Ihrer Hochschule.",
+      "description": "Eine kostenlose App für Studierende der Lubliner Hochschulen. Anmeldung nur über USOS oder die Hochschul-E-Mail – hier sind nur Studierende.",
       "scroll": "SCROLLEN SIE ZUM ENTDECKEN",
-      "serif": "In Lublin.",
-      "title": "Studentenleben."
+      "serif": "Antworten von denen, die schon bestanden haben.",
+      "title": "Fragen Sie."
     },
     "map": {
-      "description": "Finden Sie Ihre Universität und ihre Gebäude auf der Karte.",
+      "count": "Hochschulen bei uniezz: {{total}}.",
+      "description": "Finden Sie Ihre und deren Gebäude auf der Karte.",
       "empty": "Es sind noch keine Campusstandorte verfügbar.",
       "eyebrow": "LUBLINS UNIVERSITÄTEN. EINE KARTE.",
       "loading": "Campusstandorte werden geladen…",
@@ -562,7 +564,7 @@
       "noResults": "Keine passende Universität gefunden.",
       "searchLabel": "Durchsuchen Sie Universitäten und Fakultäten",
       "searchPlaceholder": "Suchen Sie nach einer Universität oder Adresse",
-      "title": "Lublin.",
+      "title": "Ihre Hochschule ist schon dabei.",
       "unavailable": "Campus-Standorte sind vorübergehend nicht verfügbar.",
       "zoomIn": "Vergrößern",
       "zoomOut": "Herauszoomen"
@@ -575,10 +577,6 @@
       "faqThree": "Wo finde ich meinen Stundenplan?",
       "faqTwo": "Wie erhalte ich einen Studierendenausweis?",
       "greeting": "Hallo!",
-      "interestCoffee": "Kaffee",
-      "interestMusic": "Musik",
-      "interestWalks": "Spaziergänge",
-      "inviteFriend": "Freund einladen",
       "materialOne": "Analysis · Übungsfragen",
       "messageOne": "Bibliothek nach dem Unterricht?",
       "messageThree": "Funktioniert für mich.",
@@ -602,26 +600,14 @@
         "body": "Schreiben Sie Kommilitonen und Freunden direkt oder in Gruppenchats.",
         "title": "Privat- und Gruppenchats."
       },
-      "coins": {
-        "body": "Like Beiträge und antworte, um Münzen zu bekommen. Für die täglichen Aufgaben gibt’s einen Bonus. Lade Freunde ein: Du bekommst 100 Münzen, sie 50.",
-        "title": "Sammle Münzen."
-      },
       "faq": {
         "body": "Antworten auf die Fragen, die Studierende am häufigsten stellen.",
         "title": "Fragen, alles an einem Ort."
-      },
-      "feed": {
-        "body": "Fragen Sie nach einer Prüfung, veröffentlichen Sie eine Veranstaltung oder teilen Sie Neuigkeiten von Ihrer Universität. Antworten bleiben unter dem Beitrag, sodass auch andere die Antwort finden können.",
-        "title": "Beiträge von Studierenden."
       },
       "navigation": "Entdecken Sie App-Funktionen",
       "people": {
         "body": "Suchen Sie nach einem Studenten anhand seines Namens und öffnen Sie sein Profil. Sehen Sie, was sie studieren und woran sie interessiert sind. Oder öffnen Sie „Leute“ und lernen Sie neue Menschen mit ähnlichen Interessen kennen.",
         "title": "Wer studiert hier noch?"
-      },
-      "profile": {
-        "body": "Schreiben Sie ein paar Worte über sich selbst und fügen Sie Ihre Interessen hinzu. Sie können wählen, ob Ihre E-Mail-Adresse, Fakultät und Studienjahr angezeigt werden sollen.",
-        "title": "Stellen Sie sich vor."
       },
       "study": {
         "body": "Lernmaterialien, die Studierende teilen, sowie Bewertungen von Kursen und Lehrkräften.",

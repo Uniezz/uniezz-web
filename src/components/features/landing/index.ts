@@ -1,6 +1,5 @@
 export * from './LandingCatPortrait';
 export * from './LandingChatPreview';
-export * from './LandingCoinsPreview';
 export * from './LandingFaqPreview';
 export * from './LandingFeedPreview';
 export * from './LandingGetAppButton';
@@ -8,7 +7,6 @@ export * from './LandingHero';
 export * from './LandingJoin';
 export * from './LandingJoinTitle';
 export * from './LandingPeoplePreview';
-export * from './LandingProfilePreview';
 export * from './LandingProgress';
 export * from './LandingStudyPreview';
 export * from './LandingTour';

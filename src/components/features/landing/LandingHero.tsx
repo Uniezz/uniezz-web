@@ -5,9 +5,6 @@ import { LandingFeedPreview } from './LandingFeedPreview';
 import { LandingGetAppButton } from './LandingGetAppButton';
 import { goToTourChapter, TOUR_CHAPTERS } from './LandingTour';
 
-// what uniezz is for, first: each opens its chapter of the tour below
-const HERO_CHAPTERS = ['study', 'faq', 'chat', 'people'];
-
 export function LandingHero() {
   const { t } = useTranslation();
   const { ref, activeStep, isPinned } = useLandingScroll(2);
@@ -15,8 +12,9 @@ export function LandingHero() {
     <section ref={ref} id="life" className="landing-opening" aria-labelledby="landing-title">
       <div className="landing-opening-stage">
         <div className="landing-opening-front" inert={isPinned && activeStep === 1}>
-          <h1 id="landing-title" className="landing-wordmark">
-            {t('common.appName').toLowerCase()}
+          {/* what uniezz gives, big; the name is in the header */}
+          <h1 id="landing-title" className="landing-display mb-6 max-w-[18ch]">
+            {t('landing.hero.headline')}
           </h1>
           <div className="landing-opening-intro">
             <p>{t('landing.hero.description')}</p>
@@ -24,25 +22,23 @@ export function LandingHero() {
               aria-label={t('landing.tour.navigation')}
               className="mt-4 flex flex-wrap justify-center gap-x-2 gap-y-1 text-body text-white"
             >
-              {TOUR_CHAPTERS.map((chapter, index) => ({ ...chapter, index }))
-                .filter(({ id }) => HERO_CHAPTERS.includes(id))
-                .map(({ id, label, index }, position) => (
-                  <span key={id} className="flex items-center gap-x-2">
-                    {position > 0 && (
-                      <span aria-hidden className="text-white/40">
-                        ·
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => goToTourChapter(index)}
-                      data-ph-capture-attribute-label={t(label)}
-                      className="landing-text-link"
-                    >
-                      {t(label)}
-                    </button>
-                  </span>
-                ))}
+              {TOUR_CHAPTERS.map(({ id, label }, index) => (
+                <span key={id} className="flex items-center gap-x-2">
+                  {index > 0 && (
+                    <span aria-hidden className="text-white/40">
+                      ·
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => goToTourChapter(index)}
+                    data-ph-capture-attribute-label={t(label)}
+                    className="landing-text-link"
+                  >
+                    {t(label)}
+                  </button>
+                </span>
+              ))}
             </nav>
             <LandingGetAppButton
               id="landing-get-app-hero"

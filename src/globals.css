@@ -123,14 +123,6 @@
   padding: 70px 22px 90px;
   text-align: center;
 }
-.landing-wordmark {
-  margin-block: 15px 30px;
-  font-size: clamp(100px, 23vw, 340px);
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.085em;
-  padding-right: 0.085em;
-}
 .landing-opening-intro {
   max-width: 430px;
   font-size: 17px;
@@ -402,7 +394,8 @@
     transform: translateY(calc((1 - var(--progress, 0)) * 35px));
   }
   .landing-tour {
-    height: 750svh;
+    /* about 100svh of scroll per chapter (TOUR_CHAPTERS) plus the pinned stage */
+    height: 450svh;
   }
   .landing-tour-stage {
     display: flex;

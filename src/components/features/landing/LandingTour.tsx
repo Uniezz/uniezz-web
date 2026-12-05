@@ -1,29 +1,15 @@
 import { useLandingScroll } from '@/hooks';
 import { LANDING_MOTION_QUERY } from '@/utils';
 import { useTranslation } from 'react-i18next';
-import { LandingFeedPreview } from './LandingFeedPreview';
 import { LandingPeoplePreview } from './LandingPeoplePreview';
-import { LandingProfilePreview } from './LandingProfilePreview';
 import { LandingChatPreview } from './LandingChatPreview';
 import { LandingStudyPreview } from './LandingStudyPreview';
 import { LandingFaqPreview } from './LandingFaqPreview';
-import { LandingCoinsPreview } from './LandingCoinsPreview';
 
 export const TOUR_CHAPTERS = [
   { id: 'study', label: 'exams.title', Preview: LandingStudyPreview },
   { id: 'faq', label: 'faq.title', Preview: LandingFaqPreview },
-  { id: 'coins', label: 'rewards.title', Preview: LandingCoinsPreview },
-  { id: 'feed', label: 'feed.title', Preview: LandingFeedPreview },
-  {
-    id: 'people',
-    label: 'connections.title',
-    Preview: LandingPeoplePreview,
-  },
-  {
-    id: 'profile',
-    label: 'app.profile',
-    Preview: LandingProfilePreview,
-  },
+  { id: 'people', label: 'connections.title', Preview: LandingPeoplePreview },
   { id: 'chat', label: 'chat.title', Preview: LandingChatPreview },
 ] as const;
 

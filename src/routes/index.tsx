@@ -95,8 +95,8 @@ function LandingPage() {
       <main>
         <LandingHero />
         <LandingTour />
-        <LandingUnicat />
         <UniversityMap universities={universities} isLoading={isPending} isError={isError} />
+        <LandingUnicat />
         <LandingJoin />
       </main>
     </div>

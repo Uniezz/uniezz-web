@@ -559,14 +559,16 @@
       "statement": "Od studentów dla studentów."
     },
     "hero": {
-      "caption": "Sprawdź, o czym rozmawiają studenci, lub dodaj własny post.",
-      "description": "Zadania z poprzednich egzaminów, notatki i odpowiedzi na częste pytania — od studentów lubelskich uczelni. Do tego czat i nowe znajomości.",
+      "caption": "Pytanie o egzamin, prowadzącego czy akademik — odpowiedzi zostają pod postem i znajdą je też inni.",
+      "headline": "Stare egzaminy, notatki i ludzie z twojej uczelni.",
+      "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci.",
       "scroll": "Przewiń dalej",
-      "serif": "W Lublinie.",
-      "title": "Studenckie życie."
+      "serif": "Odpowiedzą ci, którzy już zdali.",
+      "title": "Zapytaj."
     },
     "map": {
-      "description": "Znajdź swoją uczelnię i jej budynki na mapie.",
+      "count": "Uczelnie w uniezz: {{total}}.",
+      "description": "Znajdź swoją i jej budynki na mapie.",
       "empty": "Nie dodano jeszcze lokalizacji budynków uczelni.",
       "eyebrow": "Lubelskie uczelnie na jednej mapie",
       "loading": "Wczytywanie lokalizacji budynków uczelni…",
@@ -574,7 +576,7 @@
       "noResults": "Nie znaleziono pasującej uczelni.",
       "searchLabel": "Szukaj uczelni i wydziałów",
       "searchPlaceholder": "Szukaj uczelni lub adresu",
-      "title": "Lublin.",
+      "title": "Twoja uczelnia już tu jest.",
       "unavailable": "Lokalizacje budynków uczelni są chwilowo niedostępne.",
       "zoomIn": "Przybliż mapę",
       "zoomOut": "Oddal mapę"
@@ -587,10 +589,6 @@
       "faqThree": "Gdzie znajdę plan zajęć?",
       "faqTwo": "Jak zdobyć legitymację studencką?",
       "greeting": "Cześć!",
-      "interestCoffee": "Kawa",
-      "interestMusic": "Muzyka",
-      "interestWalks": "Spacery",
-      "inviteFriend": "Zaproś znajomego",
       "materialOne": "Analiza matematyczna · zadania",
       "messageOne": "Biblioteka po zajęciach?",
       "messageThree": "Pasuje mi.",
@@ -614,26 +612,14 @@
         "body": "Pisz do znajomych i osób z grupy — prywatnie lub na czatach grupowych.",
         "title": "Wiadomości i czaty grupowe."
       },
-      "coins": {
-        "body": "Polub posty i odpowiadaj, żeby dostawać monety. Za codzienne zadania jest bonus. Zaproś znajomego: Ty dostajesz 100 monet, a on 50.",
-        "title": "Zbieraj monety."
-      },
       "faq": {
         "body": "Znajdź odpowiedzi na pytania, które studenci zadają najczęściej.",
         "title": "Pytania w jednym miejscu."
-      },
-      "feed": {
-        "body": "Zapytaj o egzamin, udostępnij wydarzenie lub napisz, co słychać na uczelni. Odpowiedzi zostają pod postem, więc inni też mogą z nich skorzystać.",
-        "title": "Posty studentów."
       },
       "navigation": "Poznaj funkcje aplikacji",
       "people": {
         "body": "Wyszukaj studenta po imieniu lub nazwisku i otwórz jego profil. Sprawdź, co studiuje i czym się interesuje. Albo otwórz zakładkę Poznaj i znajdź osoby o podobnych zainteresowaniach.",
         "title": "Kto jeszcze tu studiuje?"
-      },
-      "profile": {
-        "body": "Napisz kilka słów o sobie i dodaj zainteresowania. Wybierz, czy chcesz pokazać swój e-mail, wydział i rok studiów.",
-        "title": "Przedstaw się."
       },
       "study": {
         "body": "Materiały udostępnione przez studentów oraz oceny zajęć i prowadzących.",

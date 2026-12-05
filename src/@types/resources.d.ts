@@ -559,14 +559,16 @@ export default interface Resources {
       },
       "getApp": "Get the app",
       "hero": {
-        "caption": "See what students are talking about, or post something of your own.",
-        "description": "Past exam tasks, notes and answers to common questions, from students of Lublin universities. Plus chat and new people to meet.",
+        "caption": "A question about an exam, a lecturer or the dorm: answers stay under the post, so others find them too.",
+        "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student.",
+        "headline": "Past exams, notes and people from your university.",
         "scroll": "SCROLL TO EXPLORE",
-        "serif": "In Lublin.",
-        "title": "Student life."
+        "serif": "Answers from those who passed.",
+        "title": "Ask."
       },
       "map": {
-        "description": "Find your university and its buildings on the map.",
+        "count": "Universities on uniezz: {{total}}.",
+        "description": "Find yours and its buildings on the map.",
         "empty": "No campus locations are available yet.",
         "eyebrow": "LUBLIN'S UNIVERSITIES. ONE MAP.",
         "loading": "Loading campus locations…",
@@ -574,7 +576,7 @@ export default interface Resources {
         "noResults": "No matching university found.",
         "searchLabel": "Search universities and faculties",
         "searchPlaceholder": "Search a university or address",
-        "title": "Lublin.",
+        "title": "Your university is already here.",
         "unavailable": "Campus locations are temporarily unavailable.",
         "zoomIn": "Zoom in",
         "zoomOut": "Zoom out"
@@ -587,10 +589,6 @@ export default interface Resources {
         "faqThree": "Where can I find my timetable?",
         "faqTwo": "How do I get a student ID?",
         "greeting": "Hi!",
-        "interestCoffee": "Coffee",
-        "interestMusic": "Music",
-        "interestWalks": "Walks",
-        "inviteFriend": "Invite a friend",
         "materialOne": "Calculus · practice questions",
         "messageOne": "Library after class?",
         "messageThree": "Works for me.",
@@ -613,26 +611,14 @@ export default interface Resources {
           "body": "Message classmates and friends one-on-one or in group chats.",
           "title": "Private and group chats."
         },
-        "coins": {
-          "body": "Like posts and reply to get coins. Finish the daily quests for a bonus. Invite a friend and you get 100 coins, they get 50.",
-          "title": "Earn coins."
-        },
         "faq": {
           "body": "Find answers to the questions students ask most.",
           "title": "Questions, all in one place."
-        },
-        "feed": {
-          "body": "Ask about an exam, post an event, or share news from your university. Replies stay under the post, so others can find the answer too.",
-          "title": "Posts from students."
         },
         "navigation": "Explore app features",
         "people": {
           "body": "Search for a student by name and open their profile. See what they study and what they’re interested in. Or open Meet to find new people with similar interests.",
           "title": "Who else studies here?"
-        },
-        "profile": {
-          "body": "Write a few words about yourself and add your interests. You can choose whether to show your email, faculty, and year of study.",
-          "title": "Introduce yourself."
         },
         "study": {
           "body": "Find study materials shared by students, and rate courses and lecturers.",
