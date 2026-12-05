@@ -9,4 +9,3 @@ export * from './profile';
 export * from './report';
 export * from './routeSearch';
 export * from './challenges';
-export * from './moderation';

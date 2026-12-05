@@ -171,8 +171,8 @@
   "auth": {
     "backToUniversities": "Wróć do wyboru uczelni",
     "brand": {
-      "description": "Aktualności, czat, zadania z poprzednich egzaminów i studenci lubelskich uczelni. Zaloguj się swoim kontem uczelnianym.",
-      "headline": "Wszyscy studenci Lublina w jednym miejscu.",
+      "description": "Panel dla moderatorów i administratorów uniezz. Studentów zapraszamy do aplikacji uniezz w App Store i Google Play.",
+      "headline": "Moderacja uniezz.",
       "privacy": "uniezz nie ma dostępu do twojego hasła uczelnianego i go nie przechowuje."
     },
     "errors": {
@@ -209,6 +209,7 @@
     "university": "uczelnię",
     "passwordPrivacy": "uniezz nigdy nie widzi Twojego hasła do uczelni.",
     "signInError": "Nie udało się zalogować.",
+    "staffOnly": "Ta strona jest tylko dla moderatorów uniezz. Zaloguj się w aplikacji uniezz.",
     "logOut": "Wyloguj",
     "deleteAccount": "Usuń konto",
     "deleteAccountTitle": "Usunąć konto?",
@@ -553,20 +554,17 @@
   "landing": {
     "appsDownload": "Pobierz z",
     "appsSoon": "Wkrótce",
-    "findPeople": "Poznaj innych studentów",
     "footer": {
       "copyright": "© 2026 uniezz. Do zobaczenia.",
       "statement": "Od studentów dla studentów."
     },
     "hero": {
-      "caption": "Sprawdź, o czym rozmawiają studenci, lub dodaj własny post.",
-      "description": "Poznaj studentów lubelskich uczelni. Zadawaj pytania, udostępniaj wydarzenia i poznawaj ludzi spoza swojej grupy.",
-      "scroll": "Przewiń dalej",
-      "serif": "W Lublinie.",
-      "title": "Studenckie życie."
+      "headline": "Stare egzaminy, notatki i ludzie z twojej uczelni.",
+      "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci."
     },
     "map": {
-      "description": "Znajdź swoją uczelnię i jej budynki na mapie.",
+      "count": "Uczelnie w uniezz: {{total}}.",
+      "description": "Znajdź swoją i jej budynki na mapie.",
       "empty": "Nie dodano jeszcze lokalizacji budynków uczelni.",
       "eyebrow": "Lubelskie uczelnie na jednej mapie",
       "loading": "Wczytywanie lokalizacji budynków uczelni…",
@@ -574,7 +572,7 @@
       "noResults": "Nie znaleziono pasującej uczelni.",
       "searchLabel": "Szukaj uczelni i wydziałów",
       "searchPlaceholder": "Szukaj uczelni lub adresu",
-      "title": "Lublin.",
+      "title": "Twoja uczelnia już tu jest.",
       "unavailable": "Lokalizacje budynków uczelni są chwilowo niedostępne.",
       "zoomIn": "Przybliż mapę",
       "zoomOut": "Oddal mapę"
@@ -587,23 +585,18 @@
       "faqThree": "Gdzie znajdę plan zajęć?",
       "faqTwo": "Jak zdobyć legitymację studencką?",
       "greeting": "Cześć!",
-      "interestCoffee": "Kawa",
-      "interestMusic": "Muzyka",
-      "interestWalks": "Spacery",
-      "inviteFriend": "Zaproś znajomego",
       "materialOne": "Analiza matematyczna · zadania",
       "messageOne": "Biblioteka po zajęciach?",
       "messageThree": "Pasuje mi.",
-      "messageTwo": "O 16? Mam notatki.",
-      "question": "Ktoś się dziś wieczorem uczy?",
-      "reply": "Biblioteka o 18?"
+      "messageTwo": "O 16? Mam notatki."
     },
-    "signIn": "Zaloguj się",
+    "getApp": "Pobierz aplikację",
+    "scanQr": "Zeskanuj aparatem telefonu, aby pobrać aplikację",
     "steps": {
       "connectBody": "Dodaj zainteresowania, przejrzyj profile studentów i opublikuj pierwszy post.",
       "connectTitle": "Pokaż, co cię interesuje",
       "title": "Dołącz do uniezz.",
-      "universityBody": "Znajdź swoją uczelnię na stronie logowania.",
+      "universityBody": "Pobierz aplikację uniezz i wybierz w niej swoją uczelnię.",
       "universityTitle": "Wybierz uczelnię",
       "verifyBody": "Użyj metody dostępnej dla twojej uczelni: USOS lub kodu wysłanego na uczelniany e-mail.",
       "verifyTitle": "Zaloguj się"
@@ -613,26 +606,14 @@
         "body": "Pisz do znajomych i osób z grupy — prywatnie lub na czatach grupowych.",
         "title": "Wiadomości i czaty grupowe."
       },
-      "coins": {
-        "body": "Polub posty i odpowiadaj, żeby dostawać monety. Za codzienne zadania jest bonus. Zaproś znajomego: Ty dostajesz 100 monet, a on 50.",
-        "title": "Zbieraj monety."
-      },
       "faq": {
         "body": "Znajdź odpowiedzi na pytania, które studenci zadają najczęściej.",
         "title": "Pytania w jednym miejscu."
-      },
-      "feed": {
-        "body": "Zapytaj o egzamin, udostępnij wydarzenie lub napisz, co słychać na uczelni. Odpowiedzi zostają pod postem, więc inni też mogą z nich skorzystać.",
-        "title": "Posty studentów."
       },
       "navigation": "Poznaj funkcje aplikacji",
       "people": {
         "body": "Wyszukaj studenta po imieniu lub nazwisku i otwórz jego profil. Sprawdź, co studiuje i czym się interesuje. Albo otwórz zakładkę Poznaj i znajdź osoby o podobnych zainteresowaniach.",
         "title": "Kto jeszcze tu studiuje?"
-      },
-      "profile": {
-        "body": "Napisz kilka słów o sobie i dodaj zainteresowania. Wybierz, czy chcesz pokazać swój e-mail, wydział i rok studiów.",
-        "title": "Przedstaw się."
       },
       "study": {
         "body": "Materiały udostępnione przez studentów oraz oceny zajęć i prowadzących.",
@@ -640,7 +621,6 @@
       }
     },
     "unicat": {
-      "action": "Dlaczego uniezz?",
       "name": "cazy",
       "nav": "Poznaj kota cazy",
       "note": "Ekipa uniezz go lubi. Ty też go polubisz :)",

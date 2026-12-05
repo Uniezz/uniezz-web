@@ -2,7 +2,6 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/r
 import type { ProfileLanguage, UpdateMeBody } from '@/@types';
 import {
   addMyProfilePhoto,
-  completeMyOnboarding,
   deleteMyProfile,
   deleteMyProfilePhoto,
   getMyProfile,
@@ -42,25 +41,6 @@ export function useUpdateProfileLanguage() {
     // LNG_OPTIONS lists exactly the profile languages.
     mutationFn: (language: string) => updateMyProfile({ language: language as ProfileLanguage }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['profile', 'me'] }),
-  });
-}
-
-export function useCompleteOnboarding() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    meta: { analyticsAction: 'onboarding_complete' },
-    mutationFn: completeMyOnboarding,
-    onSuccess: () => {
-      // Set it right away so the /onboarding guard redirects without waiting for a refetch.
-      queryClient.setQueryData(
-        myProfileQueryOptions().queryKey,
-        (profile) =>
-          profile && { ...profile, onboardedAt: profile.onboardedAt ?? new Date().toISOString() },
-      );
-      void queryClient.invalidateQueries({ queryKey: ['profile', 'me'] });
-      // Onboarded students now appear in the student list.
-      void queryClient.invalidateQueries({ queryKey: ['profiles'] });
-    },
   });
 }
 

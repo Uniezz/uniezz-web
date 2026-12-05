@@ -13,12 +13,7 @@ import {
 } from '@/utils';
 
 /** Lets a new student apply a friend's invite code; an /invite link opened while signed in prefills it. */
-export function RedeemInviteForm({
-  isPlain = false,
-}: {
-  /** Just the field and the button, where the page's title asks for the code, as in onboarding. */
-  isPlain?: boolean;
-}) {
+export function RedeemInviteForm() {
   const { t } = useTranslation();
   const { data: profile } = useMyProfile();
   const [code, setCode] = useState(() => getInviteCode() ?? '');
@@ -53,32 +48,6 @@ export function RedeemInviteForm({
         .replace(/[^a-z0-9]/gi, '')
         .toUpperCase()
         .slice(0, INVITE_CODE_LENGTH),
-    );
-  if (isPlain)
-    return (
-      <form onSubmit={(event) => void submit(event)} className="flex gap-2">
-        <input
-          id="redeem-invite-code"
-          aria-label={t('rewards.redeemTitle')}
-          className="app-control min-w-0 flex-1 font-mono tracking-widest uppercase"
-          value={code}
-          placeholder="A1B2C3D"
-          enterKeyHint="done"
-          onChange={(event) => handleCodeChange(event.target.value)}
-          maxLength={INVITE_CODE_LENGTH}
-          autoComplete="off"
-          spellCheck={false}
-          disabled={isPending}
-        />
-        <UIButton
-          type="submit"
-          bg="coin"
-          size="sm"
-          disabled={isPending || code.length !== INVITE_CODE_LENGTH}
-        >
-          {t('rewards.redeemSubmit')}
-        </UIButton>
-      </form>
     );
   if (isPhone) {
     // the mobile app's RedeemInviteCard: title and hint over a full-width field and button

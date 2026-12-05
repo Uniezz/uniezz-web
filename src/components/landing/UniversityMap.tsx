@@ -53,6 +53,9 @@ export function UniversityMap({
         <div className="landing-map-heading landing-container">
           <h2 className="landing-display">{t('landing.map.title')}</h2>
           <p className="mt-4 max-w-100 text-body leading-relaxed text-secondary">
+            {/* `total`, not `count`: one sentence for every number, with no plural forms */}
+            {universities.length > 0 &&
+              `${t('landing.map.count', { total: universities.length })} `}
             {t('landing.map.description')}
           </p>
         </div>

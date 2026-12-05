@@ -97,6 +97,10 @@ const routeMasks = [
   createRouteMask({ routeTree, from: '/follows', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/guide', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/moderation', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/moderators', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/log', to: '/', search: () => ({}) }),
+  createRouteMask({ routeTree, from: '/moderation/challenges', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/profile', to: '/', search: () => ({}) }),
   createRouteMask({ routeTree, from: '/rewards', to: '/', search: () => ({}) }),
 ];
@@ -122,7 +126,7 @@ function UnknownRouteRedirect() {
   if (isPending) return null;
   return (
     <Navigate
-      to={error instanceof ApiRequestError && error.status === 401 ? '/' : '/feed'}
+      to={error instanceof ApiRequestError && error.status === 401 ? '/' : '/moderation'}
       replace
     />
   );

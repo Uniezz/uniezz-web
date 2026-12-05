@@ -173,8 +173,8 @@ export default interface Resources {
     "auth": {
       "backToUniversities": "Back to universities",
       "brand": {
-        "description": "Feed, chat, past exams and people from Lublin universities. Sign in with the account your university already gave you.",
-        "headline": "Every student in Lublin, one place.",
+        "description": "For uniezz moderators and admins. Students, get the uniezz app from the App Store or Google Play.",
+        "headline": "uniezz moderation.",
         "privacy": "uniezz never sees or stores your university password."
       },
       "deleteAccount": "Delete account",
@@ -214,6 +214,7 @@ export default interface Resources {
       "passwordPrivacy": "uniezz never sees your university password.",
       "reauthenticateToDelete": "Sign in again, then try deleting your account.",
       "signInError": "Couldn’t sign in.",
+      "staffOnly": "This website is for uniezz moderators only. Use the uniezz app to sign in.",
       "universitiesLoadError": "Couldn’t load universities. Try again.",
       "university": "university"
     },
@@ -552,20 +553,18 @@ export default interface Resources {
     "landing": {
       "appsDownload": "Download on the",
       "appsSoon": "Coming soon",
-      "findPeople": "Find your people",
       "footer": {
         "copyright": "© 2026 uniezz. See you around.",
         "statement": "Built by students, for students."
       },
+      "getApp": "Get the app",
       "hero": {
-        "caption": "See what students are talking about, or post something of your own.",
-        "description": "Meet students from Lublin universities. Ask questions, share events, and find people beyond your class.",
-        "scroll": "SCROLL TO EXPLORE",
-        "serif": "In Lublin.",
-        "title": "Student life."
+        "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student.",
+        "headline": "Past exams, notes and people from your university."
       },
       "map": {
-        "description": "Find your university and its buildings on the map.",
+        "count": "Universities on uniezz: {{total}}.",
+        "description": "Find yours and its buildings on the map.",
         "empty": "No campus locations are available yet.",
         "eyebrow": "LUBLIN'S UNIVERSITIES. ONE MAP.",
         "loading": "Loading campus locations…",
@@ -573,7 +572,7 @@ export default interface Resources {
         "noResults": "No matching university found.",
         "searchLabel": "Search universities and faculties",
         "searchPlaceholder": "Search a university or address",
-        "title": "Lublin.",
+        "title": "Your university is already here.",
         "unavailable": "Campus locations are temporarily unavailable.",
         "zoomIn": "Zoom in",
         "zoomOut": "Zoom out"
@@ -586,23 +585,17 @@ export default interface Resources {
         "faqThree": "Where can I find my timetable?",
         "faqTwo": "How do I get a student ID?",
         "greeting": "Hi!",
-        "interestCoffee": "Coffee",
-        "interestMusic": "Music",
-        "interestWalks": "Walks",
-        "inviteFriend": "Invite a friend",
         "materialOne": "Calculus · practice questions",
         "messageOne": "Library after class?",
         "messageThree": "Works for me.",
-        "messageTwo": "At 4? I’ve got the notes.",
-        "question": "Anyone studying tonight?",
-        "reply": "Library at 6?"
+        "messageTwo": "At 4? I’ve got the notes."
       },
-      "signIn": "Sign in",
+      "scanQr": "Scan with your phone camera to get the app",
       "steps": {
         "connectBody": "Add your interests, explore student profiles, and share your first post.",
         "connectTitle": "Make it yours",
         "title": "Join uniezz.",
-        "universityBody": "Find your university on the sign-in page.",
+        "universityBody": "Download the uniezz app and find your university there.",
         "universityTitle": "Choose your university",
         "verifyBody": "Use the sign-in method offered by your university: USOS or a code sent to your university email.",
         "verifyTitle": "Sign in"
@@ -612,26 +605,14 @@ export default interface Resources {
           "body": "Message classmates and friends one-on-one or in group chats.",
           "title": "Private and group chats."
         },
-        "coins": {
-          "body": "Like posts and reply to get coins. Finish the daily quests for a bonus. Invite a friend and you get 100 coins, they get 50.",
-          "title": "Earn coins."
-        },
         "faq": {
           "body": "Find answers to the questions students ask most.",
           "title": "Questions, all in one place."
-        },
-        "feed": {
-          "body": "Ask about an exam, post an event, or share news from your university. Replies stay under the post, so others can find the answer too.",
-          "title": "Posts from students."
         },
         "navigation": "Explore app features",
         "people": {
           "body": "Search for a student by name and open their profile. See what they study and what they’re interested in. Or open Meet to find new people with similar interests.",
           "title": "Who else studies here?"
-        },
-        "profile": {
-          "body": "Write a few words about yourself and add your interests. You can choose whether to show your email, faculty, and year of study.",
-          "title": "Introduce yourself."
         },
         "study": {
           "body": "Find study materials shared by students, and rate courses and lecturers.",
@@ -639,7 +620,6 @@ export default interface Resources {
         }
       },
       "unicat": {
-        "action": "Why uniezz?",
         "name": "cazy",
         "nav": "Meet cazy",
         "note": "The uniezz team likes him. You will too :)",

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
+import { phoneAppStore } from '@/utils';
 import { LandingJoinTitle } from './LandingJoinTitle';
 
 export function LandingJoin() {
@@ -24,6 +25,17 @@ export function LandingJoin() {
         <div className="landing-join-invitation">
           <p className="landing-join-statement">{t('landing.footer.statement')}</p>
           <LandingJoinTitle />
+          {/* a computer can't install the app: the phone scans /get, which opens its own store */}
+          {!phoneAppStore() && (
+            <figure id="join-qr" className="mt-10 flex flex-col items-center gap-3">
+              <img
+                src="/get-app-qr.svg"
+                alt={t('landing.scanQr')}
+                className="size-40 rounded-2xl bg-white p-2"
+              />
+              <figcaption className="text-body text-secondary">{t('landing.scanQr')}</figcaption>
+            </figure>
+          )}
         </div>
         <footer className="landing-join-footer flex-wrap">
           <span>{t('common.appName').toLowerCase()}</span>

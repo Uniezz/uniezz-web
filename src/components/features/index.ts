@@ -5,4 +5,3 @@ export * from './feed';
 export * from './connections';
 export * from './landing';
 export * from './reports';
-export * from './onboarding';

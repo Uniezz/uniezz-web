@@ -1,72 +1,55 @@
 import {
-  BookOpen,
-  CircleHelp,
-  Info,
-  LibraryBig,
+  Flag,
   MessageCircle,
-  House,
   Newspaper,
+  ScrollText,
   ShieldCheck,
-  Sparkles,
+  Trophy,
   Users,
 } from 'lucide-react';
-// Direct path: the components barrel imports these utils back.
-import { UICoin } from '@/ui/components/UICoin';
 import { type NavGroup, type NavItem } from '@/@types';
 
-const MAIN_NAV: NavItem[] = [
-  { to: '/feed', labelKey: 'feed.title', leftIcon: House },
-  { to: '/chat', labelKey: 'chat.title', leftIcon: MessageCircle },
-  { to: '/connections', labelKey: 'connections.title', leftIcon: Users },
-  { to: '/rewards', labelKey: 'rewards.title', leftIcon: UICoin, tone: 'amber' },
+// The web is for moderators and admins only; students use the mobile app.
+const MODERATION_NAV: NavItem[] = [
+  { to: '/moderation', labelKey: 'moderation.reports', leftIcon: Flag, exact: true },
 ];
 
-const ACADEMICS_NAV: NavItem[] = [
-  { to: '/exams', labelKey: 'exams.title', leftIcon: BookOpen },
-  { to: '/faq', labelKey: 'faq.title', leftIcon: CircleHelp },
+const ADMIN_NAV: NavItem[] = [
+  { to: '/moderation/moderators', labelKey: 'moderation.moderators', leftIcon: ShieldCheck },
+  { to: '/moderation/log', labelKey: 'moderation.log', leftIcon: ScrollText },
+  { to: '/moderation/challenges', labelKey: 'moderation.challenges', leftIcon: Trophy },
 ];
 
-const MODERATION_NAV: NavItem = {
-  to: '/moderation',
-  labelKey: 'moderation.title',
-  leftIcon: ShieldCheck,
+const STUDENTS_NAV: NavItem = {
+  to: '/connections/students',
+  labelKey: 'app.students',
+  leftIcon: Users,
 };
 
-export const NAV_GROUPS: NavGroup[] = [
-  { items: MAIN_NAV },
-  { section: 'academics', items: ACADEMICS_NAV },
+const FEED_NAV: NavItem = { to: '/feed', labelKey: 'feed.title', leftIcon: Newspaper };
+
+const CHAT_NAV: NavItem = { to: '/chat', labelKey: 'chat.title', leftIcon: MessageCircle };
+
+/** The moderation tools a moderator gets; an admin also gets the admin-only ones. */
+export const moderationNav = (admin: boolean) =>
+  admin ? [...MODERATION_NAV, ...ADMIN_NAV] : MODERATION_NAV;
+
+/** `chatEnabled`: the `chat` feature flag. */
+export const getNavigationGroups = (admin: boolean, chatEnabled: boolean): NavGroup[] => [
+  { items: moderationNav(admin) },
+  {
+    section: 'people',
+    items: chatEnabled ? [FEED_NAV, CHAT_NAV, STUDENTS_NAV] : [FEED_NAV, STUDENTS_NAV],
+  },
 ];
 
-/** `staff`: moderators and admins also get the moderation tools, after the academics items. */
-export function getNavigationGroups(chatEnabled: boolean, staff = false): NavGroup[] {
-  const groups = staff
-    ? NAV_GROUPS.map((group) =>
-        group.section === 'academics'
-          ? { ...group, items: [...group.items, MODERATION_NAV] }
-          : group,
-      )
-    : NAV_GROUPS;
-  if (chatEnabled) return groups;
-  return groups
-    .map(({ items, ...group }) => ({
-      ...group,
-      items: items.filter(({ to }) => to !== '/chat'),
-    }))
-    .filter(({ items }) => items.length > 0);
-}
-
-// The phone's bottom tabs: the mobile app's tab icons and labels. Rewards open from the profile avatar, moderation from the profile.
-const BOTTOM_TABS: NavItem[] = [
-  { to: '/feed', labelKey: 'tabs.feed', leftIcon: Newspaper },
-  { to: '/chat', labelKey: 'tabs.chat', leftIcon: MessageCircle },
-  { to: '/connections', labelKey: 'tabs.connections', leftIcon: Sparkles },
-  { to: '/exams', labelKey: 'tabs.exams', leftIcon: LibraryBig },
-  { to: '/faq', labelKey: 'tabs.faq', leftIcon: Info },
+// A phone has no sidebar: its tab bar opens moderation, whose tabs switch the tools.
+export const getBottomTabs = (chatEnabled: boolean): NavItem[] => [
+  { to: '/moderation', labelKey: 'moderation.title', leftIcon: ShieldCheck },
+  FEED_NAV,
+  ...(chatEnabled ? [CHAT_NAV] : []),
+  STUDENTS_NAV,
 ];
-
-export function getBottomTabs(chatEnabled: boolean): NavItem[] {
-  return chatEnabled ? BOTTOM_TABS : BOTTOM_TABS.filter(({ to }) => to !== '/chat');
-}
 
 // Selecting the current tab clears carried-over return paths and conversation filters.
 export const RESET_TAB_SEARCH = {

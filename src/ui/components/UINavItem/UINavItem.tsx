@@ -14,6 +14,7 @@ export type UINavItemProps = {
   label: string;
   leftIcon: NavItem['leftIcon'];
   tone?: NavItem['tone'];
+  exact?: NavItem['exact'];
   count?: number;
   collapsed?: boolean;
   className?: string;
@@ -24,6 +25,7 @@ export const UINavItem = ({
   label,
   leftIcon: LeftIcon,
   tone,
+  exact,
   count,
   collapsed,
   className,
@@ -34,6 +36,7 @@ export const UINavItem = ({
     <Link
       to={to}
       search={isCurrentTab ? ((() => RESET_TAB_SEARCH) as never) : undefined}
+      activeOptions={{ exact }}
       title={collapsed ? label : undefined}
       data-ph-capture-attribute-label={label}
       aria-label={collapsed ? label : undefined}

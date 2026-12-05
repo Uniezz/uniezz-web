@@ -171,8 +171,8 @@
   "auth": {
     "backToUniversities": "Regreso a las universidades",
     "brand": {
-      "description": "Feed, chat, exámenes anteriores y gente de las universidades de Lublin. Inicia sesión con la cuenta que te dio tu universidad.",
-      "headline": "Cada estudiante de Lublin, un solo lugar.",
+      "description": "Panel para moderadores y administradores de uniezz. Si eres estudiante, descarga la app uniezz en App Store o Google Play.",
+      "headline": "Moderación de uniezz.",
       "privacy": "uniezz nunca ve ni almacena la contraseña de su universidad."
     },
     "errors": {
@@ -209,6 +209,7 @@
     "university": "universidad",
     "passwordPrivacy": "uniezz nunca ve tu contraseña de la universidad.",
     "signInError": "No se pudo iniciar sesión.",
+    "staffOnly": "Este sitio es solo para moderadores de uniezz. Inicia sesión en la app uniezz.",
     "logOut": "Cerrar sesión",
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountTitle": "¿Eliminar cuenta?",
@@ -542,20 +543,17 @@
   "landing": {
     "appsDownload": "Descárgalo en",
     "appsSoon": "Muy pronto",
-    "findPeople": "Encuentra a tu gente",
     "footer": {
       "copyright": "© 2026 uniezz. Ya nos veremos.",
       "statement": "Construido por estudiantes, para estudiantes."
     },
     "hero": {
-      "caption": "Vea de qué están hablando los estudiantes o publique algo propio.",
-      "description": "Conozca a estudiantes de las universidades de Lublin. Haga preguntas, comparta eventos y encuentre personas más allá de su clase.",
-      "scroll": "DESPLÁCETE PARA EXPLORAR",
-      "serif": "En Lublin.",
-      "title": "Vida estudiantil."
+      "headline": "Exámenes anteriores, apuntes y gente de tu universidad.",
+      "description": "Una app gratuita para estudiantes de las universidades de Lublin. Solo se entra con USOS o el correo de la universidad: aquí todos son estudiantes."
     },
     "map": {
-      "description": "Encuentra tu universidad y sus edificios en el mapa.",
+      "count": "Universidades en uniezz: {{total}}.",
+      "description": "Busca la tuya y sus edificios en el mapa.",
       "empty": "Aún no hay ubicaciones del campus disponibles.",
       "eyebrow": "LAS UNIVERSIDADES DE LUBLIN. UN MAPA.",
       "loading": "Cargando ubicaciones de campus…",
@@ -563,7 +561,7 @@
       "noResults": "No se encontró ninguna universidad coincidente.",
       "searchLabel": "Buscar universidades y facultades",
       "searchPlaceholder": "Buscar una universidad o dirección",
-      "title": "Lublin.",
+      "title": "Tu universidad ya está aquí.",
       "unavailable": "Las ubicaciones del campus no están disponibles temporalmente.",
       "zoomIn": "Dar un golpe de zoom",
       "zoomOut": "alejar"
@@ -576,23 +574,18 @@
       "faqThree": "¿Dónde puedo encontrar mi horario?",
       "faqTwo": "¿Cómo obtengo una identificación de estudiante?",
       "greeting": "¡Hola!",
-      "interestCoffee": "Café",
-      "interestMusic": "Música",
-      "interestWalks": "Paseos",
-      "inviteFriend": "Invitar a un amigo",
       "materialOne": "Cálculo · preguntas de práctica",
       "messageOne": "¿Biblioteca después de clase?",
       "messageThree": "Funciona para mí.",
-      "messageTwo": "¿A las 4? Tengo las notas.",
-      "question": "¿Alguien estudia esta noche?",
-      "reply": "¿Biblioteca a las 6?"
+      "messageTwo": "¿A las 4? Tengo las notas."
     },
-    "signIn": "Iniciar sesión",
+    "getApp": "Descargar la app",
+    "scanQr": "Escanea con la cámara del móvil para descargar la app",
     "steps": {
       "connectBody": "Agregue sus intereses, explore perfiles de estudiantes y comparta su primera publicación.",
       "connectTitle": "Hazlo tuyo",
       "title": "Únase a uniezz.",
-      "universityBody": "Encuentra tu universidad en la página de inicio de sesión.",
+      "universityBody": "Descarga la app uniezz y elige tu universidad en ella.",
       "universityTitle": "Elige tu universidad",
       "verifyBody": "Utilice el método de inicio de sesión que ofrece su universidad: USOS o un código enviado al correo electrónico de su universidad.",
       "verifyTitle": "Iniciar sesión"
@@ -602,26 +595,14 @@
         "body": "Escriba a compañeros y amigos en privado o en chats grupales.",
         "title": "Chats privados y grupales."
       },
-      "coins": {
-        "body": "Da me gusta y responde para ganar monedas. Completa las misiones diarias para llevarte un bonus. Invita a un amigo: tú recibes 100 monedas y él 50.",
-        "title": "Gana monedas."
-      },
       "faq": {
         "body": "Respuestas a las preguntas que más hacen los estudiantes.",
         "title": "Preguntas, todo en un solo lugar."
-      },
-      "feed": {
-        "body": "Pregunta sobre un examen, publica un evento o comparte noticias de tu universidad. Las respuestas permanecen debajo de la publicación, para que otros también puedan encontrar la respuesta.",
-        "title": "Publicaciones de estudiantes."
       },
       "navigation": "Explorar las funciones de la aplicación",
       "people": {
         "body": "Busque un estudiante por nombre y abra su perfil. Vea lo que estudian y lo que les interesa. O abra Conocer para encontrar gente con intereses parecidos.",
         "title": "¿Quién más estudia aquí?"
-      },
-      "profile": {
-        "body": "Escribe algunas palabras sobre ti y agrega tus intereses. Puede elegir si desea mostrar su correo electrónico, facultad y año de estudio.",
-        "title": "Preséntate."
       },
       "study": {
         "body": "Materiales de estudio compartidos por estudiantes y valoraciones de cursos y profesores.",
@@ -629,7 +610,6 @@
       }
     },
     "unicat": {
-      "action": "¿Por qué uniezz?",
       "name": "cazy",
       "nav": "Conoce a cazy",
       "note": "Le agrada al equipo uniezz. Tú también lo harás :)",

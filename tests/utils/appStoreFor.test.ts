@@ -13,3 +13,11 @@ test('a shared page on a phone goes to its store; other pages and desktops stay'
   expect(appStoreFor('Mozilla iPhone', `/feed/post/${id}/edit`)).toBeUndefined();
   expect(appStoreFor('Mozilla iPhone', '/feed')).toBeUndefined();
 });
+
+test('the landing QR link and invites open the phone store; a computer stays', () => {
+  expect(appStoreFor('Mozilla iPhone', '/get')).toContain('apps.apple.com');
+  expect(appStoreFor('Mozilla Android', '/get/')).toContain('play.google.com');
+  expect(appStoreFor('Mozilla Android', '/invite/ABC123')).toContain('play.google.com');
+  expect(appStoreFor('Mozilla Macintosh', '/get')).toBeUndefined();
+  expect(appStoreFor('Mozilla iPhone', '/getaway')).toBeUndefined();
+});

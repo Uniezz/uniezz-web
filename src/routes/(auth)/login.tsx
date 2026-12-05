@@ -5,14 +5,24 @@ import {
   startUniversityLogin,
 } from '@/utils';
 import { AuthPage } from '@/components';
-import { useUniversities } from '@/hooks';
+import { myProfileQueryOptions, useUniversities } from '@/hooks';
 import { UIButton, UIRow, UIRowGroup, UIText } from '@/ui/components';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export const Route = createFileRoute('/(auth)/login')({
+  // Already signed in: on to moderation, whose guard sends a student to the landing.
+  beforeLoad: async ({ context }) => {
+    const signedIn = await context.queryClient
+      .ensureQueryData({ ...myProfileQueryOptions(), retry: false })
+      .then(
+        () => true,
+        () => false,
+      );
+    if (signedIn) throw redirect({ to: '/moderation', replace: true });
+  },
   component: LoginPage,
 });
 

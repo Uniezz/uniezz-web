@@ -14,6 +14,5 @@ export * from './DiscoverCardDetails';
 export * from './DiscoverDetailsDialog';
 export * from './InterestChips';
 export * from './MeetScreen';
-export * from './MeetTabGate';
 export * from './StudentRow';
 export * from './StudentsScreen';

@@ -13,10 +13,6 @@ export async function updateMyProfile(body: UpdateMeBody) {
   return data!;
 }
 
-export async function completeMyOnboarding() {
-  await api.PUT('/profile/onboarding');
-}
-
 export async function deleteMyProfile() {
   await api.DELETE('/profile/me');
 }
@@ -108,13 +104,7 @@ export async function getMyFollowing(cursor?: string) {
   return data!;
 }
 
-/** Where a just-signed-in student lands: onboarding until it is finished or skipped, otherwise the page they opened as a guest, or the feed. */
+/** Where a just-signed-in student lands: the page they opened as a guest, or moderation. No onboarding; a student is sent on to the landing, which signs them out. */
 export async function homeAfterSignIn(): Promise<string> {
-  try {
-    const { onboardedAt } = await getMyProfile();
-    // Onboarding keeps the page a guest opened from a link and goes there when it ends.
-    return onboardedAt ? (takeReturnPath() ?? '/feed') : '/onboarding';
-  } catch {
-    return '/feed';
-  }
+  return takeReturnPath() ?? '/moderation';
 }

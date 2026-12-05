@@ -14,7 +14,7 @@ export const Route = createFileRoute('/_app/chat')({
   },
   beforeLoad: () => {
     if (posthog.isFeatureEnabled('chat') === false) {
-      throw redirect({ to: '/feed', replace: true });
+      throw redirect({ to: '/moderation', replace: true });
     }
   },
   component: ChatPage,
