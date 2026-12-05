@@ -608,7 +608,7 @@ export default interface Resources {
           "body": "Find study materials shared by students, and rate courses and lecturers.",
           "title": "Notes and past papers."
         }
-      },
+      }
     },
     "language": {
       "title": "Language"
