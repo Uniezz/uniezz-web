@@ -1,7 +1,6 @@
 export * from './LandingCatPortrait';
 export * from './LandingChatPreview';
 export * from './LandingFaqPreview';
-export * from './LandingFeedPreview';
 export * from './LandingGetAppButton';
 export * from './LandingHero';
 export * from './LandingJoin';

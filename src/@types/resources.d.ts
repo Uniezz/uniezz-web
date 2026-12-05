@@ -559,12 +559,9 @@ export default interface Resources {
       },
       "getApp": "Get the app",
       "hero": {
-        "caption": "A question about an exam, a lecturer or the dorm: answers stay under the post, so others find them too.",
         "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student.",
         "headline": "Past exams, notes and people from your university.",
-        "scroll": "SCROLL TO EXPLORE",
-        "serif": "Answers from those who passed.",
-        "title": "Ask."
+        "scroll": "SCROLL TO EXPLORE"
       },
       "map": {
         "count": "Universities on uniezz: {{total}}.",
@@ -592,9 +589,7 @@ export default interface Resources {
         "materialOne": "Calculus · practice questions",
         "messageOne": "Library after class?",
         "messageThree": "Works for me.",
-        "messageTwo": "At 4? I’ve got the notes.",
-        "question": "Anyone studying tonight?",
-        "reply": "Library at 6?"
+        "messageTwo": "At 4? I’ve got the notes."
       },
       "scanQr": "Scan with your phone camera to get the app",
       "steps": {

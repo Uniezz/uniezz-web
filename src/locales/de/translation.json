@@ -547,12 +547,9 @@
       "statement": "Von Studenten für Studenten gebaut."
     },
     "hero": {
-      "caption": "Eine Frage zu einer Prüfung, einer Lehrkraft oder dem Wohnheim – die Antworten bleiben unter dem Beitrag, auch für andere.",
       "headline": "Alte Prüfungen, Mitschriften und Leute von Ihrer Hochschule.",
       "description": "Eine kostenlose App für Studierende der Lubliner Hochschulen. Anmeldung nur über USOS oder die Hochschul-E-Mail – hier sind nur Studierende.",
-      "scroll": "SCROLLEN SIE ZUM ENTDECKEN",
-      "serif": "Antworten von denen, die schon bestanden haben.",
-      "title": "Fragen Sie."
+      "scroll": "SCROLLEN SIE ZUM ENTDECKEN"
     },
     "map": {
       "count": "Hochschulen bei uniezz: {{total}}.",
@@ -580,9 +577,7 @@
       "materialOne": "Analysis · Übungsfragen",
       "messageOne": "Bibliothek nach dem Unterricht?",
       "messageThree": "Funktioniert für mich.",
-      "messageTwo": "Um 4? Ich habe die Notizen.",
-      "question": "Lernt heute Abend jemand?",
-      "reply": "Bibliothek um 6?"
+      "messageTwo": "Um 4? Ich habe die Notizen."
     },
     "getApp": "App laden",
     "scanQr": "Mit der Handykamera scannen, um die App zu laden",

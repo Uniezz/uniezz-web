@@ -548,12 +548,9 @@
       "statement": "Construido por estudiantes, para estudiantes."
     },
     "hero": {
-      "caption": "Una duda sobre un examen, un profesor o la residencia: las respuestas quedan bajo la publicación y otros también las encuentran.",
       "headline": "Exámenes anteriores, apuntes y gente de tu universidad.",
       "description": "Una app gratuita para estudiantes de las universidades de Lublin. Solo se entra con USOS o el correo de la universidad: aquí todos son estudiantes.",
-      "scroll": "DESPLÁCETE PARA EXPLORAR",
-      "serif": "Te responden quienes ya aprobaron.",
-      "title": "Pregunta."
+      "scroll": "DESPLÁCETE PARA EXPLORAR"
     },
     "map": {
       "count": "Universidades en uniezz: {{total}}.",
@@ -581,9 +578,7 @@
       "materialOne": "Cálculo · preguntas de práctica",
       "messageOne": "¿Biblioteca después de clase?",
       "messageThree": "Funciona para mí.",
-      "messageTwo": "¿A las 4? Tengo las notas.",
-      "question": "¿Alguien estudia esta noche?",
-      "reply": "¿Biblioteca a las 6?"
+      "messageTwo": "¿A las 4? Tengo las notas."
     },
     "getApp": "Descargar la app",
     "scanQr": "Escanea con la cámara del móvil para descargar la app",

@@ -559,12 +559,9 @@
       "statement": "Od studentów dla studentów."
     },
     "hero": {
-      "caption": "Pytanie o egzamin, prowadzącego czy akademik — odpowiedzi zostają pod postem i znajdą je też inni.",
       "headline": "Stare egzaminy, notatki i ludzie z twojej uczelni.",
       "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci.",
-      "scroll": "Przewiń dalej",
-      "serif": "Odpowiedzą ci, którzy już zdali.",
-      "title": "Zapytaj."
+      "scroll": "Przewiń dalej"
     },
     "map": {
       "count": "Uczelnie w uniezz: {{total}}.",
@@ -592,9 +589,7 @@
       "materialOne": "Analiza matematyczna · zadania",
       "messageOne": "Biblioteka po zajęciach?",
       "messageThree": "Pasuje mi.",
-      "messageTwo": "O 16? Mam notatki.",
-      "question": "Ktoś się dziś wieczorem uczy?",
-      "reply": "Biblioteka o 18?"
+      "messageTwo": "O 16? Mam notatki."
     },
     "getApp": "Pobierz aplikację",
     "scanQr": "Zeskanuj aparatem telefonu, aby pobrać aplikację",

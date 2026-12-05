@@ -129,12 +129,6 @@
   line-height: 1.6;
   color: #ffffffb3;
 }
-.landing-opening-reveal {
-  display: grid;
-  align-items: center;
-  gap: 36px;
-  padding-block: 70px 100px;
-}
 .landing-feature-art {
   position: relative;
   display: flex;
@@ -143,48 +137,6 @@
   flex-direction: column;
   justify-content: center;
   isolation: isolate;
-}
-.landing-question-art {
-  padding: 24px;
-}
-.landing-art-punctuation {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  top: -10%;
-  font-size: 420px;
-  line-height: 1;
-  font-weight: 600;
-  color: #a9baff10;
-}
-.landing-art-question {
-  max-width: 95%;
-  font-size: clamp(32px, 3.8vw, 56px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  transform: rotate(-4deg);
-  text-wrap: balance;
-}
-.landing-art-answer {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  margin-top: 40px;
-  margin-left: 10%;
-  color: var(--color-sky);
-  font-size: clamp(23px, 2.5vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  transition:
-    opacity 500ms 150ms,
-    transform 600ms 150ms;
-}
-.landing-art-answer svg {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  stroke-width: 1;
 }
 
 .landing-interests-art {
@@ -238,19 +190,6 @@
 @media (max-width: 639px) {
   .landing-feature-art {
     height: 340px;
-  }
-  .landing-question-art {
-    padding-inline: 6px;
-  }
-  .landing-art-punctuation {
-    font-size: 330px;
-    top: 0;
-  }
-}
-@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .landing-tour-scene:not([data-active='true']) .landing-art-answer {
-    opacity: 0;
-    transform: translateY(28px);
   }
 }
 .landing-preview-tag {
@@ -316,7 +255,6 @@
 }
 
 @media (min-width: 1024px) {
-  .landing-opening-reveal,
   .landing-tour-scene {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 90px;
@@ -332,43 +270,11 @@
   }
 }
 @media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .landing-opening {
-    height: 250svh;
-  }
-  .landing-opening-stage,
   .landing-unicat-stage,
   .landing-tour-stage {
     position: sticky;
     top: 80px;
     height: calc(100svh - 80px);
-  }
-  .landing-opening-front {
-    position: absolute;
-    inset: 0;
-    min-height: 0;
-    padding-block: 40px 80px;
-    opacity: clamp(0, calc(1 - var(--progress, 0) * 3), 1);
-    transform: scale(calc(1 + var(--progress, 0) * 5));
-    /* No filter: a per-frame blur on a full-screen layer drops frames on weak GPUs and phones. */
-    will-change: transform, opacity;
-  }
-  .landing-opening-front[inert] {
-    visibility: hidden;
-  }
-  .landing-opening-reveal {
-    position: absolute;
-    inset: 0;
-    padding-block: 40px 70px;
-    opacity: clamp(0, calc((var(--progress, 0) - 0.2) * 3), 1);
-    perspective: 1200px;
-  }
-  .landing-opening-copy {
-    transform: translateY(calc((1 - var(--progress, 0)) * 60px));
-  }
-  .landing-opening-product {
-    transform: translateY(calc((1 - var(--progress, 0)) * 160px))
-      rotateY(calc((1 - var(--progress, 0)) * -20deg))
-      rotateX(calc((1 - var(--progress, 0)) * 12deg));
   }
   .landing-unicat {
     height: 180svh;
@@ -438,8 +344,7 @@
   }
 }
 @media (min-width: 1024px) and (max-height: 820px) and (prefers-reduced-motion: no-preference) {
-  .landing-tour-scene,
-  .landing-opening-reveal {
+  .landing-tour-scene {
     gap: 40px;
   }
   .landing-tour-copy .landing-display {
@@ -900,37 +805,17 @@
   }
 }
 @media (max-width: 1023px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .landing-opening-reveal {
-    grid-template-rows: auto minmax(0, 1fr);
-    align-content: center;
-    gap: 12px;
-    padding-block: 35px 50px;
-  }
   .landing-display,
   .landing-tour-copy .landing-display {
     font-size: clamp(30px, 6.5vw, 44px);
   }
-  .landing-opening-copy p,
   .landing-tour-copy > p:last-child {
     margin-top: 14px;
     font-size: 14px;
     line-height: 1.5;
   }
-  .landing-opening-product {
-    align-self: center;
-  }
   .landing-feature-art {
     height: clamp(180px, 28svh, 270px);
-  }
-  .landing-art-question {
-    font-size: clamp(25px, 6vw, 36px);
-  }
-  .landing-art-answer {
-    margin-top: 24px;
-    font-size: 23px;
-  }
-  .landing-art-punctuation {
-    font-size: 240px;
   }
   .landing-unicat-portrait {
     inset: 4% 0 42%;
