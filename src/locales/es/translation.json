@@ -548,8 +548,8 @@
       "statement": "Construido por estudiantes, para estudiantes."
     },
     "hero": {
-      "headline": "Exámenes anteriores, apuntes y gente de tu universidad.",
-      "description": "Una app gratuita para estudiantes de las universidades de Lublin. Solo se entra con USOS o el correo de la universidad: aquí todos son estudiantes."
+      "headline": "uniezz conecta a los estudiantes.",
+      "description": "Conoce gente de otras carreras, cursos y universidades. Solo se entra con USOS o el correo de la universidad: aquí solo hay estudiantes."
     },
     "map": {
       "count": "Universidades en uniezz: {{total}}.",
@@ -569,16 +569,6 @@
     "navCommunity": "Explorar uniezz",
     "navigation": "Secciones de página",
     "navJoin": "Cómo unirse",
-    "preview": {
-      "faqOne": "¿Cuándo empieza el semestre?",
-      "faqThree": "¿Dónde puedo encontrar mi horario?",
-      "faqTwo": "¿Cómo obtengo una identificación de estudiante?",
-      "greeting": "¡Hola!",
-      "materialOne": "Cálculo · preguntas de práctica",
-      "messageOne": "¿Biblioteca después de clase?",
-      "messageThree": "Funciona para mí.",
-      "messageTwo": "¿A las 4? Tengo las notas."
-    },
     "getApp": "Descargar la app",
     "scanQr": "Escanea con la cámara del móvil para descargar la app",
     "steps": {
@@ -592,8 +582,8 @@
     },
     "tour": {
       "chat": {
-        "body": "Escriba a compañeros y amigos en privado o en chats grupales.",
-        "title": "Chats privados y grupales."
+        "body": "Escribe en privado o crea un grupo: para un café, estudiar juntos o salir de fiesta.",
+        "title": "Del «hola» a quedar."
       },
       "faq": {
         "body": "Respuestas a las preguntas que más hacen los estudiantes.",
@@ -601,19 +591,13 @@
       },
       "navigation": "Explorar las funciones de la aplicación",
       "people": {
-        "body": "Busque un estudiante por nombre y abra su perfil. Vea lo que estudian y lo que les interesa. O abra Conocer para encontrar gente con intereses parecidos.",
-        "title": "¿Quién más estudia aquí?"
+        "body": "Mira quién más estudia aquí, qué carrera hace y qué le gusta, y encuentra gente con intereses parecidos.",
+        "title": "Conoce gente fuera de tu carrera."
       },
       "study": {
         "body": "Materiales de estudio compartidos por estudiantes y valoraciones de cursos y profesores.",
         "title": "Apuntes y trabajos anteriores."
       }
-    },
-    "unicat": {
-      "name": "cazy",
-      "nav": "Conoce a cazy",
-      "note": "Le agrada al equipo uniezz. Tú también lo harás :)",
-      "title": "Conoce a cazy."
     }
   },
   "moderation": {

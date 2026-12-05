@@ -547,8 +547,8 @@
       "statement": "Built by students, for students."
     },
     "hero": {
-      "headline": "Past exams, notes and people from your university.",
-      "description": "A free app for students of Lublin universities. Sign-in only through USOS or a university email, so everyone here is a student."
+      "headline": "uniezz connects students.",
+      "description": "Meet people from other courses, years and universities. Sign in only with USOS or your university email — it’s students only."
     },
     "map": {
       "count": "Universities on uniezz: {{total}}.",
@@ -568,16 +568,6 @@
     "navCommunity": "Explore uniezz",
     "navigation": "Page sections",
     "navJoin": "How to join",
-    "preview": {
-      "faqOne": "When does the semester start?",
-      "faqThree": "Where can I find my timetable?",
-      "faqTwo": "How do I get a student ID?",
-      "greeting": "Hi!",
-      "materialOne": "Calculus · practice questions",
-      "messageOne": "Library after class?",
-      "messageThree": "Works for me.",
-      "messageTwo": "At 4? I’ve got the notes."
-    },
     "getApp": "Get the app",
     "scanQr": "Scan with your phone camera to get the app",
     "steps": {
@@ -591,8 +581,8 @@
     },
     "tour": {
       "chat": {
-        "body": "Message classmates and friends one-on-one or in group chats.",
-        "title": "Private and group chats."
+        "body": "Message one-on-one or start a group chat — for coffee, studying or a night out.",
+        "title": "From “hi” to hanging out."
       },
       "faq": {
         "body": "Find answers to the questions students ask most.",
@@ -600,19 +590,13 @@
       },
       "navigation": "Explore app features",
       "people": {
-        "body": "Search for a student by name and open their profile. See what they study and what they’re interested in. Or open Meet to find new people with similar interests.",
-        "title": "Who else studies here?"
+        "body": "See who else studies here, what they study and what they’re into — and find people who share your interests.",
+        "title": "Meet people beyond your course."
       },
       "study": {
         "body": "Find study materials shared by students, and rate courses and lecturers.",
         "title": "Notes and past papers."
       }
-    },
-    "unicat": {
-      "name": "cazy",
-      "nav": "Meet cazy",
-      "note": "The uniezz team likes him. You will too :)",
-      "title": "Meet cazy."
     }
   },
   "moderation": {

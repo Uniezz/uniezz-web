@@ -559,8 +559,8 @@
       "statement": "Od studentów dla studentów."
     },
     "hero": {
-      "headline": "Stare egzaminy, notatki i ludzie z twojej uczelni.",
-      "description": "Darmowa aplikacja dla studentów lubelskich uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci."
+      "headline": "uniezz łączy studentów.",
+      "description": "Poznawaj ludzi z innych kierunków, roczników i uczelni. Logowanie tylko przez USOS lub uczelniany e-mail — tu są tylko studenci."
     },
     "map": {
       "count": "Uczelnie w uniezz: {{total}}.",
@@ -580,16 +580,6 @@
     "navCommunity": "Poznaj uniezz",
     "navigation": "Sekcje strony",
     "navJoin": "Jak dołączyć",
-    "preview": {
-      "faqOne": "Kiedy zaczyna się semestr?",
-      "faqThree": "Gdzie znajdę plan zajęć?",
-      "faqTwo": "Jak zdobyć legitymację studencką?",
-      "greeting": "Cześć!",
-      "materialOne": "Analiza matematyczna · zadania",
-      "messageOne": "Biblioteka po zajęciach?",
-      "messageThree": "Pasuje mi.",
-      "messageTwo": "O 16? Mam notatki."
-    },
     "getApp": "Pobierz aplikację",
     "scanQr": "Zeskanuj aparatem telefonu, aby pobrać aplikację",
     "steps": {
@@ -603,8 +593,8 @@
     },
     "tour": {
       "chat": {
-        "body": "Pisz do znajomych i osób z grupy — prywatnie lub na czatach grupowych.",
-        "title": "Wiadomości i czaty grupowe."
+        "body": "Pisz prywatnie albo zbierz ekipę na czacie grupowym — na kawę, wspólną naukę albo imprezę.",
+        "title": "Od „cześć” do spotkania."
       },
       "faq": {
         "body": "Znajdź odpowiedzi na pytania, które studenci zadają najczęściej.",
@@ -612,19 +602,13 @@
       },
       "navigation": "Poznaj funkcje aplikacji",
       "people": {
-        "body": "Wyszukaj studenta po imieniu lub nazwisku i otwórz jego profil. Sprawdź, co studiuje i czym się interesuje. Albo otwórz zakładkę Poznaj i znajdź osoby o podobnych zainteresowaniach.",
-        "title": "Kto jeszcze tu studiuje?"
+        "body": "Zobacz, kto jeszcze tu studiuje, na jakim kierunku i co lubi. Znajdź osoby o podobnych zainteresowaniach.",
+        "title": "Poznaj ludzi spoza swojego kierunku."
       },
       "study": {
         "body": "Materiały udostępnione przez studentów oraz oceny zajęć i prowadzących.",
         "title": "Notatki i zadania z egzaminów."
       }
-    },
-    "unicat": {
-      "name": "cazy",
-      "nav": "Poznaj kota cazy",
-      "note": "Ekipa uniezz go lubi. Ty też go polubisz :)",
-      "title": "Poznaj kota cazy."
     }
   },
   "moderation": {

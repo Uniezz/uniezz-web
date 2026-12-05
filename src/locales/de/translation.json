@@ -547,8 +547,8 @@
       "statement": "Von Studenten für Studenten gebaut."
     },
     "hero": {
-      "headline": "Alte Prüfungen, Mitschriften und Leute von Ihrer Hochschule.",
-      "description": "Eine kostenlose App für Studierende der Lubliner Hochschulen. Anmeldung nur über USOS oder die Hochschul-E-Mail – hier sind nur Studierende."
+      "headline": "uniezz verbindet Studierende.",
+      "description": "Lerne Leute aus anderen Studiengängen, Semestern und Hochschulen kennen. Anmeldung nur über USOS oder deine Uni-Mail – hier sind nur Studierende."
     },
     "map": {
       "count": "Hochschulen bei uniezz: {{total}}.",
@@ -568,16 +568,6 @@
     "navCommunity": "Entdecken Sie uniezz",
     "navigation": "Seitenabschnitte",
     "navJoin": "So treten Sie bei",
-    "preview": {
-      "faqOne": "Wann beginnt das Semester?",
-      "faqThree": "Wo finde ich meinen Stundenplan?",
-      "faqTwo": "Wie erhalte ich einen Studierendenausweis?",
-      "greeting": "Hallo!",
-      "materialOne": "Analysis · Übungsfragen",
-      "messageOne": "Bibliothek nach dem Unterricht?",
-      "messageThree": "Funktioniert für mich.",
-      "messageTwo": "Um 4? Ich habe die Notizen."
-    },
     "getApp": "App laden",
     "scanQr": "Mit der Handykamera scannen, um die App zu laden",
     "steps": {
@@ -591,8 +581,8 @@
     },
     "tour": {
       "chat": {
-        "body": "Schreiben Sie Kommilitonen und Freunden direkt oder in Gruppenchats.",
-        "title": "Privat- und Gruppenchats."
+        "body": "Schreib privat oder gründe einen Gruppenchat – für Kaffee, Lernen oder eine Party.",
+        "title": "Vom „Hi“ zum Treffen."
       },
       "faq": {
         "body": "Antworten auf die Fragen, die Studierende am häufigsten stellen.",
@@ -600,19 +590,13 @@
       },
       "navigation": "Entdecken Sie App-Funktionen",
       "people": {
-        "body": "Suchen Sie nach einem Studenten anhand seines Namens und öffnen Sie sein Profil. Sehen Sie, was sie studieren und woran sie interessiert sind. Oder öffnen Sie „Leute“ und lernen Sie neue Menschen mit ähnlichen Interessen kennen.",
-        "title": "Wer studiert hier noch?"
+        "body": "Sieh, wer hier noch studiert, in welchem Fach und wofür sich jemand begeistert – und finde Leute mit ähnlichen Interessen.",
+        "title": "Lerne Leute außerhalb deines Studiengangs kennen."
       },
       "study": {
         "body": "Lernmaterialien, die Studierende teilen, sowie Bewertungen von Kursen und Lehrkräften.",
         "title": "Notizen und frühere Arbeiten."
       }
-    },
-    "unicat": {
-      "name": "cazy",
-      "nav": "Treffen Sie cazy",
-      "note": "Das uniezz-Team mag ihn. Das wirst du auch :)",
-      "title": "Treffen Sie cazy."
     }
   },
   "moderation": {

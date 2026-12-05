@@ -5,11 +5,9 @@ import { Link, createFileRoute, redirect } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UniversityMap } from '@/components/landing';
-import { LandingProgress } from '@/components/features/landing';
 import { LandingJoin } from '@/components/features/landing';
 import { LandingGetAppButton, LandingHero } from '@/components/features/landing';
 import { LandingTour } from '@/components/features/landing';
-import { LandingUnicat } from '@/components/features/landing';
 import { useUniversities } from '@/hooks';
 import { UILanguageSwitcher } from '@/ui/components';
 import { ApiRequestError, signOut } from '@/api';
@@ -70,13 +68,6 @@ function LandingPage() {
           </a>
           <a
             className="landing-text-link"
-            data-ph-capture-attribute-label={t('landing.unicat.nav')}
-            href="#unicat"
-          >
-            {t('landing.unicat.nav')}
-          </a>
-          <a
-            className="landing-text-link"
             data-ph-capture-attribute-label={t('landing.navJoin')}
             href="#join"
           >
@@ -91,12 +82,10 @@ function LandingPage() {
           </LandingGetAppButton>
         </div>
       </header>
-      <LandingProgress />
       <main>
         <LandingHero />
         <LandingTour />
         <UniversityMap universities={universities} isLoading={isPending} isError={isError} />
-        <LandingUnicat />
         <LandingJoin />
       </main>
     </div>

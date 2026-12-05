@@ -1,5 +1,3 @@
-export const LANDING_FAQ_KEYS = ['faqOne', 'faqTwo', 'faqThree'] as const;
-
 // Targets and rewards mirror the backend: 3 likes, 1 reply, 1 post pay 10 coins a day.
 export const LANDING_QUESTS = [
   { key: 'questLike', progress: '3/3', done: true },

@@ -1,16 +1,29 @@
 import { useLandingScroll } from '@/hooks';
 import { LANDING_MOTION_QUERY } from '@/utils';
 import { useTranslation } from 'react-i18next';
-import { LandingPeoplePreview } from './LandingPeoplePreview';
-import { LandingChatPreview } from './LandingChatPreview';
-import { LandingStudyPreview } from './LandingStudyPreview';
-import { LandingFaqPreview } from './LandingFaqPreview';
+import { LandingAppScreen } from './LandingAppScreen';
 
 export const TOUR_CHAPTERS = [
-  { id: 'study', label: 'exams.title', Preview: LandingStudyPreview },
-  { id: 'faq', label: 'faq.title', Preview: LandingFaqPreview },
-  { id: 'people', label: 'connections.title', Preview: LandingPeoplePreview },
-  { id: 'chat', label: 'chat.title', Preview: LandingChatPreview },
+  {
+    id: 'people',
+    label: 'connections.title',
+    screens: ['/landing/screens/profile.webp', '/landing/screens/profile-more.webp'],
+  },
+  {
+    id: 'chat',
+    label: 'chat.title',
+    screens: ['/landing/screens/chats.webp', '/landing/screens/conversation.webp'],
+  },
+  {
+    id: 'study',
+    label: 'exams.title',
+    screens: ['/landing/screens/exams.webp', '/landing/screens/lecturers.webp'],
+  },
+  {
+    id: 'faq',
+    label: 'faq.title',
+    screens: ['/landing/screens/faq.webp', '/landing/screens/faq-answer.webp'],
+  },
 ] as const;
 
 /** Scrolls to a tour chapter: while the tour is pinned, to the point of the scroll that shows it. */
@@ -43,7 +56,7 @@ export function LandingTour() {
     >
       <div className="landing-tour-stage landing-container">
         <div className="landing-tour-scenes">
-          {TOUR_CHAPTERS.map(({ id, Preview }, index) => (
+          {TOUR_CHAPTERS.map(({ id, label, screens }, index) => (
             <article
               key={id}
               id={`tour-${id}`}
@@ -59,7 +72,7 @@ export function LandingTour() {
                 </p>
               </div>
               <div className="landing-tour-product">
-                <Preview />
+                <LandingAppScreen screens={screens} alt={t(label)} />
               </div>
             </article>
           ))}

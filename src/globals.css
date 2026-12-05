@@ -151,28 +151,6 @@
   stroke-width: 1;
   color: var(--color-sky);
 }
-.landing-conversation-art {
-  gap: 30px;
-  padding: 18px;
-}
-.landing-conversation-art p {
-  max-width: 90%;
-  font-size: clamp(25px, 3vw, 42px);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-}
-.landing-conversation-art p:nth-child(2) {
-  align-self: end;
-  padding-left: 22px;
-  border-left: 1px solid #a9baff60;
-  color: var(--color-sky);
-  transform: rotate(-3deg);
-}
-.landing-conversation-art p:last-child {
-  margin-left: 5%;
-  font-family: var(--font-editorial);
-  font-style: italic;
-}
 
 @media (max-width: 639px) {
   .landing-feature-art {
@@ -191,44 +169,6 @@
   color: #c1c6d8;
   background: #ffffff05;
 }
-.landing-unicat {
-  background: #10131e;
-}
-.landing-unicat-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-block: 55px;
-  background: radial-gradient(ellipse at 50% 35%, #45528355, transparent 58%);
-}
-.landing-unicat-word {
-  display: block;
-  text-align: center;
-  padding: 0 0.1em 0.15em;
-  font-size: clamp(80px, 20vw, 280px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-  color: #a9baff20;
-}
-.landing-unicat-portrait {
-  position: relative;
-  height: 270px;
-  margin-top: -40px;
-}
-.landing-unicat-portrait img,
-.landing-unicat-portrait object {
-  position: absolute;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.landing-unicat-copy {
-  position: relative;
-  display: grid;
-  gap: 28px;
-}
 .landing-tour-stage {
   padding-block: 60px;
 }
@@ -246,45 +186,12 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 90px;
   }
-  .landing-unicat-copy {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: 100px;
-  }
-  .landing-unicat-portrait {
-    height: 400px;
-    margin-top: -100px;
-  }
 }
 @media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .landing-unicat-stage,
   .landing-tour-stage {
     position: sticky;
     top: 80px;
     height: calc(100svh - 80px);
-  }
-  .landing-unicat {
-    height: 180svh;
-  }
-  .landing-unicat-stage {
-    padding: 0;
-  }
-  .landing-unicat-word {
-    position: absolute;
-    inset: 4% 0 auto;
-    transform: translateX(calc((0.5 - var(--progress, 0)) * clamp(16px, 8vw, 80px)));
-  }
-  .landing-unicat-portrait {
-    position: absolute;
-    inset: 4% 0 25%;
-    height: auto;
-    margin: 0;
-    transform: scale(calc(0.75 + var(--progress, 0) * 0.35));
-  }
-  .landing-unicat-copy {
-    position: absolute;
-    inset: auto 0 7%;
-    transform: translateY(calc((1 - var(--progress, 0)) * 35px));
   }
   .landing-tour {
     /* about 100svh of scroll per chapter (TOUR_CHAPTERS) plus the pinned stage */
@@ -337,9 +244,6 @@
   .landing-tour-copy .landing-display {
     font-size: 48px;
   }
-  .landing-unicat-portrait {
-    bottom: 35%;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.landing-page) {
@@ -350,124 +254,31 @@
   .landing-opening-intro {
     font-size: 16px;
   }
-  .landing-unicat-word {
-    font-size: 23vw;
-  }
-  .landing-unicat-portrait {
-    height: 230px;
-  }
 }
 
-.landing-people-drawing {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.landing-people-back {
-  stroke: #a9baff55;
-}
-.landing-people-front {
-  fill: var(--color-ink);
-  stroke: #a9baff;
-}
-.landing-people-hello {
-  position: absolute;
-  top: 3%;
-  left: 12%;
-  transform: rotate(-8deg);
-  font-family: var(--font-editorial);
-  font-size: clamp(34px, 4vw, 52px);
-  font-style: italic;
-  color: var(--color-sky);
-}
-.landing-study-art {
+.landing-app-screen {
+  flex-direction: row;
   align-items: center;
-  perspective: 1000px;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 28px);
 }
-.landing-notebook {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 96%;
-  min-height: 285px;
-  padding: 5px;
-  border: 1px solid #ffffff30;
-  border-radius: 7px 14px 14px 7px;
-  background: #11151f;
-  box-shadow:
-    5px 8px 0 #171c27,
-    6px 9px 0 #ffffff20,
-    0 24px 50px #00000040;
-  transform: rotate(-5deg);
+.landing-app-screen img {
+  /* max-* only, so the phone shrinks to fit either side and keeps its proportions */
+  width: auto;
+  height: auto;
+  max-width: calc(50% - 14px);
+  max-height: 92%;
+  border: 1px solid #ffffff1f;
+  /* the same circle at any size: 8% of the width equals 3.7% of the 660×1434 height */
+  border-radius: 8% / 3.7%;
+  background: var(--color-ink);
+  box-shadow: 0 30px 80px #00000060;
 }
-.landing-notebook-page {
-  min-width: 0;
-  padding: 25px 20px 24px 25px;
-  background:
-    repeating-linear-gradient(transparent 0 27px, #a9baff12 27px 28px),
-    linear-gradient(90deg, #1d2331, #191f2b);
+.landing-app-screen img:first-child {
+  transform: translateY(-4%);
 }
-.landing-notebook-page + .landing-notebook-page {
-  border-left: 1px solid #00000060;
-  box-shadow: inset 8px 0 14px #00000035;
-  padding-left: 26px;
-}
-.landing-notebook-heading {
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-sky);
-}
-.landing-notebook-formula {
-  display: block;
-  margin-top: 38px;
-  font-family: var(--font-editorial);
-  font-size: clamp(30px, 3.7vw, 52px);
-  line-height: 1.2;
-  color: var(--color-sky);
-  white-space: nowrap;
-}
-.landing-notebook-solution {
-  display: block;
-  margin-top: 22px;
-  font-family: var(--font-editorial);
-  font-size: clamp(21px, 2.3vw, 32px);
-  font-style: italic;
-  white-space: nowrap;
-}
-.landing-notebook-subject {
-  font-size: clamp(14px, 1.5vw, 20px);
-  line-height: 1.5;
-}
-.landing-notebook-graph {
-  width: 90%;
-  max-height: 150px;
-  margin-top: 22px;
-  fill: none;
-  stroke: #a9baff99;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-.landing-notebook-binding {
-  position: absolute;
-  top: 16px;
-  bottom: 16px;
-  left: calc(50% - 12px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.landing-notebook-binding i {
-  width: 24px;
-  height: 10px;
-  border: 2px solid #657088;
-  border-radius: 50%;
-  box-shadow: 0 2px 2px #00000080;
-  transform: rotate(-10deg);
+.landing-app-screen img + img {
+  transform: translateY(4%);
 }
 
 .landing-tour-tabs {
@@ -531,22 +342,16 @@
 .landing-map-heading h2 {
   font-size: clamp(64px, 9vw, 128px);
 }
+/* Keep cooperativeGestures (one finger scrolls the page, two move the map), but without its hint overlay. */
+.landing-map-canvas .maplibregl-cooperative-gesture-screen {
+  display: none;
+}
 .landing-map-canvas {
   height: 100%;
   width: 100%;
 }
 
 @media (max-width: 639px) {
-  .landing-notebook {
-    width: 96%;
-    min-height: 260px;
-  }
-  .landing-notebook-page {
-    padding: 20px 12px 20px 15px;
-  }
-  .landing-notebook-page + .landing-notebook-page {
-    padding-left: 18px;
-  }
   .landing-tour-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -568,41 +373,6 @@
   }
 }
 
-.landing-faq-art {
-  align-items: center;
-  padding: 24px;
-}
-.landing-faq-sheet {
-  width: min(100%, 390px);
-  padding: 24px 28px 0;
-  border: 1px solid #a9baff30;
-  border-radius: 24px;
-  background: #161822cc;
-  box-shadow: 0 30px 80px #00000040;
-  transform: rotate(-3deg);
-}
-.landing-faq-sheet-title {
-  padding-bottom: 16px;
-  border-bottom: 1px solid #a9baff30;
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  color: #f3f3f7;
-}
-.landing-faq-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 16px;
-  font-size: 16px;
-  color: #f3f3f7;
-}
-.landing-faq-list li + li {
-  border-top: 1px solid #a9baff30;
-}
-.landing-faq-list li > span:last-child {
-  color: #a9baff;
-}
 .landing-coins-sheet {
   transform: rotate(3deg);
 }
@@ -628,40 +398,6 @@
   border-color: #3dd68c;
   background: #3dd68c;
   color: #0c0d14;
-}
-.landing-progress {
-  --yarn-size: 36px;
-  position: fixed;
-  top: 30vh;
-  right: 8px;
-  z-index: 40;
-  width: var(--yarn-size);
-  height: 40vh;
-  pointer-events: none;
-}
-.landing-progress-thread {
-  position: absolute;
-  top: 0;
-  left: calc(50% - 0.75px);
-  width: 1.5px;
-  height: 100%;
-  background: #9eace7;
-  transform-origin: top;
-}
-/* Travels the 40vh thread height via transform, set in LandingProgress. */
-.landing-yarn-ball {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--yarn-size);
-  height: var(--yarn-size);
-  transform: translate(-50%, -50%);
-}
-.landing-yarn-ball img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 3px #00000070);
 }
 .landing-join {
   position: relative;
@@ -765,10 +501,6 @@
   color: var(--color-secondary);
 }
 @media (max-width: 1023px) {
-  .landing-progress {
-    --yarn-size: 24px;
-    right: 0;
-  }
   .landing-join-steps {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -781,12 +513,6 @@
   }
   .landing-tour-copy .landing-display {
     font-size: 40px;
-  }
-  .landing-unicat-portrait {
-    bottom: 40%;
-  }
-  .landing-unicat-copy p {
-    font-size: 16px;
   }
 }
 @media (max-width: 1023px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
@@ -801,17 +527,6 @@
   }
   .landing-feature-art {
     height: clamp(180px, 28svh, 270px);
-  }
-  .landing-unicat-portrait {
-    inset: 4% 0 42%;
-    height: auto;
-  }
-  .landing-unicat-copy {
-    bottom: 9%;
-    gap: 18px;
-  }
-  .landing-unicat-copy p {
-    font-size: 16px;
   }
   .landing-tour-stage {
     padding-block: 18px 12px;
@@ -848,41 +563,6 @@
     width: 30px;
     height: 30px;
   }
-  .landing-conversation-art {
-    gap: 20px;
-    padding-block: 0;
-  }
-  .landing-conversation-art p {
-    font-size: 24px;
-  }
-  .landing-people-hello {
-    font-size: 32px;
-  }
-  .landing-notebook {
-    min-height: 190px;
-  }
-  .landing-notebook-page {
-    padding: 14px 10px 14px 14px;
-  }
-  .landing-notebook-heading {
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-  .landing-notebook-formula {
-    margin-top: 22px;
-    font-size: 29px;
-  }
-  .landing-notebook-solution {
-    margin-top: 16px;
-    font-size: 21px;
-  }
-  .landing-notebook-subject {
-    font-size: 12px;
-  }
-  .landing-notebook-graph {
-    max-height: 85px;
-    margin-top: 12px;
-  }
   .landing-map-heading {
     top: 24px;
   }
@@ -890,25 +570,8 @@
     font-size: 54px;
   }
   /* The art box is ~28svh here: sheets must stay compact or they spill over the copy and tabs. */
-  .landing-faq-art {
-    padding: 0;
-  }
-  .landing-faq-sheet {
-    width: 100%;
-    padding: 12px 18px 0;
-  }
-  .landing-faq-sheet .landing-faq-sheet-title {
-    padding-bottom: 8px;
-    font-size: 18px;
-    white-space: nowrap;
-  }
   .landing-coins-sheet .landing-coins-balance {
     font-size: 16px;
-  }
-  .landing-faq-sheet li {
-    padding-block: 6px;
-    font-size: 13px;
-    line-height: 1.3;
   }
 }
 

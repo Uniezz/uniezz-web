@@ -35,8 +35,9 @@ export function UILanguageSwitcher({ onChange }: UILanguageSwitcherProps) {
       {isOpen && (
         <UIMenu
           options={LNG_OPTIONS}
-          // the mobile app's language menu: 190 wide, radius 14, solid surface
-          className="max-lg:w-47.5 max-lg:min-w-0 max-lg:rounded-[14px] max-lg:bg-surface max-lg:p-1.25"
+          // solid: inside the landing header's backdrop-filter its own blur can't reach the page, so text showed through.
+          // On a phone, the mobile app's language menu: 190 wide, radius 14.
+          className="bg-surface max-lg:w-47.5 max-lg:min-w-0 max-lg:rounded-[14px] max-lg:p-1.25"
           value={language}
           onSelect={(language) => {
             void i18n.changeLanguage(language);
