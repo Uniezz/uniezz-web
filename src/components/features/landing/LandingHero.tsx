@@ -46,7 +46,7 @@ export function LandingHero() {
         </div>
         <div className="landing-hero-bottom">
           <a
-            href="#unicat"
+            href="#explore"
             data-ph-capture-attribute-label={t('landing.hero.scroll')}
             className="landing-text-link"
           >

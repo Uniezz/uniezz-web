@@ -641,7 +641,6 @@ export default interface Resources {
         }
       },
       "unicat": {
-        "action": "Why uniezz?",
         "name": "cazy",
         "nav": "Meet cazy",
         "note": "The uniezz team likes him. You will too :)",
