@@ -6,7 +6,7 @@ import { LandingChatPreview } from './LandingChatPreview';
 import { LandingStudyPreview } from './LandingStudyPreview';
 import { LandingFaqPreview } from './LandingFaqPreview';
 
-const TOUR_CHAPTERS = [
+export const TOUR_CHAPTERS = [
   { id: 'study', label: 'exams.title', Preview: LandingStudyPreview },
   { id: 'faq', label: 'faq.title', Preview: LandingFaqPreview },
   { id: 'people', label: 'connections.title', Preview: LandingPeoplePreview },
@@ -14,7 +14,7 @@ const TOUR_CHAPTERS = [
 ] as const;
 
 /** Scrolls to a tour chapter: while the tour is pinned, to the point of the scroll that shows it. */
-function goToTourChapter(index: number) {
+export function goToTourChapter(index: number) {
   const section = document.getElementById('explore');
   if (!section) return;
   if (!matchMedia(LANDING_MOTION_QUERY).matches) {

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LandingGetAppButton } from './LandingGetAppButton';
+import { goToTourChapter, TOUR_CHAPTERS } from './LandingTour';
 
 export function LandingHero() {
   const { t } = useTranslation();
@@ -14,6 +15,29 @@ export function LandingHero() {
           </h1>
           <div className="landing-opening-intro">
             <p>{t('landing.hero.description')}</p>
+            {/* wider than the text above, so on a computer every chapter fits on one line */}
+            <nav
+              aria-label={t('landing.tour.navigation')}
+              className="relative left-1/2 mt-5 flex w-max max-w-[calc(100vw-44px)] -translate-x-1/2 flex-wrap justify-center gap-x-2 gap-y-1 text-body text-white"
+            >
+              {TOUR_CHAPTERS.map(({ id, label }, index) => (
+                <span key={id} className="flex items-center gap-x-2">
+                  {index > 0 && (
+                    <span aria-hidden className="text-white/40">
+                      ·
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => goToTourChapter(index)}
+                    data-ph-capture-attribute-label={t(label)}
+                    className="landing-text-link"
+                  >
+                    {t(label)}
+                  </button>
+                </span>
+              ))}
+            </nav>
             <LandingGetAppButton
               id="landing-get-app-hero"
               bg="transparent"
