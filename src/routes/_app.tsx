@@ -13,8 +13,9 @@ import { privateRouteHead } from '@/utils/routeHead';
 
 export const Route = createFileRoute('/_app')({
   head: ({ matches }) => privateRouteHead(matches[matches.length - 1]!.pathname),
-  // Runs on every visit to a closed page, including Back. A guest goes to sign-in
-  // with `replace`, so the closed page is not kept in history.
+  // Runs on every visit to a closed page, including Back. A guest, such as one opening a shared
+  // post on a computer, goes to the landing with `replace`, so the closed page is not kept in
+  // history; staff sign in at /login and come back to the saved page.
   beforeLoad: async ({ context, location }) => {
     let profile;
     try {
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/_app')({
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
         saveReturnPath(location.href);
-        throw redirect({ to: '/login', replace: true });
+        throw redirect({ to: '/', replace: true });
       }
       throw error;
     }
