@@ -553,7 +553,6 @@ export default interface Resources {
     "landing": {
       "appsDownload": "Download on the",
       "appsSoon": "Coming soon",
-      "findPeople": "Find your people",
       "footer": {
         "copyright": "© 2026 uniezz. See you around.",
         "statement": "Built by students, for students."
@@ -561,7 +560,7 @@ export default interface Resources {
       "getApp": "Get the app",
       "hero": {
         "caption": "See what students are talking about, or post something of your own.",
-        "description": "Meet students from Lublin universities. Ask questions, share events, and find people beyond your class.",
+        "description": "Past exam tasks, notes and answers to common questions, from students of Lublin universities. Plus chat and new people to meet.",
         "scroll": "SCROLL TO EXPLORE",
         "serif": "In Lublin.",
         "title": "Student life."

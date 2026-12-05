@@ -543,14 +543,13 @@
   "landing": {
     "appsDownload": "Descárgalo en",
     "appsSoon": "Muy pronto",
-    "findPeople": "Encuentra a tu gente",
     "footer": {
       "copyright": "© 2026 uniezz. Ya nos veremos.",
       "statement": "Construido por estudiantes, para estudiantes."
     },
     "hero": {
       "caption": "Vea de qué están hablando los estudiantes o publique algo propio.",
-      "description": "Conozca a estudiantes de las universidades de Lublin. Haga preguntas, comparta eventos y encuentre personas más allá de su clase.",
+      "description": "Ejercicios de exámenes anteriores, apuntes y respuestas a preguntas frecuentes, de estudiantes de las universidades de Lublin. Y además, chat y gente nueva.",
       "scroll": "DESPLÁCETE PARA EXPLORAR",
       "serif": "En Lublin.",
       "title": "Vida estudiantil."

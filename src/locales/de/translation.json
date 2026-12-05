@@ -542,14 +542,13 @@
   "landing": {
     "appsDownload": "Laden im",
     "appsSoon": "Kommt bald",
-    "findPeople": "Finden Sie Ihre Leute",
     "footer": {
       "copyright": "© 2026 uniezz. Bis demnächst.",
       "statement": "Von Studenten für Studenten gebaut."
     },
     "hero": {
       "caption": "Sehen Sie, worüber Studierende sprechen, oder posten Sie etwas Eigenes.",
-      "description": "Treffen Sie Studenten der Lubliner Universitäten. Stellen Sie Fragen, teilen Sie Ereignisse und finden Sie Leute außerhalb Ihrer Klasse.",
+      "description": "Aufgaben aus früheren Prüfungen, Mitschriften und Antworten auf häufige Fragen – von Studierenden der Lubliner Hochschulen. Dazu Chat und neue Kontakte.",
       "scroll": "SCROLLEN SIE ZUM ENTDECKEN",
       "serif": "In Lublin.",
       "title": "Studentenleben."

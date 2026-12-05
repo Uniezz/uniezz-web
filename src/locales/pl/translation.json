@@ -554,14 +554,13 @@
   "landing": {
     "appsDownload": "Pobierz z",
     "appsSoon": "Wkrótce",
-    "findPeople": "Poznaj innych studentów",
     "footer": {
       "copyright": "© 2026 uniezz. Do zobaczenia.",
       "statement": "Od studentów dla studentów."
     },
     "hero": {
       "caption": "Sprawdź, o czym rozmawiają studenci, lub dodaj własny post.",
-      "description": "Poznaj studentów lubelskich uczelni. Zadawaj pytania, udostępniaj wydarzenia i poznawaj ludzi spoza swojej grupy.",
+      "description": "Zadania z poprzednich egzaminów, notatki i odpowiedzi na częste pytania — od studentów lubelskich uczelni. Do tego czat i nowe znajomości.",
       "scroll": "Przewiń dalej",
       "serif": "W Lublinie.",
       "title": "Studenckie życie."
