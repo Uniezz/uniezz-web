@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as ChildSafetyRouteImport } from './routes/child-safety'
+import { Route as GetRouteImport } from './routes/get'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as authFinishRouteImport } from './routes/(auth)/finish'
@@ -63,6 +64,11 @@ const AppRoute = AppRouteImport.update({
 const ChildSafetyRoute = ChildSafetyRouteImport.update({
   id: '/child-safety',
   path: '/child-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetRoute = GetRouteImport.update({
+  id: '/get',
+  path: '/get',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -240,6 +246,7 @@ const AppFeedPostPostIdEditRoute = AppFeedPostPostIdEditRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/child-safety': typeof ChildSafetyRoute
+  '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/chat': typeof AppChatRouteRouteWithChildren
@@ -277,6 +284,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/child-safety': typeof ChildSafetyRoute
+  '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/finish': typeof authFinishRoute
@@ -314,6 +322,7 @@ export interface FileRoutesById {
   '/(auth)': typeof authRouteRouteWithChildren
   '/_app': typeof AppRouteWithChildren
   '/child-safety': typeof ChildSafetyRoute
+  '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_app/chat': typeof AppChatRouteRouteWithChildren
@@ -353,6 +362,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/child-safety'
+    | '/get'
     | '/privacy'
     | '/terms'
     | '/chat'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/child-safety'
+    | '/get'
     | '/privacy'
     | '/terms'
     | '/finish'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/(auth)'
     | '/_app'
     | '/child-safety'
+    | '/get'
     | '/privacy'
     | '/terms'
     | '/_app/chat'
@@ -466,6 +478,7 @@ export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   ChildSafetyRoute: typeof ChildSafetyRoute
+  GetRoute: typeof GetRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   AuthDoneRoute: typeof AuthDoneRoute
@@ -499,6 +512,13 @@ declare module '@tanstack/react-router' {
       path: '/child-safety'
       fullPath: '/child-safety'
       preLoaderRoute: typeof ChildSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get': {
+      id: '/get'
+      path: '/get'
+      fullPath: '/get'
+      preLoaderRoute: typeof GetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -866,6 +886,7 @@ const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   ChildSafetyRoute: ChildSafetyRoute,
+  GetRoute: GetRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   AuthDoneRoute: AuthDoneRoute,
