@@ -8,11 +8,11 @@ import { gridComponents } from '@/ui/virtuoso';
 import { sampleProfile } from '@/utils';
 import { StudentCard } from './StudentCard';
 
-// One column on a phone, as in the app. Virtuoso renders whole rows, so the first item on screen always starts a row and odd children sit in the left column.
+// Virtuoso renders whole rows, so the first item on screen always starts a row and odd children sit in the left column.
 const gridClass =
-  '-mb-px grid [&>*]:border-b [&>*]:border-white-10 grid-cols-2 [&>*:nth-child(odd)]:border-r';
+  '-mb-px grid [&>*]:border-b [&>*]:border-border grid-cols-2 [&>*:nth-child(odd)]:border-r';
 // Cards with an action sit in a narrower column, so they get the full width.
-const listClass = '-mb-px grid [&>*]:border-b [&>*]:border-white-10';
+const listClass = '-mb-px grid [&>*]:border-b [&>*]:border-border';
 
 export function StudentSearchResults({ search, name, action }: StudentSearchResultsProps) {
   const { t } = useTranslation();
@@ -56,7 +56,7 @@ export function StudentSearchResults({ search, name, action }: StudentSearchResu
               role="region"
               aria-label={t('students.results')}
               tabIndex={0}
-              className="min-h-0 flex-1 overscroll-y-none focus-visible:outline-2 focus-visible:outline-blue"
+              className="min-h-0 flex-1 overscroll-y-none focus-visible:outline-2 focus-visible:outline-ring"
               itemContent={(_, student) => (
                 <StudentCard
                   student={student}

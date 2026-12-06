@@ -37,11 +37,8 @@ export function UITopbar({
         <h1 className="text-page-title leading-none font-bold tracking-[-1.4px]">{title}</h1>
       </div>
       {search && (
-        <div className="w-75">
-          <UISearch
-            {...search}
-            className="gap-2.5 px-4 text-body backdrop-blur-[40px] [&_svg]:size-4.25"
-          />
+        <div className="w-112 shrink">
+          <UISearch {...search} className="gap-2.5 px-4 text-body [&_svg]:size-4.25" />
         </div>
       )}
       {children && <div className="contents">{children}</div>}

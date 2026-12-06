@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import { Virtuoso } from 'react-virtuoso';
 import type { Challenge } from '@/@types';
 import { useArchiveChallenge, useChallenges } from '@/hooks';
-import { UIButton, UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
+import { UIButton, UIEmpty, UIQueryError } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { challengeActionLabel, challengePeriodLabels, challengeText, dateFormatter } from '@/utils';
 import { ChallengeFormDialog } from './ChallengeFormDialog';
@@ -50,19 +50,15 @@ export function ChallengeAdmin() {
           aria-label={t('moderation.challenges')}
           className="min-h-0 flex-1"
           itemContent={(_, challenge) => (
-            <div role="listitem" className="pb-3">
-              <UIPanel surface="tint" className="space-y-2 rounded-programme p-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-section font-semibold wrap-anywhere">
-                    {challengeText(challenge.texts, i18n.resolvedLanguage).title}
-                  </h3>
-                  {challenge.archivedAt && (
-                    <span className="text-detail text-secondary">
-                      {t('moderation.challengeArchived')}
-                    </span>
-                  )}
-                </div>
-                <p className="text-detail text-secondary">
+            <div
+              role="listitem"
+              className="flex items-center gap-4 border-b border-border px-1 py-3"
+            >
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-body font-medium">
+                  {challengeText(challenge.texts, i18n.resolvedLanguage).title}
+                </h3>
+                <p className="truncate text-detail text-secondary">
                   {[
                     t(challengeActionLabel(challenge.action)),
                     t(challengePeriodLabels[challenge.period]),
@@ -70,29 +66,30 @@ export function ChallengeAdmin() {
                       target: challenge.target,
                       reward: challenge.reward,
                     }),
-                  ].join(' · ')}
+                    (challenge.startsAt || challenge.endsAt) &&
+                      `${challenge.startsAt ? formatDate.format(new Date(challenge.startsAt)) : ''} – ${challenge.endsAt ? formatDate.format(new Date(challenge.endsAt)) : ''}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
-                {(challenge.startsAt || challenge.endsAt) && (
-                  <p className="text-detail text-secondary">
-                    {challenge.startsAt && formatDate.format(new Date(challenge.startsAt))}
-                    {' – '}
-                    {challenge.endsAt && formatDate.format(new Date(challenge.endsAt))}
-                  </p>
-                )}
-                {!challenge.archivedAt && (
-                  <div className="flex justify-end gap-2">
-                    <UIButton size="sm" bg="secondary" onClick={() => setEditing(challenge)}>
-                      {t('moderation.editChallenge')}
-                    </UIButton>
-                    <ConfirmActionButton
-                      label={t('moderation.archiveChallenge')}
-                      description={t('moderation.archiveChallengeDescription')}
-                      success={t('moderation.challengeArchivedToast')}
-                      onConfirm={() => archive(challenge.id)}
-                    />
-                  </div>
-                )}
-              </UIPanel>
+              </div>
+              {challenge.archivedAt ? (
+                <span className="shrink-0 text-detail text-secondary">
+                  {t('moderation.challengeArchived')}
+                </span>
+              ) : (
+                <div className="flex shrink-0 gap-2">
+                  <UIButton size="sm" bg="secondary" onClick={() => setEditing(challenge)}>
+                    {t('moderation.editChallenge')}
+                  </UIButton>
+                  <ConfirmActionButton
+                    label={t('moderation.archiveChallenge')}
+                    description={t('moderation.archiveChallengeDescription')}
+                    success={t('moderation.challengeArchivedToast')}
+                    onConfirm={() => archive(challenge.id)}
+                  />
+                </div>
+              )}
             </div>
           )}
         />

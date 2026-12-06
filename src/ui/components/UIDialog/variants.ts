@@ -4,14 +4,14 @@ export const dialogOverlayStyles = cva(
   'fixed inset-0 z-50 bg-background/40 backdrop-blur-sm motion-safe:data-[state=closed]:animate-dialog-scrim-out motion-safe:data-[state=open]:animate-dialog-scrim-in',
 );
 
-export const dialogTitleStyles = cva('pr-10 text-section font-semibold');
+export const dialogTitleStyles = cva('pr-10 text-section leading-8 font-semibold');
 
-export const dialogDescriptionStyles = cva('mt-2 mb-6 text-body text-secondary');
+export const dialogDescriptionStyles = cva('mb-6 text-body text-secondary');
 
-export const dialogCloseStyles = cva('absolute top-4 right-4 size-8 bg-white-5 p-0');
+export const dialogCloseStyles = cva('absolute top-6 right-6 size-8 p-0');
 
 // The center dialog unfolds from its middle, as beUI's center-morph-modal.
-export const dialogStyles = cva('fixed z-50 border border-border p-6 text-white', {
+export const dialogStyles = cva('fixed z-50 border border-border p-6 text-white outline-none', {
   variants: {
     placement: {
       center:

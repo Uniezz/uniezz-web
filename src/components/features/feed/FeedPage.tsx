@@ -30,7 +30,7 @@ export function FeedPage() {
       <UITopbar sticky title={t('feed.title')} subtitle={t('app.feedSubtitle')}>
         <div className="flex w-auto flex-wrap items-center gap-3">
           <FeedFilterBar filters={filters} onChange={setFilters} />
-          <div className="w-75 min-w-0 flex-none">
+          <div className="w-112 min-w-0 flex-none">
             <UISearch
               value={search}
               onChange={setSearch}

@@ -44,9 +44,12 @@ export const UIDialog = ({
         <Dialog.Content
           ref={content}
           {...(description ? {} : { 'aria-describedby': undefined })}
-          onOpenAutoFocus={() => {
+          onOpenAutoFocus={(event) => {
             opener.current =
               document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            // Radix would focus the first tabbable, the close button, and ring it on open; the dialog itself takes focus instead.
+            event.preventDefault();
+            content.current?.focus();
           }}
           onCloseAutoFocus={(event) => {
             if (opener.current?.isConnected) {
@@ -66,7 +69,9 @@ export const UIDialog = ({
             className,
           )}
         >
-          <Dialog.Title className={dialogTitleStyles()}>{title}</Dialog.Title>
+          <Dialog.Title className={cn(dialogTitleStyles(), !description && 'mb-6')}>
+            {title}
+          </Dialog.Title>
           {description && (
             <Dialog.Description className={dialogDescriptionStyles()}>
               {description}
