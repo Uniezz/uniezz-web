@@ -27,7 +27,6 @@ export type UpdateConnectionPreferencesInput = components['schemas']['SavePrefer
 export type ActOnCandidateInput = components['schemas']['ActOnCandidateInputBody'];
 
 export type BlockStudentButtonProps = { studentId: string; onBlocked?: () => void };
-export type MatchActionsProps = { connectionId: string; studentId: string };
 export type ConnectionPreferencesProps = { mode: ConnectionFilters['mode']; formId: string; onSaved: () => void };
 export type ConnectionPreferencesFormProps = { preferences: ConnectionPreferences; mode: ConnectionFilters['mode']; formId: string; onSaved: () => void };
 export type ConnectionFilterPanelProps = { form: UseFormReturn<ConnectionFilters>; onApply: (filters: ConnectionFilters) => void };

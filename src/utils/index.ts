@@ -10,7 +10,6 @@ export * from './search';
 export * from './device';
 export * from './chat';
 export * from './chatActions';
-export * from './chatColors';
 export * from './chatDrafts';
 export * from './chatGroups';
 export * from './chatKeys';

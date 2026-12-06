@@ -1,6 +1,6 @@
 import type { z } from 'zod';
-import type { uploadSchema, examsSearchSchema, createCourseFormSchema, editCourseSchema, courseCommentSchema } from '@/schemas';
-import type { components, operations } from './schema';
+import type { uploadSchema,examsSearchSchema,createCourseFormSchema } from '@/schemas';
+import type { components,operations } from './schema';
 
 
 export type StudyFile = components['schemas']['CourseFile'];
@@ -37,5 +37,3 @@ export type PreviewStudyFileButtonProps = {
 export type UploadSchema = z.infer<typeof uploadSchema>;
 export type ExamsSearch = z.infer<typeof examsSearchSchema>;
 export type CreateCourseForm = z.infer<typeof createCourseFormSchema>;
-export type EditCourseForm = z.infer<typeof editCourseSchema>;
-export type CourseCommentForm = z.infer<typeof courseCommentSchema>;

@@ -4,7 +4,6 @@ import type { ChallengeFormSchema } from './rewards';
 import type { components, operations } from './schema';
 
 export type QueuedReport = components['schemas']['QueuedReport'];
-export type ModerationAction = components['schemas']['Action'];
 export type Moderator = components['schemas']['Moderator'];
 
 /** The ground of a removal or ban, named in the statement of reasons the student is emailed. */
