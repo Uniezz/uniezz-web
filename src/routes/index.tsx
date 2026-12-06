@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UniversityMap } from '@/components/landing';
 import { LandingJoin } from '@/components/features/landing';
-import { LandingGetAppButton, LandingHero } from '@/components/features/landing';
+import { LandingGetAppButton, LandingHero, LandingWordmark } from '@/components/features/landing';
 import { LandingTour } from '@/components/features/landing';
 import { useScrolledPast, useUniversities } from '@/hooks';
 import { UILanguageSwitcher } from '@/ui/components';
@@ -51,13 +51,11 @@ function LandingPage() {
       <header className="landing-header" data-compact={isCompact || undefined}>
         <Link
           to="/"
-          className="flex items-center gap-0.5 text-xl font-semibold tracking-tight"
+          className="flex items-center"
           data-ph-capture-attribute-label={t('common.appName')}
           aria-label={t('common.appName')}
         >
-          {/* The icon is the "u", so the wordmark reads as one word: [u]niezz. */}
-          <img src="/favicon.png" alt="" className="size-9 rounded-lg" />
-          <span>{t('common.appName').toLowerCase().slice(1)}</span>
+          <LandingWordmark />
         </Link>
         <nav
           aria-label={t('landing.navigation')}

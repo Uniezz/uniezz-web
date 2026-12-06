@@ -48,6 +48,10 @@
     <meta name="twitter:image" content="https://uniezz.pl/og.png?v=2" />
     <!-- Inline so the splash shows before the stylesheet and fonts arrive; main.tsx removes it. -->
     <style>
+      /* dark before the stylesheet arrives, also where the splash is skipped */
+      html {
+        background: #0c0d14;
+      }
       #splash {
         position: fixed;
         inset: 0;
@@ -147,6 +151,10 @@
         </g>
       </svg>
     </div>
+    <script>
+      // The landing opens straight on its content, without the logo splash.
+      if (location.pathname === '/') document.getElementById('splash').remove();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

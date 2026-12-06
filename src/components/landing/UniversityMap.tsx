@@ -3,6 +3,7 @@ import type { MapRef } from '@vis.gl/react-maplibre';
 import { useLandingScroll } from '@/hooks';
 import { LANDING_MOTION_QUERY, landingMapCamera, landingMapProgressForZoom } from '@/utils';
 import { useTranslation } from 'react-i18next';
+import { UITextReveal } from '@/ui/components';
 import { UniversityMapCanvas } from './UniversityMapCanvas';
 import type { University } from '@/@types/auth';
 
@@ -51,7 +52,9 @@ export function UniversityMap({
     <section ref={ref} aria-label={t('landing.map.eyebrow')} className="landing-map">
       <div className="landing-map-stage">
         <div className="landing-map-heading landing-container">
-          <h2 className="landing-display">{t('landing.map.title')}</h2>
+          <h2 className="landing-display">
+            <UITextReveal text={t('landing.map.title')} />
+          </h2>
           <p className="mt-4 max-w-100 text-body leading-relaxed text-secondary">
             {/* `total`, not `count`: one sentence for every number, with no plural forms */}
             {universities.length > 0 &&

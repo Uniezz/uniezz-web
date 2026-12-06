@@ -35,3 +35,4 @@ export * from './UICopyLink';
 export * from './UISkeleton';
 export * from './UIStaffBadge';
 export * from './UIStaffName';
+export * from './UITextReveal';

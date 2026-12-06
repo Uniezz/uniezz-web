@@ -17,6 +17,35 @@
 .landing-page {
   --landing-line: #ffffff18;
 }
+/* UITextReveal: each word slides up out of a blur. */
+.ui-text-reveal > span {
+  display: inline-block;
+  white-space: pre;
+}
+.ui-text-reveal:not([data-visible]) > span {
+  opacity: 0;
+}
+.ui-text-reveal[data-visible] > span {
+  animation: ui-text-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) both;
+}
+@keyframes ui-text-reveal {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(40%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-text-reveal[data-visible] > span {
+    animation-name: ui-text-reveal-fade;
+    animation-duration: 250ms;
+  }
+  @keyframes ui-text-reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
 /* No text selection or image dragging anywhere; fields stay editable and selectable. */
 body {
   -webkit-user-select: none;
@@ -55,7 +84,7 @@ textarea,
   padding-inline: clamp(12px, 3vw, 52px) clamp(10px, 3vw, 52px);
   border: 1px solid var(--landing-line);
   border-radius: 999px;
-  background: #0c0d14b3;
+  background: var(--color-ink-70);
   backdrop-filter: blur(24px);
   white-space: nowrap;
 }
@@ -92,10 +121,10 @@ textarea,
 }
 .landing-header #landing-get-app-header {
   border-color: #ffffff33;
-  background: linear-gradient(180deg, #7590ff, var(--color-blue));
+  background: linear-gradient(135deg, #a855f7, #d946ef);
   box-shadow:
     inset 0 1px 0 #ffffff40,
-    0 6px 20px #5b7cff59;
+    0 6px 20px #c026d359;
   transition:
     box-shadow 200ms,
     filter 200ms,
@@ -105,7 +134,7 @@ textarea,
   filter: brightness(1.08);
   box-shadow:
     inset 0 1px 0 #ffffff40,
-    0 8px 28px #5b7cff80;
+    0 8px 28px #c026d380;
 }
 .landing-page a:focus-visible,
 .landing-page button:focus-visible {
@@ -287,6 +316,10 @@ textarea,
       transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
       visibility 450ms;
   }
+  /* off-screen scenes hold their title back, so it plays again on arrival */
+  .landing-tour-scene:not([data-active='true']) .ui-text-reveal[data-visible] > span {
+    animation: none;
+  }
   .landing-tour-scene[data-active='true'] {
     opacity: 1;
     visibility: visible;
@@ -412,7 +445,7 @@ textarea,
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, #0c0d14e6, #0c0d1400 45%);
+  background: linear-gradient(180deg, var(--color-ink-90), var(--color-ink-0) 45%);
 }
 .landing-map-heading {
   position: absolute;
@@ -483,7 +516,6 @@ textarea,
 }
 .landing-join {
   position: relative;
-  background: radial-gradient(ellipse at 50% 70%, #26377a35, transparent 65%);
 }
 .landing-join-steps {
   display: grid;
@@ -523,11 +555,6 @@ textarea,
   padding-block: 60px;
   text-align: center;
 }
-.landing-join-statement {
-  margin-bottom: 32px;
-  font-size: 15px;
-  color: var(--color-sky);
-}
 .landing-join-invitation h2 {
   max-width: 14ch;
   font-size: clamp(54px, 10vw, 150px);
@@ -553,13 +580,6 @@ textarea,
 .landing-join-heading-link:hover .landing-join-title-arrow {
   color: white;
 }
-.landing-join-word {
-  display: inline-block;
-}
-.landing-join-letter {
-  display: inline-block;
-  will-change: opacity;
-}
 @media (max-width: 639px) {
   .landing-join-invitation h2 {
     font-size: clamp(32px, 9vw, 54px);
@@ -572,11 +592,6 @@ textarea,
   gap: 20px;
   border-top: 1px solid var(--landing-line);
   padding-block: 20px;
-}
-.landing-join-footer span {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.07em;
 }
 .landing-join-footer p {
   font-size: 11px;
@@ -935,6 +950,31 @@ html:has([data-dropdown-open])
       radial-gradient(ellipse 55% 28% at 50% 100px, #1a2b5a50, #0c0d1400),
       radial-gradient(ellipse 85% 80% at 95% 0%, #ffffff12, #ffffff00);
   }
+}
+
+/* The landing has its own plain ink: no glow, no mascot or logo artwork behind its content. */
+.landing-page {
+  --color-ink: #0f0612;
+  --color-ink-0: #0f061200;
+  --color-ink-40: #0f061266;
+  --color-ink-70: #0f0612b3;
+  --color-ink-90: #0f0612e5;
+  /* the brand moved from blue to #0f0612: the landing's accents follow it in purple */
+  --color-blue: #a855f7;
+  --color-blue-light: #a855f7;
+  --color-blue-soft: #a855f733;
+  --color-blue-0: #a855f700;
+  --color-blue-20: #a855f733;
+  --color-blue-40: #a855f766;
+  --color-accent: #a855f7;
+  --color-accent-soft: #a855f733;
+  --color-sky: #d8b4fe;
+}
+.landing-page.bg-app {
+  background-color: var(--color-ink);
+}
+.landing-page.bg-app::before {
+  background: none;
 }
 
 /* On a phone, the mobile app's UIPage backdrop: one image across the top of the screen, on ink. */

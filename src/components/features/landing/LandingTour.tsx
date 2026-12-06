@@ -1,6 +1,7 @@
 import { useLandingScroll } from '@/hooks';
 import { LANDING_MOTION_QUERY } from '@/utils';
 import { useTranslation } from 'react-i18next';
+import { UITextReveal } from '@/ui/components';
 import { LandingAppScreen } from './LandingAppScreen';
 
 export const TOUR_CHAPTERS = [
@@ -66,7 +67,9 @@ export function LandingTour() {
               inert={isPinned && activeStep !== index}
             >
               <div className="landing-tour-copy">
-                <h2 className="landing-display">{t(`landing.tour.${id}.title`)}</h2>
+                <h2 className="landing-display">
+                  <UITextReveal text={t(`landing.tour.${id}.title`)} />
+                </h2>
                 <p className="mt-6 max-w-100 text-base leading-relaxed text-secondary">
                   {t(`landing.tour.${id}.body`)}
                 </p>

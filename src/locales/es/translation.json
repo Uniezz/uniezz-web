@@ -544,8 +544,7 @@
     "appsDownload": "Descárgalo en",
     "appsSoon": "Muy pronto",
     "footer": {
-      "copyright": "© 2026 uniezz. Ya nos veremos.",
-      "statement": "Construido por estudiantes, para estudiantes."
+      "copyright": "© 2026 uniezz. Ya nos veremos."
     },
     "hero": {
       "headline": "uniezz conecta a los estudiantes.",
@@ -574,7 +573,7 @@
     "steps": {
       "connectBody": "Agregue sus intereses, explore perfiles de estudiantes y comparta su primera publicación.",
       "connectTitle": "Hazlo tuyo",
-      "title": "Únase a uniezz.",
+      "title": "Únete.",
       "universityBody": "Descarga la app uniezz y elige tu universidad en ella.",
       "universityTitle": "Elige tu universidad",
       "verifyBody": "Utilice el método de inicio de sesión que ofrece su universidad: USOS o un código enviado al correo electrónico de su universidad.",

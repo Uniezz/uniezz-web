@@ -554,8 +554,7 @@ export default interface Resources {
       "appsDownload": "Download on the",
       "appsSoon": "Coming soon",
       "footer": {
-        "copyright": "© 2026 uniezz. See you around.",
-        "statement": "Built by students, for students."
+        "copyright": "© 2026 uniezz. See you around."
       },
       "getApp": "Get the app",
       "hero": {
@@ -584,7 +583,7 @@ export default interface Resources {
       "steps": {
         "connectBody": "Add your interests, explore student profiles, and share your first post.",
         "connectTitle": "Make it yours",
-        "title": "Join uniezz.",
+        "title": "Join.",
         "universityBody": "Download the uniezz app and find your university there.",
         "universityTitle": "Choose your university",
         "verifyBody": "Use the sign-in method offered by your university: USOS or a code sent to your university email.",

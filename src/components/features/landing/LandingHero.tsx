@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { UITextReveal } from '@/ui/components';
 import { LandingGetAppButton } from './LandingGetAppButton';
 import { goToTourChapter, TOUR_CHAPTERS } from './LandingTour';
 
@@ -11,7 +12,7 @@ export function LandingHero() {
         <div className="landing-opening-front">
           {/* what uniezz gives, big; the name is in the header */}
           <h1 id="landing-title" className="landing-display mb-6 max-w-[18ch]">
-            {t('landing.hero.headline')}
+            <UITextReveal text={t('landing.hero.headline')} />
           </h1>
           <div className="landing-opening-intro">
             <p>{t('landing.hero.description')}</p>

@@ -23,7 +23,6 @@ export function LandingJoin() {
       </ol>
       <div className="landing-join-stage landing-container">
         <div className="landing-join-invitation">
-          <p className="landing-join-statement">{t('landing.footer.statement')}</p>
           <LandingJoinTitle />
           {/* a computer can't install the app: the phone scans /get, which opens its own store */}
           {!phoneAppStore() && (
@@ -38,7 +37,6 @@ export function LandingJoin() {
           )}
         </div>
         <footer className="landing-join-footer flex-wrap">
-          <span>{t('common.appName').toLowerCase()}</span>
           <p>{t('landing.footer.copyright')}</p>
           <nav
             aria-label={isPolish ? 'Informacje prawne' : 'Legal information'}
