@@ -29,8 +29,9 @@ export function usePendingReports() {
     queryFn: ({ pageParam }) => getPendingReports(pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
-    // Tab switches remount the list; mutations invalidate it, so 5 minutes is fresh enough.
-    staleTime: 5 * 60_000,
+    // Several moderators work the same queue, so it refreshes every minute and on refocus.
+    staleTime: 30_000,
+    refetchInterval: 60_000,
   });
 }
 
@@ -41,8 +42,8 @@ export function useUnreviewedImages() {
     queryFn: ({ pageParam }) => getUnreviewedImages(pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
-    // Tab switches remount the list; mutations invalidate it, so 5 minutes is fresh enough.
-    staleTime: 5 * 60_000,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
   });
 }
 
@@ -51,7 +52,8 @@ export function useMarkImageReviewed() {
   return useMutation({
     meta: { analyticsAction: 'image_review', progress: () => i18n.t('progress.imageReview') },
     mutationFn: markImageReviewed,
-    onSuccess: () => {
+    // On failure too: another moderator may have checked it already.
+    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'images'] });
     },
   });
@@ -108,8 +110,10 @@ export function useReviewReport() {
   return useMutation({
     meta: { analyticsAction: 'report_review', progress: () => i18n.t('progress.reportReview') },
     mutationFn: (id: string) => updateReport({ id, status: 'reviewed' }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation'] });
+    // On failure too: another moderator may have settled it already.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });
 }
@@ -119,8 +123,10 @@ export function useDismissReport() {
   return useMutation({
     meta: { analyticsAction: 'report_dismiss', progress: () => i18n.t('progress.reportDismiss') },
     mutationFn: (id: string) => updateReport({ id, status: 'dismissed' }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation'] });
+    // On failure too: another moderator may have settled it already.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });
 }
@@ -143,7 +149,8 @@ export function useRemoveContent() {
       return remove[type](id, decision);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
       void queryClient.invalidateQueries({ queryKey: ['feed'] });
       void queryClient.invalidateQueries({ queryKey: ['study'] });
     },
@@ -156,8 +163,10 @@ export function useBanUser() {
   return useMutation({
     meta: { analyticsAction: 'user_ban', progress: () => i18n.t('progress.userBan') },
     mutationFn: banUser,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation'] });
+    onSuccess: (_, { id }) => {
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'ban', id] });
     },
   });
 }

@@ -66,6 +66,7 @@ export function ModeratorList() {
                     description={t('moderation.revokeDescription')}
                     success={t('moderation.revoked')}
                     onConfirm={() => revoke(moderator.userId)}
+                    subject={authorName(moderator) || t('apiState.student')}
                     icon={UserMinus}
                     danger
                   />

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,18 +16,19 @@ import { challengeActionLabel, challengePeriodLabels } from '@/utils';
  * The challenge fields; the dialog mounts it on every opening, so it starts from that
  * challenge's values. Action, period and target are set once.
  */
-export function ChallengeForm({ id, challenge, onSubmit }: ChallengeFormProps) {
+export function ChallengeForm({ id, challenge, onSubmit, onDirtyChange }: ChallengeFormProps) {
   const { t } = useTranslation();
   const isEditing = Boolean(challenge);
   const {
     register,
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<ChallengeFormInput, unknown, ChallengeFormSchema>({
     resolver: zodResolver(challengeSchema),
     defaultValues: challengeFormValues(challenge),
   });
+  useEffect(() => onDirtyChange?.(isDirty), [isDirty, onDirtyChange]);
 
   return (
     <form

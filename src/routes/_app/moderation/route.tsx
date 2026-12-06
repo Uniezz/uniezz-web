@@ -8,7 +8,7 @@ export const Route = createFileRoute('/_app/moderation')({
   component: ModerationLayout,
 });
 
-// Each tool is its own page; the desktop sidebar lists them, a phone switches them with these tabs.
+// Each tool is its own page, listed in the sidebar.
 function ModerationLayout() {
   const { t } = useTranslation();
   const { data: me } = useMyProfile();
@@ -19,7 +19,7 @@ function ModerationLayout() {
 
   return (
     <div className="flex h-[calc(100svh-56px)] min-h-0 flex-col">
-      <UITopbar title={t(current.labelKey)} />
+      <UITopbar title={t(current.to === '/moderation' ? 'moderation.title' : current.labelKey)} />
       <div className="flex min-h-0 flex-1 flex-col">
         <Outlet />
       </div>

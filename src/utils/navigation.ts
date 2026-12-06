@@ -43,14 +43,6 @@ export const getNavigationGroups = (admin: boolean, chatEnabled: boolean): NavGr
   },
 ];
 
-// A phone has no sidebar: its tab bar opens moderation, whose tabs switch the tools.
-export const getBottomTabs = (chatEnabled: boolean): NavItem[] => [
-  { to: '/moderation', labelKey: 'moderation.title', leftIcon: ShieldCheck },
-  FEED_NAV,
-  ...(chatEnabled ? [CHAT_NAV] : []),
-  STUDENTS_NAV,
-];
-
 // Selecting the current tab clears carried-over return paths and conversation filters.
 export const RESET_TAB_SEARCH = {
   postFrom: undefined,

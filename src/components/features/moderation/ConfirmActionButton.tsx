@@ -3,22 +3,38 @@ import { useTranslation } from 'react-i18next';
 import type { ConfirmActionButtonProps, ModerationGround } from '@/@types';
 import { UIButton, UIField, UIModal, UIModalContent, UISelect, UITooltip } from '@/ui/components';
 import { cn } from '@/ui/cn';
-import { moderationGroundLabels, toast, MODERATION_NOTE_MAX_LENGTH } from '@/utils';
+import {
+  moderationErrorMessage,
+  moderationGroundLabels,
+  toast,
+  MODERATION_NOTE_MAX_LENGTH,
+} from '@/utils';
 
 /** A destructive moderation action that asks for confirmation first. */
 export function ConfirmActionButton(props: ConfirmActionButtonProps) {
-  const { label, description, success, disabled, children, icon: Icon, danger, inline } = props;
+  const {
+    label,
+    description,
+    success,
+    disabled,
+    children,
+    icon: Icon,
+    danger,
+    inline,
+    subject,
+  } = props;
+  const defaultGround = props.askGround ? (props.defaultGround ?? '') : '';
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [isPending, setIsPending] = useState(false);
-  const [reason, setReason] = useState<ModerationGround | ''>('');
+  const [reason, setReason] = useState<ModerationGround | ''>(defaultGround);
   const [note, setNote] = useState('');
   // UIButton's plain look, in red for destructive actions
-  const tone = danger ? 'text-destructive/70 enabled:hover:text-destructive' : undefined;
+  const tone = danger ? 'text-destructive enabled:hover:text-destructive/80' : undefined;
 
   function close() {
     setOpen(false);
-    setReason('');
+    setReason(defaultGround);
     setNote('');
   }
 
@@ -29,8 +45,8 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
       else if (reason) await props.onConfirm({ reason, note: note.trim() || undefined });
       close();
       toast.success(success);
-    } catch {
-      toast.error(t('apiState.error'));
+    } catch (error) {
+      toast.error(moderationErrorMessage(error, label, t));
     } finally {
       setIsPending(false);
     }
@@ -85,6 +101,7 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
           className="w-[min(440px,calc(100vw-32px))] space-y-4 p-6"
         >
           <h2 className="pr-8 text-section font-semibold">{label}</h2>
+          {subject && <div className="text-body">{subject}</div>}
           <p className="text-body text-muted-foreground">{description}</p>
           {props.askGround && (
             <fieldset disabled={isPending} className="space-y-4">
@@ -128,7 +145,7 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
               {t('app.cancel')}
             </UIButton>
             <UIButton
-              bg="danger"
+              bg={danger ? 'danger' : 'primary'}
               aria-label={label}
               disabled={isPending || (props.askGround && !reason)}
               onClick={() => void confirm()}

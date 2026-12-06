@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { Search, ShieldCheck, UserPlus, X } from 'lucide-react';
+import { ShieldCheck, UserPlus } from 'lucide-react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StudentSearchResults } from '@/components/features/connections';
 import { useModerators } from '@/hooks';
-import { UIButton, UISearch } from '@/ui/components';
+import { UISearch } from '@/ui/components';
 import { GrantModeratorButton } from './GrantModeratorButton';
 
-/** The all-students search, submitted like the exams search, with the grant action on students who aren't moderators yet. */
+/** The all-students search, submitted with Enter like the exams search, with the grant action on students who aren't moderators yet. */
 export function ModeratorSearch() {
   const { t } = useTranslation();
   const form = useForm<{ search: string }>({ defaultValues: { search: '' } });
@@ -23,7 +23,7 @@ export function ModeratorSearch() {
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <form
         role="search"
-        className="relative shrink-0"
+        className="shrink-0"
         onSubmit={form.handleSubmit(({ search }) => setQuery(search.trim()))}
       >
         <UISearch
@@ -34,34 +34,7 @@ export function ModeratorSearch() {
             if (!next.trim()) setQuery('');
           }}
           label={t('students.search')}
-          hideIcon
-          hideClearButton
-          className="pr-22"
         />
-        {text && (
-          <UIButton
-            type="button"
-            size="icon"
-            bg="plain"
-            aria-label={t('app.clearSearch')}
-            className="absolute top-1/2 right-11 -translate-y-1/2"
-            onClick={() => {
-              form.reset();
-              setQuery('');
-            }}
-          >
-            <X size={18} aria-hidden="true" />
-          </UIButton>
-        )}
-        <UIButton
-          type="submit"
-          size="icon"
-          bg="plain"
-          aria-label={t('students.search')}
-          className="absolute top-1/2 right-1 -translate-y-1/2"
-        >
-          <Search size={18} aria-hidden="true" />
-        </UIButton>
       </form>
       <div className="min-h-0 flex-1">
         <StudentSearchResults

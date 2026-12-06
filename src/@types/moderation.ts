@@ -13,6 +13,8 @@ export type ModerationDecision = { reason: ModerationGround; note?: string };
 export type ReportItemProps = { report: QueuedReport };
 
 export type BanButtonProps = {
+  /** Pre-selects the ban reason, e.g. from the report that led to it. */
+  defaultGround?: ModerationGround;
   /** Shows only the ban or unban icon, with the label as its accessible name and tooltip. */
   iconOnly?: boolean;
   /** Shows the icon and label as a text link, like the profile's report and block links. */
@@ -32,10 +34,14 @@ export type ConfirmActionButtonProps = {
   danger?: boolean;
   /** With `icon`, shows the icon and label as a text link instead of an icon button. */
   inline?: boolean;
+  /** Who or what the action affects, shown under the title so the moderator confirms the right one. */
+  subject?: ReactNode;
 } & (
   | {
       /** Asks for the ground and an optional note, which the student is emailed. */
       askGround: true;
+      /** Pre-selects the reason, e.g. from the report. */
+      defaultGround?: ModerationGround;
       /** Resolves on success; a rejection shows the generic error toast and keeps the dialog open. */
       onConfirm: (decision: ModerationDecision) => Promise<void>;
     }
@@ -53,7 +59,12 @@ export type ChallengeFormProps = {
   id: string;
   challenge?: components['schemas']['Challenge'];
   onSubmit: (values: ChallengeFormSchema) => void;
+  onDirtyChange?: (dirty: boolean) => void;
 };
+
+export type ModerationStudentProps = { userId: string };
+
+export type ReviewQueue = 'reports' | 'images' | 'faq';
 
 export type GrantModeratorButtonProps = { userId: string; icon?: LucideIcon; inline?: boolean };
 

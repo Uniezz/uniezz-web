@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import { Virtuoso } from 'react-virtuoso';
 import type { Challenge } from '@/@types';
 import { useArchiveChallenge, useChallenges } from '@/hooks';
-import { UIButton, UIEmpty, UIQueryError } from '@/ui/components';
+import { UIButton, UIEmpty, UIQueryError, UISkeleton } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { challengeActionLabel, challengePeriodLabels, challengeText, dateFormatter } from '@/utils';
 import { ChallengeFormDialog } from './ChallengeFormDialog';
@@ -32,7 +32,11 @@ export function ChallengeAdmin() {
         </UIButton>
       </div>
       {isPending ? (
-        <p role="status">{t('apiState.loading')}</p>
+        <div role="status" aria-label={t('apiState.loading')} className="space-y-2">
+          {[0, 1, 2].map((index) => (
+            <UISkeleton key={index} className="h-14 w-full" />
+          ))}
+        </div>
       ) : isError && challenges.length === 0 ? (
         <UIQueryError retry={() => void refetch()} />
       ) : challenges.length === 0 ? (

@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import type { BanButtonProps } from '@/@types';
 import { useBan, useBanUser, useUnbanUser } from '@/hooks';
 import { ConfirmActionButton } from './ConfirmActionButton';
+import { ModerationStudent } from './ModerationStudent';
 
 /** Ban or unban a student, depending on their current state. */
-export function BanButton({ userId, iconOnly, inline }: BanButtonProps) {
+export function BanButton({ userId, iconOnly, inline, defaultGround }: BanButtonProps) {
   const showIcon = iconOnly || inline;
   const { t } = useTranslation();
   const { data: ban, isPending } = useBan(userId);
@@ -18,6 +19,7 @@ export function BanButton({ userId, iconOnly, inline }: BanButtonProps) {
       description={t('moderation.unbanDescription')}
       success={t('moderation.unbanned')}
       onConfirm={() => unbanUser(userId)}
+      subject={<ModerationStudent userId={userId} />}
       icon={showIcon ? ShieldOff : undefined}
       inline={inline}
     />
@@ -28,6 +30,8 @@ export function BanButton({ userId, iconOnly, inline }: BanButtonProps) {
       success={t('moderation.banned')}
       disabled={isPending}
       askGround
+      defaultGround={defaultGround}
+      subject={<ModerationStudent userId={userId} />}
       onConfirm={(decision) => banUser({ id: userId, ...decision })}
       icon={showIcon ? Ban : undefined}
       inline={inline}

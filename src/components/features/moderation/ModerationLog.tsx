@@ -2,6 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { useModerationActions } from '@/hooks';
 import { UIEmpty, UIQueryError, UITable } from '@/ui/components';
 import { moderationActionLabel, moderationGroundLabel, dateFormatter } from '@/utils';
+import { ModerationStudent } from './ModerationStudent';
+
+// Log actions whose target is a student; the others target a report or a piece of content.
+const studentActions = new Set(['grant_moderator', 'revoke_moderator', 'ban', 'unban']);
 
 /** What moderators and admins did, newest first; the backend keeps a year. */
 export function ModerationLog() {
@@ -41,22 +45,40 @@ export function ModerationLog() {
           header: t('moderation.logReason'),
           cell: (action) => {
             const ground = moderationGroundLabel(action.reason);
+            const reason = [ground && t(ground), action.note].filter(Boolean).join(' · ');
             return (
-              <span className="block truncate text-secondary">
-                {[ground && t(ground), action.note].filter(Boolean).join(' · ')}
+              <span title={reason} className="block truncate text-secondary">
+                {reason}
               </span>
             );
           },
         },
         {
+          key: 'actorId',
+          header: t('moderation.logActor'),
+          width: '18%',
+          cell: (action) =>
+            action.actorId ? (
+              <ModerationStudent userId={action.actorId} />
+            ) : (
+              <span className="text-secondary">—</span>
+            ),
+        },
+        {
           key: 'targetId',
           header: t('moderation.logTarget'),
-          width: '22%',
-          cell: (action) => (
-            <span className="block truncate font-mono text-detail text-secondary">
-              {action.targetId}
-            </span>
-          ),
+          width: '18%',
+          cell: (action) =>
+            studentActions.has(action.type) ? (
+              <ModerationStudent userId={action.targetId} />
+            ) : (
+              <span
+                title={action.targetId}
+                className="block truncate font-mono text-detail text-secondary"
+              >
+                {action.targetId}
+              </span>
+            ),
         },
         {
           key: 'createdAt',

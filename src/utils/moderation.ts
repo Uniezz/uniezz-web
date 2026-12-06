@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import type { ModerationGround, QueuedReport, RemovableTarget } from '@/@types';
 
 const reportReasonLabels = {
@@ -7,6 +8,18 @@ const reportReasonLabels = {
   hate_speech: 'report.hateSpeech',
   other: 'report.other',
 } as const satisfies Record<QueuedReport['reason'], string>;
+
+/** The removal or ban reason matching a report's reason, if there is one. */
+export const reportGround = (reason: QueuedReport['reason']): ModerationGround | undefined =>
+  reason === 'inappropriate' ? undefined : reason;
+
+/** What a failed moderation action tells the moderator: handled elsewhere, not allowed, or what failed. */
+export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
+  const status = error instanceof Error && 'status' in error ? error.status : undefined;
+  if (status === 404 || status === 409) return t('moderation.alreadyHandled');
+  if (status === 403) return t('moderation.noPermission');
+  return t('moderation.actionFailed', { action });
+}
 
 // In the order the moderator picks from.
 export const moderationGroundLabels = {

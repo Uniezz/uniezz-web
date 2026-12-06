@@ -1,17 +1,21 @@
-import { useState } from 'react';
+import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import type { ReviewQueue } from '@/@types';
 import { FaqPending } from '@/components/features/faq';
 import { ImageQueue } from './ImageQueue';
 import { ReportQueue } from './ReportQueue';
 import { UITabs, UITabsList, UITabsTrigger } from '@/ui/components';
 
-type Queue = 'reports' | 'images' | 'faq';
+const route = getRouteApi('/_app/moderation/');
 
 /** What waits for a moderator: reports, unchecked images and proposed FAQ entries, as tabs. */
 export function ReviewQueues() {
   const { t } = useTranslation();
-  const [queue, setQueue] = useState<Queue>('reports');
-  const tabs: { id: Queue; label: string }[] = [
+  const { queue = 'reports' } = route.useSearch();
+  const navigate = route.useNavigate();
+  const setQueue = (next: ReviewQueue) =>
+    void navigate({ search: { queue: next === 'reports' ? undefined : next }, replace: true });
+  const tabs: { id: ReviewQueue; label: string }[] = [
     { id: 'reports', label: t('moderation.reports') },
     { id: 'images', label: t('moderation.images') },
     { id: 'faq', label: t('faq.title') },
