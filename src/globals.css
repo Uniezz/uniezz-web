@@ -283,7 +283,8 @@ textarea,
     gap: 90px;
   }
 }
-@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+/* LANDING_PIN_QUERY: only a computer pins the tour and scrubs chapters by scroll */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .landing-tour-stage {
     position: sticky;
     top: 80px;
@@ -359,6 +360,27 @@ textarea,
 @media (max-width: 639px) {
   .landing-opening-intro {
     font-size: 16px;
+  }
+}
+
+/* Unpinned (a phone, or reduced motion) the tour is tabs on top: a tap, not a swipe, changes the chapter. */
+@media not all and (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .landing-tour-stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .landing-tour-tabs {
+    order: -1;
+    margin-top: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--landing-line);
+  }
+  .landing-tour-scene {
+    border-bottom: 0;
+    padding-block: 32px 0;
+  }
+  .landing-tour-scene:not([data-active='true']) {
+    display: none;
   }
 }
 
@@ -476,7 +498,8 @@ textarea,
     font-size: 12px;
   }
 }
-@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+/* LANDING_PIN_QUERY: on a phone the map is not pinned, it shows its final view */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .landing-map {
     height: 260svh;
   }
@@ -618,36 +641,6 @@ textarea,
     margin-top: 14px;
     font-size: 14px;
     line-height: 1.5;
-  }
-  /* the screenshots take all the room the copy leaves */
-  .landing-feature-art {
-    height: 100%;
-  }
-  .landing-tour-stage {
-    padding-block: 18px 12px;
-  }
-  .landing-tour-scene {
-    grid-template-rows: auto minmax(0, 1fr);
-    align-content: center;
-    gap: 16px;
-    padding-block: 10px 20px;
-  }
-  .landing-tour-copy > p:first-child {
-    margin-bottom: 12px;
-  }
-  .landing-tour-product {
-    align-self: stretch;
-    min-height: 0;
-  }
-  .landing-tour-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 12px;
-    margin-top: 8px;
-  }
-  .landing-chapter-link {
-    min-height: 44px;
-    padding-block: 8px;
-    font-size: 11px;
   }
   .landing-interests-art {
     gap: 15px;

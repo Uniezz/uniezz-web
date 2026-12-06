@@ -1,6 +1,7 @@
-import { useLandingScroll } from '@/hooks';
-import { LANDING_MOTION_QUERY } from '@/utils';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLandingScroll } from '@/hooks';
+import { LANDING_PIN_QUERY } from '@/utils';
 import { UITextReveal } from '@/ui/components';
 import { LandingAppScreen } from './LandingAppScreen';
 
@@ -27,12 +28,13 @@ export const TOUR_CHAPTERS = [
   },
 ] as const;
 
-/** Scrolls to a tour chapter: while the tour is pinned, to the point of the scroll that shows it. */
+/** Shows a tour chapter: while the tour is pinned, scrolls to the point that shows it; otherwise opens its tab. */
 export function goToTourChapter(index: number) {
   const section = document.getElementById('explore');
   if (!section) return;
-  if (!matchMedia(LANDING_MOTION_QUERY).matches) {
-    section.querySelector(`#tour-${TOUR_CHAPTERS[index].id}`)?.scrollIntoView({ behavior: 'auto' });
+  if (!matchMedia(LANDING_PIN_QUERY).matches) {
+    section.dispatchEvent(new CustomEvent('tour-chapter', { detail: index }));
+    section.scrollIntoView();
     return;
   }
   const distance =
@@ -46,7 +48,20 @@ export function goToTourChapter(index: number) {
 
 export function LandingTour() {
   const { t } = useTranslation();
-  const { ref, activeStep, isPinned } = useLandingScroll(TOUR_CHAPTERS.length);
+  const { ref, activeStep, isPinned } = useLandingScroll(
+    TOUR_CHAPTERS.length,
+    undefined,
+    LANDING_PIN_QUERY,
+  );
+  const [chosen, setChosen] = useState(0);
+  const active = isPinned ? activeStep : chosen;
+
+  useEffect(() => {
+    const section = ref.current;
+    const choose = (event: Event) => setChosen((event as CustomEvent<number>).detail);
+    section?.addEventListener('tour-chapter', choose);
+    return () => section?.removeEventListener('tour-chapter', choose);
+  }, [ref]);
 
   return (
     <section
@@ -62,7 +77,7 @@ export function LandingTour() {
               key={id}
               id={`tour-${id}`}
               className="landing-tour-scene"
-              data-active={activeStep === index}
+              data-active={active === index}
               aria-hidden={isPinned && activeStep !== index ? true : undefined}
               inert={isPinned && activeStep !== index}
             >
@@ -86,8 +101,8 @@ export function LandingTour() {
               key={id}
               type="button"
               data-ph-capture-attribute-label={t(label)}
-              onClick={() => goToTourChapter(index)}
-              aria-current={isPinned && activeStep === index ? 'step' : undefined}
+              onClick={() => (isPinned ? goToTourChapter(index) : setChosen(index))}
+              aria-current={active === index ? 'step' : undefined}
               className="landing-chapter-link"
             >
               <span>{t(label)}</span>
