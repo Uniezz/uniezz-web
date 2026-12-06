@@ -262,7 +262,7 @@ textarea,
   padding: 5px 10px;
   font-size: 12px;
   line-height: 1.4;
-  color: #c1c6d8;
+  color: #d4c6dc;
   background: #ffffff05;
 }
 .landing-tour-stage {
@@ -506,13 +506,13 @@ textarea,
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #a9baff60;
+  border: 1.5px solid #d8b4fe60;
   border-radius: 999px;
 }
 .landing-coins-check[data-done='true'] {
   border-color: #3dd68c;
   background: #3dd68c;
-  color: #0c0d14;
+  color: #0f0612;
 }
 .landing-join {
   position: relative;
@@ -710,15 +710,15 @@ textarea,
   --color-white-40: #ffffff66;
   --color-white-60: #ffffff99;
   --color-white-80: #ffffffcc;
-  --color-ink-0: #0c0d1400;
-  --color-ink-40: #0c0d1466;
-  --color-ink-70: #0c0d14b3;
-  --color-ink-90: #0c0d14e5;
-  --color-surface-60: #16182299;
-  --color-blue-0: #5b7cff00;
-  --color-blue-20: #5b7cff33;
-  --color-blue-40: #5b7cff66;
-  --color-sky: #a9baff;
+  --color-ink-0: #0f061200;
+  --color-ink-40: #0f061266;
+  --color-ink-70: #0f0612b3;
+  --color-ink-90: #0f0612e5;
+  --color-surface-60: #1b112099;
+  --color-blue-0: #a855f700;
+  --color-blue-20: #a855f733;
+  --color-blue-40: #a855f766;
+  --color-sky: #d8b4fe;
   --color-violet-0: #8b5cf600;
   --color-violet-20: #8b5cf633;
   --color-violet-dark: #4c1d95;
@@ -760,19 +760,19 @@ textarea,
   --color-white-primary: #ffffff;
   --color-white-secondary: #ffffff99;
   --color-white-tertiary: #ffffff1a;
-  --color-ink: #0c0d14;
-  --color-surface: #161822;
-  --color-surface-glass: #16182299;
+  --color-ink: #0f0612;
+  --color-surface: #1b1120;
+  --color-surface-glass: #1b112099;
   /* Blues */
-  --color-dark-blue: #0c0d14;
-  --color-blue: #5b7cff;
-  --color-blue-light: #5b7cff;
-  --color-periwinkle: #a9baff;
-  --color-ice: #161822;
-  --color-blue-soft: #5b7cff33;
+  --color-dark-blue: #0f0612;
+  --color-blue: #a855f7;
+  --color-blue-light: #a855f7;
+  --color-periwinkle: #d8b4fe;
+  --color-ice: #1b1120;
+  --color-blue-soft: #a855f733;
 
   /* On navy */
-  --color-navy-raised: #16182299;
+  --color-navy-raised: #1b112099;
   --color-navy-text: #ffffffcc;
   --color-navy-muted: #ffffff99;
   --color-navy-caption: #ffffff66;
@@ -788,9 +788,9 @@ textarea,
   --color-danger-soft: #e5484d26;
 
   /* Accent */
-  --color-accent: #5b7cff;
-  --color-accent-hover: #a9baff;
-  --color-accent-soft: #5b7cff33;
+  --color-accent: #a855f7;
+  --color-accent-hover: #d8b4fe;
+  --color-accent-soft: #a855f733;
 
   /* Additional */
   --color-ember: #ffc24d;
@@ -927,70 +927,14 @@ html:has([data-dropdown-open])
 }
 
 @utility bg-mesh {
-  background-color: #0c0d14;
-  background-image: linear-gradient(90deg, #0c0d14b3, #0c0d1466), url('/auth-background.png');
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-color: var(--color-ink);
 }
 
 @utility bg-app {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background-color: #0c0d14;
-
-  &::before {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    content: '';
-    background:
-      url('/app/uniezz-background-cat.png') center 64px / min(700px, 80vw) auto no-repeat,
-      radial-gradient(ellipse 55% 28% at 50% 100px, #1a2b5a50, #0c0d1400),
-      radial-gradient(ellipse 85% 80% at 95% 0%, #ffffff12, #ffffff00);
-  }
-}
-
-/* The landing has its own plain ink: no glow, no mascot or logo artwork behind its content. */
-.landing-page {
-  --color-ink: #0f0612;
-  --color-ink-0: #0f061200;
-  --color-ink-40: #0f061266;
-  --color-ink-70: #0f0612b3;
-  --color-ink-90: #0f0612e5;
-  /* the brand moved from blue to #0f0612: the landing's accents follow it in purple */
-  --color-blue: #a855f7;
-  --color-blue-light: #a855f7;
-  --color-blue-soft: #a855f733;
-  --color-blue-0: #a855f700;
-  --color-blue-20: #a855f733;
-  --color-blue-40: #a855f766;
-  --color-accent: #a855f7;
-  --color-accent-soft: #a855f733;
-  --color-sky: #d8b4fe;
-}
-.landing-page.bg-app {
   background-color: var(--color-ink);
-}
-.landing-page.bg-app::before {
-  background: none;
-}
-
-/* On a phone, the mobile app's UIPage backdrop: one image across the top of the screen, on ink. */
-@media (max-width: 1023.98px) {
-  .bg-app::before {
-    background: url('/app/sign-in-backdrop.png') top center / 100% auto no-repeat;
-  }
-}
-
-@media (min-width: 1024px) {
-  .app-shell-background.bg-app::before {
-    background-position:
-      calc(50% + 116px) 64px,
-      center,
-      center;
-  }
 }
 
 @utility glass {
@@ -1067,14 +1011,14 @@ html:has([data-dropdown-open])
   border: 1px solid #ffffff26;
   border-radius: 2px;
   padding: 14px 16px;
-  background: #11131b;
+  background: #170d1c;
   color: #f2eee6;
   box-shadow: 0 12px 32px #00000066;
 }
 
 .university-map-popup .maplibregl-popup-tip {
-  border-top-color: #11131b;
-  border-bottom-color: #11131b;
+  border-top-color: #170d1c;
+  border-bottom-color: #170d1c;
 }
 
 .university-map-popup .maplibregl-popup-close-button {
@@ -1083,12 +1027,12 @@ html:has([data-dropdown-open])
 }
 
 .maplibregl-ctrl-attrib {
-  background: #0c0d14cc !important;
+  background: #0f0612cc !important;
   color: #ffffff99 !important;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: #a9baff !important;
+  color: #d8b4fe !important;
 }
 
 /* Tailwind v4 preflight resets buttons to cursor: default */
@@ -1186,14 +1130,14 @@ html:has([data-dropdown-open])
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #232a5c60;
+    background-color: #3b1d5c60;
   }
   /* the fill of a chat upload bar: the active tab's night sky */
   .chat-upload-sky {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #232a5c;
+    background-color: #3b1d5c;
   }
   .nav-item-active::before,
   .chat-upload-sky::before {
@@ -1203,14 +1147,14 @@ html:has([data-dropdown-open])
     pointer-events: none;
     content: '';
     background-image:
-      radial-gradient(circle at 16% 25%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 42% 78%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 77% 22%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 91% 72%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 31% 48%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 63% 48%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 53% 14%, #dce3ff99 1px, transparent 1.5px),
-      radial-gradient(circle at 9% 83%, #dce3ff99 1px, transparent 1.5px);
+      radial-gradient(circle at 16% 25%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 42% 78%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 77% 22%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 91% 72%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 31% 48%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 63% 48%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 53% 14%, #f0dcff99 1px, transparent 1.5px),
+      radial-gradient(circle at 9% 83%, #f0dcff99 1px, transparent 1.5px);
   }
   .nav-item-active::after {
     position: absolute;
@@ -1248,8 +1192,8 @@ html:has([data-dropdown-open])
 }
 
 .profile-cover {
-  background: #242e51;
-  background-image: linear-gradient(125deg, #151c32 10%, #475b87 65%, #25304c);
+  background: #2a1638;
+  background-image: linear-gradient(125deg, #1c0f26 10%, #5b2a7a 65%, #2a1638);
 }
 
 .profile-cover-glass {
@@ -1262,14 +1206,14 @@ html:has([data-dropdown-open])
   height: 220%;
   top: -90%;
   right: -8%;
-  border: 1px solid #a9baff40;
+  border: 1px solid #d8b4fe40;
   border-radius: 50%;
   transform: rotate(-25deg);
   box-shadow:
-    0 0 0 32px #a9baff08,
-    0 0 0 64px #a9baff08,
-    0 0 0 96px #a9baff08,
-    0 0 0 128px #a9baff08;
+    0 0 0 32px #d8b4fe08,
+    0 0 0 64px #d8b4fe08,
+    0 0 0 96px #d8b4fe08,
+    0 0 0 128px #d8b4fe08;
 }
 
 .file-viewer-host {

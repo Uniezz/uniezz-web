@@ -24,9 +24,9 @@ export const CLUSTER_LAYER: CircleLayerSpecification = {
   source: SOURCE_ID,
   filter: ['has', 'point_count'],
   paint: {
-    'circle-color': '#5B7CFF',
+    'circle-color': '#a855f7',
     'circle-radius': ['step', ['get', 'point_count'], 19, 10, 23, 30, 28],
-    'circle-stroke-color': '#DCE6FF',
+    'circle-stroke-color': '#f0dcff',
     'circle-stroke-width': 2,
   },
 };

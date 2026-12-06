@@ -13,7 +13,6 @@ import {
 } from './utils/analytics';
 import { showMutationProgress } from './utils/mutationProgress';
 import { showCoinRewards } from './utils/coinRewards';
-import { hideSplashWhenReady } from './utils/splash';
 import { appStoreFor } from './utils/stores';
 import { routeTree } from './routeTree.gen';
 import { useMyProfile } from './hooks';
@@ -183,5 +182,3 @@ createRoot(rootElement).render(
     </PostHogProvider>
   </StrictMode>,
 );
-
-void hideSplashWhenReady(router);

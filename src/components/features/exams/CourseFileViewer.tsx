@@ -9,7 +9,7 @@ const options: ViewerOptions = {
   autoRenderers: false,
   styleIsolation: 'none',
   theme: 'dark',
-  ui: { surfaceBackground: '#161822' },
+  ui: { surfaceBackground: '#1b1120' },
   pdf: { assetBaseUrl: import.meta.env.BASE_URL },
   image: { rotation: false },
   toolbar: {

@@ -36,7 +36,7 @@ function RootLayout() {
             fontSize: 14,
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.28)',
           },
-          success: { duration: 3000, iconTheme: { primary: '#3dd68c', secondary: '#161822' } },
+          success: { duration: 3000, iconTheme: { primary: '#3dd68c', secondary: '#1b1120' } },
           error: { iconTheme: { primary: '#e5484d', secondary: '#fff' } },
         }}
       />
