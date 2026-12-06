@@ -25,17 +25,10 @@ export function SendToChatButton({
         bg={isGlass ? 'glass' : 'transparent'}
         size={isGlass ? 'square' : 'pill'}
         aria-label={t('chat.sendToChat')}
-        className={cn(
-          !isGlass && 'min-h-0 border-0 p-0 enabled:hover:bg-transparent max-lg:text-white-60',
-          className,
-        )}
+        className={cn(!isGlass && 'min-h-0 border-0 p-0 enabled:hover:bg-transparent', className)}
         onClick={() => setIsOpen(true)}
       >
-        <Send
-          size={isGlass ? 18 : 16}
-          className={cn(!isGlass && 'max-lg:size-3.5')}
-          aria-hidden="true"
-        />
+        <Send size={isGlass ? 18 : 16} className={cn(!isGlass && '')} aria-hidden="true" />
       </UIButton>
       <ChatShareDialog content={{ card }} open={isOpen} onOpenChange={setIsOpen} />
     </>

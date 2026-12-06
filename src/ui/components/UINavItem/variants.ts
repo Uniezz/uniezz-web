@@ -5,8 +5,7 @@ export const navItemStyles = cva(
   {
     variants: {
       active: {
-        // The sidebar draws one sliding highlight behind the active item.
-        true: 'border-transparent',
+        true: 'border-transparent bg-white-5',
         false: 'border-transparent hover:bg-white-5',
       },
       collapsed: {

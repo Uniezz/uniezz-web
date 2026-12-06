@@ -33,7 +33,7 @@ export function PersonalDetails({ showHeading = true }: { showHeading?: boolean 
   return (
     <div>
       {showHeading && <h2 className="mb-4 text-md font-bold">{t('app.personalDetails')}</h2>}
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3.5">
         <UIField
           label={t('app.firstName')}
           error={errors.first && t('app.required')}

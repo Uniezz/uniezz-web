@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { FeedPost } from '@/@types';
-import { useMyProfile, usePhoneViewport } from '@/hooks';
+import { useMyProfile } from '@/hooks';
 import { parsePostTagDraft, postSchema, postTagAdditionSchema, type PostSchema } from '@/schemas';
 import { postFormDefaults } from '@/utils';
 import {
@@ -23,7 +23,6 @@ import { PostPhotoField } from './PostPhotoField';
 import { PostTagsField } from './PostTagsField';
 import { PostTypeSelector } from './PostTypeSelector';
 import { PostAudienceSelector } from './PostAudienceSelector';
-import { PostComposerScreen } from './PostComposerScreen';
 
 type PostComposerProps = {
   post?: FeedPost;
@@ -34,8 +33,7 @@ type PostComposerProps = {
 
 // Below lg, the mobile app's full-screen composer; from lg up, the side panel.
 export function PostComposer(props: PostComposerProps) {
-  const isPhone = usePhoneViewport();
-  return isPhone ? <PostComposerScreen {...props} /> : <PostComposerDialog {...props} />;
+  return <PostComposerDialog {...props} />;
 }
 
 function PostComposerDialog({ post, isPending, onSubmit, onCancel }: PostComposerProps) {

@@ -34,7 +34,7 @@ export function ChatSettingsMenu() {
         <div
           role="group"
           aria-label={t('chat.settings')}
-          className="absolute top-full right-0 z-10 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1.5 rounded-2xl border border-white-10 bg-surface-60 p-3 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-[48px]"
+          className="absolute top-full right-0 z-10 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1.5 rounded-2xl border border-border bg-popover p-3"
         >
           <span className="text-detail font-semibold text-secondary">
             {t('chat.whoCanMessage')}
@@ -53,8 +53,8 @@ export function ChatSettingsMenu() {
               <UISwitch
                 label={t('chat.showLastSeen')}
                 checked={settings.lastSeenVisible}
-                onChange={(lastSeenVisible) => !isPending && save({ lastSeenVisible })}
-                className="mt-2"
+                onCheckedChange={(lastSeenVisible) => !isPending && save({ lastSeenVisible })}
+                className="w-full flex-row-reverse justify-between"
               />
               <p className="text-detail text-secondary">{t('chat.showLastSeenHint')}</p>
             </>

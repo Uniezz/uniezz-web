@@ -3,7 +3,17 @@ import { Check, Eye, Trash2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ReportItemProps } from '@/@types';
 import { useDismissReport, useMyProfile, useRemoveContent, useReviewReport } from '@/hooks';
-import { UIButton, UIPanel, UITags } from '@/ui/components';
+import {
+  UIButton,
+  UICard,
+  UICardContent,
+  UICardDescription,
+  UICardFooter,
+  UICardHeader,
+  UICardTitle,
+  UITags,
+  UITooltip,
+} from '@/ui/components';
 import {
   isAdmin,
   isRemovableTarget,
@@ -69,72 +79,77 @@ export function ReportItem({ report }: ReportItemProps) {
   }
 
   return (
-    <UIPanel surface="tint" className="space-y-3 rounded-programme p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-section font-semibold">
+    <UICard size="compact" className="rounded-programme bg-card">
+      <UICardHeader>
+        <UICardTitle as="h3" className="text-section font-semibold">
           {[t(reportTargetLabel(targetType)), t(reportReasonLabel(report.reason))].join(' · ')}
-        </h3>
-        <p className="text-detail text-secondary">
+        </UICardTitle>
+        <UICardDescription>
           {dateFormatter(i18n.resolvedLanguage, {
             dateStyle: 'medium',
             timeStyle: 'short',
           }).format(new Date(report.createdAt))}
-        </p>
-      </div>
-      {report.details && (
-        <p className="whitespace-pre-line text-white-80">
-          <span className="text-secondary">{t('moderation.details')}: </span>
-          {report.details}
-        </p>
-      )}
-      {hasPreview ? (
-        <blockquote className="space-y-2 border-l-2 border-white-20 pl-4">
-          {heading && <p className="font-semibold wrap-anywhere text-white">{heading}</p>}
-          {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
-          {photos > 0 && (
-            <p className="text-detail text-secondary">
-              {t('chat.photo')} × {photos}
-            </p>
-          )}
-          <UITags tags={tags} />
-        </blockquote>
-      ) : profileId ? (
-        <p className="text-detail text-secondary">{t('moderation.snapshotOpenProfileHint')}</p>
-      ) : (
-        <p className="text-detail text-secondary">{t('moderation.noSnapshot')}</p>
-      )}
-      <div className="flex flex-wrap items-center justify-end gap-1 border-t border-white-10 pt-3">
-        {canOpen && (
-          <UIButton
-            size="icon"
-            bg="plain"
-            aria-label={t('moderation.openContent')}
-            title={t('moderation.openContent')}
-            onClick={() => void openContent()}
-          >
-            <Eye className="size-5" aria-hidden="true" />
-          </UIButton>
+        </UICardDescription>
+      </UICardHeader>
+      <UICardContent className="space-y-3">
+        {report.details && (
+          <p className="whitespace-pre-line text-white-80">
+            <span className="text-secondary">{t('moderation.details')}: </span>
+            {report.details}
+          </p>
         )}
-        <UIButton
-          size="icon"
-          bg="plain"
-          aria-label={t('moderation.dismiss')}
-          title={t('moderation.dismiss')}
-          disabled={busy}
-          onClick={() => void settle(dismiss, t('moderation.dismissed'))}
-        >
-          <X className="size-5" aria-hidden="true" />
-        </UIButton>
-        <UIButton
-          size="icon"
-          bg="plain"
-          aria-label={t('moderation.review')}
-          title={t('moderation.review')}
-          disabled={busy}
-          onClick={() => void settle(review, t('moderation.reviewed'))}
-        >
-          <Check className="size-5" aria-hidden="true" />
-        </UIButton>
+        {hasPreview ? (
+          <blockquote className="space-y-2 border-l-2 border-white-20 pl-4">
+            {heading && <p className="font-semibold wrap-anywhere text-white">{heading}</p>}
+            {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
+            {photos > 0 && (
+              <p className="text-detail text-secondary">
+                {t('chat.photo')} × {photos}
+              </p>
+            )}
+            <UITags tags={tags} />
+          </blockquote>
+        ) : profileId ? (
+          <p className="text-detail text-secondary">{t('moderation.snapshotOpenProfileHint')}</p>
+        ) : (
+          <p className="text-detail text-secondary">{t('moderation.noSnapshot')}</p>
+        )}
+      </UICardContent>
+      <UICardFooter className="flex flex-wrap items-center justify-end gap-1 border-t border-border pt-3">
+        {canOpen && (
+          <UITooltip content={t('moderation.openContent')}>
+            <UIButton
+              bg="plain"
+              size="icon"
+              aria-label={t('moderation.openContent')}
+              onClick={() => void openContent()}
+            >
+              <Eye className="size-5" aria-hidden="true" />
+            </UIButton>
+          </UITooltip>
+        )}
+        <UITooltip content={t('moderation.dismiss')}>
+          <UIButton
+            bg="plain"
+            size="icon"
+            aria-label={t('moderation.dismiss')}
+            disabled={busy}
+            onClick={() => void settle(dismiss, t('moderation.dismissed'))}
+          >
+            <X className="size-5" aria-hidden="true" />
+          </UIButton>
+        </UITooltip>
+        <UITooltip content={t('moderation.review')}>
+          <UIButton
+            bg="plain"
+            size="icon"
+            aria-label={t('moderation.review')}
+            disabled={busy}
+            onClick={() => void settle(review, t('moderation.reviewed'))}
+          >
+            <Check className="size-5" aria-hidden="true" />
+          </UIButton>
+        </UITooltip>
         {canRemove && (
           <ConfirmActionButton
             label={t('moderation.remove')}
@@ -147,7 +162,7 @@ export function ReportItem({ report }: ReportItemProps) {
           />
         )}
         {report.targetAuthorId && <BanButton userId={report.targetAuthorId} iconOnly />}
-      </div>
-    </UIPanel>
+      </UICardFooter>
+    </UICard>
   );
 }

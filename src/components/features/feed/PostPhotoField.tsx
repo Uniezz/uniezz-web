@@ -94,7 +94,7 @@ export function PostPhotoField({
         <div
           role="region"
           aria-label={t('postComposer.photos')}
-          className="-mx-5 scrollbar-hidden flex gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] px-5 sm:-mx-8 sm:px-8"
+          className="-mx-8 scrollbar-hidden flex gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] px-8"
         >
           {images.length < 10 && (
             <label

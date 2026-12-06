@@ -34,7 +34,7 @@ export function FeedFilterBar({ filters, onChange }: FeedFilterBarProps) {
         <div
           role="group"
           aria-label={t('feed.filters')}
-          className="absolute top-full left-0 z-10 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-2xl border border-white-10 bg-surface-60 p-3 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-[48px]"
+          className="absolute top-full left-0 z-10 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-2xl border border-border bg-popover p-3"
         >
           <FilterField
             label={t('feed.type')}

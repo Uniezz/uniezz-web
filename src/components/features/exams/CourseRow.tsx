@@ -26,15 +26,13 @@ export const CourseRow = memo(function CourseRow({
           params={{ courseId: course.id }}
           search={(previous) => ({ ...previous, tab: 'reviews' })}
           data-ph-capture-attribute-label="Open course details"
-          className="font-semibold wrap-anywhere hover:underline focus-visible:outline-2 focus-visible:outline-blue max-lg:block max-lg:truncate"
+          className="font-semibold wrap-anywhere hover:underline focus-visible:outline-2 focus-visible:outline-blue"
         >
           {course.name}
         </Link>
-        <p className="mt-1 text-detail font-medium text-secondary max-lg:truncate">
-          {universityName}
-        </p>
+        <p className="mt-1 text-detail font-medium text-secondary">{universityName}</p>
       </td>
-      <td className={`${tableCellTextClass} max-lg:truncate`}>{course.faculty}</td>
+      <td className={`${tableCellTextClass}`}>{course.faculty}</td>
       <td className="border-t border-white-5 px-4 py-3">
         <RatingInput average={course.difficulty} count={0} readOnly icon={Flame} />
       </td>

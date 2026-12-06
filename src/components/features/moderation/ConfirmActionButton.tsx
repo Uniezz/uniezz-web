@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ConfirmActionButtonProps, ModerationGround } from '@/@types';
-import { UIButton, UIDialog, UIField, UISelect } from '@/ui/components';
+import { UIButton, UIField, UIModal, UIModalContent, UISelect, UITooltip } from '@/ui/components';
 import { cn } from '@/ui/cn';
 import { moderationGroundLabels, toast, MODERATION_NOTE_MAX_LENGTH } from '@/utils';
 
@@ -13,6 +13,8 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
   const [isPending, setIsPending] = useState(false);
   const [reason, setReason] = useState<ModerationGround | ''>('');
   const [note, setNote] = useState('');
+  // UIButton's plain look, in red for destructive actions
+  const tone = danger ? 'text-destructive/70 enabled:hover:text-destructive' : undefined;
 
   function close() {
     setOpen(false);
@@ -39,13 +41,9 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
       {Icon && inline ? (
         <UIButton
           size="pill"
-          bg="transparent"
-          className={cn(
-            'min-h-0 gap-1 border-0 p-0 enabled:hover:bg-transparent',
-            danger
-              ? 'text-danger/70 enabled:hover:text-danger'
-              : 'text-secondary enabled:hover:text-white',
-          )}
+          bg="plain"
+          aria-label={label}
+          className={cn('min-h-0 gap-1 border-0 p-0', tone)}
           disabled={disabled}
           onClick={() => setOpen(true)}
         >
@@ -53,74 +51,93 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
           {label}
         </UIButton>
       ) : Icon ? (
+        <UITooltip content={label}>
+          <UIButton
+            size="icon"
+            bg="plain"
+            aria-label={label}
+            className={tone}
+            disabled={disabled}
+            onClick={() => setOpen(true)}
+          >
+            <Icon className="size-5" aria-hidden="true" />
+          </UIButton>
+        </UITooltip>
+      ) : (
         <UIButton
-          size="icon"
-          bg="plain"
-          className={danger ? 'text-danger/70 enabled:hover:text-danger' : undefined}
-          aria-label={label}
-          title={label}
+          size="sm"
+          bg="secondary"
+          aria-label={typeof children === 'string' ? children : label}
           disabled={disabled}
           onClick={() => setOpen(true)}
         >
-          <Icon className="size-5" aria-hidden="true" />
-        </UIButton>
-      ) : (
-        <UIButton size="sm" bg="secondary" disabled={disabled} onClick={() => setOpen(true)}>
           {children ?? label}
         </UIButton>
       )}
-      <UIDialog
+      <UIModal
         open={open}
         onOpenChange={(next) => (next ? setOpen(true) : close())}
-        dismissible={!isPending}
-        title={label}
-        description={description}
+        labels={{ close: t('app.cancel'), dismiss: t('app.cancel') }}
       >
-        {props.askGround && (
-          <fieldset disabled={isPending} className="mb-4 space-y-4">
-            <UIField label={t('moderation.ground')}>
-              <UISelect
-                label={t('moderation.ground')}
-                className="app-control"
-                value={reason}
-                onChange={(value) => setReason(value as ModerationGround)}
-                options={[
-                  { value: '', label: t('moderation.selectGround') },
-                  ...Object.entries(moderationGroundLabels).map(([value, groundLabel]) => ({
-                    value,
-                    label: t(groundLabel),
-                  })),
-                ]}
-              />
-            </UIField>
-            <UIField
-              label={t('moderation.note')}
-              hint={t('moderation.noteHint')}
-              maxLength={MODERATION_NOTE_MAX_LENGTH}
-              count={note.length}
-            >
-              <textarea
-                className="app-control h-24 resize-none"
-                value={note}
+        <UIModalContent
+          ariaLabel={label}
+          dismissible={!isPending}
+          className="w-[min(440px,calc(100vw-32px))] space-y-4 p-6"
+        >
+          <h2 className="pr-8 text-section font-semibold">{label}</h2>
+          <p className="text-body text-muted-foreground">{description}</p>
+          {props.askGround && (
+            <fieldset disabled={isPending} className="space-y-4">
+              <UIField label={t('moderation.ground')}>
+                <UISelect
+                  label={t('moderation.ground')}
+                  className="app-control"
+                  value={reason}
+                  onChange={(value) => setReason(value as ModerationGround)}
+                  options={[
+                    { value: '', label: t('moderation.selectGround') },
+                    ...Object.entries(moderationGroundLabels).map(([value, groundLabel]) => ({
+                      value,
+                      label: t(groundLabel),
+                    })),
+                  ]}
+                />
+              </UIField>
+              <UIField
+                label={t('moderation.note')}
+                hint={t('moderation.noteHint')}
                 maxLength={MODERATION_NOTE_MAX_LENGTH}
-                onChange={(event) => setNote(event.target.value)}
-              />
-            </UIField>
-          </fieldset>
-        )}
-        <div className="flex justify-end gap-3">
-          <UIButton bg="secondary" disabled={isPending} onClick={close}>
-            {t('app.cancel')}
-          </UIButton>
-          <UIButton
-            bg="danger"
-            disabled={isPending || (props.askGround && !reason)}
-            onClick={() => void confirm()}
-          >
-            {label}
-          </UIButton>
-        </div>
-      </UIDialog>
+                count={note.length}
+              >
+                <textarea
+                  className="app-control h-24 resize-none"
+                  value={note}
+                  maxLength={MODERATION_NOTE_MAX_LENGTH}
+                  onChange={(event) => setNote(event.target.value)}
+                />
+              </UIField>
+            </fieldset>
+          )}
+          <div className="flex justify-end gap-3 pt-2">
+            <UIButton
+              bg="secondary"
+              aria-label={t('app.cancel')}
+              disabled={isPending}
+              onClick={close}
+            >
+              {t('app.cancel')}
+            </UIButton>
+            <UIButton
+              bg="danger"
+              aria-label={label}
+              disabled={isPending || (props.askGround && !reason)}
+              onClick={() => void confirm()}
+            >
+              {label}
+            </UIButton>
+          </div>
+        </UIModalContent>
+      </UIModal>
     </>
   );
 }

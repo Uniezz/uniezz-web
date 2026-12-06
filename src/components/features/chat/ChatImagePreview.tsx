@@ -99,7 +99,7 @@ export function ChatImagePreview({
                 aria-label={t('app.previousImage')}
                 disabled={index === 0}
                 onClick={() => onIndexChange(index - 1)}
-                className="absolute top-1/2 left-4 -translate-y-1/2 bg-surface max-lg:hidden"
+                className="absolute top-1/2 left-4 -translate-y-1/2 bg-surface"
               >
                 <ChevronLeft size={18} aria-hidden="true" />
               </UIButton>
@@ -109,7 +109,7 @@ export function ChatImagePreview({
                 aria-label={t('app.nextImage')}
                 disabled={index === count - 1}
                 onClick={() => onIndexChange(index + 1)}
-                className="absolute top-1/2 right-4 -translate-y-1/2 bg-surface max-lg:hidden"
+                className="absolute top-1/2 right-4 -translate-y-1/2 bg-surface"
               >
                 <ChevronRight size={18} aria-hidden="true" />
               </UIButton>

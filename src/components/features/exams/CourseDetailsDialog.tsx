@@ -58,7 +58,7 @@ export function CourseDetailsDialog({ courseId, onClose }: CourseDetailsDialogPr
     <>
       <UIDialog
         placement="right"
-        className="max-lg:p-4"
+        className=""
         open
         onOpenChange={(open) => {
           if (!open) onClose();

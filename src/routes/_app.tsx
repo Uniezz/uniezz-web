@@ -1,5 +1,5 @@
 import { NotificationsButton } from '@/components/features/notifications';
-import { BrandBackground, UIBottomTabs, UISidebar } from '@/ui/components';
+import { BrandBackground, UISidebar } from '@/ui/components';
 import { Outlet, createFileRoute, redirect, retainSearchParams } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useChatStream, useMyProfile } from '@/hooks';
@@ -67,7 +67,7 @@ function AppLayout() {
     <>
       <BrandBackground variant="app" className="app-shell-background flex min-h-svh">
         <UISidebar
-          className="sticky top-0 hidden h-svh lg:flex"
+          className="sticky top-0 flex h-svh"
           brandAction={<NotificationsButton />}
           user={{
             initials: '',
@@ -78,9 +78,8 @@ function AppLayout() {
           }}
         />
         {/* on a phone, the mobile app's 16px sides at every width, and room for the floating tab bar */}
-        <main className="min-w-0 flex-1 px-4 py-6 pb-[calc(var(--bottom-tabs-height)+16px)] lg:px-10 lg:py-7 lg:pb-7">
+        <main className="min-w-0 flex-1 px-10 py-7 pb-7">
           <Outlet />
-          <UIBottomTabs />
         </main>
       </BrandBackground>
     </>

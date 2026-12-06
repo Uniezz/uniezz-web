@@ -654,7 +654,6 @@
     "grant": "Зробити модератором",
     "grantDescription": "Студент зможе розглядати скарги, видаляти пости, коментарі й файли та блокувати акаунти. Діє з наступного запиту.",
     "granted": "Модератора додано.",
-    "grantedAt": "З {{date}}",
     "log": "Журнал дій",
     "moderators": "Модератори",
     "newChallenge": "Новий челендж",
@@ -713,7 +712,13 @@
     "groundIllegalContent": "Незаконний контент",
     "groundImpersonation": "Видавання себе за іншу особу",
     "groundIntellectualProperty": "Порушення інтелектуальної власності",
-    "groundOther": "Інше"
+    "groundOther": "Інше",
+    "logAction": "Дія",
+    "logReason": "Причина",
+    "logTarget": "Об'єкт",
+    "logDate": "Дата",
+    "moderatorColumn": "Модератор",
+    "grantedColumn": "Призначено"
   },
   "onboarding": {
     "details": {

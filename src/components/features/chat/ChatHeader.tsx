@@ -1,14 +1,10 @@
-import { ArrowLeft } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-
-import { UIAvatar, UIButton, UIStaffName } from '@/ui/components';
+import { UIAvatar, UIStaffName } from '@/ui/components';
 import { initials } from '@/utils';
 
 export function ChatHeader({
   title,
   roles,
   avatarUrl,
-  onBack,
   onOpenProfile,
   status,
   children,
@@ -24,12 +20,11 @@ export function ChatHeader({
   onOpenProfile?: () => void;
   children?: React.ReactNode;
 }) {
-  const { t } = useTranslation();
   const identity = (
     <>
-      <UIAvatar imgSrc={avatarUrl} avatarSymbols={initials(title)} className="max-lg:*:size-8" />
+      <UIAvatar imgSrc={avatarUrl} avatarSymbols={initials(title)} className="" />
       <div className="flex min-w-0 flex-col">
-        <h2 className="min-w-0 text-section font-semibold max-lg:text-base">
+        <h2 className="min-w-0 text-section font-semibold">
           <UIStaffName roles={roles}>{title}</UIStaffName>
         </h2>
         {status}
@@ -37,27 +32,18 @@ export function ChatHeader({
     </>
   );
   return (
-    <div className="flex items-center gap-3 border-b border-white-5 px-5 py-4 max-lg:gap-2.5 max-lg:border-b-0 max-lg:px-4 max-lg:py-2">
-      <UIButton
-        bg="transparent"
-        size="icon"
-        className="lg:hidden"
-        aria-label={t('app.back')}
-        onClick={onBack}
-      >
-        <ArrowLeft size={18} />
-      </UIButton>
+    <div className="flex items-center gap-3 border-b border-white-5 px-5 py-4">
       {onOpenProfile ? (
         <button
           type="button"
           onClick={onOpenProfile}
           data-ph-capture-attribute-label="Open chat profile"
-          className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-blue max-lg:gap-2.5"
+          className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-blue"
         >
           {identity}
         </button>
       ) : (
-        <div className="flex min-w-0 flex-1 items-center gap-3 max-lg:gap-2.5">{identity}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-3">{identity}</div>
       )}
       {children}
     </div>

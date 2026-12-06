@@ -8,18 +8,10 @@ export function UIQueryError({ retry }: UIQueryErrorProps) {
 
   return (
     // on a phone, the mobile app's UIQueryError: centred 15px message over a full-width Retry, 12 apart, 20 padding
-    <div
-      role="alert"
-      className="space-y-3 p-4 text-detail text-secondary max-lg:flex max-lg:flex-col max-lg:items-center max-lg:gap-3 max-lg:space-y-0 max-lg:p-5 max-lg:text-center max-lg:text-body"
-    >
+    <div role="alert" className="space-y-3 p-4 text-detail text-secondary">
       <p>{t('apiState.error')}</p>
       {retry && (
-        <UIButton
-          bg="secondary"
-          size="sm"
-          onClick={retry}
-          className="max-lg:min-h-12 max-lg:w-full max-lg:text-body max-lg:font-normal"
-        >
+        <UIButton bg="secondary" size="sm" onClick={retry} className="">
           {t('apiState.retry')}
         </UIButton>
       )}

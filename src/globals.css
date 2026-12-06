@@ -679,6 +679,22 @@ textarea,
 
 @theme {
   --color-*: initial;
+  /* shadcn names beUI components (src/ui/components: UITabs, UITable, UIModal and the rest) paint with, mapped onto our palette.
+     primary, secondary, muted and accent keep our own meaning: we use them as text and accent colours. */
+  --color-foreground: #ffffff;
+  --color-background: #0f0612;
+  --color-card: #1b1120;
+  --color-card-foreground: #ffffff;
+  --color-popover: #1b1120;
+  --color-popover-foreground: #ffffff;
+  --color-primary-foreground: #0f0612;
+  --color-muted-foreground: #ffffff99;
+  --color-border: #ffffff1a;
+  --color-border-strong: #ffffff29;
+  --color-input: #ffffff1a;
+  --color-ring: #a855f7;
+  --color-destructive: #e5484d;
+
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-inherit: inherit;
@@ -938,9 +954,8 @@ html:has([data-dropdown-open])
 }
 
 @utility glass {
-  background: var(--color-surface-60);
-  border: 1px solid var(--color-white-10);
-  backdrop-filter: blur(48px);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
 }
 
 /* Fades in a blurred backdrop once the page scrolls; no JS needed.
@@ -979,30 +994,6 @@ html:has([data-dropdown-open])
   }
 }
 
-/* On a phone, the mobile app's compact header tint (ink 40%), so content stays visible under it. */
-@media (max-width: 1023.98px) {
-  @keyframes scroll-blur-in {
-    from {
-      background-color: transparent;
-      backdrop-filter: blur(0);
-    }
-    to {
-      background-color: rgb(12 13 20 / 0.4);
-      backdrop-filter: blur(24px);
-    }
-  }
-}
-
-/* On a phone, toasts sit top centre under the status bar, as sonner-native in the mobile app. */
-@media (max-width: 1023.98px) {
-  .app-toaster {
-    inset: calc(env(safe-area-inset-top) + 8px) 16px 16px !important;
-  }
-  .app-toaster > div {
-    justify-content: center !important;
-  }
-}
-
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -1035,6 +1026,19 @@ html:has([data-dropdown-open])
   color: #d8b4fe !important;
 }
 
+/* As shadcn sets it, which beUI relies on: a bare `border` is the faint line, not the text colour,
+   and keyboard focus is drawn in the brand purple instead of the browser's blue. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  :focus-visible {
+    outline-color: var(--color-ring);
+  }
+}
+
 /* Tailwind v4 preflight resets buttons to cursor: default */
 @layer base {
   button:not(:disabled),
@@ -1051,6 +1055,10 @@ html:has([data-dropdown-open])
   --animate-swipe-left: swipe-left 280ms ease-in forwards;
   --animate-swipe-right: swipe-right 280ms ease-in forwards;
   --animate-sheet-up: sheet-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-dialog-unfold: dialog-unfold 430ms cubic-bezier(0.2, 0, 0.2, 1) both;
+  --animate-dialog-fold: dialog-unfold 300ms cubic-bezier(0.2, 0, 0.2, 1) reverse both;
+  --animate-dialog-scrim-in: dialog-scrim 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-dialog-scrim-out: dialog-scrim 200ms cubic-bezier(0.2, 0.8, 0.2, 1) reverse both;
   --animate-upload-done: upload-done 1200ms ease-in forwards;
   --animate-typing-dot: typing-dot 480ms ease-in-out infinite alternate;
   --animate-message-flash: message-flash 1750ms ease-out both;
@@ -1094,6 +1102,19 @@ html:has([data-dropdown-open])
       scale: 1.3;
     }
   }
+  @keyframes dialog-unfold {
+    from {
+      clip-path: inset(48% 48% 48% 48% round 16px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 16px);
+    }
+  }
+  @keyframes dialog-scrim {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes sheet-up {
     from {
       translate: 0 100%;
@@ -1127,50 +1148,10 @@ html:has([data-dropdown-open])
 
 @layer components {
   .nav-item-active {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-color: #3b1d5c60;
-  }
-  /* the fill of a chat upload bar: the active tab's night sky */
-  .chat-upload-sky {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-color: #3b1d5c;
-  }
-  .nav-item-active::before,
-  .chat-upload-sky::before {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    pointer-events: none;
-    content: '';
-    background-image:
-      radial-gradient(circle at 16% 25%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 42% 78%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 77% 22%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 91% 72%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 31% 48%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 63% 48%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 53% 14%, #f0dcff99 1px, transparent 1.5px),
-      radial-gradient(circle at 9% 83%, #f0dcff99 1px, transparent 1.5px);
-  }
-  .nav-item-active::after {
-    position: absolute;
-    z-index: 0;
-    bottom: 0;
-    right: 4px;
-    width: 24px;
-    height: 24px;
-    pointer-events: none;
-    content: '';
-    background: url('/app/sidebar-cat.png') center / contain no-repeat;
+    background-color: var(--color-white-5);
   }
   .app-control {
     @apply min-h-11 w-full min-w-0 rounded-xl border border-white-10 bg-white-5 px-3 py-2.5 text-label font-medium text-white outline-none focus:border-white-60;
-    /* on a phone, the mobile app's UIInput: 48 high, white 3% fill, white 12% border; 16px so iOS does not zoom */
-    @apply max-lg:min-h-12 max-lg:border-white-12 max-lg:bg-white-3 max-lg:px-3.5 max-lg:text-base;
   }
   .app-control option {
     @apply bg-surface text-white;
@@ -1380,18 +1361,4 @@ html:has([data-dropdown-open])
 
 .file-viewer-host .pdf-page-thumb--thumbnail {
   border-color: var(--color-white-10) !important;
-}
-
-/* UIBottomTabs: pin a bar above the tabs with bottom-(--bottom-tabs-height); render any element with data-hide-bottom-tabs to hide them on that screen. */
-:root {
-  /* the floating tab bar (61px) and its 8px gap above the home indicator */
-  --bottom-tabs-height: calc(69px + env(safe-area-inset-bottom));
-}
-@media (width >= 64rem) {
-  :root {
-    --bottom-tabs-height: 0px;
-  }
-}
-:root:has([data-hide-bottom-tabs]) {
-  --bottom-tabs-height: 0px;
 }

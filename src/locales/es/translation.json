@@ -643,7 +643,6 @@
     "grant": "Hacer moderador",
     "grantDescription": "Podrá revisar reportes, eliminar publicaciones, comentarios y archivos, y bloquear cuentas. Se aplica en su siguiente solicitud.",
     "granted": "Moderador añadido.",
-    "grantedAt": "Desde el {{date}}",
     "log": "Registro de acciones",
     "moderators": "Moderadores",
     "newChallenge": "Nuevo reto",
@@ -702,7 +701,13 @@
     "groundIllegalContent": "Contenido ilegal",
     "groundImpersonation": "Suplantación de identidad",
     "groundIntellectualProperty": "Infracción de propiedad intelectual",
-    "groundOther": "Otro"
+    "groundOther": "Otro",
+    "logAction": "Acción",
+    "logReason": "Motivo",
+    "logTarget": "Objeto",
+    "logDate": "Fecha",
+    "moderatorColumn": "Moderador",
+    "grantedColumn": "Desde"
   },
   "onboarding": {
     "details": {

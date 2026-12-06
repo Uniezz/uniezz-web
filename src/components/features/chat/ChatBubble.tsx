@@ -30,10 +30,7 @@ export function ChatBubble({
     >
       {/* on a phone, the sender shows under the run instead, as in the app */}
       {sender ? (
-        <div
-          data-slot="chat-bubble-sender"
-          className="text-label font-semibold text-sky max-lg:hidden"
-        >
+        <div data-slot="chat-bubble-sender" className="text-label font-semibold text-sky">
           {sender}
         </div>
       ) : null}

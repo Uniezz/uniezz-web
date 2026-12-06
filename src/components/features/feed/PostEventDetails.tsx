@@ -21,7 +21,7 @@ export function PostEventDetails({
       <h2 id="event-details-heading" className="text-micro font-semibold text-secondary">
         {t('postComposer.eventDetails')}
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-4">
         <UIField label={t('postComposer.date')} error={errors.date ? t('app.required') : undefined}>
           <input
             autoComplete="off"

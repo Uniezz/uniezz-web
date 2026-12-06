@@ -4,7 +4,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { ExamsSearch } from '@/@types';
 import { useUniversities } from '@/hooks';
-import { UIButton, UISearch, UISelect, UISubTabs } from '@/ui/components';
+import { UIButton, UISearch, UISelect, UITabs, UITabsList, UITabsTrigger } from '@/ui/components';
 import { CreateCourseButton } from './CreateCourseButton';
 import { EXAMS_TABS } from '@/utils';
 
@@ -47,16 +47,22 @@ export function MaterialFilters() {
         : 'app.searchCourses',
   );
   return (
-    <div className="mb-5.5 space-y-4 max-lg:mb-3 max-lg:space-y-3">
-      <UISubTabs
-        tabs={EXAMS_TABS.map((id, index) => ({ id, label: tabs[index] }))}
-        value={tab}
-        onChange={selectTab}
-        label={t('exams.title')}
-        idPrefix="exams"
-        // one line per tab on a phone, as in the app; long Polish labels end in an ellipsis
-        className="max-lg:gap-3 max-lg:[&_button]:min-w-0 max-lg:[&_button]:truncate"
-      />
+    <div className="mb-5.5 space-y-4">
+      <UITabs value={tab} onValueChange={selectTab} variant="underline">
+        <UITabsList aria-label={t('exams.title')} className="">
+          {EXAMS_TABS.map((id, index) => ({ id, label: tabs[index] })).map((tab) => (
+            <UITabsTrigger
+              key={tab.id}
+              value={tab.id}
+              id={`exams-tab-${tab.id}`}
+              aria-controls="exams-tab-panel"
+              data-ph-capture-attribute-label={`View exams ${tab.id}`}
+            >
+              {tab.label}
+            </UITabsTrigger>
+          ))}
+        </UITabsList>
+      </UITabs>
       <div className="flex min-w-0 items-center gap-2">
         <form
           role="search"

@@ -56,8 +56,7 @@ export function ChatEventDialog({
       open={open}
       onOpenChange={close}
       placement="right"
-      sheet
-      className="max-lg:pb-0"
+      className=""
       title={t('chat.newEvent')}
       footer={
         <UIDialogFooter>

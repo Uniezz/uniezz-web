@@ -1,6 +1,6 @@
 import type { Course, CreateCourseForm, CourseFormDialogProps } from '@/@types';
 // ai-design-check-ignore-file use-shared-components -- UIField and app-control are the established shared form pattern for react-hook-form in this project.
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,7 +9,6 @@ import {
   useAddCourseFile,
   useCreateCourse,
   useDeleteCourse,
-  usePhoneViewport,
   useUpdateCourse,
   useUniversities,
   useMyProfile,
@@ -19,10 +18,8 @@ import { apiErrorCode, getSimilarCourses } from '@/api';
 import { createCourseFormSchema } from '@/schemas';
 import { apiErrorKey, captureAnalytics, toast } from '@/utils';
 import { canUploadCourseMaterial, courseFormDefaults, studyFileTypeLabels } from '@/utils';
-import { cn } from '@/ui/cn';
 import {
   UIButton,
-  UIChip,
   UIDialog,
   UIDialogFooter,
   UIField,
@@ -35,7 +32,6 @@ import { RatingInput } from './RatingInput';
 
 export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialogProps) {
   // on a phone, the mobile app's CourseFormSheet: a bottom sheet of chip rows with the action pinned below
-  const isPhone = usePhoneViewport();
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const { mutate: deleteCourse, isPending: isDeleting } = useDeleteCourse();
@@ -71,15 +67,13 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
   const handleOpenChange = (open: boolean) => {
     if (open) return;
     // a backdrop tap with unsaved edits asks first, as the app's sheet
-    if (isPhone && isDirty) setIsDiscardOpen(true);
-    else onClose();
+    onClose();
   };
   const handleDiscard = () => {
     setIsDiscardOpen(false);
     onClose(true);
   };
   const handleKeepEditing = () => setIsDiscardOpen(false);
-  const handleDeleteOpen = () => setIsDeleteOpen(true);
   const handleDeleteCancel = () => setIsDeleteOpen(false);
   const handleDelete = () =>
     course &&
@@ -168,62 +162,28 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
   return (
     <>
       <UIDialog
-        placement={isPhone ? 'bottom' : 'right'}
-        className={isPhone ? 'flex flex-col px-4 pb-0' : 'max-lg:p-4'}
+        placement={'right'}
+        className={''}
         open
         onOpenChange={handleOpenChange}
         dismissible={!isSaving}
-        title={
-          isPhone
-            ? t(course ? 'study.editCourse' : 'study.addCourse')
-            : t(course ? 'courses.edit' : 'courses.create')
-        }
-        description={isPhone ? undefined : t('courses.formDescription')}
+        title={t(course ? 'courses.edit' : 'courses.create')}
+        description={t('courses.formDescription')}
         footer={
-          isPhone ? (
-            // pinned below the fields over a surface gradient, as the app's UIFormSheet
-            <div className="sticky bottom-0 z-10 -mx-4 mt-2 flex gap-3 bg-linear-to-t from-surface from-70% to-surface/0 px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-              {course && (
-                <UIButton
-                  bg="danger"
-                  className="px-6"
-                  disabled={isSaving}
-                  onClick={handleDeleteOpen}
-                >
-                  {t('app.remove')}
-                </UIButton>
-              )}
-              <UIButton
-                type="submit"
-                form={formId}
-                disabled={isSaving || (course && !course.isMine)}
-                aria-busy={isSaving}
-                className="flex-1"
-              >
-                {t(course ? 'app.save' : 'study.create')}
-              </UIButton>
-            </div>
-          ) : (
-            <UIDialogFooter>
-              <UIButton
-                bg="secondary"
-                className="max-lg:hidden"
-                onClick={() => onClose()}
-                disabled={isSaving}
-              >
-                {t('app.cancel')}
-              </UIButton>
-              <UIButton
-                type="submit"
-                form={formId}
-                disabled={isSaving || (course && !course.isMine)}
-                aria-busy={isSaving}
-                className="max-lg:flex-1"
-              >
-                {t('app.save')}
-              </UIButton>
-            </UIDialogFooter>
-          )
+          <UIDialogFooter>
+            <UIButton bg="secondary" className="" onClick={() => onClose()} disabled={isSaving}>
+              {t('app.cancel')}
+            </UIButton>
+            <UIButton
+              type="submit"
+              form={formId}
+              disabled={isSaving || (course && !course.isMine)}
+              aria-busy={isSaving}
+              className=""
+            >
+              {t('app.save')}
+            </UIButton>
+          </UIDialogFooter>
         }
       >
         <UIUnsavedChanges dirty={isDirty} />
@@ -235,13 +195,13 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
             () => {
               captureAnalytics('course_form_validation_failed');
               // the app shows each field's error under it, without a toast
-              if (!isPhone) toast.error(t('courses.validationError'));
+              toast.error(t('courses.validationError'));
             },
           )}
         >
           <fieldset
             disabled={isSaving}
-            className="scrollbar-hidden min-h-0 flex-1 space-y-4 overflow-y-auto max-lg:space-y-3.5"
+            className="scrollbar-hidden min-h-0 flex-1 space-y-4 overflow-y-auto"
           >
             {!course && (
               <fieldset
@@ -254,7 +214,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                   control={control}
                   render={({ field: { value } }) => (
                     <CourseMaterialsPicker
-                      appearance={isPhone ? 'rows' : 'tiles'}
+                      appearance={'tiles'}
                       files={value}
                       disabled={isSaving}
                       onReadingChange={setIsReadingMaterials}
@@ -266,7 +226,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                         })
                       }
                     >
-                      {!isPhone && (
+                      {
                         <Controller
                           name="materialType"
                           control={control}
@@ -280,7 +240,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                             />
                           )}
                         />
-                      )}
+                      }
                     </CourseMaterialsPicker>
                   )}
                 />
@@ -295,25 +255,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                 </p>
               </fieldset>
             )}
-            {!course && isPhone && (
-              <Controller
-                name="materialType"
-                control={control}
-                render={({ field }) => (
-                  <ChipRow label={t('study.materialType')}>
-                    {materialTypes.map(({ value, label }) => (
-                      <SheetChip
-                        key={value}
-                        selected={field.value === value}
-                        onClick={() => field.onChange(value)}
-                      >
-                        {label}
-                      </SheetChip>
-                    ))}
-                  </ChipRow>
-                )}
-              />
-            )}
+
             <UIField
               label={t('courses.name')}
               error={errors.name ? t('courses.nameHint') : undefined}
@@ -356,15 +298,15 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
             >
               <textarea
                 // on a phone, a fixed box that scrolls inside, as in the app
-                className="app-control max-h-50 min-h-28 resize-y max-lg:h-37.5 max-lg:max-h-none max-lg:min-h-0 max-lg:resize-none"
+                className="app-control max-h-50 min-h-28 resize-y"
                 maxLength={5000}
                 aria-invalid={Boolean(errors.description)}
                 {...register('description')}
               />
             </UIField>
             <UIField
-              labelAs={isPhone ? 'div' : 'label'}
-              label={isPhone ? t('study.difficulty') : t('courses.difficulty')}
+              labelAs={'label'}
+              label={t('courses.difficulty')}
               error={errors.difficulty ? t('courses.difficultyHint') : undefined}
             >
               <Controller
@@ -378,7 +320,7 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
                     analyticsLabel="Set course difficulty"
                     ariaLabel={t('courses.difficulty')}
                     showSummary={false}
-                    size={isPhone ? 'large' : undefined}
+                    size={undefined}
                     icon={Flame}
                     isClearable={false}
                     onRate={field.onChange}
@@ -456,41 +398,5 @@ export function CourseFormDialog({ course, onClose, onDeleted }: CourseFormDialo
         </div>
       </UIDialog>
     </>
-  );
-}
-
-/** A labelled row of sheet chips that bleeds to the sheet edges and scrolls sideways. */
-function ChipRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div role="group" aria-label={label} className="flex flex-col gap-1.5">
-      <span className="text-micro font-semibold text-secondary">{label}</span>
-      <div className="-mx-4 scrollbar-hidden flex gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)] px-4">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function SheetChip({
-  selected,
-  onClick,
-  children,
-}: {
-  selected: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <UIChip
-      selected={selected}
-      onClick={onClick}
-      data-ph-capture-attribute-label="Pick course form option"
-      className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 px-3.5 py-1.75 text-detail font-semibold whitespace-nowrap',
-        selected ? 'border-white' : 'text-white-80',
-      )}
-    >
-      {children}
-    </UIChip>
   );
 }

@@ -5,7 +5,15 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { FaqEntry, FaqLanguage } from '@/@types';
 import { useApproveFaqProposal } from '@/hooks';
 import { faqTextsSchema, type FaqTextsFormSchema } from '@/schemas';
-import { UIButton, UIDialog, UIDialogFooter, UIField, UISubTabs } from '@/ui/components';
+import {
+  UIButton,
+  UIDialog,
+  UIDialogFooter,
+  UIField,
+  UITabs,
+  UITabsList,
+  UITabsTrigger,
+} from '@/ui/components';
 import { LNG_OPTIONS, apiErrorKey, toast, EMPTY_FAQ_ENTRY } from '@/utils';
 
 /** A moderator writes the proposal in every language before it is published. */
@@ -81,14 +89,21 @@ export function FaqApprovalDialog({
           setLanguage(tabs.find(({ id }) => invalid[id])?.id ?? language),
         )}
       >
-        <UISubTabs
-          tabs={tabs}
-          value={language}
-          onChange={setLanguage}
-          label={t('faq.translateTitle')}
-          idPrefix="faq-translation"
-          className="shrink-0"
-        />
+        <UITabs value={language} onValueChange={setLanguage} variant="underline">
+          <UITabsList aria-label={t('faq.translateTitle')} className="shrink-0">
+            {tabs.map((tab) => (
+              <UITabsTrigger
+                key={tab.id}
+                value={tab.id}
+                id={`faq-translation-tab-${tab.id}`}
+                aria-controls="faq-translation-tab-panel"
+                data-ph-capture-attribute-label={`View faq-translation ${tab.id}`}
+              >
+                {tab.label}
+              </UITabsTrigger>
+            ))}
+          </UITabsList>
+        </UITabs>
         <div
           key={language}
           id="faq-translation-tab-panel"

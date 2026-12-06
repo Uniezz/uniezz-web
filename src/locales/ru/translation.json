@@ -654,7 +654,6 @@
     "grant": "Сделать модератором",
     "grantDescription": "Студент сможет разбирать жалобы, удалять посты, комментарии и файлы и блокировать аккаунты. Действует со следующего запроса.",
     "granted": "Модератор добавлен.",
-    "grantedAt": "С {{date}}",
     "log": "Журнал действий",
     "moderators": "Модераторы",
     "newChallenge": "Новый челлендж",
@@ -713,7 +712,13 @@
     "groundIllegalContent": "Незаконный контент",
     "groundImpersonation": "Выдача себя за другого",
     "groundIntellectualProperty": "Нарушение интеллектуальной собственности",
-    "groundOther": "Другое"
+    "groundOther": "Другое",
+    "logAction": "Действие",
+    "logReason": "Причина",
+    "logTarget": "Объект",
+    "logDate": "Дата",
+    "moderatorColumn": "Модератор",
+    "grantedColumn": "Назначен"
   },
   "onboarding": {
     "details": {

@@ -113,7 +113,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
           className={cn(
             'relative isolate max-w-full min-w-0 ring-inset group-data-menu-open/message:ring-2',
             outgoing ? 'ring-sky' : 'ring-blue',
-            photoOnly && 'gap-0 overflow-hidden !p-0 max-lg:!rounded-2xl',
+            photoOnly && 'gap-0 overflow-hidden !p-0',
             isDeleted && 'border-dashed bg-transparent py-2',
             isDeleted && (outgoing ? 'border-blue-40' : 'border-white-20'),
           )}

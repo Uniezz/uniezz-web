@@ -10,8 +10,9 @@ import {
   UIPanel,
   UIQueryError,
   UISearch,
-  UISubTabs,
-  UITopbar,
+  UITabs,
+  UITabsList,
+  UITabsTrigger,
 } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import {
@@ -24,7 +25,7 @@ import {
   selectedConversationId,
 } from '@/utils';
 import { ChatListEmpty } from './ChatListEmpty';
-import type { ChatListTab } from './ChatListScreen';
+import type { ChatListTab } from '@/utils';
 import { ChatRowSkeletons } from './ChatRowSkeletons';
 import { ConnectionAvatarList } from './ConnectionAvatarList';
 import { ConversationRow } from './ConversationRow';
@@ -32,7 +33,6 @@ import { ConversationRow } from './ConversationRow';
 export function ConversationList({
   selected,
   filter,
-  hidden,
   onOpen,
   onFilterChange,
   onNewGroup,
@@ -88,34 +88,37 @@ export function ConversationList({
   const handleRetry = () => void refetch();
 
   return (
-    <UIPanel
-      className={`${hidden ? 'hidden lg:flex' : 'flex'} min-h-0 flex-col px-3 py-5 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:p-0 max-lg:before:hidden`}
-    >
+    <UIPanel className={`flex min-h-0 flex-col px-3 py-5`}>
       {/* on a phone, the app's header: the title, the new-group button and the profile avatar */}
-      <div className="lg:hidden">
-        <UITopbar
-          title={t('chat.title')}
-          action={{ label: t('chat.action'), icon: SquarePen, onClick: onNewGroup }}
-        />
-      </div>
-      <div className="mb-3.5 flex items-center justify-between px-2 max-lg:hidden">
+
+      <div className="mb-3.5 flex items-center justify-between px-2">
         <h1 className="text-panel-title font-bold tracking-[-0.8px]">{t('chat.title')}</h1>
         <ChatSettingsMenu />
         <UIButton size="icon" bg="secondary" aria-label={t('chat.action')} onClick={onNewGroup}>
           <SquarePen size={17} />
         </UIButton>
       </div>
-      <div className="px-2 max-lg:px-0">
+      <div className="px-2">
         <UISearch value={search} onChange={changeSearch} label={t('app.searchConversations')} />
       </div>
-      <UISubTabs
-        tabs={tabs}
-        value={filter}
-        onChange={onFilterChange}
-        label={t('chat.title')}
-        idPrefix="chat"
-        className="mt-3.5 mb-1.5 shrink-0 gap-0 border-b-0 px-2 max-lg:px-0"
-      />
+      <UITabs value={filter} onValueChange={onFilterChange} variant="underline">
+        <UITabsList
+          aria-label={t('chat.title')}
+          className="mt-3.5 mb-1.5 shrink-0 gap-0 border-b-0 px-2"
+        >
+          {tabs.map((tab) => (
+            <UITabsTrigger
+              key={tab.id}
+              value={tab.id}
+              id={`chat-tab-${tab.id}`}
+              aria-controls="chat-tab-panel"
+              data-ph-capture-attribute-label={`View chat ${tab.id}`}
+            >
+              {tab.label}
+            </UITabsTrigger>
+          ))}
+        </UITabsList>
+      </UITabs>
       {/* the phone's connections strip, on All only: a chat with a connection one click away */}
       {filter === 'all' ? (
         <div className="mb-3 overflow-hidden px-2 empty:hidden">
@@ -124,7 +127,7 @@ export function ConversationList({
       ) : null}
       <div id="chat-tab-panel" role="tabpanel" className="flex min-h-0 flex-1 flex-col">
         {isPending ? (
-          <div className="px-2.5 max-lg:px-0">
+          <div className="px-2.5">
             <ChatRowSkeletons />
           </div>
         ) : isError ? (

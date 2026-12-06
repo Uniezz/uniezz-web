@@ -654,7 +654,6 @@
     "grant": "Зрабіць мадэратарам",
     "grantDescription": "Студэнт зможа разглядаць скаргі, выдаляць пасты, каментары і файлы і блакаваць акаўнты. Дзейнічае з наступнага запыту.",
     "granted": "Мадэратар дададзены.",
-    "grantedAt": "З {{date}}",
     "log": "Журнал дзеянняў",
     "moderators": "Мадэратары",
     "newChallenge": "Новы чэлендж",
@@ -713,7 +712,13 @@
     "groundIllegalContent": "Незаконны кантэнт",
     "groundImpersonation": "Выдача сябе за іншага",
     "groundIntellectualProperty": "Парушэнне інтэлектуальнай уласнасці",
-    "groundOther": "Іншае"
+    "groundOther": "Іншае",
+    "logAction": "Дзеянне",
+    "logReason": "Прычына",
+    "logTarget": "Аб'ект",
+    "logDate": "Дата",
+    "moderatorColumn": "Мадэратар",
+    "grantedColumn": "Прызначаны"
   },
   "onboarding": {
     "details": {

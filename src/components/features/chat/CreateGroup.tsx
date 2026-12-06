@@ -83,9 +83,7 @@ export function CreateGroup({
           <UIButton size="icon" bg="transparent" onClick={onBack} aria-label={t('app.back')}>
             <ArrowLeft size={18} />
           </UIButton>
-          <h2 className="flex-1 text-card-title font-semibold max-lg:min-w-0 max-lg:truncate">
-            {t('chat.action')}
-          </h2>
+          <h2 className="flex-1 text-card-title font-semibold">{t('chat.action')}</h2>
         </div>
         <p className="text-label text-secondary">{t('app.groupDescription')}</p>
         <UIField
@@ -157,7 +155,7 @@ export function CreateGroup({
                   <strong className="block text-label font-medium">
                     <UIStaffName roles={s.roles}>{authorName(s)}</UIStaffName>
                   </strong>
-                  <p className="text-micro text-muted max-lg:truncate">
+                  <p className="text-micro text-muted">
                     {universities.find((university) => university.id === s.universityId)?.name}
                   </p>
                 </div>
@@ -179,7 +177,7 @@ export function CreateGroup({
           )}
         />
         {/* on a phone, a full-width button pinned under the list, as in the app */}
-        <div className="flex items-center justify-start gap-3 max-lg:flex-col max-lg:items-stretch">
+        <div className="flex items-center justify-start gap-3">
           {errors.members && (
             <p className="text-detail text-warning" role="alert">
               {t('app.minimumMembers')}
@@ -190,7 +188,7 @@ export function CreateGroup({
             disabled={isPending}
             bg="primary"
             size="sm"
-            className="rounded-xl text-ink enabled:hover:bg-white max-lg:min-h-11"
+            className="rounded-xl text-ink enabled:hover:bg-white"
           >
             {t('app.createGroup')}
           </UIButton>

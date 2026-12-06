@@ -3,8 +3,7 @@ import { ChevronLeft } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import debounce from 'lodash/debounce';
 import { useTranslation } from 'react-i18next';
-import { StudentSearchResults, StudentsScreen } from '@/components/features/connections';
-import { usePhoneViewport } from '@/hooks';
+import { StudentSearchResults } from '@/components/features/connections';
 import { UITopbar } from '@/ui/components';
 import { optionalSearchStringSchema } from '@/schemas';
 
@@ -16,29 +15,6 @@ export const Route = createFileRoute('/_app/connections/students/')({
 });
 
 function StudentsPage() {
-  const isPhone = usePhoneViewport();
-  const { studentSearch = '' } = Route.useSearch();
-  const navigate = Route.useNavigate();
-  if (isPhone) {
-    return (
-      <StudentsScreen
-        initialQuery={studentSearch}
-        onQueryChange={(query) =>
-          void navigate({
-            search: (previous) => ({
-              ...previous,
-              studentSearch: query.slice(0, 120) || undefined,
-            }),
-            replace: true,
-          })
-        }
-      />
-    );
-  }
-  return <DesktopStudentsPage />;
-}
-
-function DesktopStudentsPage() {
   const { t } = useTranslation();
   const { studentSearch = '' } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -49,7 +25,7 @@ function DesktopStudentsPage() {
   const name = studentSearch === typedSearch ? debouncedName : studentSearch.trim();
 
   return (
-    <div className="flex h-[calc(100svh-136px)] min-h-0 flex-col overflow-hidden lg:h-[calc(100svh-56px)]">
+    <div className="flex h-[calc(100svh-56px)] min-h-0 flex-col overflow-hidden">
       <div className="shrink-0">
         <Link
           to="/connections"

@@ -6,10 +6,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UniversityMap } from '@/components/landing';
 import { LandingJoin } from '@/components/features/landing';
-import { LandingGetAppButton, LandingHero, LandingWordmark } from '@/components/features/landing';
+import { LandingGetAppButton, LandingHero } from '@/components/features/landing';
 import { LandingTour } from '@/components/features/landing';
 import { useScrolledPast, useUniversities } from '@/hooks';
-import { UILanguageSwitcher } from '@/ui/components';
+import { UILanguageSwitcher, UIWordmark } from '@/ui/components';
 import { ApiRequestError, signOut } from '@/api';
 import { myProfileQueryOptions } from '@/hooks';
 import { homeRouteHead } from '@/utils/routeHead';
@@ -55,7 +55,7 @@ function LandingPage() {
           data-ph-capture-attribute-label={t('common.appName')}
           aria-label={t('common.appName')}
         >
-          <LandingWordmark />
+          <UIWordmark className="text-2xl font-semibold tracking-tight" />
         </Link>
         <nav
           aria-label={t('landing.navigation')}

@@ -169,6 +169,7 @@ export const CHAT_SKELETON_BUBBLES = [
 
 // the chat list's tabs, as in the app
 export const CHAT_LIST_TABS = ['all', 'groups', 'requests'] as const;
+export type ChatListTab = (typeof CHAT_LIST_TABS)[number];
 
 /** The Requests tab's label with the count of loaded requests, and "+" when more are left to load. */
 export const chatRequestsLabel = (label: string, count: number, hasMore: boolean) =>

@@ -69,11 +69,7 @@ export function ImageQueue() {
             aria-label={t('moderation.openImage')}
             data-ph-capture-attribute-label="Open image"
           >
-            <img
-              src={image.url}
-              alt=""
-              className="size-24 rounded-xl bg-surface object-cover sm:size-32"
-            />
+            <img src={image.url} alt="" className="size-32 rounded-xl bg-surface object-cover" />
           </a>
           <div className="min-w-0 flex-1 space-y-1">
             <p className="font-semibold">{kindLabels[image.kind]}</p>

@@ -27,9 +27,9 @@ export function ChatReactionsDialog({
     <UIDialog
       open={open}
       onOpenChange={onOpenChange}
-      placement="bottom"
+
       title={t('chat.reactions')}
-      className="max-lg:rounded-t-feature max-lg:px-4"
+      className=""
     >
       <div className="flex flex-wrap gap-1.5 pb-3">
         <ChatReaction

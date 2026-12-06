@@ -13,7 +13,7 @@ import { MatchToast } from './MatchToast';
 
 // On a phone the card fills the screen between the header and the tab bar, as in the app.
 const panelClass =
-  'relative flex min-h-100 flex-col overflow-hidden rounded-feature p-0 max-lg:h-[calc(100svh-17rem)] max-lg:rounded-2xl xl:h-[calc(100svh-9.5rem)] xl:min-h-140';
+  'relative flex min-h-100 flex-col overflow-hidden rounded-feature p-0 xl:h-[calc(100svh-9.5rem)] xl:min-h-140';
 
 export type DiscoveryProfileProps = { filters: ConnectionFilters };
 
@@ -89,7 +89,7 @@ export function DiscoveryProfile({ filters }: DiscoveryProfileProps) {
       )}
     >
       <CandidateCard card={card} />
-      <div className="relative shrink-0 px-6 pb-6 max-lg:px-3.5 max-lg:pb-3.5">
+      <div className="relative shrink-0 px-6 pb-6">
         <DiscoveryActions
           disabled={isActing}
           onPass={() => decide('pass')}
@@ -121,7 +121,7 @@ function CandidateCard({ card }: { card: DiscoveryCard }) {
       {/* The photo fills the whole panel, behind the text and the actions. */}
       <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink-90 via-ink-0 to-ink-0" />
-      <div className="relative flex min-h-0 flex-1 flex-col gap-4 p-6 max-lg:gap-3 max-lg:p-3.5">
+      <div className="relative flex min-h-0 flex-1 flex-col gap-4 p-6">
         <div className="flex shrink-0 items-start gap-4">
           {photos.length > 1 && (
             <div className="flex flex-1 gap-1 pt-2" aria-hidden="true">
@@ -164,36 +164,30 @@ function CandidateCard({ card }: { card: DiscoveryCard }) {
           <div className="shrink-0">
             {/* the badge stays whole beside the name, which gives way */}
             <div className="flex min-w-0 items-center gap-2">
-              <h2 className="min-w-0 text-profile-name font-bold tracking-[-1.2px] wrap-anywhere max-lg:truncate max-lg:text-lg max-lg:tracking-[-0.6px]">
+              <h2 className="min-w-0 text-profile-name font-bold tracking-[-1.2px] wrap-anywhere">
                 {card.age === null ? name : `${name}, ${card.age}`}
               </h2>
               <UIStaffBadge roles={card.student.roles} />
             </div>
-            {meta && (
-              <p className="mt-1 text-base font-medium text-white-80 max-lg:mt-0.5 max-lg:text-label">
-                {meta}
-              </p>
-            )}
+            {meta && <p className="mt-1 text-base font-medium text-white-80">{meta}</p>}
           </div>
           {card.intent && (
             <div className="flex min-h-0 flex-col">
               <p className="mb-2 text-detail text-sky">{t('connections.iWantTo')}</p>
-              <p className="line-clamp-3 text-section leading-[1.4] font-medium wrap-anywhere max-lg:line-clamp-2">
+              <p className="line-clamp-3 text-section leading-[1.4] font-medium wrap-anywhere">
                 {card.intent}
               </p>
             </div>
           )}
           {card.bio && (
-            <p className="line-clamp-3 text-base wrap-anywhere text-white-80 max-lg:line-clamp-2">
-              {card.bio}
-            </p>
+            <p className="line-clamp-3 text-base wrap-anywhere text-white-80">{card.bio}</p>
           )}
           <UITags
             tags={card.interests}
             label={t('connections.interests')}
             highlight={(interest) => shared.has(interest.toLowerCase())}
             highlightLabel={t('connections.sharedInterest')}
-            className="-mx-6 shrink-0 px-6 max-lg:-mx-3.5 max-lg:px-3.5"
+            className="-mx-6 shrink-0 px-6"
           />
         </div>
       </div>

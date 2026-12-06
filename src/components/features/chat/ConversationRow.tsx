@@ -47,9 +47,8 @@ export function ConversationRow({
           aria-current={isSelected ? 'true' : undefined}
           onClick={handleClick}
           className={cn(
-            'flex w-full items-center gap-3 rounded-2xl border border-transparent p-2.5 text-left transition-colors hover:bg-white-5 focus-visible:outline-2 focus-visible:outline-blue active:opacity-80 max-lg:rounded-none max-lg:px-0',
-            isSelected &&
-              'border-white-10 bg-white-10 max-lg:border-transparent max-lg:bg-transparent',
+            'flex w-full items-center gap-3 rounded-2xl border border-transparent p-2.5 text-left transition-colors hover:bg-white-5 focus-visible:outline-2 focus-visible:outline-blue active:opacity-80',
+            isSelected && 'border-white-10 bg-white-10',
           )}
         >
           <span className="relative shrink-0">
@@ -57,7 +56,7 @@ export function ConversationRow({
               imgSrc={chatAvatar(conversation)}
               avatarSymbols={initials(title)}
               alt=""
-              className="max-lg:*:size-12"
+              className=""
             />
             {presence?.online && (
               <span
@@ -68,9 +67,7 @@ export function ConversationRow({
           </span>
           <span className="flex min-w-0 flex-1 flex-col gap-0.75">
             <span className="flex items-center gap-2">
-              <strong className="min-w-0 truncate text-body font-semibold max-lg:text-base">
-                {title}
-              </strong>
+              <strong className="min-w-0 truncate text-body font-semibold">{title}</strong>
               {muted && (
                 <BellOff
                   size={14}

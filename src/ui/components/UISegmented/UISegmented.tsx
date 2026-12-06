@@ -1,6 +1,5 @@
+import { UITabs, UITabsList, UITabsTrigger } from '../UITabs';
 import { type ReactNode } from 'react';
-import { UIButton } from '../UIButton';
-import { segmentedStyles } from './variants';
 
 export type UISegmentedProps = {
   options: string[];
@@ -10,22 +9,22 @@ export type UISegmentedProps = {
   /** Icons shown before an option's label, keyed by the option. */
   icons?: Partial<Record<string, ReactNode>>;
 };
-export const UISegmented = ({ options, value, onChange, label, icons }: UISegmentedProps) => {
-  return (
-    <div role="group" aria-label={label} className={segmentedStyles()}>
+
+/** One choice among a few, as beUI's segmented tabs. Picking the chosen option again still calls `onChange`, so a caller may clear it. */
+export const UISegmented = ({ options, value, onChange, label, icons }: UISegmentedProps) => (
+  <UITabs value={value} onValueChange={onChange} variant="segment">
+    <UITabsList aria-label={label} className="max-w-full flex-wrap">
       {options.map((option) => (
-        <UIButton
+        <UITabsTrigger
           key={option}
-          size="pill"
-          bg={value === option ? 'primary' : 'secondary'}
-          aria-pressed={value === option}
-          className={icons?.[option] ? 'gap-1.5' : undefined}
-          onClick={() => onChange(option)}
+          value={option}
+          data-ph-capture-attribute-label={`Choose ${label}`}
+          className="gap-1.5"
         >
           {icons?.[option]}
           {option}
-        </UIButton>
+        </UITabsTrigger>
       ))}
-    </div>
-  );
-};
+    </UITabsList>
+  </UITabs>
+);

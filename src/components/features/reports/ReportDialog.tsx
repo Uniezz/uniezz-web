@@ -5,10 +5,9 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import type { components } from '@/@types/schema';
-import { useCreateReport, usePhoneViewport } from '@/hooks';
+import { useCreateReport } from '@/hooks';
 import { reportSchema, type ReportSchema } from '@/schemas';
 import { UIButton, UIDialog, UIField, UISelect } from '@/ui/components';
-import { ReportPhoneFields } from './ReportPhoneFields';
 
 export type ReportTargetType = components['schemas']['CreateReportInputBody']['targetType'];
 
@@ -18,7 +17,6 @@ export function ReportDialog({
   title,
   targetType,
   targetId,
-  placement,
   onSent,
 }: {
   open: boolean;
@@ -26,13 +24,10 @@ export function ReportDialog({
   title: string;
   targetType: ReportTargetType;
   targetId: string;
-  /** `bottom`: the mobile app's ReportSheet on a phone. */
-  placement?: 'center' | 'bottom';
   /** Runs after the report is sent, such as refetching the deck. */
   onSent?: () => void;
 }) {
   const { t } = useTranslation();
-  const isPhone = usePhoneViewport();
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   const { mutateAsync: createReport, isPending, reset: resetMutation } = useCreateReport();
   const {
@@ -40,11 +35,11 @@ export function ReportDialog({
     handleSubmit,
     reset,
     control,
-    formState: { errors, isDirty },
+    formState: { errors },
   } = useForm<ReportSchema>({
     resolver: zodResolver(reportSchema),
     // the mobile app's sheet starts on Spam
-    defaultValues: { details: '', reason: isPhone ? 'spam' : undefined },
+    defaultValues: { details: '', reason: undefined },
     mode: 'onBlur',
   });
   const details = useWatch({ control, name: 'details' }) ?? '';
@@ -57,8 +52,7 @@ export function ReportDialog({
 
   // On a phone, as the mobile app's form sheet: closing with edits asks to discard them first.
   function requestClose() {
-    if (isPhone && isDirty) setIsDiscardOpen(true);
-    else close();
+    close();
   }
 
   function discard() {
@@ -84,23 +78,15 @@ export function ReportDialog({
   return (
     <>
       <UIDialog
-        placement={placement ?? (isPhone ? 'bottom' : 'center')}
         open={open}
         onOpenChange={requestClose}
         dismissible={!isPending}
         title={title}
         description={t('report.description')}
-        className="max-lg:rounded-t-feature max-lg:px-4 max-lg:[&>p]:mt-3 max-lg:[&>p]:mb-3.5 max-lg:[&>p]:text-detail"
+        className=""
       >
         <form className="space-y-4" onSubmit={onSubmit}>
-          {isPhone ? (
-            <ReportPhoneFields
-              control={control}
-              register={register}
-              errors={errors}
-              isPending={isPending}
-            />
-          ) : (
+          {
             <fieldset disabled={isPending} className="space-y-4">
               <UIField
                 label={t('report.reason')}
@@ -140,8 +126,8 @@ export function ReportDialog({
                 />
               </UIField>
             </fieldset>
-          )}
-          {!isPhone && (
+          }
+          {
             <div className="flex justify-end gap-3">
               <UIButton bg="secondary" disabled={isPending} onClick={close}>
                 {t('postComposer.cancel')}
@@ -150,17 +136,17 @@ export function ReportDialog({
                 {t('report.submit')}
               </UIButton>
             </div>
-          )}
+          }
         </form>
       </UIDialog>
       <UIDialog
         open={isDiscardOpen}
         onOpenChange={setIsDiscardOpen}
-        placement="bottom"
+
         title={t('app.unsavedChangesTitle')}
         description={t('app.discardChangesDescription')}
       >
-        <div className="flex justify-end gap-3 max-lg:flex-col-reverse">
+        <div className="flex justify-end gap-3">
           <UIButton bg="secondary" onClick={() => setIsDiscardOpen(false)}>
             {t('postComposer.cancel')}
           </UIButton>

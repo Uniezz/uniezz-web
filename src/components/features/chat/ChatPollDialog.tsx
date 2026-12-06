@@ -54,8 +54,7 @@ export function ChatPollDialog({
       open={open}
       onOpenChange={close}
       placement="right"
-      sheet
-      className="max-lg:pb-0"
+      className=""
       title={t('chat.newPoll')}
       footer={
         <UIDialogFooter>
@@ -71,7 +70,7 @@ export function ChatPollDialog({
       <form
         id={formId}
         onSubmit={handleSubmit(submit)}
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-4 max-lg:mt-4 max-lg:gap-3.5 max-lg:pb-6"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-4"
       >
         <UIField label={t('chat.pollQuestion')} error={errorText(errors.question?.message)}>
           <input
@@ -125,8 +124,9 @@ export function ChatPollDialog({
           render={({ field }) => (
             <UISwitch
               checked={field.value}
-              onChange={field.onChange}
+              onCheckedChange={field.onChange}
               label={t('chat.pollMultipleChoice')}
+              className="w-full flex-row-reverse justify-between"
             />
           )}
         />
@@ -136,8 +136,9 @@ export function ChatPollDialog({
           render={({ field }) => (
             <UISwitch
               checked={field.value}
-              onChange={field.onChange}
+              onCheckedChange={field.onChange}
               label={t('chat.pollAnonymous')}
+              className="w-full flex-row-reverse justify-between"
             />
           )}
         />

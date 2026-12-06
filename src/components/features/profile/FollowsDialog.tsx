@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
 import type { FollowList, StudentSummary } from '@/@types';
 import { useFollowers, useFollowing, useUniversities } from '@/hooks';
-import { UIDialog, UIQueryError, UISubTabs } from '@/ui/components';
+import { UIDialog, UIQueryError, UITabs, UITabsList, UITabsTrigger } from '@/ui/components';
 import { listComponents } from '@/ui/virtuoso';
 import { StudentCard } from '@/components/features/connections';
 
@@ -36,17 +36,24 @@ export function FollowsDialog({
       title={t(`follows.${list}`)}
       description={name}
     >
-      <UISubTabs
-        tabs={[
-          { id: 'followers', label: t('follows.followers') },
-          { id: 'following', label: t('follows.following') },
-        ]}
-        value={list}
-        onChange={onListChange}
-        label={name}
-        idPrefix="follows"
-        className="mb-4 shrink-0"
-      />
+      <UITabs value={list} onValueChange={onListChange} variant="underline">
+        <UITabsList aria-label={name} className="mb-4 shrink-0">
+          {[
+            { id: 'followers', label: t('follows.followers') },
+            { id: 'following', label: t('follows.following') },
+          ].map((tab) => (
+            <UITabsTrigger
+              key={tab.id}
+              value={tab.id}
+              id={`follows-tab-${tab.id}`}
+              aria-controls="follows-tab-panel"
+              data-ph-capture-attribute-label={`View follows ${tab.id}`}
+            >
+              {tab.label}
+            </UITabsTrigger>
+          ))}
+        </UITabsList>
+      </UITabs>
       <div
         ref={setScrollParent}
         id="follows-tab-panel"

@@ -1,8 +1,6 @@
-import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FollowList } from '@/@types';
-import { usePhoneViewport } from '@/hooks';
 import { cn } from '@/ui/cn';
 import { formatCompactNumber } from '@/utils';
 import { FollowsDialog } from './FollowsDialog';
@@ -27,11 +25,8 @@ export function ProfileFollows({
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState<FollowList | null>(null);
   const counts = { followers: followersCount, following: followingCount };
-  const isPhone = usePhoneViewport();
-  const navigate = useNavigate();
   // a phone pushes the lists as their own screen, as the app does
-  const handleOpen = (list: FollowList) =>
-    isPhone ? void navigate({ to: '/follows', search: { profileId, list } }) : setOpen(list);
+  const handleOpen = (list: FollowList) => setOpen(list);
 
   return (
     <>

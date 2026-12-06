@@ -10,7 +10,6 @@ export function ReportButton({
   targetId,
   compact = false,
   danger = false,
-  placement,
   renderTrigger,
   onSent,
 }: {
@@ -18,8 +17,6 @@ export function ReportButton({
   targetId: string;
   compact?: boolean;
   danger?: boolean;
-  /** `bottom`: the mobile app's ReportSheet on a phone. */
-  placement?: 'center' | 'bottom';
   /** Replaces the default button; gets the report's accessible name and the opener. */
   renderTrigger?: (props: { label: string; onOpen: () => void }) => ReactNode;
   /** Runs after the report is sent, such as refetching the deck. */
@@ -73,7 +70,6 @@ export function ReportButton({
         title={label}
         targetType={targetType}
         targetId={targetId}
-        placement={placement}
         onSent={onSent}
       />
     </>

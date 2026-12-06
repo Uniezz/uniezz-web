@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { UIWordmark } from '@/ui/components';
 
 export type LegalSection = {
   title: string;
@@ -18,7 +20,7 @@ export type LegalPageProps = {
 };
 
 export function LegalPage({ title, intro, sections, updatedAt, children }: LegalPageProps) {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const isPolish = i18n.resolvedLanguage === 'pl';
   // Read as UTC, so the day does not shift with the reader's time zone.
   const updatedLabel = new Intl.DateTimeFormat(isPolish ? 'pl-PL' : 'en-GB', {
@@ -27,7 +29,7 @@ export function LegalPage({ title, intro, sections, updatedAt, children }: Legal
   }).format(new Date(`${updatedAt}T00:00:00Z`));
 
   return (
-    <div className="bg-app min-h-svh px-4 py-6 text-white sm:px-8 sm:py-10">
+    <div className="bg-app min-h-svh px-8 py-10 text-white">
       <div className="mx-auto max-w-3xl">
         <header className="mb-12 flex items-center justify-between gap-4 border-b border-white-10 pb-5">
           <Link
@@ -35,16 +37,16 @@ export function LegalPage({ title, intro, sections, updatedAt, children }: Legal
             data-ph-capture-attribute-label={isPolish ? 'Wróć na stronę główną' : 'Back to home'}
             className="flex min-h-11 items-center gap-2 text-detail text-secondary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
           >
-            <img src="/favicon.png" alt="" className="size-8 rounded-lg" />
+            <ArrowLeft size={16} aria-hidden />
             <span>{isPolish ? 'Wróć na stronę główną' : 'Back to uniezz'}</span>
           </Link>
-          <span className="text-detail text-secondary">{t('common.appName')}</span>
+          <UIWordmark className="text-xl font-semibold tracking-tight" />
         </header>
 
         <main>
           <article className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+              <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
               <p className="text-body leading-relaxed text-secondary">{intro}</p>
               <p className="text-detail text-secondary">
                 {isPolish ? 'Ostatnia aktualizacja: ' : 'Last updated: '}

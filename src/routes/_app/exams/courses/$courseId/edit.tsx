@@ -33,7 +33,7 @@ function EditCoursePage() {
     <UIDialog
       open
       placement="right"
-      className="max-lg:p-4"
+      className=""
       onOpenChange={(open) => {
         if (!open) close();
       }}

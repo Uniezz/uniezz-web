@@ -61,7 +61,7 @@ export function ChatThread({
   }, [id, unreadCount, lastSeq, markRead]);
   return (
     // On a phone, the thread covers the page and its bottom tabs, as a pushed screen does in the app.
-    <UIPanel className="flex h-full min-h-0 flex-col p-0 max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:rounded-none max-lg:border-0 max-lg:bg-ink max-lg:pt-[env(safe-area-inset-top)] max-lg:pb-[env(safe-area-inset-bottom)] max-lg:before:hidden">
+    <UIPanel className="flex h-full min-h-0 flex-col p-0">
       {/* the open search floats under the header, over the messages */}
       <div className="relative">
         <ChatHeader
@@ -94,7 +94,7 @@ export function ChatThread({
           </UIButton>
         </ChatHeader>
         {search.open && (
-          <div className="absolute inset-x-3 top-full z-20 rounded-2xl border border-white-10 bg-surface-60 p-2 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-[48px]">
+          <div className="absolute inset-x-3 top-full z-20 rounded-2xl border border-border bg-popover p-2">
             <ChatThreadSearch search={search} onClose={focusSearchButton} />
           </div>
         )}

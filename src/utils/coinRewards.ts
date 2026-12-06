@@ -13,27 +13,8 @@ export function coinsEarned(data: unknown): number {
   return typeof data.coinsEarned === 'number' && data.coinsEarned > 0 ? data.coinsEarned : 0;
 }
 
-const SOUND_URL = '/app/sounds/coin-pickup.mp3';
-let sound: HTMLAudioElement | undefined;
-let lastPlayed = 0;
-
-function playCoinSound() {
-  // Nested mutations report the same reward twice in a row; play it once.
-  const now = Date.now();
-  if (now - lastPlayed < 500) return;
-  lastPlayed = now;
-  try {
-    sound ??= new Audio(SOUND_URL);
-    sound.currentTime = 0;
-    // Autoplay rules or a missing file must never break the action that paid the coins.
-    void sound.play().catch(() => undefined);
-  } catch {
-    // Audio is unavailable (tests, old browsers).
-  }
-}
-
 /**
- * Shows a toast and plays a sound whenever a mutation pays Uniezz coins. Every response that can
+ * Shows a toast whenever a mutation pays Uniezz coins. Every response that can
  * pay coins carries `coinsEarned`, so it also marks the quests, history and balance as changed.
  */
 export function showCoinRewards(queryClient: QueryClient) {
@@ -64,7 +45,6 @@ export function showCoinRewards(queryClient: QueryClient) {
           icon: createElement(UICoin, { className: 'size-5' }),
         },
       );
-      playCoinSound();
     }
   });
 }

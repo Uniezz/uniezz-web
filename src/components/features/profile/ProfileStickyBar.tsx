@@ -19,7 +19,7 @@ export function ProfileStickyBar({
     <div aria-hidden="true" className="sticky top-4 z-20 mb-0 h-0">
       <div
         className={cn(
-          'flex items-center gap-3 rounded-2xl border border-white-10 bg-surface-glass px-4 py-3 shadow-lg backdrop-blur-xl transition-[opacity,translate] duration-300 motion-reduce:transition-none',
+          'flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-[opacity,translate] duration-300 motion-reduce:transition-none',
           shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0',
         )}
       >

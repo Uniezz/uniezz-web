@@ -21,13 +21,7 @@ export function ChatActionSheet({
   header?: ReactNode;
 }) {
   return (
-    <UIDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      placement="bottom"
-      title={title}
-      className="max-lg:rounded-t-feature max-lg:px-4 max-lg:[&>h2]:sr-only"
-    >
+    <UIDialog open={open} onOpenChange={onOpenChange} title={title} className="">
       {header}
       <ul className="mt-2 flex flex-col overflow-hidden rounded-2xl border border-white-10 bg-white-5">
         {options.map(({ value, label, danger }) => (

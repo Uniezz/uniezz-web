@@ -9,7 +9,7 @@ export function PostMedia({ images }: { images: string[] }) {
   const index = Math.min(selected, Math.max(0, images.length - 1));
 
   return (
-    <div className="bg-ink-20 relative flex aspect-[4/3] items-center justify-center md:aspect-auto md:h-full">
+    <div className="bg-ink-20 relative flex aspect-auto h-full items-center justify-center">
       {images.map((src, imageIndex) => (
         <img
           key={src}

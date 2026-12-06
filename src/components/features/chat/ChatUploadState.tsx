@@ -24,7 +24,7 @@ export function ChatUploadBar({
     >
       <div
         className={cn(
-          'chat-upload-sky h-full rounded-full',
+          'h-full rounded-full bg-white',
           progress === undefined
             ? 'w-1/3 motion-safe:animate-pulse'
             : 'transition-[width] duration-200 ease-out',
@@ -49,7 +49,6 @@ export function ChatUploadState({
   const { t } = useTranslation();
   if (state === 'uploading' || state === 'done') {
     const percent = state === 'done' ? 100 : progress;
-    // as in the active sidebar tab, the cat stands inside the end of the fill and walks with it;
     // the full bar stays a moment, so the student sees it reach the end
     return (
       <span
@@ -63,11 +62,6 @@ export function ChatUploadState({
           label={t('progress.imageUpload')}
           progress={percent}
           className="bg-white-40"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 size-3 -translate-x-full bg-[url(/app/sidebar-cat.png)] bg-contain bg-bottom bg-no-repeat transition-[left] duration-200 ease-out"
-          style={{ left: `max(${percent ?? 0}%, 12px)` }}
         />
       </span>
     );

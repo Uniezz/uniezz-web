@@ -120,7 +120,7 @@ export const Message = memo(function Message({
             <ReportButton
               targetType="message"
               targetId={message.id}
-              placement="bottom"
+
               renderTrigger={({ onOpen }) => (
                 <BubbleWithMenu
                   message={message}

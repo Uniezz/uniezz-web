@@ -63,7 +63,7 @@ export function ChatEventCard({
                 onClick={() => answer(isChosen ? null : value)}
                 data-ph-capture-attribute-label="Answer chat event"
                 className={cn(
-                  'px-3 py-1.5 max-lg:px-3 max-lg:py-1.5',
+                  'px-3 py-1.5',
                   outgoing &&
                     !isChosen &&
                     'border-white-40 bg-white-5 text-white-80 enabled:hover:bg-white-10 enabled:hover:text-white',

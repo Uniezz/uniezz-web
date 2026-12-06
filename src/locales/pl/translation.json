@@ -654,7 +654,6 @@
     "grant": "Nadaj rolę moderatora",
     "grantDescription": "Student będzie mógł rozpatrywać zgłoszenia, usuwać posty, komentarze i pliki oraz blokować konta. Działa od następnego żądania.",
     "granted": "Dodano moderatora.",
-    "grantedAt": "Od {{date}}",
     "log": "Dziennik działań",
     "moderators": "Moderatorzy",
     "newChallenge": "Nowe wyzwanie",
@@ -713,7 +712,13 @@
     "groundIllegalContent": "Treści nielegalne",
     "groundImpersonation": "Podszywanie się",
     "groundIntellectualProperty": "Naruszenie własności intelektualnej",
-    "groundOther": "Inne"
+    "groundOther": "Inne",
+    "logAction": "Działanie",
+    "logReason": "Powód",
+    "logTarget": "Obiekt",
+    "logDate": "Data",
+    "moderatorColumn": "Moderator",
+    "grantedColumn": "Od"
   },
   "onboarding": {
     "details": {

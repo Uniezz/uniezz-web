@@ -5,14 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { ChatStudent } from '@/@types';
 import { ApiRequestError } from '@/api';
-import { ChatDraftThread, ChatThread, ConversationScreen } from '@/components/features/chat';
-import {
-  useConversation,
-  useConversations,
-  useGoBack,
-  usePhoneViewport,
-  useUnblockStudent,
-} from '@/hooks';
+import { ChatDraftThread, ChatThread } from '@/components/features/chat';
+import { useConversation, useConversations, useGoBack, useUnblockStudent } from '@/hooks';
 import { UIButton, UIEmpty, UIPanel, UIQueryError } from '@/ui/components';
 import {
   authorName,
@@ -32,7 +26,6 @@ function ChatPage() {
   const conversationId = openChatId(search.conversationId, userId);
   const navigate = Route.useNavigate();
   const goBack = useGoBack();
-  const isPhone = usePhoneViewport();
   const isDraft = conversationId === DRAFT_CHAT_ID;
   const { data, isPending } = useConversations();
   const conversations = (data?.pages.flatMap((page) => page.items ?? []) ?? []).filter(
@@ -101,21 +94,7 @@ function ChatPage() {
       search: (previous) => ({ ...previous, conversationId: createdId, userId: undefined }),
       replace: true,
     });
-  if (isPhone) {
-    return (
-      <ConversationScreen
-        // a new chat starts with its own draft
-        key={conversation?.id ?? userId}
-        conversation={conversation}
-        userId={isDraft ? userId : undefined}
-        isError={isError}
-        onRetry={() => void refetch()}
-        onBack={handleBack}
-        // the same screen turns into the conversation, without a transition
-        onCreated={handleCreated}
-      />
-    );
-  }
+
   // as the app, a first message looks like any chat: it becomes one once sent
   if (isDraft && userId)
     return (

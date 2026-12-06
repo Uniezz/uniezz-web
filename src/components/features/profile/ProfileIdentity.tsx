@@ -107,11 +107,8 @@ export function ProfileIdentity({
   }
   return (
     // on a phone the two panels join the editor's grid, so it can order them as the app does
-    <div className="space-y-4 max-lg:contents">
-      <UIPanel
-        surface="tint"
-        className="relative overflow-hidden rounded-profile text-center max-lg:order-1 max-lg:rounded-card max-lg:py-6"
-      >
+    <div className="space-y-4">
+      <UIPanel surface="tint" className="relative overflow-hidden rounded-profile text-center">
         {currentBanner && (
           <>
             <img src={currentBanner} alt="" className="absolute inset-0 size-full object-cover" />
@@ -155,7 +152,7 @@ export function ProfileIdentity({
           )}
         </div>
         <div className="relative">
-          <div className="relative mx-auto mb-4.5 size-22 max-lg:mb-5 max-lg:size-28">
+          <div className="relative mx-auto mb-4.5 size-22">
             <img
               src={preview || photo}
               alt={`${defaultValues?.first} ${defaultValues?.last}`}
@@ -170,7 +167,7 @@ export function ProfileIdentity({
             >
               <span
                 className={cn(
-                  'inline-flex size-7 items-center justify-center rounded-full border border-white-10 bg-surface/80 text-secondary backdrop-blur-[12px] transition-colors max-lg:size-8',
+                  'inline-flex size-7 items-center justify-center rounded-full border border-white-10 bg-surface/80 text-secondary backdrop-blur-[12px] transition-colors',
                   !disabled && !readingImage && 'group-hover:text-white',
                 )}
               >
@@ -189,11 +186,11 @@ export function ProfileIdentity({
               />
             </label>
           </div>
-          <h2 className="text-[21px] leading-[1.2] font-bold max-lg:text-[34px] max-lg:leading-[1.1] max-lg:font-semibold max-lg:tracking-[-1.2px] max-lg:wrap-anywhere">
+          <h2 className="text-[21px] leading-[1.2] font-bold">
             {defaultValues?.first} {defaultValues?.last}
           </h2>
           <UIStaffBadge roles={me?.roles} size="lg" className="mx-auto mt-2" />
-          <p className="mt-1.25 text-detail font-medium text-balance text-secondary max-lg:mt-2 max-lg:text-label">
+          <p className="mt-1.25 text-detail font-medium text-balance text-secondary">
             <UIUniversityLogo
               universityId={universityId}
               size="xs"
@@ -222,29 +219,32 @@ export function ProfileIdentity({
           )}
         </div>
       </UIPanel>
-      <UIPanel surface="tint" className="rounded-profile p-4.5 max-lg:order-4">
+      <UIPanel surface="tint" className="rounded-profile p-4.5">
         <h2 className="mb-3.5 text-base font-bold">{t('app.profileVisibility')}</h2>
         <div className="space-y-3">
           <UISwitch
             label={t('apiState.showEmail')}
             checked={privacy.showEmail}
-            onChange={(value) => setValue('privacy.showEmail', value, { shouldDirty: true })}
+            onCheckedChange={(value) => setValue('privacy.showEmail', value, { shouldDirty: true })}
+            className="w-full flex-row-reverse justify-between"
           />
           <UISwitch
             label={t('apiState.showFaculty')}
             checked={privacy.showFaculty}
-            onChange={(value) => setValue('privacy.showFaculty', value, { shouldDirty: true })}
+            onCheckedChange={(value) =>
+              setValue('privacy.showFaculty', value, { shouldDirty: true })
+            }
+            className="w-full flex-row-reverse justify-between"
           />
           <UISwitch
             label={t('apiState.showYear')}
             checked={privacy.showYear}
-            onChange={(value) => setValue('privacy.showYear', value, { shouldDirty: true })}
+            onCheckedChange={(value) => setValue('privacy.showYear', value, { shouldDirty: true })}
+            className="w-full flex-row-reverse justify-between"
           />
         </div>
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-white-10 pt-4">
-          <span className="text-detail font-semibold max-lg:min-w-0">
-            {t('topbar.changeLanguage')}
-          </span>
+          <span className="text-detail font-semibold">{t('topbar.changeLanguage')}</span>
           <UILanguageSwitcher onChange={updateLanguage} />
         </div>
         <UIButton

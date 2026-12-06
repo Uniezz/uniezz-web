@@ -40,7 +40,7 @@ export function FeedCommentItem({
     <article className="flex items-start gap-3 motion-safe:animate-rise-in">
       <UIAvatar size="md" imgSrc={comment.author?.avatarUrl ?? '/app/avatar.png'} alt="" />
       <div className="min-w-0 flex-1">
-        <strong className="block text-label font-semibold max-lg:truncate">
+        <strong className="block text-label font-semibold">
           {!comment.deleted && comment.author ? (
             <UIStaffName roles={comment.author.roles}>
               <Link

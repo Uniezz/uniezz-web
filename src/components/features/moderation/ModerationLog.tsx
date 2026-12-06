@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Virtuoso } from 'react-virtuoso';
 import { useModerationActions } from '@/hooks';
-import { UIEmpty, UIQueryError } from '@/ui/components';
-import { listComponents } from '@/ui/virtuoso';
+import { UIEmpty, UIQueryError, UITable } from '@/ui/components';
 import { moderationActionLabel, moderationGroundLabel, dateFormatter } from '@/utils';
 
 /** What moderators and admins did, newest first; the backend keeps a year. */
@@ -16,48 +14,62 @@ export function ModerationLog() {
     timeStyle: 'short',
   });
 
-  if (isPending) return <p role="status">{t('apiState.loading')}</p>;
   if (isError && actions.length === 0) return <UIQueryError retry={() => void refetch()} />;
-  if (actions.length === 0) {
-    return (
-      <UIEmpty>
-        <p>{t('moderation.noActions')}</p>
-      </UIEmpty>
-    );
-  }
 
   return (
-    <Virtuoso
+    <UITable
       data={actions}
-      computeItemKey={(_, action) => action.id}
-      endReached={() => {
+      getRowId={(action) => action.id}
+      loading={isPending || isFetchingNextPage}
+      onEndReached={() => {
         if (hasNextPage && !isFetchingNextPage && !isError) void fetchNextPage();
       }}
-      components={listComponents}
-      aria-label={t('moderation.log')}
-      className="min-h-0 flex-1"
-      itemContent={(_, action) => {
-        const ground = moderationGroundLabel(action.reason);
-        return (
-          <div
-            role="listitem"
-            className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-white-10 py-3 text-label"
-          >
-            <span className="min-w-0 flex-1">{t(moderationActionLabel(action.type))}</span>
-            <span className="font-mono text-detail text-secondary max-lg:min-w-0 max-lg:break-all">
+      emptyState={
+        <UIEmpty>
+          <p>{t('moderation.noActions')}</p>
+        </UIEmpty>
+      }
+      className="min-h-0 flex-1 rounded-card"
+      columns={[
+        {
+          key: 'type',
+          header: t('moderation.logAction'),
+          cell: (action) => t(moderationActionLabel(action.type)),
+        },
+        {
+          key: 'reason',
+          header: t('moderation.logReason'),
+          cell: (action) => {
+            const ground = moderationGroundLabel(action.reason);
+            return (
+              <span className="block truncate text-secondary">
+                {[ground && t(ground), action.note].filter(Boolean).join(' · ')}
+              </span>
+            );
+          },
+        },
+        {
+          key: 'targetId',
+          header: t('moderation.logTarget'),
+          width: '22%',
+          cell: (action) => (
+            <span className="block truncate font-mono text-detail text-secondary">
               {action.targetId}
             </span>
-            <span className="shrink-0 text-detail text-secondary">
+          ),
+        },
+        {
+          key: 'createdAt',
+          header: t('moderation.logDate'),
+          width: '180px',
+          align: 'right',
+          cell: (action) => (
+            <span className="text-detail text-secondary">
               {formatDate.format(new Date(action.createdAt))}
             </span>
-            {(ground || action.note) && (
-              <p className="w-full text-detail wrap-anywhere text-secondary">
-                {[ground && t(ground), action.note].filter(Boolean).join(' · ')}
-              </p>
-            )}
-          </div>
-        );
-      }}
+          ),
+        },
+      ]}
     />
   );
 }

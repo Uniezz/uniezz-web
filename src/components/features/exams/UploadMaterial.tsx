@@ -62,7 +62,7 @@ export function UploadMaterial({ courseId, onClose }: UploadMaterialProps) {
     <UIDialog
       open
       placement="right"
-      className="max-lg:p-4"
+      className=""
       dismissible={!isPending}
       onOpenChange={(open) => {
         if (!open) onClose();
@@ -129,15 +129,10 @@ export function UploadMaterial({ courseId, onClose }: UploadMaterialProps) {
             </fieldset>
           </fieldset>
           <UIDialogFooter>
-            <UIButton
-              bg="secondary"
-              className="max-lg:hidden"
-              disabled={isPending}
-              onClick={() => onClose()}
-            >
+            <UIButton bg="secondary" className="" disabled={isPending} onClick={() => onClose()}>
               {t('app.cancel')}
             </UIButton>
-            <UIButton type="submit" disabled={isPending} className="max-lg:flex-1">
+            <UIButton type="submit" disabled={isPending} className="">
               {t('exams.action')}
             </UIButton>
           </UIDialogFooter>

@@ -642,7 +642,6 @@
     "grant": "Zum Moderator machen",
     "grantDescription": "Die Person kann Meldungen prüfen, Beiträge, Kommentare und Dateien entfernen und Konten sperren. Gilt ab der nächsten Anfrage.",
     "granted": "Moderator hinzugefügt.",
-    "grantedAt": "Seit {{date}}",
     "log": "Aktivitätsprotokoll",
     "moderators": "Moderatoren",
     "newChallenge": "Neue Challenge",
@@ -701,7 +700,13 @@
     "groundIllegalContent": "Rechtswidrige Inhalte",
     "groundImpersonation": "Identitätsvortäuschung",
     "groundIntellectualProperty": "Verletzung geistigen Eigentums",
-    "groundOther": "Sonstiges"
+    "groundOther": "Sonstiges",
+    "logAction": "Aktion",
+    "logReason": "Grund",
+    "logTarget": "Ziel",
+    "logDate": "Datum",
+    "moderatorColumn": "Moderator",
+    "grantedColumn": "Seit"
   },
   "onboarding": {
     "details": {

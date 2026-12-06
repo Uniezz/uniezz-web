@@ -71,7 +71,7 @@ export function ChatRequestBar({
         <p className="text-label font-semibold">{t('chat.requestFrom', { name })}</p>
         <p className="text-micro text-secondary">{t('chat.requestHint')}</p>
       </div>
-      <div className="flex gap-2 max-sm:w-full max-sm:*:flex-1">
+      <div className="flex gap-2">
         <UIButton size="pill" disabled={isBusy} onClick={() => void handleAccept()}>
           {t('chat.accept')}
         </UIButton>
@@ -82,7 +82,7 @@ export function ChatRequestBar({
           <ReportButton
             targetType="message"
             targetId={conversation.lastMessage.id}
-            placement="bottom"
+
             renderTrigger={renderReport}
           />
         )}

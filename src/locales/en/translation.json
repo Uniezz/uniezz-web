@@ -642,7 +642,6 @@
     "grant": "Make moderator",
     "grantDescription": "The student can review reports, remove posts, comments and files, and ban students. It takes effect on their next request.",
     "granted": "Moderator added.",
-    "grantedAt": "Since {{date}}",
     "log": "Activity log",
     "moderators": "Moderators",
     "newChallenge": "New challenge",
@@ -701,7 +700,13 @@
     "groundIllegalContent": "Illegal content",
     "groundImpersonation": "Impersonation",
     "groundIntellectualProperty": "Intellectual property violation",
-    "groundOther": "Other"
+    "groundOther": "Other",
+    "logAction": "Action",
+    "logReason": "Reason",
+    "logTarget": "Target",
+    "logDate": "Date",
+    "moderatorColumn": "Moderator",
+    "grantedColumn": "Since"
   },
   "onboarding": {
     "details": {
