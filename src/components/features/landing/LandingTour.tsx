@@ -48,11 +48,7 @@ export function goToTourChapter(index: number) {
 
 export function LandingTour() {
   const { t } = useTranslation();
-  const { ref, activeStep, isPinned } = useLandingScroll(
-    TOUR_CHAPTERS.length,
-    undefined,
-    LANDING_PIN_QUERY,
-  );
+  const { ref, activeStep, isPinned } = useLandingScroll(TOUR_CHAPTERS.length);
   const [chosen, setChosen] = useState(0);
   const active = isPinned ? activeStep : chosen;
 

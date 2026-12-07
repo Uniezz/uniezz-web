@@ -174,23 +174,6 @@ textarea,
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.landing-cta {
-  gap: 16px;
-  padding: 0 0 3px;
-  min-height: 44px;
-  align-items: flex-end;
-  line-height: 1.3;
-  border: 0;
-  border-bottom: 1px solid #ffffff60;
-  border-radius: 0;
-  background: transparent;
-  color: white;
-}
-.landing-cta:hover {
-  border-bottom-color: var(--color-sky);
-  background: transparent;
-  color: var(--color-sky);
-}
 .landing-opening-stage {
   position: relative;
   isolation: isolate;
@@ -362,6 +345,16 @@ textarea,
     font-size: 16px;
   }
 }
+/* A phone screen is mostly empty around so little copy, so these blocks take their content's height. */
+@media (max-width: 1023px) {
+  .landing-opening-front {
+    min-height: 0;
+    padding-block: 72px 56px;
+  }
+  .landing-join .landing-join-stage {
+    min-height: 0;
+  }
+}
 
 /* Unpinned (a phone, or reduced motion) the tour is tabs on top: a tap, not a swipe, changes the chapter. */
 @media not all and (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
@@ -375,12 +368,22 @@ textarea,
     border-top: 0;
     border-bottom: 1px solid var(--landing-line);
   }
+  /* every chapter shares one cell, so the tour keeps the tallest one's height and nothing jumps */
+  .landing-tour-scenes {
+    display: grid;
+  }
   .landing-tour-scene {
+    grid-area: 1 / 1;
+    align-content: space-between;
     border-bottom: 0;
     padding-block: 32px 0;
   }
   .landing-tour-scene:not([data-active='true']) {
-    display: none;
+    visibility: hidden;
+  }
+  /* a hidden chapter holds its title back, so it plays again when its tab opens */
+  .landing-tour-scene:not([data-active='true']) .ui-text-reveal[data-visible] > span {
+    animation: none;
   }
 }
 
@@ -498,6 +501,24 @@ textarea,
     font-size: 12px;
   }
 }
+/* On a phone the chapters are outlined buttons, without the divider. */
+@media (max-width: 1023px) {
+  .landing-tour-tabs {
+    gap: 8px;
+    border: 0;
+  }
+  .landing-chapter-link {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--color-sky) 40%, transparent);
+    border-radius: 8px;
+    color: var(--color-sky);
+  }
+  .landing-chapter-link[aria-current] {
+    border-color: var(--color-sky);
+    color: white;
+  }
+}
 /* LANDING_PIN_QUERY: on a phone the map is not pinned, it shows its final view */
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .landing-map {
@@ -546,9 +567,26 @@ textarea,
   gap: 40px;
   padding-block: 90px 60px;
 }
+.landing-join-steps {
+  counter-reset: step;
+}
 .landing-join-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
   border-top: 1px solid var(--landing-line);
   padding-top: 20px;
+}
+/* the steps go in order, so each title carries its number on its line */
+.landing-join-steps li::before {
+  content: counter(step);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--color-sky);
+}
+.landing-join-steps li > * {
+  grid-column: 2;
 }
 .landing-join-steps h3 {
   font-size: 21px;
@@ -605,7 +643,8 @@ textarea,
 }
 @media (max-width: 639px) {
   .landing-join-invitation h2 {
-    font-size: clamp(32px, 9vw, 54px);
+    /* --chars: the title plus its arrow, about 0.6em a character */
+    font-size: clamp(32px, calc((100vw - 44px) / (var(--chars) * 0.6)), 18vw);
   }
 }
 .landing-join-footer {

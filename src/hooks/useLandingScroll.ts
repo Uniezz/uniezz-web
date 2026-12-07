@@ -1,12 +1,11 @@
 import { useScroll } from '@react-spring/web';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { LANDING_MOTION_QUERY } from '@/utils';
+import { LANDING_PIN_QUERY } from '@/utils';
 
 // React Spring tracks native scroll; section geometry determines the current scene.
 export function useLandingScroll(
   steps = 1,
   onProgress?: (progress: number, isPinned: boolean) => void,
-  query = LANDING_MOTION_QUERY,
 ) {
   const ref = useRef<HTMLElement>(null);
   const updateRef = useRef<(() => void) | null>(null);
@@ -21,7 +20,7 @@ export function useLandingScroll(
   useEffect(() => {
     const section = ref.current;
     if (!section) return;
-    const motion = matchMedia(query);
+    const motion = matchMedia(LANDING_PIN_QUERY);
     let previousProgress = -1;
     let previousPinned = false;
     // Geometry is measured on resize only: reading it on every scroll frame, after another
@@ -66,7 +65,7 @@ export function useLandingScroll(
       resize.disconnect();
       motion.removeEventListener('change', configure);
     };
-  }, [steps, query]);
+  }, [steps]);
 
   return { ref, activeStep, isPinned };
 }

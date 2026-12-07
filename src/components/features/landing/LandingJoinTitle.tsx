@@ -1,6 +1,7 @@
 import { captureAnalytics, phoneAppStore } from '@/utils';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UITextReveal } from '@/ui/components';
 
@@ -12,7 +13,8 @@ export function LandingJoinTitle() {
   const handleGetAppClick = () =>
     captureAnalytics('landing_get_app_clicked', { cta: 'landing-get-app-join' });
   return (
-    <h2 id="join-title">
+    // the phone size fits the title's length on one line: short ones grow, long ones still fit
+    <h2 id="join-title" style={{ '--chars': title.length + 1 } as CSSProperties}>
       {appStore ? (
         <Link
           id="landing-get-app-join"

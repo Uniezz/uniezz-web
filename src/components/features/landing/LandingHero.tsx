@@ -1,7 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { UITextReveal } from '@/ui/components';
-import { LandingGetAppButton } from './LandingGetAppButton';
 import { goToTourChapter, TOUR_CHAPTERS } from './LandingTour';
 
 export function LandingHero() {
@@ -39,14 +37,6 @@ export function LandingHero() {
                 </span>
               ))}
             </nav>
-            <LandingGetAppButton
-              id="landing-get-app-hero"
-              bg="transparent"
-              className="landing-cta mt-6"
-            >
-              {t('landing.getApp')}
-              <ArrowUpRight size={18} aria-hidden />
-            </LandingGetAppButton>
           </div>
         </div>
       </div>

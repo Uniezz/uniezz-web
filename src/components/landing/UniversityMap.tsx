@@ -19,21 +19,17 @@ export function UniversityMap({
   const { t } = useTranslation();
   const mapRef = useRef<MapRef>(null);
   const clusterProgress = useRef<number | null>(null);
-  const { ref } = useLandingScroll(
-    1,
-    (progress, pinned) => {
-      // Scrolling to a cluster must not overwrite its own camera animation.
-      if (
-        pinned &&
-        clusterProgress.current !== null &&
-        Math.abs(progress - clusterProgress.current) < 0.002
-      )
-        return;
-      clusterProgress.current = null;
-      mapRef.current?.jumpTo(landingMapCamera(pinned ? progress : 1));
-    },
-    LANDING_PIN_QUERY,
-  );
+  const { ref } = useLandingScroll(1, (progress, pinned) => {
+    // Scrolling to a cluster must not overwrite its own camera animation.
+    if (
+      pinned &&
+      clusterProgress.current !== null &&
+      Math.abs(progress - clusterProgress.current) < 0.002
+    )
+      return;
+    clusterProgress.current = null;
+    mapRef.current?.jumpTo(landingMapCamera(pinned ? progress : 1));
+  });
   const syncClusterProgress = (zoom: number) => {
     const section = ref.current;
     if (!section || !matchMedia(LANDING_PIN_QUERY).matches) return;
