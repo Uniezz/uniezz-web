@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
+import { useProfilesCount } from '@/hooks';
 import { phoneAppStore } from '@/utils';
 import { LandingJoinTitle } from './LandingJoinTitle';
 
 export function LandingJoin() {
   const { t, i18n } = useTranslation();
   const isPolish = i18n.resolvedLanguage === 'pl';
+  const { data: studentCount } = useProfilesCount();
   const steps = [
     { title: t('landing.steps.universityTitle'), body: t('landing.steps.universityBody') },
     { title: t('landing.steps.verifyTitle'), body: t('landing.steps.verifyBody') },
@@ -24,6 +26,14 @@ export function LandingJoin() {
       <div className="landing-join-stage landing-container">
         <div className="landing-join-invitation">
           <LandingJoinTitle />
+          {studentCount !== undefined && (
+            <p className="mt-6 text-body text-secondary">
+              {/* `total`, not `count`: one sentence for every number, with no plural forms */}
+              {t('landing.steps.studentCount', {
+                total: studentCount.toLocaleString(i18n.resolvedLanguage),
+              })}
+            </p>
+          )}
           {/* a computer can't install the app: the phone scans /get, which opens its own store */}
           {!phoneAppStore() && (
             <figure id="join-qr" className="mt-10 flex flex-col items-center gap-3">

@@ -108,3 +108,10 @@ export async function getMyFollowing(cursor?: string) {
 export async function homeAfterSignIn(): Promise<string> {
   return takeReturnPath() ?? '/moderation';
 }
+
+/** Students who finished onboarding, for the landing; public and cached for five minutes. */
+export async function getProfilesCount() {
+  const { data } = await api.GET('/profiles/count');
+
+  return data!.count;
+}

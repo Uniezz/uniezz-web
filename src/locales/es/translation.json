@@ -574,6 +574,7 @@
       "connectBody": "Agregue sus intereses, explore perfiles de estudiantes y comparta su primera publicación.",
       "connectTitle": "Hazlo tuyo",
       "title": "Únete.",
+      "studentCount": "Estudiantes en uniezz: {{total}}.",
       "universityBody": "Descarga la app uniezz y elige tu universidad en ella.",
       "universityTitle": "Elige tu universidad",
       "verifyBody": "Utilice el método de inicio de sesión que ofrece su universidad: USOS o un código enviado al correo electrónico de su universidad.",

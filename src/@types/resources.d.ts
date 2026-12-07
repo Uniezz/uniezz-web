@@ -583,6 +583,7 @@ export default interface Resources {
       "steps": {
         "connectBody": "Add your interests, explore student profiles, and share your first post.",
         "connectTitle": "Make it yours",
+        "studentCount": "Students already on uniezz: {{total}}.",
         "title": "Join.",
         "universityBody": "Download the uniezz app and find your university there.",
         "universityTitle": "Choose your university",

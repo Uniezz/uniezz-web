@@ -1,5 +1,6 @@
 export * from './useOtpScreen';
 export * from './useUniversities';
+export * from './useProfilesCount';
 export * from './useFeed';
 export * from './useMyProfile';
 export * from './useProfileProgrammes';

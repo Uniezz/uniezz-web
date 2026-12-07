@@ -585,6 +585,7 @@
       "connectBody": "Dodaj zainteresowania, przejrzyj profile studentów i opublikuj pierwszy post.",
       "connectTitle": "Pokaż, co cię interesuje",
       "title": "Dołącz.",
+      "studentCount": "Studentów w uniezz: {{total}}.",
       "universityBody": "Pobierz aplikację uniezz i wybierz w niej swoją uczelnię.",
       "universityTitle": "Wybierz uczelnię",
       "verifyBody": "Użyj metody dostępnej dla twojej uczelni: USOS lub kodu wysłanego na uczelniany e-mail.",
