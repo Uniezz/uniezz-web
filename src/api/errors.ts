@@ -82,6 +82,7 @@ export const apiMiddleware: Middleware = {
               '/auth/otp/verify',
               '/auth/exchange',
               '/chat/conversations/{id}/typing',
+              '/housing/dorms/{id}/google-import',
             ].includes(schemaPath)) ||
           (request.method === 'DELETE' &&
             [
@@ -122,6 +123,9 @@ export const apiMiddleware: Middleware = {
               '/study/courses/{id}/rating',
               '/study/professors/{id}/rating',
               '/moderation/messages/{id}',
+              '/moderation/dorm-reviews/{id}',
+              '/housing/photos/{id}',
+              '/housing/google-reviews/{id}',
             ].includes(schemaPath));
         if (!allowsNoContent) {
           throw apiError(`${request.method} ${schemaPath}`, response);
