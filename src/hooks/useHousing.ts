@@ -1,0 +1,132 @@
+import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  addDormPhoto,
+  approveDormPhoto,
+  createDorm,
+  deleteDormPhoto,
+  deleteGoogleReview,
+  getDormGoogleReviews,
+  getDorms,
+  getPendingDormPhotos,
+  importDormFromGoogle,
+  replaceDorm,
+} from '@/api';
+import i18n from '@/i18n';
+
+export function useDorms() {
+  return useInfiniteQuery({
+    queryKey: ['housing', 'dorms'],
+    queryFn: ({ pageParam }) => getDorms(pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
+    // Tab switches remount the list; mutations invalidate it, so 5 minutes is fresh enough.
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useCreateDorm() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'dorm_create', progress: () => i18n.t('progress.dormSave') },
+    mutationFn: createDorm,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing', 'dorms'] });
+    },
+  });
+}
+
+export function useReplaceDorm() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'dorm_update', progress: () => i18n.t('progress.dormSave') },
+    mutationFn: replaceDorm,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing', 'dorms'] });
+    },
+  });
+}
+
+// The import runs in the background for a few minutes, so nothing is refetched now.
+export function useImportDormFromGoogle() {
+  return useMutation({
+    meta: { analyticsAction: 'dorm_google_import', progress: () => i18n.t('progress.dormImport') },
+    mutationFn: importDormFromGoogle,
+  });
+}
+
+// A moderator's photo is approved at once and may become the cover.
+export function useAddDormPhoto() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'dorm_photo_add', progress: () => i18n.t('progress.dormPhotoAdd') },
+    mutationFn: addDormPhoto,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing', 'dorms'] });
+    },
+  });
+}
+
+// Student proposals and Google imports of every dorm, newest first.
+export function usePendingDormPhotos() {
+  return useInfiniteQuery({
+    queryKey: ['housing', 'photos', 'pending'],
+    queryFn: ({ pageParam }) => getPendingDormPhotos(pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useApproveDormPhoto() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'dorm_photo_approve',
+      progress: () => i18n.t('progress.dormPhotoApprove'),
+    },
+    mutationFn: approveDormPhoto,
+    // On failure too: another moderator may have handled it already.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing'] });
+    },
+  });
+}
+
+export function useDeleteDormPhoto() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'dorm_photo_delete',
+      progress: () => i18n.t('progress.dormPhotoDelete'),
+    },
+    mutationFn: deleteDormPhoto,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing'] });
+    },
+  });
+}
+
+export function useDormGoogleReviews(dormId: string) {
+  return useInfiniteQuery({
+    queryKey: ['housing', 'google-reviews', dormId],
+    queryFn: ({ pageParam }) => getDormGoogleReviews(dormId, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
+  });
+}
+
+// A deleted Google review stays hidden after later imports too.
+export function useDeleteGoogleReview() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'dorm_google_review_delete',
+      progress: () => i18n.t('progress.dormGoogleReviewDelete'),
+    },
+    mutationFn: deleteGoogleReview,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing', 'google-reviews'] });
+    },
+  });
+}

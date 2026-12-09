@@ -43,6 +43,10 @@ export async function removeChatMessage(id: string, query: ModerationDecision) {
   await api.DELETE('/moderation/messages/{id}', { params: { path: { id }, query } });
 }
 
+export async function removeDormReview(id: string, query: ModerationDecision) {
+  await api.DELETE('/moderation/dorm-reviews/{id}', { params: { path: { id }, query } });
+}
+
 export async function getBan(id: string) {
   const { data } = await api.GET('/moderation/users/{id}/ban', { params: { path: { id } } });
   return data!;

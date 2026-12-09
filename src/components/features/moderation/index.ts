@@ -11,3 +11,5 @@ export * from './ReportItem';
 export * from './ReportQueue';
 export * from './ReviewQueues';
 export * from './ModerationStudent';
+export * from './DormAdmin';
+export * from './DormPhotoQueue';

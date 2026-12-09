@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   createMemoryHistory,
   createRootRoute,
@@ -23,36 +24,42 @@ const pending = createPendingMessage(
     universityId: 'umcs',
   },
 );
-// the phone-only sender link needs a router to build its href
+// the sender link needs a router to build its href
 const router = createRouter({
   routeTree: createRootRoute(),
   history: createMemoryHistory(),
 });
+// the message menu reads the chat cache
+const queryClient = new QueryClient();
 const render = (props: Partial<ChatMessageBubbleProps> = {}) =>
   renderToStaticMarkup(
-    <RouterContextProvider router={router}>
-      <ChatMessageBubble
-        message={pending}
-        outgoing={false}
-        position="single"
-        isGroup={false}
-        onPreview={() => {}}
-        onReport={() => {}}
-        onDelete={() => {}}
-        {...props}
-      />
-    </RouterContextProvider>,
+    <QueryClientProvider client={queryClient}>
+      <RouterContextProvider router={router}>
+        <ChatMessageBubble
+          message={pending}
+          outgoing={false}
+          position="single"
+          isGroup={false}
+          onPreview={() => {}}
+          onReport={() => {}}
+          onDelete={() => {}}
+          {...props}
+        />
+      </RouterContextProvider>
+    </QueryClientProvider>,
   );
 
-test('only the last bubble of a group shows the avatar and the tail', () => {
+test('only the last bubble of a run has the tail, and in a group the avatar', () => {
   for (const position of ['single', 'last'] as const) {
-    expect(render({ position })).toContain('/anna.png');
+    expect(render({ position, isGroup: true })).toContain('/anna.png');
     expect(render({ position })).toContain('rounded-bl-[6px]');
   }
   for (const position of ['first', 'middle'] as const) {
-    expect(render({ position })).not.toContain('/anna.png');
+    expect(render({ position, isGroup: true })).not.toContain('/anna.png');
     expect(render({ position })).not.toContain('rounded-bl-[6px]');
   }
+  // a direct chat names nobody: the header already shows the other student
+  expect(render({ position: 'single' })).not.toContain('/anna.png');
 });
 
 test('only own messages show the status', () => {
@@ -85,18 +92,7 @@ test('a deleted message shows a marker without time, status, tail and menu', () 
   expect(html).not.toContain('popover="auto"');
 });
 
-test('a group chat shows the sender once, above the first incoming bubble', () => {
-  const hasSender = (props: Partial<ChatMessageBubbleProps>) =>
-    render(props).includes('chat-bubble-sender');
-  expect(hasSender({ isGroup: true, position: 'first' })).toBe(true);
-  expect(hasSender({ isGroup: true, position: 'single' })).toBe(true);
-  expect(hasSender({ isGroup: true, position: 'middle' })).toBe(false);
-  expect(hasSender({ isGroup: true, position: 'last' })).toBe(false);
-  expect(hasSender({ isGroup: true, outgoing: true })).toBe(false);
-  expect(hasSender({ isGroup: false })).toBe(false);
-});
-
-test('on a phone, a group names the sender under the last incoming bubble of a run', () => {
+test('a group names the sender under the last incoming bubble of a run', () => {
   const hasPhoneSender = (props: Partial<ChatMessageBubbleProps>) =>
     render(props).includes('Open message sender profile');
   expect(hasPhoneSender({ isGroup: true, position: 'last' })).toBe(true);

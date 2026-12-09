@@ -11,6 +11,7 @@ import {
   removeComment,
   removeCourse,
   removeCourseComment,
+  removeDormReview,
   removeProfessorReview,
   removeChatMessage,
   removeFile,
@@ -145,6 +146,7 @@ export function useRemoveContent() {
         course_comment: removeCourseComment,
         professor_review: removeProfessorReview,
         message: removeChatMessage,
+        dorm_review: removeDormReview,
       } satisfies Record<RemovableTarget, typeof removePost>;
       return remove[type](id, decision);
     },
@@ -153,6 +155,7 @@ export function useRemoveContent() {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
       void queryClient.invalidateQueries({ queryKey: ['feed'] });
       void queryClient.invalidateQueries({ queryKey: ['study'] });
+      void queryClient.invalidateQueries({ queryKey: ['housing'] });
     },
   });
 }

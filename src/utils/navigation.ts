@@ -1,4 +1,5 @@
 import {
+  Building2,
   Flag,
   MessageCircle,
   Newspaper,
@@ -12,6 +13,7 @@ import { type NavGroup, type NavItem } from '@/@types';
 // The web is for moderators and admins only; students use the mobile app.
 const MODERATION_NAV: NavItem[] = [
   { to: '/moderation', labelKey: 'moderation.reports', leftIcon: Flag, exact: true },
+  { to: '/moderation/dorms', labelKey: 'moderation.dorms', leftIcon: Building2 },
 ];
 
 const ADMIN_NAV: NavItem[] = [

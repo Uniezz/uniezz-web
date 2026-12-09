@@ -64,7 +64,7 @@ export type ChallengeFormProps = {
 
 export type ModerationStudentProps = { userId: string };
 
-export type ReviewQueue = 'reports' | 'images' | 'faq';
+export type ReviewQueue = 'reports' | 'images' | 'dormPhotos' | 'faq';
 
 export type GrantModeratorButtonProps = { userId: string; icon?: LucideIcon; inline?: boolean };
 
@@ -79,7 +79,8 @@ export type RemovableTarget =
   | 'course'
   | 'course_comment'
   | 'professor_review'
-  | 'message';
+  | 'message'
+  | 'dorm_review';
 export type RemoveContentInput = { type: RemovableTarget; id: string } & ModerationDecision;
 export type BanUserInput = { id: string } & ModerationDecision;
 

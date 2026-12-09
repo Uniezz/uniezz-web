@@ -198,7 +198,7 @@ export interface paths {
         };
         /**
          * List the logged-in student's conversations
-         * @description Newest activity first, paginated by cursor. Message requests the caller has not accepted yet, and direct conversations with a block either way, are left out.
+         * @description Newest activity first, paginated by cursor, and only direct conversations or only groups when kind is set. Message requests the caller has not accepted yet, and direct conversations with a block either way, are left out.
          */
         get: operations["listChatConversations"];
         put?: never;
@@ -268,10 +268,30 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Rename a group conversation
-         * @description Only the owner may rename a group; the other members get a system message. Sending the current name again changes nothing.
+         * Change a group conversation's name, description or photo
+         * @description Only the owner may change a group; each changed field sends the members a system message. Fields left out stay as they are, and sending the current value again changes nothing.
          */
         patch: operations["updateChatConversation"];
+        trace?: never;
+    };
+    "/chat/conversations/{id}/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a group conversation's photo
+         * @description Only the owner may remove it; the members get a system message. Succeeds when the group has no photo.
+         */
+        delete: operations["deleteChatConversationAvatar"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/chat/conversations/{id}/me": {
@@ -372,8 +392,8 @@ export interface paths {
         get: operations["listChatMessages"];
         put?: never;
         /**
-         * Send, answer or forward a text message with up to 5 images, a poll, an event, a location or a card
-         * @description Same key and body: 201 with the stored message. Same key, other body: 422. Same key after the message was deleted: 410. At most 30 messages per minute.
+         * Send, answer or forward a text message with up to 5 images or files, a poll, an event, a location or a card
+         * @description A message carries up to 5 attachments, images and files in any mix, in the order given. Same key and body: 201 with the stored message; same key, other body: 422; same key after the message was deleted: 410. At most 30 messages per minute.
          */
         post: operations["sendChatMessage"];
         delete?: never;
@@ -475,7 +495,7 @@ export interface paths {
         post?: never;
         /**
          * Delete one of the caller's messages for everyone
-         * @description The message stays as an empty tombstone so positions do not change; its text and images are removed. Deleting a deleted message succeeds.
+         * @description The message stays as an empty tombstone so positions do not change; its text, images and files are removed. Deleting a deleted message succeeds.
          */
         delete: operations["deleteChatMessage"];
         options?: never;
@@ -908,7 +928,7 @@ export interface paths {
         };
         /**
          * List published FAQ entries and the caller's pending proposals
-         * @description Published entries and the caller's own proposals still waiting for a moderator, newest first, in the lang query language or else the caller's profile language (an entry published before translations existed comes in its original language). Other students' proposals and every rejected entry are never returned. An empty FAQ is an empty list.
+         * @description Published entries and the caller's own proposals still waiting for a moderator, newest first, in the lang query language or else the caller's profile language (an entry published before translations existed comes in its original language). Other students' proposals and every rejected entry are never returned. Guests may call it without a session and get published entries only, in pl unless lang is set.
          */
         get: operations["listFaqEntries"];
         put?: never;
@@ -1259,6 +1279,262 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/housing/dorms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List dorms
+         * @description Every dorm in the catalogue, ordered by name, whatever the student's own university. Open to guests without a session.
+         */
+        get: operations["listDorms"];
+        put?: never;
+        /**
+         * Add a dorm to the catalogue
+         * @description Moderators and admins only. With a Google Maps link, the address, location, Google rating, Google reviews and photo candidates are imported in the background within a few minutes; fields set here are never overwritten.
+         */
+        post: operations["createDorm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a dorm
+         * @description Open to guests without a session.
+         */
+        get: operations["getDorm"];
+        /**
+         * Replace the details of a dorm
+         * @description Moderators and admins only. Every field is replaced; an omitted optional field is cleared. A new Google Maps link drops the old Google data and imports it again in the background.
+         */
+        put: operations["replaceDorm"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/google-import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import a dorm's Google Maps details again
+         * @description Moderators and admins only. Runs the import of the dorm's Google Maps link again in the background: it fills only empty details, refreshes the Google rating and reviews, and adds new photos as pending. A dorm without a link is 409. Each import costs Apify credit, so use it sparingly.
+         */
+        post: operations["importDormFromGoogle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/google-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the Google Maps reviews of a dorm
+         * @description Up to the 30 newest Google Maps reviews with text, newest first, imported from the dorm's Google Maps link without their authors. Kept apart from student reviews. Open to guests without a session.
+         */
+        get: operations["listDormGoogleReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the photos of a dorm
+         * @description Approved photos only, newest first; the first one is the dorm's cover. Open to guests without a session.
+         */
+        get: operations["listDormPhotos"];
+        put?: never;
+        /**
+         * Add a photo to a dorm
+         * @description Moderators and admins only. The photo is approved at once.
+         */
+        post: operations["addDormPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/photos/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Propose a photo of a dorm
+         * @description The photo stays pending and shows on the dorm page only after a moderator approves it. Counts toward the limit of 20 reviews and photo proposals an hour.
+         */
+        post: operations["proposeDormPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Review a dorm
+         * @description One review per student and dorm; reviewing again replaces the rating and text. Reviews are shown without their author. Counts toward the limit of 20 reviews and photo proposals an hour.
+         */
+        put: operations["reviewDorm"];
+        post?: never;
+        /**
+         * Delete the student's own review of a dorm
+         * @description Removes the rating from the dorm's average. A review or dorm that is already gone is left as it is and the call still succeeds.
+         */
+        delete: operations["deleteMyDormReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/dorms/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the student reviews of a dorm
+         * @description Newest first. Reviews of blocked students are left out. Open to guests without a session.
+         */
+        get: operations["listDormReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/google-reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete an imported Google Maps review
+         * @description Moderators and admins only. The review stays hidden, also after later imports of the dorm. A review that is already gone is left as it is and the call still succeeds.
+         */
+        delete: operations["deleteGoogleReview"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/photos/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List dorm photos waiting for a moderator
+         * @description Student proposals and Google Maps imports of every dorm, newest first. Moderators and admins only.
+         */
+        get: operations["listPendingDormPhotos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a dorm photo or reject a proposed one
+         * @description Moderators and admins only. Deletes the photo and its image, approved or pending. A photo that is already gone is left as it is and the call still succeeds.
+         */
+        delete: operations["deleteDormPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/housing/photos/{id}/approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Approve a dorm photo
+         * @description Moderators and admins only. The photo shows on the dorm page from now on; approving it again changes nothing.
+         */
+        put: operations["approveDormPhoto"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/media/images": {
         parameters: {
             query?: never;
@@ -1267,7 +1543,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List the avatars, banners and feed images no moderator has checked yet
+         * List the avatars, banners, feed images and group photos no moderator has checked yet
          * @description Oldest first, paginated by cursor. An image leaves the list once it is marked checked or removed. Private chat images are left out. Moderators and admins only.
          */
         get: operations["listUnreviewedImages"];
@@ -1290,7 +1566,7 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Remove any student's avatar, banner or feed image
+         * Remove any student's avatar, banner, feed image or group photo
          * @description The image disappears everywhere it was shown and its file is deleted. Removing it again succeeds. Moderators and admins only.
          */
         delete: operations["removeImage"];
@@ -1308,7 +1584,7 @@ export interface paths {
         };
         get?: never;
         /**
-         * Mark an avatar, banner or feed image as checked
+         * Mark an avatar, banner, feed image or group photo as checked
          * @description Marking it again changes nothing. Moderators and admins only.
          */
         put: operations["markImageReviewed"];
@@ -1330,7 +1606,7 @@ export interface paths {
         put?: never;
         /**
          * Start a media upload
-         * @description Creates a pending media item owned by the caller and returns a presigned URL to upload the file to.
+         * @description Creates a pending media item owned by the caller and returns a presigned URL to upload the file to. Avatars, banners, feed and dorm photos take images only; exam also takes PDFs; chat also takes PDF, Word, Excel, PowerPoint, text, Markdown and ZIP files, which need a fileName. A type the kind does not take, a file over its limit or a missing chat file name is a 400 invalid_upload.
          */
         post: operations["createMediaUpload"];
         delete?: never;
@@ -1414,6 +1690,26 @@ export interface paths {
          * @description Deletes the course with every student's files and comments on it, and marks its pending reports reviewed. Removing a course that is already gone succeeds. Admins only.
          */
         delete: operations["removeCourse"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/moderation/dorm-reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove any student's review of a dorm
+         * @description Deletes the review, removes its rating from the dorm's average and marks its pending reports reviewed. Removing a review that is already gone succeeds. Moderators and admins only.
+         */
+        delete: operations["removeDormReview"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2059,7 +2355,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Report a post, comment, student, exam file, course or chat message
+         * Report a post, comment, student, exam file, course, chat message or group conversation
          * @description One report per target and reporter; at most 5 reports per clock hour (UTC).
          */
         post: operations["createReport"];
@@ -2210,7 +2506,7 @@ export interface paths {
         };
         /**
          * List courses
-         * @description Newest first. Filters combine: a course must match every filter that is set.
+         * @description Newest first. Filters combine: a course must match every filter that is set. Open to guests without a session.
          */
         get: operations["listCourses"];
         put?: never;
@@ -2234,7 +2530,7 @@ export interface paths {
         };
         /**
          * List courses of a faculty whose names are similar to a given name
-         * @description Up to 5 courses, most similar first, ignoring case, accents and small typos. Not paginated by design: it suggests existing courses before a student creates a new one.
+         * @description Up to 5 courses, most similar first, ignoring case, accents and small typos. Not paginated by design: it suggests existing courses before a student creates a new one. Open to guests without a session.
          */
         get: operations["listSimilarCourses"];
         put?: never;
@@ -2254,7 +2550,7 @@ export interface paths {
         };
         /**
          * Get a course
-         * @description Returns the course with its average rating.
+         * @description Returns the course with its average rating. Open to guests without a session.
          */
         get: operations["getCourse"];
         put?: never;
@@ -2282,7 +2578,7 @@ export interface paths {
         };
         /**
          * List the comments on a course
-         * @description Oldest first. Comments of blocked students are left out.
+         * @description Oldest first. Comments of blocked students are left out. Open to guests without a session.
          */
         get: operations["listCourseComments"];
         put?: never;
@@ -2306,7 +2602,7 @@ export interface paths {
         };
         /**
          * List the files of a course
-         * @description Newest first. Files of blocked students are left out.
+         * @description Newest first. Files of blocked students are left out. Open to guests without a session, who get no author or download link.
          */
         get: operations["listCourseFiles"];
         put?: never;
@@ -2354,7 +2650,7 @@ export interface paths {
         };
         /**
          * Search files of all courses
-         * @description Newest first. Filters combine and apply to the course of the file. Files of blocked students are left out.
+         * @description Newest first. Filters combine and apply to the course of the file. Files of blocked students are left out. Guests may call it without a session; they get no author or link, and mine=true gives them an empty list.
          */
         get: operations["searchFiles"];
         put?: never;
@@ -2398,7 +2694,7 @@ export interface paths {
         };
         /**
          * List professors
-         * @description Current staff of the universities Uniezz serves, as listed in POL-on, ordered by name. The list is refreshed monthly; ratings stay.
+         * @description Current staff of the universities Uniezz serves, as listed in POL-on, ordered by name. The list is refreshed monthly; ratings stay. Open to guests without a session.
          */
         get: operations["listProfessors"];
         put?: never;
@@ -2418,7 +2714,7 @@ export interface paths {
         };
         /**
          * Get a professor
-         * @description A professor who left the POL-on list is not found.
+         * @description A professor who left the POL-on list is not found. Open to guests without a session.
          */
         get: operations["getProfessor"];
         put?: never;
@@ -2486,7 +2782,7 @@ export interface paths {
         };
         /**
          * List the reviews of a professor
-         * @description Newest first. Reviews of blocked students are left out.
+         * @description Newest first. Reviews of blocked students are left out. Open to guests without a session.
          */
         get: operations["listProfessorReviews"];
         put?: never;
@@ -2506,7 +2802,7 @@ export interface paths {
         };
         /**
          * List the study programmes of a university
-         * @description Programmes (kierunki) that the university runs or is closing, as listed in POL-on, ordered by name. The list is refreshed monthly; a programme POL-on no longer lists drops out.
+         * @description Programmes (kierunki) that the university runs or is closing, as listed in POL-on, ordered by name. The list is refreshed monthly; a programme POL-on no longer lists drops out. Open to guests without a session.
          */
         get: operations["listProgrammes"];
         put?: never;
@@ -2605,11 +2901,27 @@ export interface components {
             answer: "going" | "maybe" | "no";
         };
         Attachment: {
+            /**
+             * @description MIME type the file was uploaded with; image/* types are images, anything else is a file
+             * @example application/pdf
+             */
+            contentType: string;
             /** Format: date-time */
             expiresAt: string;
+            /**
+             * @description Name the sender gave the file; null for images
+             * @example Lecture 3.pdf
+             */
+            fileName: string | null;
             /** Format: uuid */
             mediaId: string;
-            /** @description Presigned download URL, valid until expiresAt; fetch the message again for a fresh one */
+            /**
+             * Format: int64
+             * @description File size in bytes
+             * @example 482113
+             */
+            size: number;
+            /** @description Presigned download URL, valid until expiresAt; fetch the message again for a fresh one. Files download as attachments under fileName, images open inline */
             url: string;
         };
         Author: {
@@ -2793,6 +3105,8 @@ export interface components {
             profile: components["schemas"]["ProfileSummary"];
         };
         Conversation: {
+            /** @description The group's photo. Null for direct conversations, for groups without a photo and when a moderator removed it; a direct conversation shows peer.avatarUrl */
+            avatarUrl: string | null;
             /**
              * Format: int64
              * @description Sync cursor: pass the highest value you hold as changedAfter to list what changed since
@@ -2805,6 +3119,11 @@ export interface components {
             clearedSeq: number;
             /** Format: date-time */
             createdAt: string;
+            /**
+             * @description The group's description, set by its owner. Null for direct conversations and for groups without one
+             * @example Notatki i terminy z pierwszego roku
+             */
+            description: string | null;
             /** Format: uuid */
             id: string;
             /** @description true when the other student started the direct conversation. Null for groups */
@@ -2891,11 +3210,11 @@ export interface components {
             facultyId: string;
             /** Format: uuid */
             id: string;
-            /** @description True when the signed-in student created the course and may edit it */
+            /** @description True when the signed-in student created the course and may edit it; false for guests */
             isMine: boolean;
             /**
              * Format: int64
-             * @description The signed-in student's rating, null when they have not rated the course
+             * @description The signed-in student's rating, null for guests and when they have not rated the course
              * @example 4
              */
             myRating: number | null;
@@ -2924,7 +3243,7 @@ export interface components {
             createdAt: string;
             /** Format: uuid */
             id: string;
-            /** @description True when the signed-in student wrote the comment and may delete it */
+            /** @description True when the signed-in student wrote the comment and may delete it; false for guests */
             isMine: boolean;
         };
         CourseFile: {
@@ -2942,6 +3261,25 @@ export interface components {
             type: "exam" | "colloquium" | "lab" | "notes";
             /** @description Short-lived link to the PDF or image */
             url: string;
+        };
+        CourseFileSummary: {
+            /**
+             * Format: uuid
+             * @description Null for guests
+             */
+            authorId: string | null;
+            /** Format: uuid */
+            courseId: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            id: string;
+            /** @example Midterm 2024, group A */
+            title: string;
+            /** @enum {string} */
+            type: "exam" | "colloquium" | "lab" | "notes";
+            /** @description Short-lived link to the PDF or image; null for guests, who must sign in to download */
+            url: string | null;
         };
         CreateChallengeInputBody: {
             /**
@@ -3110,8 +3448,11 @@ export interface components {
             reason: "spam" | "harassment" | "inappropriate" | "hate_speech" | "other";
             /** Format: uuid */
             targetId: string;
-            /** @enum {string} */
-            targetType: "post" | "comment" | "user" | "candidate" | "file" | "course" | "message" | "course_comment" | "professor_review";
+            /**
+             * @description group reports a group conversation the caller is a member of, with its name, description and photo
+             * @enum {string}
+             */
+            targetType: "post" | "comment" | "user" | "candidate" | "file" | "course" | "message" | "course_comment" | "professor_review" | "dorm_review" | "group";
         };
         CreateUniversityInputBody: {
             /**
@@ -3153,18 +3494,23 @@ export interface components {
         };
         CreateUploadInputBody: {
             /**
-             * @description MIME type the file will be uploaded with; application/pdf only for exam
+             * @description MIME type the file will be uploaded with; images for every kind, application/pdf also for exam, and every other type for chat only
              * @enum {string}
              */
-            contentType: "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
+            contentType: "image/jpeg" | "image/png" | "image/webp" | "application/pdf" | "application/msword" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "application/vnd.ms-excel" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.ms-powerpoint" | "application/vnd.openxmlformats-officedocument.presentationml.presentation" | "text/plain" | "text/markdown" | "application/zip";
             /**
-             * @description What the file will be used for
+             * @description Name shown to others and used for the download; required for chat files, 255 characters at most after cleaning
+             * @example Lecture 3 - Thermodynamics.pdf
+             */
+            fileName?: string;
+            /**
+             * @description What the file will be used for; group_avatar is a group conversation's photo
              * @enum {string}
              */
-            kind: "avatar" | "banner" | "feed" | "chat" | "exam";
+            kind: "avatar" | "banner" | "feed" | "chat" | "exam" | "dorm" | "group_avatar";
             /**
              * Format: int64
-             * @description Exact file size in bytes; 5 MiB max for avatars, 10 MiB for banners, feed, chat and exam images, 20 MiB for exam PDFs
+             * @description Exact file size in bytes; 5 MiB max for avatars and group photos, 10 MiB for banners, feed, dorm, chat and exam images, 20 MiB for exam PDFs and chat files
              */
             size: number;
         };
@@ -3193,8 +3539,204 @@ export interface components {
         DiscoverOutputBody: {
             items: components["schemas"]["Card"][] | null;
         };
+        Dorm: {
+            /**
+             * @description Null until a moderator or the Google Maps import sets it
+             * @example Radziszewskiego 17, 20-031 Lublin
+             */
+            address: string | null;
+            /**
+             * Format: uri
+             * @description The newest approved photo, null when the dorm has none
+             * @example https://media.uniezz.pl/dorms/0b6f.jpg
+             */
+            coverUrl: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * @description Null when the dorm has no description
+             * @example Seven floors, two-person rooms, a kitchen on every floor.
+             */
+            description: string | null;
+            /**
+             * @description Null when the dorm has no Google Maps link
+             * @example https://maps.app.goo.gl/abc123
+             */
+            googleMapsUrl: string | null;
+            /**
+             * Format: double
+             * @description Average Google Maps rating from 1 to 5, null until imported
+             * @example 3.9
+             */
+            googleRating: number | null;
+            /**
+             * Format: int64
+             * @description Number of Google Maps reviews, null until imported
+             * @example 214
+             */
+            googleReviewCount: number | null;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: double
+             * @description Latitude in decimal degrees (WGS 84), null until a moderator or the Google Maps import sets it
+             * @example 51.2441
+             */
+            latitude: number | null;
+            /**
+             * Format: double
+             * @description Longitude in decimal degrees (WGS 84), null exactly when latitude is
+             * @example 22.5426
+             */
+            longitude: number | null;
+            /**
+             * Format: int64
+             * @description The rating in the signed-in student's review, null for guests and when they have not reviewed the dorm
+             * @example 4
+             */
+            myRating: number | null;
+            /** @example DS Femina */
+            name: string;
+            /**
+             * Format: int64
+             * @description Highest monthly price of a bed in PLN, null exactly when priceMin is
+             * @example 900
+             */
+            priceMax: number | null;
+            /**
+             * Format: int64
+             * @description Lowest monthly price of a bed in PLN, null when nobody entered prices
+             * @example 550
+             */
+            priceMin: number | null;
+            /**
+             * Format: date
+             * @description When a moderator last checked the prices, null exactly when priceMin is
+             * @example 2026-10-01
+             */
+            pricesCheckedOn: string | null;
+            /**
+             * Format: double
+             * @description Average student rating from 1 to 5, 0 when nobody reviewed yet
+             * @example 4.2
+             */
+            ratingAverage: number;
+            /**
+             * Format: int64
+             * @example 12
+             */
+            ratingCount: number;
+            /**
+             * @description Universities near the dorm
+             * @example [
+             *       "umcs"
+             *     ]
+             */
+            universityIds: string[] | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        DormPhoto: {
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            dormId: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Who added the photo: a moderator, a student's proposal or the Google Maps import
+             * @enum {string}
+             */
+            source: "staff" | "student" | "google";
+            /**
+             * @description pending until a moderator approves it; only approved photos show on the dorm page
+             * @enum {string}
+             */
+            status: "pending" | "approved";
+            /**
+             * Format: uri
+             * @description Public URL of the image; it does not expire
+             * @example https://media.uniezz.pl/dorms/0b6f.jpg
+             */
+            url: string;
+        };
+        DormRequest: {
+            /**
+             * @description Up to 300 characters after cleaning; omitted or empty means none
+             * @example Radziszewskiego 17, 20-031 Lublin
+             */
+            address?: string;
+            /** @description Up to 5000 characters after HTML is stripped; omitted or empty means none */
+            description?: string;
+            /**
+             * @description A https Google Maps link to the dorm; omitted or empty means none
+             * @example https://maps.app.goo.gl/abc123
+             */
+            googleMapsUrl?: string;
+            /**
+             * Format: double
+             * @description Give together with longitude; omitted means no location
+             * @example 51.2441
+             */
+            latitude?: number;
+            /**
+             * Format: double
+             * @description Give together with latitude
+             * @example 22.5426
+             */
+            longitude?: number;
+            /**
+             * @description 3 to 150 characters after cleaning
+             * @example DS Femina
+             */
+            name: string;
+            /**
+             * Format: int64
+             * @description Highest monthly price of a bed in PLN, at least priceMin
+             * @example 900
+             */
+            priceMax?: number;
+            /**
+             * Format: int64
+             * @description Lowest monthly price of a bed in PLN; give together with priceMax and pricesCheckedOn, or none of them
+             * @example 550
+             */
+            priceMin?: number;
+            /**
+             * Format: date
+             * @description When the prices were checked
+             * @example 2026-10-01
+             */
+            pricesCheckedOn?: string;
+            /**
+             * @description Ids of supported universities near the dorm
+             * @example [
+             *       "umcs"
+             *     ]
+             */
+            universityIds: string[] | null;
+        };
+        DormReview: {
+            /** @example Quiet floors, but the kitchen is shared by 30 people. */
+            content: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            dormId: string;
+            /** Format: uuid */
+            id: string;
+            /** @description True when the signed-in student wrote the review and may change or delete it; false for guests */
+            isMine: boolean;
+            /**
+             * Format: int64
+             * @example 4
+             */
+            rating: number;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         EditChatMessageInputBody: {
-            /** @description The new text, up to 4000 characters after HTML is stripped; may be empty only when the message has images */
+            /** @description The new text, up to 4000 characters after HTML is stripped; may be empty only when the message has attachments */
             body: string;
             /** @description Do not preview the first link of the new text */
             noPreview?: boolean;
@@ -3384,6 +3926,24 @@ export interface components {
              */
             unreadConversations: number;
         };
+        GoogleReview: {
+            /** @example Clean rooms and a friendly reception. */
+            content: string;
+            /** Format: uuid */
+            dormId: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: date-time
+             * @description When the review was published on Google Maps
+             */
+            publishedAt: string;
+            /**
+             * Format: int64
+             * @example 4
+             */
+            rating: number;
+        };
         GroupRequest: {
             /** @description Students to add, each one of your Connections or students you and they follow whose whoCanMessage lets you message them, not blocked */
             memberIds: string[] | null;
@@ -3398,8 +3958,8 @@ export interface components {
             createdAt: string;
             /** Format: uuid */
             id: string;
-            /** @enum {string} */
-            kind: "avatar" | "banner" | "feed";
+            /** @description What the image is used for */
+            kind: string;
             /** Format: uuid */
             ownerId: string;
             url: string;
@@ -3522,12 +4082,32 @@ export interface components {
             nextCursor: string | null;
         };
         ListCourseFilesOutputBody: {
-            items: components["schemas"]["CourseFile"][] | null;
+            items: components["schemas"]["CourseFileSummary"][] | null;
             /** @description Null on the last page */
             nextCursor: string | null;
         };
         ListCoursesOutputBody: {
             items: components["schemas"]["Course"][] | null;
+            /** @description Null on the last page */
+            nextCursor: string | null;
+        };
+        ListDormGoogleReviewsOutputBody: {
+            items: components["schemas"]["GoogleReview"][] | null;
+            /** @description Null on the last page */
+            nextCursor: string | null;
+        };
+        ListDormPhotosOutputBody: {
+            items: components["schemas"]["DormPhoto"][] | null;
+            /** @description Null on the last page */
+            nextCursor: string | null;
+        };
+        ListDormReviewsOutputBody: {
+            items: components["schemas"]["DormReview"][] | null;
+            /** @description Null on the last page */
+            nextCursor: string | null;
+        };
+        ListDormsOutputBody: {
+            items: components["schemas"]["Dorm"][] | null;
             /** @description Null on the last page */
             nextCursor: string | null;
         };
@@ -3559,6 +4139,11 @@ export interface components {
         ListMyPushNotificationsOutputBody: {
             items: components["schemas"]["Notification"][] | null;
             /** @description Pass as cursor to get older notifications; null on the last page */
+            nextCursor: string | null;
+        };
+        ListPendingDormPhotosOutputBody: {
+            items: components["schemas"]["DormPhoto"][] | null;
+            /** @description Null on the last page */
             nextCursor: string | null;
         };
         ListPendingProposalsOutputBody: {
@@ -3699,7 +4284,7 @@ export interface components {
         };
         Message: {
             attachments: components["schemas"]["Attachment"][] | null;
-            /** @description Null for system messages, image-only messages and deleted messages */
+            /** @description Null for system messages, messages of attachments only and deleted messages */
             body: string | null;
             /** @description Set when kind is post and the message is not deleted: a live link to a post, course, notes or student profile */
             card?: components["schemas"]["SharedCard"];
@@ -3739,7 +4324,7 @@ export interface components {
             linkPreview?: components["schemas"]["LinkPreview"];
             /** @description Set when kind is location and the message is not deleted */
             location?: components["schemas"]["Location"];
-            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code: group_created, renamed, member_added, member_removed, member_left, owner_changed, or connected when the two students of a direct conversation became a Connection */
+            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code: group_created, renamed, member_added, member_removed, member_left, owner_changed, avatar_changed, avatar_removed, description_changed, description_removed, or connected when the two students of a direct conversation became a Connection */
             payload: {
                 [key: string]: unknown;
             };
@@ -3896,6 +4481,13 @@ export interface components {
              */
             university: string;
         };
+        PhotoRequest: {
+            /**
+             * Format: uuid
+             * @description A dorm upload from POST /media/uploads that the caller uploaded
+             */
+            mediaId: string;
+        };
         Poll: {
             /** @description When true, voters are never listed */
             anonymous: boolean;
@@ -4024,7 +4616,7 @@ export interface components {
             id: string;
             /**
              * Format: int64
-             * @description The signed-in student's rating, null when they have not rated the professor
+             * @description The signed-in student's rating, null for guests and when they have not rated the professor
              * @example 5
              */
             myRating: number | null;
@@ -4051,7 +4643,7 @@ export interface components {
             createdAt: string;
             /** Format: uuid */
             id: string;
-            /** @description True when the signed-in student wrote the review and may change or delete it */
+            /** @description True when the signed-in student wrote the review and may change or delete it; false for guests */
             isMine: boolean;
             /** Format: uuid */
             professorId: string;
@@ -4408,7 +5000,7 @@ export interface components {
         ReplyPreview: {
             /** @description False when the answered message was deleted or is hidden from the viewer, and in stream events; then render it from the client's cache or getChatMessage */
             available: boolean;
-            /** @description The first 100 characters; null for images only and when the answered message is not available */
+            /** @description The first 100 characters; null for attachments only and when the answered message is not available */
             body: string | null;
             /**
              * Format: uuid
@@ -4433,6 +5025,18 @@ export interface components {
             /** Format: uuid */
             targetId: string;
             targetType: string;
+        };
+        ReviewDormInputBody: {
+            /**
+             * @description Up to 1000 characters after HTML is stripped
+             * @example Quiet floors, but the kitchen is shared by 30 people.
+             */
+            content: string;
+            /**
+             * Format: int64
+             * @example 4
+             */
+            rating: number;
         };
         ReviewProfessorInputBody: {
             /**
@@ -4483,12 +5087,12 @@ export interface components {
             nextCursor: string | null;
         };
         SearchFilesOutputBody: {
-            items: components["schemas"]["CourseFile"][] | null;
+            items: components["schemas"]["CourseFileSummary"][] | null;
             /** @description Null on the last page */
             nextCursor: string | null;
         };
         SendChatMessageInputBody: {
-            /** @description Uploads of kind chat, shown in this order; images only */
+            /** @description Uploads of kind chat, shown in this order: images and files in any mix, up to 5 */
             attachmentIds?: string[] | null;
             /** @description Up to 4000 characters after HTML is stripped; may be empty only with attachments */
             body?: string;
@@ -4498,7 +5102,7 @@ export interface components {
             event?: components["schemas"]["EventRequest"];
             /**
              * Format: uuid
-             * @description Forward this message from any conversation of the sender: text with its images, a card or a location (a live one as its last place). Body, attachments and cards must then be empty; polls, events and system messages cannot be forwarded
+             * @description Forward this message from any conversation of the sender: text with its images and files, a card or a location (a live one as its last place). Body, attachments and cards must then be empty; polls, events and system messages cannot be forwarded
              */
             forwardOfId?: string;
             /** @description Send a place, or a live location for one hour; body and attachmentIds must then be empty */
@@ -4525,16 +5129,87 @@ export interface components {
         SharedCard: {
             /** @description False when the item was deleted or the viewer may not see it, and in stream events; fetch the message to resolve it */
             available: boolean;
-            /** @description First image of a post or the avatar of a student; null otherwise */
+            /** @description Set only when itemType is course and the card is available */
+            course?: components["schemas"]["SharedCourse"];
+            /** @description First image of a post, the image of notes that are a photo, or the avatar of a student; null otherwise */
             imageUrl: string | null;
             /** Format: uuid */
             itemId: string;
             /** @description More types may be added; show an unknown one as the message body */
             itemType: string;
+            /** @description Set only when itemType is notes and the card is available */
+            notes?: components["schemas"]["SharedNotes"];
+            /** @description Set only when itemType is post and the card is available */
+            post?: components["schemas"]["SharedPost"];
+            /** @description Set only when itemType is profile and the card is available */
+            profile?: components["schemas"]["SharedProfile"];
             /** @description The post author, the faculty of the course, the course of the notes or the primary programme of the student; null when not available or unknown */
             subtitle: string | null;
             /** @description Null when the card is not available */
             title: string | null;
+        };
+        SharedCourse: {
+            /**
+             * Format: int64
+             * @example 4
+             */
+            difficulty: number;
+            /**
+             * @description Name of the faculty
+             * @example Wydział Matematyki, Fizyki i Informatyki
+             */
+            faculty: string;
+            /**
+             * Format: double
+             * @description Average student rating from 1 to 5, 0 when nobody rated yet
+             * @example 4.2
+             */
+            ratingAverage: number;
+            /**
+             * Format: int64
+             * @example 17
+             */
+            ratingCount: number;
+            /** @example umcs */
+            universityId: string;
+        };
+        SharedNotes: {
+            /** @example Calculus I */
+            courseName: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** @enum {string} */
+            type: "exam" | "colloquium" | "lab" | "notes";
+            /** @example umcs */
+            universityId: string;
+        };
+        SharedPost: {
+            author: components["schemas"]["Author"];
+            /**
+             * Format: int64
+             * @example 3
+             */
+            commentsCount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: int64
+             * @example 12
+             */
+            likesCount: number;
+            /** @enum {string} */
+            type: "announcement" | "event" | "question";
+        };
+        SharedProfile: {
+            /** @description Null when the student has no avatar */
+            avatarUrl: string | null;
+            /**
+             * @description The student's primary programme; null when they have none
+             * @example Computer Science
+             */
+            programme: string | null;
+            /** @example umcs */
+            universityId: string;
         };
         Student: {
             avatarUrl: string | null;
@@ -4647,10 +5322,20 @@ export interface components {
         };
         UpdateChatConversationInputBody: {
             /**
+             * Format: uuid
+             * @description mediaId of a group_avatar image uploaded through createMediaUpload; the previous photo is deleted
+             */
+            avatarMediaId?: string;
+            /**
+             * @description At most 500 characters after HTML is stripped; an empty string removes the description
+             * @example Notatki i terminy z pierwszego roku
+             */
+            description?: string;
+            /**
              * @description 1–80 characters after HTML is stripped
              * @example Informatyka rok 2
              */
-            name: string;
+            name?: string;
         };
         UpdateChatLocationInputBody: {
             /**
@@ -5606,6 +6291,8 @@ export interface operations {
                 limit?: number;
                 /** @description Up to 5 words of at least 3 characters; every word must appear in the group's name or the other student's name, case and accents ignored; blank means no search */
                 q?: string;
+                /** @description Only conversations of this kind; omitted for every kind */
+                kind?: "direct" | "group";
             };
             header?: never;
             path?: never;
@@ -5872,7 +6559,7 @@ export interface operations {
     deleteChatConversation: {
         parameters: {
             query?: {
-                /** @description Delete a direct conversation with all its messages and images for both students instead of only for the caller */
+                /** @description Delete a direct conversation with all its messages, images and files for both students instead of only for the caller */
                 forEveryone?: boolean;
             };
             header?: never;
@@ -5951,6 +6638,80 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Conversation"];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteChatConversationAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Bad Request */
             400: {
@@ -8730,7 +9491,7 @@ export interface operations {
                 cursor?: string;
                 /** @description Maximum number of items in the page */
                 limit?: number;
-                /** @description Language to read the entries in; defaults to the caller's profile language */
+                /** @description Language to read the entries in; defaults to the caller's profile language, or pl for guests */
                 lang?: "en" | "pl" | "uk" | "ru" | "be" | "de" | "es";
                 /** @description Up to 5 words of at least 3 characters; every word must appear in the question or answer, case and accents ignored, in the language the entries are read in; blank means no search */
                 q?: string;
@@ -10420,6 +11181,1102 @@ export interface operations {
             };
         };
     };
+    listDorms: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+                /** @description Only dorms near this university */
+                universityId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListDormsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    createDorm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DormRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dorm"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getDorm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dorm"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    replaceDorm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DormRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dorm"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    importDormFromGoogle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listDormGoogleReviews: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListDormGoogleReviewsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listDormPhotos: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListDormPhotosOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    addDormPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DormPhoto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    proposeDormPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DormPhoto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    reviewDorm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewDormInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DormReview"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteMyDormReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listDormReviews: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListDormReviewsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteGoogleReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listPendingDormPhotos: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListPendingDormPhotosOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteDormPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    approveDormPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DormPhoto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     listUnreviewedImages: {
         parameters: {
             query?: {
@@ -10891,6 +12748,76 @@ export interface operations {
         };
     };
     removeCourse: {
+        parameters: {
+            query: {
+                /** @description The ground of the decision, named in the statement of reasons the author gets */
+                reason: "spam" | "harassment" | "hate_speech" | "sexual_content" | "csae" | "illegal_content" | "impersonation" | "intellectual_property" | "other";
+                /** @description Optional explanation for the author; up to 500 characters after HTML is stripped. It travels in the URL, so leave out names and other personal data */
+                note?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    removeDormReview: {
         parameters: {
             query: {
                 /** @description The ground of the decision, named in the statement of reasons the author gets */

@@ -34,6 +34,7 @@ import { Route as AppConnectionsIndexRouteImport } from './routes/_app/connectio
 import { Route as AppFeedIndexRouteImport } from './routes/_app/feed/index'
 import { Route as AppModerationIndexRouteImport } from './routes/_app/moderation/index'
 import { Route as AppModerationChallengesRouteImport } from './routes/_app/moderation/challenges'
+import { Route as AppModerationDormsRouteImport } from './routes/_app/moderation/dorms'
 import { Route as AppModerationLogRouteImport } from './routes/_app/moderation/log'
 import { Route as AppModerationModeratorsRouteImport } from './routes/_app/moderation/moderators'
 import { Route as AppConnectionsStudentsIndexRouteImport } from './routes/_app/connections/students/index'
@@ -169,6 +170,11 @@ const AppModerationChallengesRoute = AppModerationChallengesRouteImport.update({
   path: '/challenges',
   getParentRoute: () => AppModerationRouteRoute,
 } as any)
+const AppModerationDormsRoute = AppModerationDormsRouteImport.update({
+  id: '/dorms',
+  path: '/dorms',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
 const AppModerationLogRoute = AppModerationLogRouteImport.update({
   id: '/log',
   path: '/log',
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat/': typeof AppChatIndexRoute
@@ -283,6 +290,7 @@ export interface FileRoutesByTo {
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/moderators': typeof AppModerationModeratorsRoute
   '/chat': typeof AppChatIndexRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/auth/done': typeof AuthDoneRoute
   '/_app/chat/new-group': typeof AppChatNewGroupRoute
   '/_app/moderation/challenges': typeof AppModerationChallengesRoute
+  '/_app/moderation/dorms': typeof AppModerationDormsRoute
   '/_app/moderation/log': typeof AppModerationLogRoute
   '/_app/moderation/moderators': typeof AppModerationModeratorsRoute
   '/_app/chat/': typeof AppChatIndexRoute
@@ -360,6 +369,7 @@ export interface FileRouteTypes {
     | '/auth/done'
     | '/chat/new-group'
     | '/moderation/challenges'
+    | '/moderation/dorms'
     | '/moderation/log'
     | '/moderation/moderators'
     | '/chat/'
@@ -393,6 +403,7 @@ export interface FileRouteTypes {
     | '/auth/done'
     | '/chat/new-group'
     | '/moderation/challenges'
+    | '/moderation/dorms'
     | '/moderation/log'
     | '/moderation/moderators'
     | '/chat'
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/auth/done'
     | '/_app/chat/new-group'
     | '/_app/moderation/challenges'
+    | '/_app/moderation/dorms'
     | '/_app/moderation/log'
     | '/_app/moderation/moderators'
     | '/_app/chat/'
@@ -636,6 +648,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppModerationChallengesRouteImport
       parentRoute: typeof AppModerationRouteRoute
     }
+    '/_app/moderation/dorms': {
+      id: '/_app/moderation/dorms'
+      path: '/dorms'
+      fullPath: '/moderation/dorms'
+      preLoaderRoute: typeof AppModerationDormsRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
     '/_app/moderation/log': {
       id: '/_app/moderation/log'
       path: '/log'
@@ -775,6 +794,7 @@ const AppFeedRouteRouteWithChildren = AppFeedRouteRoute._addFileChildren(
 
 interface AppModerationRouteRouteChildren {
   AppModerationChallengesRoute: typeof AppModerationChallengesRoute
+  AppModerationDormsRoute: typeof AppModerationDormsRoute
   AppModerationLogRoute: typeof AppModerationLogRoute
   AppModerationModeratorsRoute: typeof AppModerationModeratorsRoute
   AppModerationIndexRoute: typeof AppModerationIndexRoute
@@ -782,6 +802,7 @@ interface AppModerationRouteRouteChildren {
 
 const AppModerationRouteRouteChildren: AppModerationRouteRouteChildren = {
   AppModerationChallengesRoute: AppModerationChallengesRoute,
+  AppModerationDormsRoute: AppModerationDormsRoute,
   AppModerationLogRoute: AppModerationLogRoute,
   AppModerationModeratorsRoute: AppModerationModeratorsRoute,
   AppModerationIndexRoute: AppModerationIndexRoute,

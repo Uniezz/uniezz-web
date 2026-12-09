@@ -39,3 +39,4 @@ export * from './useChatUnread';
 export * from './useConversationMenu';
 export * from './useLongPress';
 export * from './useGoBack';
+export * from './useHousing';

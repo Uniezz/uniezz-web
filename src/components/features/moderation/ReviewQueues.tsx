@@ -2,13 +2,14 @@ import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { ReviewQueue } from '@/@types';
 import { FaqPending } from '@/components/features/faq';
+import { DormPhotoQueue } from './DormPhotoQueue';
 import { ImageQueue } from './ImageQueue';
 import { ReportQueue } from './ReportQueue';
 import { UITabs, UITabsList, UITabsTrigger } from '@/ui/components';
 
 const route = getRouteApi('/_app/moderation/');
 
-/** What waits for a moderator: reports, unchecked images and proposed FAQ entries, as tabs. */
+/** What waits for a moderator: reports, unchecked images, proposed dorm photos and FAQ entries, as tabs. */
 export function ReviewQueues() {
   const { t } = useTranslation();
   const { queue = 'reports' } = route.useSearch();
@@ -18,6 +19,7 @@ export function ReviewQueues() {
   const tabs: { id: ReviewQueue; label: string }[] = [
     { id: 'reports', label: t('moderation.reports') },
     { id: 'images', label: t('moderation.images') },
+    { id: 'dormPhotos', label: t('moderation.dormPhotos') },
     { id: 'faq', label: t('faq.title') },
   ];
   return (
@@ -50,6 +52,8 @@ export function ReviewQueues() {
           <ReportQueue />
         ) : queue === 'images' ? (
           <ImageQueue />
+        ) : queue === 'dormPhotos' ? (
+          <DormPhotoQueue />
         ) : (
           <FaqPending />
         )}

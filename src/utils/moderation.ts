@@ -51,6 +51,8 @@ const reportTargetLabels = {
   course_comment: 'moderation.targetCourseComment',
   message: 'moderation.targetMessage',
   professor_review: 'moderation.targetProfessorReview',
+  dorm_review: 'moderation.targetDormReview',
+  group: 'moderation.targetGroup',
 } as const;
 
 // The report targets the moderation API can remove; users are banned instead.
@@ -62,6 +64,7 @@ const removableTargets: readonly string[] = [
   'course_comment',
   'professor_review',
   'message',
+  'dorm_review',
 ] satisfies readonly RemovableTarget[];
 
 export function isRemovableTarget(type: string): type is RemovableTarget {

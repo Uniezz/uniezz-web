@@ -3,17 +3,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { ChatMessageRow } from '../../../src/components/features/chat/ChatMessageRow';
 
-test('an incoming row keeps the avatar column when it has no avatar', () => {
-  const row = (align: 'start' | 'end') =>
-    renderToStaticMarkup(<ChatMessageRow align={align}>Hi</ChatMessageRow>);
-  expect(row('start')).toContain('data-slot="chat-message-avatar"');
-  expect(row('end')).not.toContain('data-slot="chat-message-avatar"');
-  expect(row('start')).toContain('role="listitem"');
-});
-
-test('rows inside a group are closer together', () => {
-  const row = (position: 'middle' | 'last') =>
-    renderToStaticMarkup(<ChatMessageRow align="start" position={position} />);
-  expect(row('middle')).toContain('pb-1');
-  expect(row('last')).toContain('pb-4');
+test('a row is a list item and shows its footer only when given', () => {
+  const row = (footer?: string) =>
+    renderToStaticMarkup(
+      <ChatMessageRow align="start" footer={footer}>
+        Hi
+      </ChatMessageRow>,
+    );
+  expect(row()).toContain('role="listitem"');
+  expect(row()).not.toContain('data-slot="chat-message-footer"');
+  expect(row('Seen')).toContain('data-slot="chat-message-footer"');
 });

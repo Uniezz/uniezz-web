@@ -46,15 +46,12 @@ test('the profile form validates bio, interests and privacy', () => {
   ).toBe(false);
 });
 
-test('programme names are trimmed and required', () => {
-  expect(addProgrammeSchema.parse({ programme: ' Computing ', faculty: ' Science ' })).toEqual({
-    programme: 'Computing',
-    faculty: 'Science',
-  });
-  expect(addProgrammeSchema.safeParse({ programme: ' ', faculty: 'Science' }).success).toBe(false);
+test('a programme is picked from the catalogue', () => {
+  expect(addProgrammeSchema.parse({ programmeId: 'p1' })).toEqual({ programmeId: 'p1' });
+  expect(addProgrammeSchema.safeParse({ programmeId: '' }).success).toBe(false);
 });
 
-test('avatar images must be nonempty, supported, and at most 5 MB', () => {
+test('avatar images must be nonempty, supported, and at most 25 MB before compression', () => {
   expect(avatarImageSchema.safeParse(new File(['x'], 'a.png', { type: 'image/png' })).success).toBe(
     true,
   );
@@ -66,7 +63,7 @@ test('avatar images must be nonempty, supported, and at most 5 MB', () => {
   ).toBe(false);
   expect(
     avatarImageSchema.safeParse(
-      new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'a.png', { type: 'image/png' }),
+      new File([new Uint8Array(25 * 1024 * 1024 + 1)], 'a.png', { type: 'image/png' }),
     ).success,
   ).toBe(false);
 });

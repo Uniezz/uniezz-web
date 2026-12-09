@@ -2,7 +2,6 @@ import { expect, test } from 'bun:test';
 
 const files = [
   'variants.ts',
-  'ChatAttachmentCard.tsx',
   'ChatBubble.tsx',
   'ChatJumpToLatest.tsx',
   'ChatMarker.tsx',

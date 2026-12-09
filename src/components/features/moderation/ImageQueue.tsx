@@ -10,7 +10,7 @@ import { ConfirmActionButton } from './ConfirmActionButton';
 
 const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
 
-/** Uploaded avatars, banners and feed photos no moderator has checked yet, oldest first, blurred until hovered. */
+/** Uploaded avatars, banners, feed and group photos no moderator has checked yet, oldest first, blurred until hovered. */
 export function ImageQueue() {
   const { t, i18n } = useTranslation();
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
@@ -27,10 +27,12 @@ export function ImageQueue() {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
-  const kindLabels = {
+  // The backend types kind as a string, so a kind added later shows as its raw name.
+  const kindLabels: Record<string, string> = {
     avatar: t('moderation.imageAvatar'),
     banner: t('moderation.imageBanner'),
     feed: t('moderation.imageFeed'),
+    group_avatar: t('moderation.imageGroupAvatar'),
   };
 
   async function markChecked(id: string) {
@@ -91,7 +93,8 @@ export function ImageQueue() {
           <div className="flex items-start gap-2">
             <div className="min-w-0 flex-1">
               <p className="truncate text-label font-medium">
-                {kindLabels[image.kind]} · {formatDate.format(new Date(image.createdAt))}
+                {kindLabels[image.kind] ?? image.kind} ·{' '}
+                {formatDate.format(new Date(image.createdAt))}
               </p>
               <Link
                 to="/connections/students/$profileId"
