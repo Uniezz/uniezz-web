@@ -36,7 +36,7 @@ function TermsPage() {
           paragraphs: [
             'Zachowujesz prawa do treści, które publikujesz. Udzielasz uniezz niewyłącznej, bezpłatnej licencji na przechowywanie, wyświetlanie, formatowanie i rozpowszechnianie tych treści w zakresie potrzebnym do działania serwisu. Licencja kończy się, gdy usuniesz treść lub konto, z wyjątkiem kopii, które musimy zachować lub zanonimizować zgodnie z prawem i Polityką prywatności.',
             'Publikuj tylko treści, do których masz prawa i których udostępnienie jest zgodne z prawem. Nie publikuj treści bezprawnych, gróźb, nękania, mowy nienawiści, spamu, danych osobowych innych osób bez podstawy ani materiałów naruszających prawa autorskie. Nie podszywaj się pod innych, nie obchodź zabezpieczeń i nie zakłócaj działania usługi.',
-            'Przesłane zdjęcia (profilowe, banery i zdjęcia w postach) mogą zostać sprawdzone przez moderatorów i usunięte, jeśli naruszają regulamin lub prawo.',
+            'Przesłane zdjęcia (profilowe, banery, zdjęcia w postach, zdjęcia grup i akademików) mogą zostać sprawdzone przez moderatorów i usunięte, jeśli naruszają regulamin lub prawo.',
           ],
         },
         {
@@ -56,7 +56,7 @@ function TermsPage() {
         {
           title: '7. Zgłoszenia i moderacja',
           paragraphs: [
-            'Możesz zgłaszać profile, karty w funkcji Poznaj, posty, komentarze i wiadomości naruszające te zasady lub prawo, korzystając z funkcji zgłoszenia, a także zablokować innego użytkownika. Możemy sprawdzić zgłoszoną treść, w tym wiadomość z czatu, i ograniczyć jej widoczność, usunąć ją lub zawiesić konto. Podejmujemy działania proporcjonalnie do rodzaju naruszenia i dostępnych informacji. Decyzje podejmują moderatorzy.',
+            'Możesz zgłaszać profile, karty w funkcji Poznaj, posty, komentarze, wiadomości, rozmowy grupowe i opinie o akademikach naruszające te zasady lub prawo, korzystając z funkcji zgłoszenia, a także zablokować innego użytkownika. Możemy sprawdzić zgłoszoną treść, w tym wiadomość z czatu, i ograniczyć jej widoczność, usunąć ją lub zawiesić konto. Podejmujemy działania proporcjonalnie do rodzaju naruszenia i dostępnych informacji. Decyzje podejmują moderatorzy.',
             'Gdy usuniemy lub ograniczymy Twoją treść albo konto, wyślemy Ci uzasadnienie: co zrobiliśmy, z jakiego powodu i na podstawie której zasady lub przepisu, a także jak możesz się odwołać. Możesz zakwestionować decyzję, pisząc na info@madis.it.com w ciągu 6 miesięcy; rozpatrzymy ją ponownie. Możesz także skorzystać z pozasądowego rozstrzygania sporów lub drogi sądowej.',
           ],
         },
@@ -103,7 +103,7 @@ function TermsPage() {
           paragraphs: [
             'You keep the rights to content you post. You grant uniezz a non-exclusive, royalty-free licence to store, display, format and distribute that content as needed to operate the service. The licence ends when you delete the content or account, except for copies we must retain or anonymise under the law and Privacy Policy.',
             'Post only content you have the right to share and that is lawful. Do not post unlawful content, threats, harassment, hate speech, spam, another person’s personal data without a lawful basis, or material that infringes intellectual property rights. Do not impersonate others, bypass security, or disrupt the service.',
-            'Uploaded photos (profile photos, banners and photos in posts) may be reviewed by moderators and removed if they break these Terms or the law.',
+            'Uploaded photos (profile photos, banners, photos in posts, group photos and dorm photos) may be reviewed by moderators and removed if they break these Terms or the law.',
           ],
         },
         {
@@ -123,7 +123,7 @@ function TermsPage() {
         {
           title: '7. Reports and moderation',
           paragraphs: [
-            'You can report profiles, Meet cards, posts, comments and messages that violate these rules or the law using the in-service reporting feature, and you can block another user. We may review reported content, including a chat message, and limit its visibility, remove it or suspend an account. We take action in proportion to the type of issue and information available. Moderators make these decisions.',
+            'You can report profiles, Meet cards, posts, comments, messages, group conversations and dorm reviews that violate these rules or the law using the in-service reporting feature, and you can block another user. We may review reported content, including a chat message, and limit its visibility, remove it or suspend an account. We take action in proportion to the type of issue and information available. Moderators make these decisions.',
             'When we remove or restrict your content or account, we send you a statement of reasons: what we did, why, under which rule or law, and how you can contest it. You can contest a decision by emailing info@madis.it.com within 6 months, and we will review it again. You can also use out-of-court dispute settlement or the courts.',
           ],
         },
@@ -156,7 +156,7 @@ function TermsPage() {
           : 'These Terms explain the rules for using the uniezz service.'
       }
       sections={sections}
-      updatedAt="2026-12-04"
+      updatedAt="2026-12-10"
     />
   );
 }
