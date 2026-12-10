@@ -28,15 +28,17 @@ export const dormSchema = z
     pricesCheckedOn: z.union([z.literal(''), z.iso.date()]),
     universityIds: z.array(z.string()),
   })
-  // The backend takes a location as both coordinates and prices as all three fields, or none.
+  // The backend takes a location as both coordinates and prices as all three fields, or none;
+  // the date defaults to today and is left out of the body without prices.
   .refine(({ latitude, longitude }) => (latitude === '') === (longitude === ''), {
     path: ['longitude'],
   })
-  .refine(
-    ({ priceMin, priceMax, pricesCheckedOn }) =>
-      new Set([priceMin === '', priceMax === '', pricesCheckedOn === '']).size === 1,
-    { path: ['pricesCheckedOn'] },
-  )
+  .refine(({ priceMin, priceMax }) => (priceMin === '') === (priceMax === ''), {
+    path: ['pricesCheckedOn'],
+  })
+  .refine(({ priceMin, pricesCheckedOn }) => priceMin === '' || pricesCheckedOn !== '', {
+    path: ['pricesCheckedOn'],
+  })
   .refine(
     ({ priceMin, priceMax }) => priceMin === '' || priceMax === '' || +priceMax >= +priceMin,
     { path: ['priceMax'] },
@@ -54,7 +56,8 @@ export function dormFormValues(dorm?: Dorm): DormFormInput {
     longitude: text(dorm?.longitude),
     priceMin: text(dorm?.priceMin),
     priceMax: text(dorm?.priceMax),
-    pricesCheckedOn: text(dorm?.pricesCheckedOn),
+    // sv formats a local date as YYYY-MM-DD.
+    pricesCheckedOn: dorm?.pricesCheckedOn ?? new Date().toLocaleDateString('sv'),
     universityIds: dorm?.universityIds ?? [],
   };
 }

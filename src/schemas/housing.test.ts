@@ -23,6 +23,12 @@ test('dormSchema wants all three price fields, max at least min', () => {
   assert.equal(dormSchema.safeParse({ ...base, ...prices, pricesCheckedOn: '' }).success, false);
   assert.equal(dormSchema.safeParse({ ...base, ...prices, priceMax: '500' }).success, false);
   assert.equal(dormSchema.safeParse({ ...base, ...prices, priceMin: '5.5' }).success, false);
+  assert.equal(dormSchema.safeParse({ ...base, priceMin: '550' }).success, false);
+});
+
+test('a new dorm checks prices today, and the date alone is not sent', () => {
+  assert.match(base.pricesCheckedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(dormBody(dormSchema.parse(base)), { name: 'DS Femina', universityIds: [] });
 });
 
 test('dormSchema takes only https Google Maps links', () => {
