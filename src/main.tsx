@@ -29,7 +29,7 @@ try {
 
 // A shared post, student or course opened in a phone browser goes to the app's store. Only on a
 // page load: in-app taps on the same pages stay on the web.
-const appStore = appStoreFor(navigator.userAgent, window.location.pathname);
+const appStore = appStoreFor(navigator.userAgent, window.location.pathname, window.location.search);
 if (appStore) window.location.replace(appStore);
 
 const routeMasks = [

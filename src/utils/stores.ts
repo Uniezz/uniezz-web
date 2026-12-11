@@ -18,15 +18,39 @@ export const APP_STORES = [
 const APP_LINK_PATH =
   /^\/((feed\/post|connections\/students|exams\/courses)\/[0-9a-f-]{36}|invite\/[^/]+|get)\/?$/i;
 
-export function appStoreFor(userAgent: string, pathname: string): string | undefined {
+// App Store Connect provider ID (App Analytics → Campaign Generator, `pt=` in its link). Apple counts a campaign
+// link's installs only with it; empty would send iOS links without the campaign.
+const APP_STORE_PROVIDER = '128877631';
+
+/** The store link with the ad's campaign, so the stores count installs per campaign without any SDK or consent:
+ * App Store Connect (App Analytics → Sources → Campaigns) by `ct`, Play Console (acquisition) by utm_*. */
+function withCampaign(store: string, href: string, search: string): string {
+  const params = new URLSearchParams(search);
+  const campaign = params.get('utm_campaign');
+  if (!campaign) return href;
+  const source = params.get('utm_source') ?? 'web';
+  if (store === 'Google Play') {
+    const referrer = new URLSearchParams({
+      utm_source: source,
+      utm_medium: params.get('utm_medium') ?? 'paid',
+      utm_campaign: campaign,
+    });
+    return `${href}&referrer=${encodeURIComponent(referrer.toString())}`;
+  }
+  if (!APP_STORE_PROVIDER) return href;
+  return `${href}?pt=${APP_STORE_PROVIDER}&ct=${encodeURIComponent(`${source}-${campaign}`.slice(0, 30))}&mt=8`; // App Store Connect caps a campaign at 30
+}
+
+export function appStoreFor(userAgent: string, pathname: string, search = ''): string | undefined {
   if (!APP_LINK_PATH.test(pathname)) return undefined;
   const store = /iPhone|iPad|iPod/i.test(userAgent)
     ? 'App Store'
     : /Android/i.test(userAgent)
       ? 'Google Play'
       : undefined;
-  return APP_STORES.find(({ name }) => name === store)?.href;
+  const href = APP_STORES.find(({ name }) => name === store)?.href;
+  return store && href ? withCampaign(store, href, search) : undefined;
 }
 
 /** The store for this phone, or undefined on a computer: the landing's buttons open it directly. */
-export const phoneAppStore = () => appStoreFor(navigator.userAgent, '/get');
+export const phoneAppStore = () => appStoreFor(navigator.userAgent, '/get', window.location.search);
