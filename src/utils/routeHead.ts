@@ -4,7 +4,7 @@ import { landingJsonLd } from '@/utils/seo';
 import { SITE_ORIGIN } from '@/utils/site';
 
 // bump ?v= with every new og.png: link previews are cached by the image's address
-const OG_IMAGE = `${SITE_ORIGIN}/og.png?v=3`;
+const OG_IMAGE = `${SITE_ORIGIN}/og.png?v=4`;
 
 type RobotsDirective = 'index, follow' | 'noindex, nofollow';
 
