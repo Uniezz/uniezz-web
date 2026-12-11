@@ -19,7 +19,7 @@ export const TOUR_CHAPTERS = [
   {
     id: 'study',
     label: 'exams.title',
-    screens: ['/landing/screens/exams.webp', '/landing/screens/lecturers.webp'],
+    screens: ['/landing/screens/exams.webp', '/landing/screens/dorms.webp'],
   },
   {
     id: 'faq',

@@ -605,7 +605,7 @@ export default interface Resources {
           "title": "Meet people beyond your course."
         },
         "study": {
-          "body": "Find study materials shared by students, and rate courses and lecturers.",
+          "body": "Find study materials shared by students, rate courses and lecturers, and compare dorms.",
           "title": "Notes and past papers."
         }
       }
