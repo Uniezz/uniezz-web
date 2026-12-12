@@ -761,7 +761,6 @@
     "approveDormPhoto": "Aprobar foto",
     "dormPhotoApproved": "Foto aprobada",
     "rejectDormPhoto": "Rechazar foto",
-    "rejectDormPhotoDescription": "Se eliminan la foto y su archivo.",
     "dormPhotoRejected": "Foto rechazada",
     "verifications": "Verificaciones",
     "noVerifications": "No hay solicitudes de verificación",

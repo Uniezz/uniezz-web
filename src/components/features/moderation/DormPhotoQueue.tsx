@@ -14,7 +14,6 @@ import {
 } from '@/ui/components';
 import { gridComponents } from '@/ui/virtuoso';
 import { dateFormatter, moderationErrorMessage, toast } from '@/utils';
-import { ConfirmActionButton } from './ConfirmActionButton';
 
 const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
 
@@ -29,7 +28,11 @@ export function DormPhotoQueue() {
     isPending: isApproving,
     variables: approvingId,
   } = useApproveDormPhoto();
-  const { mutateAsync: deletePhoto } = useDeleteDormPhoto();
+  const {
+    mutateAsync: deletePhoto,
+    isPending: isDeleting,
+    variables: deletingId,
+  } = useDeleteDormPhoto();
   const photos = data?.pages.flatMap((page) => page.items ?? []) ?? [];
   const formatDate = dateFormatter(i18n.resolvedLanguage, {
     dateStyle: 'medium',
@@ -40,6 +43,16 @@ export function DormPhotoQueue() {
     student: t('moderation.dormPhotoStudent'),
     google: t('moderation.dormPhotoGoogle'),
   };
+
+  // No confirmation: moderators clear many photos in a row.
+  async function rejectPhoto(id: string) {
+    try {
+      await deletePhoto(id);
+      toast.success(t('moderation.dormPhotoRejected'));
+    } catch (error) {
+      toast.error(moderationErrorMessage(error, t('moderation.rejectDormPhoto'), t));
+    }
+  }
 
   async function approvePhoto(id: string) {
     try {
@@ -115,21 +128,18 @@ export function DormPhotoQueue() {
                   <Check className="size-5" aria-hidden="true" />
                 </UIButton>
               </UITooltip>
-              <ConfirmActionButton
-                label={t('moderation.rejectDormPhoto')}
-                description={t('moderation.rejectDormPhotoDescription')}
-                success={t('moderation.dormPhotoRejected')}
-                onConfirm={() => deletePhoto(photo.id)}
-                subject={
-                  <img
-                    src={photo.url}
-                    alt=""
-                    className="size-24 rounded-xl bg-white-5 object-cover"
-                  />
-                }
-                icon={Trash2}
-                danger
-              />
+              <UITooltip content={t('moderation.rejectDormPhoto')}>
+                <UIButton
+                  size="icon"
+                  bg="plain"
+                  aria-label={t('moderation.rejectDormPhoto')}
+                  className="text-destructive enabled:hover:text-destructive/80"
+                  disabled={isDeleting && deletingId === photo.id}
+                  onClick={() => void rejectPhoto(photo.id)}
+                >
+                  <Trash2 className="size-5" aria-hidden="true" />
+                </UIButton>
+              </UITooltip>
             </div>
           </div>
         )}

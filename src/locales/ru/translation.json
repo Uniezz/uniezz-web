@@ -772,7 +772,6 @@
     "approveDormPhoto": "Одобрить фото",
     "dormPhotoApproved": "Фото одобрено",
     "rejectDormPhoto": "Отклонить фото",
-    "rejectDormPhotoDescription": "Фото и его файл будут удалены.",
     "dormPhotoRejected": "Фото отклонено",
     "verifications": "Легитимации",
     "noVerifications": "Нет заявок на верификацию",

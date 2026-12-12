@@ -750,7 +750,6 @@ export default interface Resources {
       "openImage": "Open image in full size",
       "openOwner": "Open the uploader’s profile",
       "rejectDormPhoto": "Reject photo",
-      "rejectDormPhotoDescription": "The photo and its image are deleted.",
       "remove": "Remove content",
       "removeDescription": "The content is deleted for everyone and its pending reports are marked reviewed. This can't be undone.",
       "removeImage": "Remove image",

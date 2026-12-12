@@ -760,7 +760,6 @@
     "approveDormPhoto": "Approve photo",
     "dormPhotoApproved": "Photo approved",
     "rejectDormPhoto": "Reject photo",
-    "rejectDormPhotoDescription": "The photo and its image are deleted.",
     "dormPhotoRejected": "Photo rejected",
     "verifications": "Verifications",
     "noVerifications": "No verification requests",
