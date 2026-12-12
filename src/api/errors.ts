@@ -74,6 +74,7 @@ export const apiMiddleware: Middleware = {
               '/moderation/users/{id}/ban',
               '/profile/onboarding',
               '/media/images/{id}/review',
+              '/moderation/verifications/{id}/decision',
               '/profiles/{id}/follow',
             ].includes(schemaPath)) ||
           (request.method === 'POST' &&
@@ -126,6 +127,7 @@ export const apiMiddleware: Middleware = {
               '/moderation/dorm-reviews/{id}',
               '/housing/photos/{id}',
               '/housing/google-reviews/{id}',
+              '/moderation/users/{id}/verification',
             ].includes(schemaPath));
         if (!allowsNoContent) {
           throw apiError(`${request.method} ${schemaPath}`, response);

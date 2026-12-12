@@ -10,6 +10,7 @@ export const sampleProfile: components['schemas']['Profile'] = {
   gender: null,
   language: 'pl',
   universityId: 'umcs',
+  verified: true,
   bio: null,
   coins: 0,
   email: null,

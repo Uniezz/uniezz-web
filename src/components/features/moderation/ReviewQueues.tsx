@@ -5,11 +5,12 @@ import { FaqPending } from '@/components/features/faq';
 import { DormPhotoQueue } from './DormPhotoQueue';
 import { ImageQueue } from './ImageQueue';
 import { ReportQueue } from './ReportQueue';
+import { VerificationQueue } from './VerificationQueue';
 import { UITabs, UITabsList, UITabsTrigger } from '@/ui/components';
 
 const route = getRouteApi('/_app/moderation/');
 
-/** What waits for a moderator: reports, unchecked images, proposed dorm photos and FAQ entries, as tabs. */
+/** What waits for a moderator: reports, student ID photos, unchecked images, proposed dorm photos and FAQ entries, as tabs. */
 export function ReviewQueues() {
   const { t } = useTranslation();
   const { queue = 'reports' } = route.useSearch();
@@ -18,6 +19,7 @@ export function ReviewQueues() {
     void navigate({ search: { queue: next === 'reports' ? undefined : next }, replace: true });
   const tabs: { id: ReviewQueue; label: string }[] = [
     { id: 'reports', label: t('moderation.reports') },
+    { id: 'verifications', label: t('moderation.verifications') },
     { id: 'images', label: t('moderation.images') },
     { id: 'dormPhotos', label: t('moderation.dormPhotos') },
     { id: 'faq', label: t('faq.title') },
@@ -50,6 +52,8 @@ export function ReviewQueues() {
       >
         {queue === 'reports' ? (
           <ReportQueue />
+        ) : queue === 'verifications' ? (
+          <VerificationQueue />
         ) : queue === 'images' ? (
           <ImageQueue />
         ) : queue === 'dormPhotos' ? (

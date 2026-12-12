@@ -1,3 +1,4 @@
+import type { ParseKeys } from 'i18next';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ChallengeFormSchema } from './rewards';
@@ -22,7 +23,7 @@ export type BanButtonProps = {
   userId: string;
 };
 
-export type ConfirmActionButtonProps = {
+export type ConfirmActionButtonProps<G extends string = ModerationGround> = {
   label: string;
   description: string;
   success: string;
@@ -40,10 +41,14 @@ export type ConfirmActionButtonProps = {
   | {
       /** Asks for the ground and an optional note, which the student is emailed. */
       askGround: true;
+      /** Reasons to pick from with their label keys; moderationGroundLabels when left out. */
+      grounds?: Record<G, ParseKeys>;
+      /** Says how the student learns the decision; moderation.noteHint (by email) when left out. */
+      noteHint?: string;
       /** Pre-selects the reason, e.g. from the report. */
-      defaultGround?: ModerationGround;
+      defaultGround?: G;
       /** Resolves on success; a rejection shows the generic error toast and keeps the dialog open. */
-      onConfirm: (decision: ModerationDecision) => Promise<void>;
+      onConfirm: (decision: { reason: G; note?: string }) => Promise<void>;
     }
   | { askGround?: false; onConfirm: () => Promise<void> }
 );
@@ -64,7 +69,17 @@ export type ChallengeFormProps = {
 
 export type ModerationStudentProps = { userId: string };
 
-export type ReviewQueue = 'reports' | 'images' | 'dormPhotos' | 'faq';
+export type RevokeVerificationButtonProps = { userId: string };
+
+export type ReviewQueue = 'reports' | 'verifications' | 'images' | 'dormPhotos' | 'faq';
+
+export type QueuedVerification = components['schemas']['QueuedVerification'];
+export type VerificationDeclineReason = NonNullable<
+  components['schemas']['DecideVerificationInputBody']['reason']
+>;
+export type DecideVerificationInput = {
+  id: string;
+} & components['schemas']['DecideVerificationInputBody'];
 
 export type GrantModeratorButtonProps = { userId: string; icon?: LucideIcon; inline?: boolean };
 

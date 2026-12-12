@@ -773,7 +773,27 @@
     "dormPhotoApproved": "Zdjęcie zatwierdzone",
     "rejectDormPhoto": "Odrzuć zdjęcie",
     "rejectDormPhotoDescription": "Zdjęcie i jego plik zostaną usunięte.",
-    "dormPhotoRejected": "Zdjęcie odrzucone"
+    "dormPhotoRejected": "Zdjęcie odrzucone",
+    "verifications": "Legitymacje",
+    "noVerifications": "Brak wniosków o weryfikację",
+    "verificationNoName": "Bez imienia",
+    "approveVerification": "Zatwierdź",
+    "verificationApproved": "Student zweryfikowany",
+    "declineVerification": "Odrzuć",
+    "declineVerificationDescription": "Student zobaczy powód i notatkę i może wysłać nowe zdjęcia.",
+    "verificationDeclined": "Wniosek odrzucony",
+    "verificationUnreadable": "Nieczytelne zdjęcie",
+    "verificationNotStudentId": "To nie legitymacja",
+    "verificationExpired": "Legitymacja nieważna",
+    "verificationNameMismatch": "Dane się nie zgadzają",
+    "actionApproveVerification": "Weryfikacja zatwierdzona",
+    "actionDeclineVerification": "Weryfikacja odrzucona",
+    "actionRevokeVerification": "Weryfikacja cofnięta",
+    "revokeVerification": "Cofnij weryfikację",
+    "revokeVerificationDescription": "Student traci status zweryfikowanego i może wysłać nowe zdjęcia legitymacji. Działa tylko dla weryfikacji ze zdjęcia.",
+    "verificationRevoked": "Weryfikacja cofnięta",
+    "verifiedByUniversity": "Ten student został zweryfikowany przez uczelnię, nie ze zdjęcia.",
+    "verificationNoteHint": "Student zobaczy powód i tę notatkę w aplikacji i dostanie powiadomienie push."
   },
   "onboarding": {
     "details": {
@@ -886,6 +906,8 @@
     "dormImport": "Uruchamianie importu…",
     "dormPhotoAdd": "Dodawanie zdjęcia…",
     "dormPhotoApprove": "Zatwierdzanie zdjęcia…",
+    "verificationDecide": "Zapisywanie decyzji…",
+    "verificationRevoke": "Cofanie weryfikacji…",
     "dormPhotoDelete": "Usuwanie zdjęcia…",
     "dormGoogleReviewDelete": "Usuwanie opinii…"
   },

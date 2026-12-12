@@ -15,7 +15,11 @@ import {
   UIWordmark,
 } from '@/ui/components';
 import { ReportButton } from '@/components/features/reports';
-import { BanButton, GrantModeratorButton } from '@/components/features/moderation';
+import {
+  BanButton,
+  GrantModeratorButton,
+  RevokeVerificationButton,
+} from '@/components/features/moderation';
 import { authorName, isAdmin, isStaff, profileUrl } from '@/utils';
 import { cn } from '@/ui/cn';
 import { FollowButton } from './FollowButton';
@@ -75,6 +79,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
             <div className="absolute right-3 bottom-3 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md">
               <ReportButton targetType="user" targetId={profile.id} danger />
               {isStaff(me) && <BanButton userId={profile.id} inline />}
+              {isStaff(me) && <RevokeVerificationButton userId={profile.id} />}
               {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
               <BlockStudentButton
                 studentId={profile.id}

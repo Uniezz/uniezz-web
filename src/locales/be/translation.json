@@ -773,7 +773,27 @@
     "dormPhotoApproved": "Фота ўхвалена",
     "rejectDormPhoto": "Адхіліць фота",
     "rejectDormPhotoDescription": "Фота і яго файл будуць выдалены.",
-    "dormPhotoRejected": "Фота адхілена"
+    "dormPhotoRejected": "Фота адхілена",
+    "verifications": "Легітымацыі",
+    "noVerifications": "Няма заявак на верыфікацыю",
+    "verificationNoName": "Без імя",
+    "approveVerification": "Ухваліць",
+    "verificationApproved": "Студэнт пацверджаны",
+    "declineVerification": "Адхіліць",
+    "declineVerificationDescription": "Студэнт убачыць прычыну і нататку і зможа даслаць новыя фота.",
+    "verificationDeclined": "Заяўка адхілена",
+    "verificationUnreadable": "Нечытэльнае фота",
+    "verificationNotStudentId": "Гэта не легітымацыя",
+    "verificationExpired": "Легітымацыя пратэрмінаваная",
+    "verificationNameMismatch": "Імя не супадае",
+    "actionApproveVerification": "Верыфікацыя ўхвалена",
+    "actionDeclineVerification": "Верыфікацыя адхілена",
+    "actionRevokeVerification": "Верыфікацыя адклікана",
+    "revokeVerification": "Адклікаць верыфікацыю",
+    "revokeVerificationDescription": "Студэнт страціць статус правераннага і зможа даслаць новыя фота легітымацыі. Працуе толькі для верыфікацыі па фота.",
+    "verificationRevoked": "Верыфікацыя адклікана",
+    "verifiedByUniversity": "Гэтага студэнта пацвердзіў універсітэт, а не фота.",
+    "verificationNoteHint": "Студэнт убачыць прычыну і гэтую нататку ў праграме і атрымае пуш."
   },
   "onboarding": {
     "details": {
@@ -886,6 +906,8 @@
     "dormImport": "Запуск імпарту…",
     "dormPhotoAdd": "Даданне фота…",
     "dormPhotoApprove": "Ухваленне фота…",
+    "verificationDecide": "Захаванне рашэння…",
+    "verificationRevoke": "Адкліканне верыфікацыі…",
     "dormPhotoDelete": "Выдаленне фота…",
     "dormGoogleReviewDelete": "Выдаленне водгуку…"
   },

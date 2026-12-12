@@ -10,6 +10,8 @@ export * from './ModeratorSearch';
 export * from './ReportItem';
 export * from './ReportQueue';
 export * from './ReviewQueues';
+export * from './RevokeVerificationButton';
 export * from './ModerationStudent';
 export * from './DormAdmin';
 export * from './DormPhotoQueue';
+export * from './VerificationQueue';

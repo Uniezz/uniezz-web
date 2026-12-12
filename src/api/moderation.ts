@@ -1,4 +1,9 @@
-import type { BanUserInput, ModerationDecision, ReportDecisionInput } from '@/@types';
+import type {
+  BanUserInput,
+  DecideVerificationInput,
+  ModerationDecision,
+  ReportDecisionInput,
+} from '@/@types';
 import { api } from './client';
 
 export async function getPendingReports(cursor?: string) {
@@ -89,4 +94,17 @@ export async function markImageReviewed(id: string) {
 
 export async function removeImage(id: string) {
   await api.DELETE('/media/images/{id}', { params: { path: { id } } });
+}
+
+export async function getPendingVerifications(cursor?: string) {
+  const { data } = await api.GET('/moderation/verifications', { params: { query: { cursor } } });
+  return data!;
+}
+
+export async function decideVerification({ id, ...body }: DecideVerificationInput) {
+  await api.PUT('/moderation/verifications/{id}/decision', { params: { path: { id } }, body });
+}
+
+export async function revokeVerification(id: string) {
+  await api.DELETE('/moderation/users/{id}/verification', { params: { path: { id } } });
 }

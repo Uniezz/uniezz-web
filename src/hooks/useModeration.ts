@@ -1,10 +1,12 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   banUser,
+  decideVerification,
   getBan,
   getModerationActions,
   getModerators,
   getPendingReports,
+  getPendingVerifications,
   getUnreviewedImages,
   grantModerator,
   markImageReviewed,
@@ -18,6 +20,7 @@ import {
   removeImage,
   removePost,
   revokeModerator,
+  revokeVerification,
   unbanUser,
   updateReport,
 } from '@/api';
@@ -208,6 +211,50 @@ export function useRevokeModerator() {
     mutationFn: revokeModerator,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'moderators'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
+    },
+  });
+}
+
+// Oldest first; photo links expire after 10 minutes, so the minute refresh keeps them working.
+export function usePendingVerifications() {
+  return useInfiniteQuery({
+    queryKey: ['moderation', 'verifications'],
+    queryFn: ({ pageParam }) => getPendingVerifications(pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useDecideVerification() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'verification_decide',
+      progress: () => i18n.t('progress.verificationDecide'),
+    },
+    mutationFn: decideVerification,
+    // On failure too: another moderator may have decided it already.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'verifications'] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
+    },
+  });
+}
+
+// Only photo verifications can be taken back; the student can then send a new request.
+export function useRevokeVerification() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'verification_revoke',
+      progress: () => i18n.t('progress.verificationRevoke'),
+    },
+    mutationFn: revokeVerification,
+    onSuccess: (_, userId) => {
+      void queryClient.invalidateQueries({ queryKey: ['profiles', userId] });
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });

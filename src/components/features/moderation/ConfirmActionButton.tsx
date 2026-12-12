@@ -1,3 +1,4 @@
+import type { ParseKeys } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ConfirmActionButtonProps, ModerationGround } from '@/@types';
@@ -11,7 +12,9 @@ import {
 } from '@/utils';
 
 /** A destructive moderation action that asks for confirmation first. */
-export function ConfirmActionButton(props: ConfirmActionButtonProps) {
+export function ConfirmActionButton<G extends string = ModerationGround>(
+  props: ConfirmActionButtonProps<G>,
+) {
   const {
     label,
     description,
@@ -24,10 +27,12 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
     subject,
   } = props;
   const defaultGround = props.askGround ? (props.defaultGround ?? '') : '';
+  const grounds: Record<string, ParseKeys> =
+    (props.askGround && props.grounds) || moderationGroundLabels;
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [isPending, setIsPending] = useState(false);
-  const [reason, setReason] = useState<ModerationGround | ''>(defaultGround);
+  const [reason, setReason] = useState<G | ''>(defaultGround);
   const [note, setNote] = useState('');
   // UIButton's plain look, in red for destructive actions
   const tone = danger ? 'text-destructive enabled:hover:text-destructive/80' : undefined;
@@ -110,10 +115,10 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
                   label={t('moderation.ground')}
                   className="app-control"
                   value={reason}
-                  onChange={(value) => setReason(value as ModerationGround)}
+                  onChange={(value) => setReason(value as G)}
                   options={[
                     { value: '', label: t('moderation.selectGround') },
-                    ...Object.entries(moderationGroundLabels).map(([value, groundLabel]) => ({
+                    ...Object.entries(grounds).map(([value, groundLabel]) => ({
                       value,
                       label: t(groundLabel),
                     })),
@@ -122,7 +127,7 @@ export function ConfirmActionButton(props: ConfirmActionButtonProps) {
               </UIField>
               <UIField
                 label={t('moderation.note')}
-                hint={t('moderation.noteHint')}
+                hint={props.noteHint ?? t('moderation.noteHint')}
                 maxLength={MODERATION_NOTE_MAX_LENGTH}
                 count={note.length}
               >

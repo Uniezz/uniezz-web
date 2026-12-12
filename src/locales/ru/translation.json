@@ -773,7 +773,27 @@
     "dormPhotoApproved": "Фото одобрено",
     "rejectDormPhoto": "Отклонить фото",
     "rejectDormPhotoDescription": "Фото и его файл будут удалены.",
-    "dormPhotoRejected": "Фото отклонено"
+    "dormPhotoRejected": "Фото отклонено",
+    "verifications": "Легитимации",
+    "noVerifications": "Нет заявок на верификацию",
+    "verificationNoName": "Без имени",
+    "approveVerification": "Одобрить",
+    "verificationApproved": "Студент подтверждён",
+    "declineVerification": "Отклонить",
+    "declineVerificationDescription": "Студент увидит причину и заметку и сможет отправить новые фото.",
+    "verificationDeclined": "Заявка отклонена",
+    "verificationUnreadable": "Нечитаемое фото",
+    "verificationNotStudentId": "Это не легитимация",
+    "verificationExpired": "Легитимация просрочена",
+    "verificationNameMismatch": "Имя не совпадает",
+    "actionApproveVerification": "Верификация одобрена",
+    "actionDeclineVerification": "Верификация отклонена",
+    "actionRevokeVerification": "Верификация отозвана",
+    "revokeVerification": "Отозвать верификацию",
+    "revokeVerificationDescription": "Студент потеряет статус проверенного и сможет отправить новые фото легитимации. Работает только для верификации по фото.",
+    "verificationRevoked": "Верификация отозвана",
+    "verifiedByUniversity": "Этот студент подтверждён университетом, а не по фото.",
+    "verificationNoteHint": "Студент увидит причину и эту заметку в приложении и получит пуш."
   },
   "onboarding": {
     "details": {
@@ -886,6 +906,8 @@
     "dormImport": "Запуск импорта…",
     "dormPhotoAdd": "Добавление фото…",
     "dormPhotoApprove": "Одобрение фото…",
+    "verificationDecide": "Сохранение решения…",
+    "verificationRevoke": "Отзыв верификации…",
     "dormPhotoDelete": "Удаление фото…",
     "dormGoogleReviewDelete": "Удаление отзыва…"
   },

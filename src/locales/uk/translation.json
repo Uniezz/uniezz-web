@@ -773,7 +773,27 @@
     "dormPhotoApproved": "Фото схвалено",
     "rejectDormPhoto": "Відхилити фото",
     "rejectDormPhotoDescription": "Фото та його файл буде видалено.",
-    "dormPhotoRejected": "Фото відхилено"
+    "dormPhotoRejected": "Фото відхилено",
+    "verifications": "Легітимації",
+    "noVerifications": "Немає заявок на верифікацію",
+    "verificationNoName": "Без імені",
+    "approveVerification": "Схвалити",
+    "verificationApproved": "Студента підтверджено",
+    "declineVerification": "Відхилити",
+    "declineVerificationDescription": "Студент побачить причину й нотатку і зможе надіслати нові фото.",
+    "verificationDeclined": "Заявку відхилено",
+    "verificationUnreadable": "Нечитабельне фото",
+    "verificationNotStudentId": "Це не легітимація",
+    "verificationExpired": "Легітимація прострочена",
+    "verificationNameMismatch": "Ім’я не збігається",
+    "actionApproveVerification": "Верифікацію схвалено",
+    "actionDeclineVerification": "Верифікацію відхилено",
+    "actionRevokeVerification": "Верифікацію відкликано",
+    "revokeVerification": "Відкликати верифікацію",
+    "revokeVerificationDescription": "Студент втратить статус перевіреного і зможе надіслати нові фото легітимації. Працює лише для верифікації за фото.",
+    "verificationRevoked": "Верифікацію відкликано",
+    "verifiedByUniversity": "Цього студента підтвердив університет, а не фото.",
+    "verificationNoteHint": "Студент побачить причину й цю нотатку в застосунку та отримає пуш."
   },
   "onboarding": {
     "details": {
@@ -886,6 +906,8 @@
     "dormImport": "Запуск імпорту…",
     "dormPhotoAdd": "Додавання фото…",
     "dormPhotoApprove": "Схвалення фото…",
+    "verificationDecide": "Збереження рішення…",
+    "verificationRevoke": "Відкликання верифікації…",
     "dormPhotoDelete": "Видалення фото…",
     "dormGoogleReviewDelete": "Видалення відгуку…"
   },

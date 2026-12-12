@@ -761,7 +761,27 @@
     "dormPhotoApproved": "Foto freigegeben",
     "rejectDormPhoto": "Foto ablehnen",
     "rejectDormPhotoDescription": "Das Foto und seine Datei werden gelöscht.",
-    "dormPhotoRejected": "Foto abgelehnt"
+    "dormPhotoRejected": "Foto abgelehnt",
+    "verifications": "Verifizierungen",
+    "noVerifications": "Keine Verifizierungsanfragen",
+    "verificationNoName": "Ohne Namen",
+    "approveVerification": "Bestätigen",
+    "verificationApproved": "Student verifiziert",
+    "declineVerification": "Ablehnen",
+    "declineVerificationDescription": "Der Student sieht Grund und Notiz und kann neue Fotos senden.",
+    "verificationDeclined": "Anfrage abgelehnt",
+    "verificationUnreadable": "Unscharf oder unleserlich",
+    "verificationNotStudentId": "Kein Studierendenausweis",
+    "verificationExpired": "Ausweis abgelaufen",
+    "verificationNameMismatch": "Name stimmt nicht überein",
+    "actionApproveVerification": "Verifizierung bestätigt",
+    "actionDeclineVerification": "Verifizierung abgelehnt",
+    "actionRevokeVerification": "Verifizierung zurückgenommen",
+    "revokeVerification": "Verifizierung zurücknehmen",
+    "revokeVerificationDescription": "Der Student verliert den Verifiziert-Status und kann neue Ausweisfotos senden. Gilt nur für Verifizierungen per Foto.",
+    "verificationRevoked": "Verifizierung zurückgenommen",
+    "verifiedByUniversity": "Dieser Student wurde von seiner Universität verifiziert, nicht per Foto.",
+    "verificationNoteHint": "Der Student sieht Grund und Notiz in der App und bekommt eine Push-Benachrichtigung."
   },
   "onboarding": {
     "details": {
@@ -874,6 +894,8 @@
     "dormImport": "Import wird gestartet…",
     "dormPhotoAdd": "Foto wird hinzugefügt…",
     "dormPhotoApprove": "Foto wird freigegeben…",
+    "verificationDecide": "Entscheidung wird gespeichert…",
+    "verificationRevoke": "Verifizierung wird zurückgenommen…",
     "dormPhotoDelete": "Foto wird gelöscht…",
     "dormGoogleReviewDelete": "Rezension wird gelöscht…"
   },

@@ -762,7 +762,27 @@
     "dormPhotoApproved": "Foto aprobada",
     "rejectDormPhoto": "Rechazar foto",
     "rejectDormPhotoDescription": "Se eliminan la foto y su archivo.",
-    "dormPhotoRejected": "Foto rechazada"
+    "dormPhotoRejected": "Foto rechazada",
+    "verifications": "Verificaciones",
+    "noVerifications": "No hay solicitudes de verificación",
+    "verificationNoName": "Sin nombre",
+    "approveVerification": "Aprobar",
+    "verificationApproved": "Estudiante verificado",
+    "declineVerification": "Rechazar",
+    "declineVerificationDescription": "El estudiante verá el motivo y la nota y podrá enviar fotos nuevas.",
+    "verificationDeclined": "Solicitud rechazada",
+    "verificationUnreadable": "Borrosa o ilegible",
+    "verificationNotStudentId": "No es un carné de estudiante",
+    "verificationExpired": "Carné caducado",
+    "verificationNameMismatch": "El nombre no coincide",
+    "actionApproveVerification": "Verificación aprobada",
+    "actionDeclineVerification": "Verificación rechazada",
+    "actionRevokeVerification": "Verificación retirada",
+    "revokeVerification": "Retirar verificación",
+    "revokeVerificationDescription": "El estudiante pierde el estado verificado y puede enviar fotos nuevas del carné. Solo para verificaciones por foto.",
+    "verificationRevoked": "Verificación retirada",
+    "verifiedByUniversity": "Este estudiante fue verificado por su universidad, no por foto.",
+    "verificationNoteHint": "El estudiante verá el motivo y esta nota en la app y recibirá una notificación push."
   },
   "onboarding": {
     "details": {
@@ -875,6 +895,8 @@
     "dormImport": "Iniciando importación…",
     "dormPhotoAdd": "Añadiendo foto…",
     "dormPhotoApprove": "Aprobando foto…",
+    "verificationDecide": "Guardando decisión…",
+    "verificationRevoke": "Retirando verificación…",
     "dormPhotoDelete": "Eliminando foto…",
     "dormGoogleReviewDelete": "Eliminando reseña…"
   },

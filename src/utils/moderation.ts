@@ -1,5 +1,11 @@
 import type { TFunction } from 'i18next';
-import type { ModerationGround, QueuedReport, RemovableTarget } from '@/@types';
+import { apiErrorCode } from '@/api/errors';
+import type {
+  ModerationGround,
+  QueuedReport,
+  RemovableTarget,
+  VerificationDeclineReason,
+} from '@/@types';
 
 const reportReasonLabels = {
   spam: 'report.spam',
@@ -15,6 +21,7 @@ export const reportGround = (reason: QueuedReport['reason']): ModerationGround |
 
 /** What a failed moderation action tells the moderator: handled elsewhere, not allowed, or what failed. */
 export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
+  if (apiErrorCode(error) === 'verified_by_university') return t('moderation.verifiedByUniversity');
   const status = error instanceof Error && 'status' in error ? error.status : undefined;
   if (status === 404 || status === 409) return t('moderation.alreadyHandled');
   if (status === 403) return t('moderation.noPermission');
@@ -33,6 +40,15 @@ export const moderationGroundLabels = {
   intellectual_property: 'moderation.groundIntellectualProperty',
   other: 'moderation.groundOther',
 } as const satisfies Record<ModerationGround, string>;
+
+// Why a student ID photo is declined, in the order the moderator picks from.
+export const verificationDeclineReasonLabels = {
+  unreadable: 'moderation.verificationUnreadable',
+  not_student_id: 'moderation.verificationNotStudentId',
+  expired_document: 'moderation.verificationExpired',
+  name_mismatch: 'moderation.verificationNameMismatch',
+  other: 'moderation.groundOther',
+} as const satisfies Record<VerificationDeclineReason, string>;
 
 /** The ground of a logged removal or ban; null for other actions and grounds this version lacks. */
 export const moderationGroundLabel = (reason: string | null) =>
@@ -139,6 +155,9 @@ const moderationActionLabels = {
   unban: 'moderation.actionUnban',
   grant_moderator: 'moderation.actionGrantModerator',
   revoke_moderator: 'moderation.actionRevokeModerator',
+  approve_verification: 'moderation.actionApproveVerification',
+  decline_verification: 'moderation.actionDeclineVerification',
+  revoke_verification: 'moderation.actionRevokeVerification',
 } as const;
 
 export function moderationActionLabel(type: string) {
