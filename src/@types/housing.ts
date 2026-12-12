@@ -28,3 +28,7 @@ export type DormGoogleReviewsDialogProps = { dorm: Dorm | null; onClose: () => v
 export type AddDormPhotoButtonProps = { dormId: string };
 
 export type DormGoogleReviewListProps = { dormId: string };
+
+export type DormPhotosDialogProps = { dorm: Dorm | null; onClose: () => void };
+
+export type DormPhotoListProps = { dormId: string };

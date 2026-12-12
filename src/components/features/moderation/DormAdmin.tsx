@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Building2, MessageSquareText, Plus, RefreshCw } from 'lucide-react';
+import { Building2, Images, MessageSquareText, Plus, RefreshCw } from 'lucide-react';
 import { Virtuoso } from 'react-virtuoso';
 import type { Dorm } from '@/@types';
 import { useDorms, useImportDormFromGoogle } from '@/hooks';
@@ -10,6 +10,7 @@ import { AddDormPhotoButton } from './AddDormPhotoButton';
 import { ConfirmActionButton } from './ConfirmActionButton';
 import { DormFormDialog } from './DormFormDialog';
 import { DormGoogleReviewsDialog } from './DormGoogleReviewsDialog';
+import { DormPhotosDialog } from './DormPhotosDialog';
 
 /** The dorm catalogue, with add, edit, photos, Google Maps import and its reviews. */
 export function DormAdmin() {
@@ -20,6 +21,7 @@ export function DormAdmin() {
   // `null`: the dialog adds a new dorm.
   const [editing, setEditing] = useState<Dorm | null | undefined>(undefined);
   const [reviewsOf, setReviewsOf] = useState<Dorm | null>(null);
+  const [photosOf, setPhotosOf] = useState<Dorm | null>(null);
   const dorms = data?.pages.flatMap((page) => page.items ?? []) ?? [];
 
   return (
@@ -93,6 +95,16 @@ export function DormAdmin() {
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <AddDormPhotoButton dormId={dorm.id} />
+                <UITooltip content={t('moderation.dormApprovedPhotos')}>
+                  <UIButton
+                    size="icon"
+                    bg="plain"
+                    aria-label={t('moderation.dormApprovedPhotos')}
+                    onClick={() => setPhotosOf(dorm)}
+                  >
+                    <Images className="size-5" aria-hidden="true" />
+                  </UIButton>
+                </UITooltip>
                 <UITooltip content={t('moderation.dormGoogleReviews')}>
                   <UIButton
                     size="icon"
@@ -125,6 +137,7 @@ export function DormAdmin() {
         onClose={() => setEditing(undefined)}
       />
       <DormGoogleReviewsDialog dorm={reviewsOf} onClose={() => setReviewsOf(null)} />
+      <DormPhotosDialog dorm={photosOf} onClose={() => setPhotosOf(null)} />
     </div>
   );
 }

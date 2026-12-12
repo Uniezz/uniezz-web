@@ -28,6 +28,13 @@ export async function addDormPhoto({ dormId, mediaId }: { dormId: string; mediaI
   return data!;
 }
 
+export async function getDormPhotos(dormId: string, cursor?: string) {
+  const { data } = await api.GET('/housing/dorms/{id}/photos', {
+    params: { path: { id: dormId }, query: { cursor } },
+  });
+  return data!;
+}
+
 export async function getPendingDormPhotos(cursor?: string) {
   const { data } = await api.GET('/housing/photos/pending', { params: { query: { cursor } } });
   return data!;

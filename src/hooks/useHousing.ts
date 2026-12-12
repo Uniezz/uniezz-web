@@ -6,6 +6,7 @@ import {
   deleteDormPhoto,
   deleteGoogleReview,
   getDormGoogleReviews,
+  getDormPhotos,
   getDorms,
   getPendingDormPhotos,
   importDormFromGoogle,
@@ -63,6 +64,16 @@ export function useAddDormPhoto() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['housing', 'dorms'] });
     },
+  });
+}
+
+// Approved photos only, newest first; the first is the cover.
+export function useDormPhotos(dormId: string) {
+  return useInfiniteQuery({
+    queryKey: ['housing', 'photos', 'dorm', dormId],
+    queryFn: ({ pageParam }) => getDormPhotos(dormId, pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (page) => page.nextCursor ?? undefined,
   });
 }
 
