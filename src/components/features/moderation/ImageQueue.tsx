@@ -19,7 +19,7 @@ import { ConfirmActionButton } from './ConfirmActionButton';
 
 const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
 
-/** Uploaded avatars, banners, feed and group photos no moderator has checked yet, oldest first, blurred until hovered. */
+/** Uploaded avatars, banners, feed and group photos no moderator has checked yet,, oldest first. */
 export function ImageQueue() {
   const { t, i18n } = useTranslation();
   const [preview, setPreview] = useState<UIImagePreviewState | null>(null);
@@ -86,7 +86,6 @@ export function ImageQueue() {
         className="min-h-0 flex-1"
         itemContent={(_, image) => (
           <div className="space-y-2">
-            {/* Blurred until hovered or focused, so a moderator isn't shown every upload at full strength. */}
             <button
               type="button"
               onClick={() =>
@@ -95,14 +94,14 @@ export function ImageQueue() {
                   index: 0,
                 })
               }
-              className="group block w-full cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+              className="block w-full cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
               aria-label={t('moderation.openImage')}
               data-ph-capture-attribute-label="Open image"
             >
               <img
                 src={image.url}
                 alt=""
-                className="aspect-square w-full bg-white-5 object-cover blur-xl transition-[filter] duration-150 group-hover:blur-none group-focus-visible:blur-none"
+                className="aspect-square w-full bg-white-5 object-cover"
               />
             </button>
             <div className="flex items-start gap-2">
