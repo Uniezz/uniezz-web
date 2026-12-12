@@ -4,19 +4,19 @@ import { useRef, type TouchEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 
-import { UIButton } from '@/ui/components';
+import { UIButton } from '../UIButton';
 
-export type ChatPreviewState = { images: { url: string; name: string }[]; index: number };
+export type UIImagePreviewState = { images: { url: string; name: string }[]; index: number };
 
-export function ChatImagePreview({
-  preview,
-  onIndexChange,
-  onClose,
-}: {
-  preview: ChatPreviewState | null;
+export type UIImagePreviewProps = {
+  /** Null keeps the viewer closed. */
+  preview: UIImagePreviewState | null;
   onIndexChange: (index: number) => void;
   onClose: () => void;
-}) {
+};
+
+/** Full-screen image viewer with zoom, arrows and swipe between the images. */
+export function UIImagePreview({ preview, onIndexChange, onClose }: UIImagePreviewProps) {
   const { t } = useTranslation();
   const image = preview?.images[preview.index];
   const count = preview?.images.length ?? 0;

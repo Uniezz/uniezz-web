@@ -781,7 +781,8 @@
     "revokeVerificationDescription": "Der Student verliert den Verifiziert-Status und kann neue Ausweisfotos senden. Gilt nur für Verifizierungen per Foto.",
     "verificationRevoked": "Verifizierung zurückgenommen",
     "verifiedByUniversity": "Dieser Student wurde von seiner Universität verifiziert, nicht per Foto.",
-    "verificationNoteHint": "Der Student sieht Grund und Notiz in der App und bekommt eine Push-Benachrichtigung."
+    "verificationNoteHint": "Der Student sieht Grund und Notiz in der App und bekommt eine Push-Benachrichtigung.",
+    "studentIdPhoto": "Foto des Studierendenausweises"
   },
   "onboarding": {
     "details": {

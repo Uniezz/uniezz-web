@@ -781,7 +781,8 @@
     "revokeVerificationDescription": "The student loses verified status and can send new student ID photos. Works only for verifications from a photo.",
     "verificationRevoked": "Verification taken back",
     "verifiedByUniversity": "This student was verified by their university, not from a photo.",
-    "verificationNoteHint": "The student sees the reason and this note in the app and gets a push notification."
+    "verificationNoteHint": "The student sees the reason and this note in the app and gets a push notification.",
+    "studentIdPhoto": "Student ID photo"
   },
   "onboarding": {
     "details": {

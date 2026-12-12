@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useController, type Control } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ImagePlus, Plus, Trash2, X } from 'lucide-react';
-import { ChatImagePreview } from '@/components/features/chat';
+import { UIImagePreview } from '@/ui/components';
 import { postImagesSchema, type PostSchema } from '@/schemas';
 import { UIButton } from '@/ui/components';
 import { hasDuplicateImages, readImageFile, toast } from '@/utils';
@@ -145,7 +145,7 @@ export function PostPhotoField({
             {t('postComposer.readingPhoto')}
           </span>
         )}
-        <ChatImagePreview
+        <UIImagePreview
           preview={
             preview === null
               ? null

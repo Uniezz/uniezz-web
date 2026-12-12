@@ -782,7 +782,8 @@
     "revokeVerificationDescription": "El estudiante pierde el estado verificado y puede enviar fotos nuevas del carné. Solo para verificaciones por foto.",
     "verificationRevoked": "Verificación retirada",
     "verifiedByUniversity": "Este estudiante fue verificado por su universidad, no por foto.",
-    "verificationNoteHint": "El estudiante verá el motivo y esta nota en la app y recibirá una notificación push."
+    "verificationNoteHint": "El estudiante verá el motivo y esta nota en la app y recibirá una notificación push.",
+    "studentIdPhoto": "Foto del carné de estudiante"
   },
   "onboarding": {
     "details": {

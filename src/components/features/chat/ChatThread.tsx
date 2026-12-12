@@ -12,7 +12,7 @@ import { UIButton, UIPanel } from '@/ui/components';
 import { chatAvatar, chatTitle, isChatRequestBlocking } from '@/utils';
 import { ChatComposer } from './ChatComposer';
 import { ChatHeader } from './ChatHeader';
-import { ChatImagePreview, type ChatPreviewState } from './ChatImagePreview';
+import { UIImagePreview, type UIImagePreviewState } from '@/ui/components';
 import { ChatMessageList } from './ChatMessageList';
 import { ChatOfflineBanner } from './ChatOfflineBanner';
 import { ChatRequestBar } from './ChatRequestBar';
@@ -31,7 +31,7 @@ export function ChatThread({
   const search = useThreadSearch(conversation.id);
   const searchButton = useRef<HTMLButtonElement>(null);
   const focusSearchButton = () => searchButton.current?.focus();
-  const [preview, setPreview] = useState<ChatPreviewState | null>(null);
+  const [preview, setPreview] = useState<UIImagePreviewState | null>(null);
   const [reply, setReply] = useState<ChatMessageView | null>(null);
   const [editing, setEditing] = useState<ChatMessageView | null>(null);
   // a quote's message to scroll to; `jumps` counts clicks, so the same quote scrolls back again
@@ -137,7 +137,7 @@ export function ChatThread({
           />
         )}
       </div>
-      <ChatImagePreview
+      <UIImagePreview
         preview={preview}
         onIndexChange={(index) => setPreview((previous) => previous && { ...previous, index })}
         onClose={() => setPreview(null)}

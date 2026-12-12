@@ -35,7 +35,7 @@ import { ChatComposerBar } from './ChatComposerBar';
 import { ChatDraftAttachments } from './ChatDraftAttachments';
 import { ChatEventDialog } from './ChatEventDialog';
 import { ChatPollDialog } from './ChatPollDialog';
-import type { ChatPreviewState } from './ChatImagePreview';
+import type { UIImagePreviewState } from '@/ui/components';
 
 export function ChatComposer({
   conversationId,
@@ -52,7 +52,7 @@ export function ChatComposer({
   conversationId: string;
   /** A group can also get events. */
   isGroup?: boolean;
-  onPreview: (preview: ChatPreviewState) => void;
+  onPreview: (preview: UIImagePreviewState) => void;
   onSend?: () => void;
   /** A first message goes out as a request instead, text only; resolves true once sent. */
   onSendText?: (text: string) => Promise<boolean>;

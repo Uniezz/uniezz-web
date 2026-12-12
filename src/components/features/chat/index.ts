@@ -5,7 +5,6 @@ export * from './ChatDraftAttachments';
 export * from './ChatDraftThread';
 export * from './ChatFileChip';
 export * from './ChatHeader';
-export * from './ChatImagePreview';
 export * from './ChatJumpToLatest';
 export * from './ChatLinkPreview';
 export * from './ChatMarker';

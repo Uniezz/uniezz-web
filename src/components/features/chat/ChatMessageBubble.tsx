@@ -17,7 +17,7 @@ import { ChatBubble } from './ChatBubble';
 import { ChatShareDialog } from './ChatShareDialog';
 import { ChatForwardedFrom } from './ChatForwardedFrom';
 import { ChatLinkPreview } from './ChatLinkPreview';
-import type { ChatPreviewState } from './ChatImagePreview';
+import type { UIImagePreviewState } from '@/ui/components';
 import { ChatMessageContent } from './ChatMessageContent';
 import { ChatMessageImages } from './ChatMessageImages';
 import { ChatMessageFlash } from './ChatMessageFlash';
@@ -36,7 +36,7 @@ export type ChatMessageBubbleProps = {
   isGroup: boolean;
   /** My message the other student has read. */
   isRead?: boolean;
-  onPreview: (preview: ChatPreviewState) => void;
+  onPreview: (preview: UIImagePreviewState) => void;
   onReport: (message: ChatMessageView) => void;
   onDelete: (message: ChatMessageView) => void;
   /** set on the message a quote or search jumped to: it lights up once per jump */

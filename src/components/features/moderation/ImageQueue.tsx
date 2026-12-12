@@ -1,9 +1,18 @@
+import { useState } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Check, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { VirtuosoGrid } from 'react-virtuoso';
 import { useMarkImageReviewed, useRemoveImage, useUnreviewedImages } from '@/hooks';
-import { UIButton, UIEmpty, UIQueryError, UISkeleton, UITooltip } from '@/ui/components';
+import {
+  UIButton,
+  UIEmpty,
+  UIQueryError,
+  UISkeleton,
+  UITooltip,
+  UIImagePreview,
+  type UIImagePreviewState,
+} from '@/ui/components';
 import { gridComponents } from '@/ui/virtuoso';
 import { moderationErrorMessage, toast, dateFormatter } from '@/utils';
 import { ConfirmActionButton } from './ConfirmActionButton';
@@ -13,6 +22,7 @@ const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
 /** Uploaded avatars, banners, feed and group photos no moderator has checked yet, oldest first, blurred until hovered. */
 export function ImageQueue() {
   const { t, i18n } = useTranslation();
+  const [preview, setPreview] = useState<UIImagePreviewState | null>(null);
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useUnreviewedImages();
   const {
@@ -63,78 +73,89 @@ export function ImageQueue() {
   }
 
   return (
-    <VirtuosoGrid
-      data={images}
-      computeItemKey={(_, image) => image.id}
-      endReached={() => {
-        if (hasNextPage && !isFetchingNextPage && !isError) void fetchNextPage();
-      }}
-      components={gridComponents}
-      listClassName={gridClass}
-      aria-label={t('moderation.images')}
-      className="min-h-0 flex-1"
-      itemContent={(_, image) => (
-        <div className="space-y-2">
-          {/* Blurred until hovered or focused, so a moderator isn't shown every upload at full strength. */}
-          <a
-            href={image.url}
-            target="_blank"
-            rel="noreferrer"
-            className="group block overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
-            aria-label={t('moderation.openImage')}
-            data-ph-capture-attribute-label="Open image"
-          >
-            <img
-              src={image.url}
-              alt=""
-              className="aspect-square w-full bg-white-5 object-cover blur-xl transition-[filter] duration-150 group-hover:blur-none group-focus-visible:blur-none"
-            />
-          </a>
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-label font-medium">
-                {kindLabels[image.kind] ?? image.kind} ·{' '}
-                {formatDate.format(new Date(image.createdAt))}
-              </p>
-              <Link
-                to="/connections/students/$profileId"
-                params={{ profileId: image.ownerId }}
-                search={{ studentSearch: undefined, from: href }}
-                className="text-detail text-secondary hover:text-white hover:underline"
-                data-ph-capture-attribute-label="Open image owner profile"
-              >
-                {t('moderation.openOwner')}
-              </Link>
-            </div>
-            <UITooltip content={t('moderation.markImageChecked')}>
-              <UIButton
-                size="icon"
-                bg="plain"
-                aria-label={t('moderation.markImageChecked')}
-                disabled={isMarking && markingId === image.id}
-                onClick={() => void markChecked(image.id)}
-              >
-                <Check className="size-5" aria-hidden="true" />
-              </UIButton>
-            </UITooltip>
-            <ConfirmActionButton
-              label={t('moderation.removeImage')}
-              description={t('moderation.removeImageDescription')}
-              success={t('moderation.imageRemoved')}
-              onConfirm={() => removeImage(image.id)}
-              subject={
-                <img
-                  src={image.url}
-                  alt=""
-                  className="size-24 rounded-xl bg-white-5 object-cover"
-                />
+    <>
+      <VirtuosoGrid
+        data={images}
+        computeItemKey={(_, image) => image.id}
+        endReached={() => {
+          if (hasNextPage && !isFetchingNextPage && !isError) void fetchNextPage();
+        }}
+        components={gridComponents}
+        listClassName={gridClass}
+        aria-label={t('moderation.images')}
+        className="min-h-0 flex-1"
+        itemContent={(_, image) => (
+          <div className="space-y-2">
+            {/* Blurred until hovered or focused, so a moderator isn't shown every upload at full strength. */}
+            <button
+              type="button"
+              onClick={() =>
+                setPreview({
+                  images: [{ url: image.url, name: t('moderation.openImage') }],
+                  index: 0,
+                })
               }
-              icon={Trash2}
-              danger
-            />
+              className="group block w-full cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+              aria-label={t('moderation.openImage')}
+              data-ph-capture-attribute-label="Open image"
+            >
+              <img
+                src={image.url}
+                alt=""
+                className="aspect-square w-full bg-white-5 object-cover blur-xl transition-[filter] duration-150 group-hover:blur-none group-focus-visible:blur-none"
+              />
+            </button>
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-label font-medium">
+                  {kindLabels[image.kind] ?? image.kind} ·{' '}
+                  {formatDate.format(new Date(image.createdAt))}
+                </p>
+                <Link
+                  to="/connections/students/$profileId"
+                  params={{ profileId: image.ownerId }}
+                  search={{ studentSearch: undefined, from: href }}
+                  className="text-detail text-secondary hover:text-white hover:underline"
+                  data-ph-capture-attribute-label="Open image owner profile"
+                >
+                  {t('moderation.openOwner')}
+                </Link>
+              </div>
+              <UITooltip content={t('moderation.markImageChecked')}>
+                <UIButton
+                  size="icon"
+                  bg="plain"
+                  aria-label={t('moderation.markImageChecked')}
+                  disabled={isMarking && markingId === image.id}
+                  onClick={() => void markChecked(image.id)}
+                >
+                  <Check className="size-5" aria-hidden="true" />
+                </UIButton>
+              </UITooltip>
+              <ConfirmActionButton
+                label={t('moderation.removeImage')}
+                description={t('moderation.removeImageDescription')}
+                success={t('moderation.imageRemoved')}
+                onConfirm={() => removeImage(image.id)}
+                subject={
+                  <img
+                    src={image.url}
+                    alt=""
+                    className="size-24 rounded-xl bg-white-5 object-cover"
+                  />
+                }
+                icon={Trash2}
+                danger
+              />
+            </div>
           </div>
-        </div>
-      )}
-    />
+        )}
+      />
+      <UIImagePreview
+        preview={preview}
+        onIndexChange={(index) => setPreview((current) => current && { ...current, index })}
+        onClose={() => setPreview(null)}
+      />
+    </>
   );
 }

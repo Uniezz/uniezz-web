@@ -26,7 +26,7 @@ import { ChatMessageReactions } from './ChatMessageReactions';
 import { ChatReactionPicker } from './ChatReactionPicker';
 import { ChatReactionsDialog } from './ChatReactionsDialog';
 import { ChatReplyQuote } from './ChatReplyQuote';
-import type { ChatPreviewState } from './ChatImagePreview';
+import type { UIImagePreviewState } from '@/ui/components';
 import { ChatMessageContent } from './ChatMessageContent';
 import { ChatMessageFlash } from './ChatMessageFlash';
 import { ChatMessageText } from './ChatMessageText';
@@ -46,7 +46,7 @@ export type MessageProps = {
   names?: ReadonlyMap<string, string>;
   onDelete: (message: ChatMessageView) => void;
   onPhotoError: (message: ChatMessageView) => void;
-  onPreview: (preview: ChatPreviewState) => void;
+  onPreview: (preview: UIImagePreviewState) => void;
   /** set on the message a quote or search jumped to: it lights up once per jump */
   flash?: string;
   onFlashEnd?: (jump: string) => void;
@@ -164,7 +164,7 @@ type BubbleProps = {
   isMine: boolean;
   isRead?: boolean;
   onPhotoError: (message: ChatMessageView) => void;
-  onPreview: (preview: ChatPreviewState) => void;
+  onPreview: (preview: UIImagePreviewState) => void;
   flash?: string;
   onFlashEnd?: (jump: string) => void;
   /** toggles a reaction chip; a pending or deleted message has none */

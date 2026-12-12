@@ -793,7 +793,8 @@
     "revokeVerificationDescription": "Student traci status zweryfikowanego i może wysłać nowe zdjęcia legitymacji. Działa tylko dla weryfikacji ze zdjęcia.",
     "verificationRevoked": "Weryfikacja cofnięta",
     "verifiedByUniversity": "Ten student został zweryfikowany przez uczelnię, nie ze zdjęcia.",
-    "verificationNoteHint": "Student zobaczy powód i tę notatkę w aplikacji i dostanie powiadomienie push."
+    "verificationNoteHint": "Student zobaczy powód i tę notatkę w aplikacji i dostanie powiadomienie push.",
+    "studentIdPhoto": "Zdjęcie legitymacji"
   },
   "onboarding": {
     "details": {

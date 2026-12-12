@@ -40,3 +40,4 @@ export * from './UICheckbox';
 export * from './UICard';
 export * from './UIModal';
 export * from './UITextField';
+export * from './UIImagePreview';

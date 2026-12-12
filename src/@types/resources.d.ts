@@ -769,6 +769,7 @@ export default interface Resources {
       "selectGround": "Choose a reason",
       "shortcutsHint": "Select a report, then J and K move, D marks no violation, R handled, O opens.",
       "snapshotOpenProfileHint": "The saved text is empty — likely photos on the card or profile. Open the student's profile to see what the reporter saw.",
+      "studentIdPhoto": "Student ID photo",
       "targetCandidate": "Discovery card",
       "targetComment": "Comment",
       "targetCourse": "Course",

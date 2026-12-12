@@ -12,7 +12,7 @@ import { ChatDeleteDialog } from './ChatDeleteDialog';
 import { ChatJumpToLatest } from './ChatJumpToLatest';
 import { ChatMarker } from './ChatMarker';
 import { ChatMessageBubble } from './ChatMessageBubble';
-import type { ChatPreviewState } from './ChatImagePreview';
+import type { UIImagePreviewState } from '@/ui/components';
 import { chatThreadVirtuosoProps } from './chatThreadVirtuoso';
 import { ChatThreadSkeleton } from './ChatThreadSkeleton';
 
@@ -46,7 +46,7 @@ export function ChatMessageList({
   target?: string;
   /** Changes on each arrow press, so the list scrolls back to the match it already shows. */
   jump?: number;
-  onPreview: (preview: ChatPreviewState) => void;
+  onPreview: (preview: UIImagePreviewState) => void;
 }) {
   const { t, i18n } = useTranslation();
   const list = useRef<VirtuosoHandle>(null);
