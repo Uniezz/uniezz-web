@@ -28,7 +28,7 @@ function TermsPage() {
         {
           title: '3. Konto i bezpieczeństwo',
           paragraphs: [
-            'Chroń dane logowania i nie udostępniaj konta innym osobom. Odpowiadasz za działania wykonane z Twojego konta. Możemy odmówić rejestracji lub ograniczyć konto, jeśli informacje są nieprawdziwe, konto zagraża bezpieczeństwu albo narusza ten regulamin lub prawo. Możesz usunąć konto w ustawieniach profilu; usunięcie jest trwałe i może usunąć Twoje monety oraz połączenia.',
+            'Chroń dane logowania i nie udostępniaj konta innym osobom. Odpowiadasz za działania wykonane z Twojego konta. Konto założone przez Google lub Apple pozwala przeglądać serwis i zarządzać profilem; pozostałe funkcje odblokowuje potwierdzenie statusu studenta przez USOS, e-mail uczelniany lub zdjęcie legitymacji. Przesyłaj wyłącznie własną, ważną legitymację; za podrobiony lub cudzy dokument cofniemy weryfikację i możemy zablokować konto. Możemy odmówić rejestracji lub ograniczyć konto, jeśli informacje są nieprawdziwe, konto zagraża bezpieczeństwu albo narusza ten regulamin lub prawo. Możesz usunąć konto w ustawieniach profilu; usunięcie jest trwałe i może usunąć Twoje monety oraz połączenia.',
           ],
         },
         {
@@ -95,7 +95,7 @@ function TermsPage() {
         {
           title: '3. Account and security',
           paragraphs: [
-            'Keep your sign-in details secure and do not share your account. You are responsible for activity on your account. We may refuse registration or restrict an account if information is false, the account threatens security, or it violates these Terms or the law. You can request account deletion in your profile settings; deletion is permanent and may remove your coins and connections.',
+            'Keep your sign-in details secure and do not share your account. You are responsible for activity on your account. An account created with Google or Apple can browse the service and manage its profile; other features unlock once you confirm your student status through USOS, a university email or a student ID photo. Upload only your own, valid student ID; for a forged or someone else’s document we will revoke the verification and may ban the account. We may refuse registration or restrict an account if information is false, the account threatens security, or it violates these Terms or the law. You can request account deletion in your profile settings; deletion is permanent and may remove your coins and connections.',
           ],
         },
         {
@@ -156,7 +156,7 @@ function TermsPage() {
           : 'These Terms explain the rules for using the uniezz service.'
       }
       sections={sections}
-      updatedAt="2026-12-10"
+      updatedAt="2026-12-13"
     />
   );
 }
