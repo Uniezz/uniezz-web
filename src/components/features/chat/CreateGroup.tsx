@@ -153,7 +153,7 @@ export function CreateGroup({
                 <UIAvatar size="md" imgSrc={s.avatarUrl ?? undefined} alt="" aria-hidden="true" />
                 <div className="min-w-0">
                   <strong className="block text-label font-medium">
-                    <UIStaffName roles={s.roles}>{authorName(s)}</UIStaffName>
+                    <UIStaffName staff={s}>{authorName(s)}</UIStaffName>
                   </strong>
                   <p className="text-micro text-muted">
                     {universities.find((university) => university.id === s.universityId)?.name}

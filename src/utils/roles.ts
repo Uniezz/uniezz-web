@@ -11,17 +11,19 @@ export function can(profile: WithRoles, permission: StaffPermission) {
   return Boolean(profile?.permissions?.includes(permission));
 }
 
-/** UIStaffBadge's label: the highest role first; a role the app does not know yet reads as the team. */
-export const staffRoleKey = (roles: string[]) =>
-  roles.includes('admin')
-    ? 'common.roleAdmin'
-    : roles.includes('moderator')
-      ? 'common.roleModerator'
-      : 'common.staff';
+/** UIStaffBadge's label, null without a role: built-in roles translated, a custom role by the name admins gave it. */
+export function staffRoleLabel(staff: WithRoles, t: TFunction): string | null {
+  const roles = staff?.roles ?? [];
+  if (roles.includes('admin')) return t('common.roleAdmin');
+  if (roles.includes('moderator')) return t('common.roleModerator');
+  return staff?.roleName || (roles.length ? t('common.staff') : null);
+}
 
 /** A name as a screen reader says it where a label replaces the text: with the staff role after it. */
-export const staffLabel = (name: string, roles: string[] | null | undefined, t: TFunction) =>
-  roles?.length ? `${name}, ${t(staffRoleKey(roles))}` : name;
+export const staffLabel = (name: string, staff: WithRoles, t: TFunction) => {
+  const role = staffRoleLabel(staff, t);
+  return role ? `${name}, ${role}` : name;
+};
 
 // In the order the backend lists them; keys are its permission values.
 export const permissionLabels = {

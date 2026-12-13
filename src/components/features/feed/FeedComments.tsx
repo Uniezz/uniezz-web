@@ -42,7 +42,7 @@ export function FeedCommentItem({
       <div className="min-w-0 flex-1">
         <strong className="block text-label font-semibold">
           {!comment.deleted && comment.author ? (
-            <UIStaffName roles={comment.author.roles}>
+            <UIStaffName staff={comment.author}>
               <Link
                 to="/connections/students/$profileId"
                 data-ph-capture-attribute-label="Open comment author profile"

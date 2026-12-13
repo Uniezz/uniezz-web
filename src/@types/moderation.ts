@@ -97,4 +97,6 @@ export type RemoveContentInput = { type: RemovableTarget; id: string } & Moderat
 export type BanUserInput = { id: string } & ModerationDecision;
 
 /** Anything carrying staff roles, such as the signed-in profile while it loads. */
-export type WithRoles = { roles: string[] | null; permissions?: string[] | null } | undefined;
+export type WithRoles =
+  | { roles: string[] | null; roleName?: string | null; permissions?: string[] | null }
+  | undefined;

@@ -23,6 +23,7 @@ export const sampleProfile: components['schemas']['Profile'] = {
   intent: null,
   openTo: null,
   roles: null,
+  roleName: null,
   createdAt: '2026-01-01T12:00:00Z',
   onboardedAt: '2026-01-01T12:00:00Z',
   privacy: { showEmail: false, showFaculty: true, showYear: true },

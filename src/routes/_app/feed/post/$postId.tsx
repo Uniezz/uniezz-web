@@ -152,7 +152,7 @@ function FeedPostPage() {
   const author = (
     <>
       <UIAvatar size="md" imgSrc={post.author.avatarUrl ?? '/app/avatar.png'} alt="" />
-      <UIStaffName roles={post.author.roles} className="text-label font-medium text-white">
+      <UIStaffName staff={post.author} className="text-label font-medium text-white">
         {authorName(post.author) || t('apiState.student')}
       </UIStaffName>
     </>

@@ -189,7 +189,7 @@ export function ProfileIdentity({
           <h2 className="text-[21px] leading-[1.2] font-bold">
             {defaultValues?.first} {defaultValues?.last}
           </h2>
-          <UIStaffBadge roles={me?.roles} size="lg" className="mx-auto mt-2" />
+          <UIStaffBadge staff={me} size="lg" className="mx-auto mt-2" />
           <p className="mt-1.25 text-detail font-medium text-balance text-secondary">
             <UIUniversityLogo
               universityId={universityId}

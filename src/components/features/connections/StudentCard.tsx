@@ -23,9 +23,7 @@ export function StudentCard({ student, search, university, action }: StudentCard
       />
       <div className="min-w-0 flex-1">
         <h3 className="truncate text-body font-medium text-white">
-          <UIStaffName roles={student.roles}>
-            {authorName(student) || t('apiState.student')}
-          </UIStaffName>
+          <UIStaffName staff={student}>{authorName(student) || t('apiState.student')}</UIStaffName>
         </h3>
         <p className="truncate text-detail text-secondary">
           {university ?? student.universityId.toUpperCase()}

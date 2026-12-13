@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { can, isStaff, staffRoleKey } from './roles';
+import type { TFunction } from 'i18next';
+import { can, isStaff, staffRoleLabel } from './roles';
 
 test('staff is anyone with a permission, custom roles included; can checks one', () => {
   assert.equal(isStaff(undefined), false);
@@ -12,8 +13,14 @@ test('staff is anyone with a permission, custom roles included; can checks one',
   assert.equal(can(undefined, 'reports'), false);
 });
 
-test('staffRoleKey takes the highest role and reads an unknown one as the team', () => {
-  assert.equal(staffRoleKey(['moderator', 'admin']), 'common.roleAdmin');
-  assert.equal(staffRoleKey(['moderator']), 'common.roleModerator');
-  assert.equal(staffRoleKey(['support']), 'common.staff');
+test('staffRoleLabel translates built-in roles and shows a custom role by its name', () => {
+  const t = ((key: string) => key) as unknown as TFunction;
+  assert.equal(
+    staffRoleLabel({ roles: ['moderator', 'admin'], roleName: 'Admin' }, t),
+    'common.roleAdmin',
+  );
+  assert.equal(staffRoleLabel({ roles: ['moderator'] }, t), 'common.roleModerator');
+  assert.equal(staffRoleLabel({ roles: [], roleName: 'FAQ editor' }, t), 'FAQ editor');
+  assert.equal(staffRoleLabel({ roles: ['support'], roleName: null }, t), 'common.staff');
+  assert.equal(staffRoleLabel({ roles: null, roleName: null }, t), null);
 });

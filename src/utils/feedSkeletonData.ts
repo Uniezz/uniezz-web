@@ -12,6 +12,7 @@ export const samplePost: FeedPost = {
     lastName: 'Name',
     avatarUrl: null,
     roles: null,
+    roleName: null,
     universityId: 'umcs',
   },
   mediaUrls: ['/app/avatar.png'],

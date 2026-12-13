@@ -167,7 +167,7 @@ function CandidateCard({ card }: { card: DiscoveryCard }) {
               <h2 className="min-w-0 text-profile-name font-bold tracking-[-1.2px] wrap-anywhere">
                 {card.age === null ? name : `${name}, ${card.age}`}
               </h2>
-              <UIStaffBadge roles={card.student.roles} />
+              <UIStaffBadge staff={card.student} />
             </div>
             {meta && <p className="mt-1 text-base font-medium text-white-80">{meta}</p>}
           </div>

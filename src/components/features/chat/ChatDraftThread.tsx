@@ -27,7 +27,7 @@ export function ChatDraftThread({
     <UIPanel className="flex h-full min-h-0 flex-col p-0">
       <ChatHeader
         title={title}
-        roles={student?.roles}
+        staff={student}
         avatarUrl={student?.avatarUrl ?? undefined}
         onBack={onBack}
       />

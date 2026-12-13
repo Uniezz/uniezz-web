@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { components } from '@/@types/schema';
 import { useConnectionsList, useDeleteConnection, useLongPress, useOpenDirectChat } from '@/hooks';
 import { UIAvatar, UIStaffBadge } from '@/ui/components';
-import { apiErrorKey, toast, staffLabel } from '@/utils';
+import { apiErrorKey, toast, staffLabel, staffRoleLabel } from '@/utils';
 import { ChatConfirm } from './ChatConfirm';
 
 type Connection = components['schemas']['Connection'];
@@ -79,7 +79,7 @@ function ConnectionAvatar({
   return (
     <button
       type="button"
-      aria-label={staffLabel(name, profile.roles, t)}
+      aria-label={staffLabel(name, profile, t)}
       data-ph-capture-attribute-label="Open match chat"
       onClick={handleClick}
       {...longPress}
@@ -92,10 +92,10 @@ function ConnectionAvatar({
           className="[&>div]:size-12"
         />
         {/* no room beside the name here, so the role sits on the avatar's lower edge, on the page colour */}
-        {profile.roles?.length ? (
+        {staffRoleLabel(profile, t) ? (
           <span className="absolute -inset-x-3 -bottom-1 flex justify-center">
             <span className="rounded-full bg-ink">
-              <UIStaffBadge roles={profile.roles} size="sm" />
+              <UIStaffBadge staff={profile} size="sm" />
             </span>
           </span>
         ) : null}

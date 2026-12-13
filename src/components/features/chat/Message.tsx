@@ -150,7 +150,7 @@ export const Message = memo(function Message({
                 alt=""
                 className="shrink-0"
               />
-              <UIStaffName roles={message.sender.roles}>{senderName}</UIStaffName>
+              <UIStaffName staff={message.sender}>{senderName}</UIStaffName>
             </Link>
           )}
         </>

@@ -127,7 +127,7 @@ export function PublicProfile({ profile }: PublicProfileProps) {
                   <span className="font-normal text-secondary">, {profile.age}</span>
                 )}
               </h1>
-              <UIStaffBadge roles={profile.roles} size="lg" />
+              <UIStaffBadge staff={profile} size="lg" />
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label leading-relaxed text-white-80">
                 <UIUniversityLogo universityId={profile.universityId} className="shrink-0" />
                 <span className="min-w-0 wrap-anywhere">{university}</span>

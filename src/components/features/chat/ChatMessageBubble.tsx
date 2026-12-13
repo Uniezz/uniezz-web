@@ -179,7 +179,7 @@ export const ChatMessageBubble = memo(function ChatMessageBubble({
             className="shrink-0 *:size-6"
             aria-hidden="true"
           />
-          <UIStaffName roles={sender.roles}>{senderName}</UIStaffName>
+          <UIStaffName staff={sender}>{senderName}</UIStaffName>
         </Link>
       ) : null}
       <ChatReactionsDialog

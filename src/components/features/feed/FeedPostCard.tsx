@@ -57,7 +57,7 @@ export function FeedPostCard({ post, filters, source = 'posts' }: FeedPostCardPr
             {/* On a phone, name, university logo and date share one line; the name truncates first. */}
             <div className="min-w-0">
               <p className="text-label font-medium text-white-80">
-                <UIStaffName roles={post.author.roles}>
+                <UIStaffName staff={post.author}>
                   {/* Already on the author's profile: a link would only reload this page. */}
                   {isOnAuthorProfile ? (
                     authorName(post.author) || t('apiState.student')
