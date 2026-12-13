@@ -30,9 +30,10 @@ export async function proxyApi(
   const path = url.pathname.slice('/api'.length);
   const isLogin = LOGIN_PATHS.has(path) && request.method === 'POST';
   const token = sessionToken(request, dev);
-  // Sign-in endpoints run without a session; the invite endpoints under /auth/ need one.
+  // Sign-in endpoints run without a session; the invite and staff-role endpoints under /auth/ need one.
   const sendsSession =
-    token !== undefined && (!path.startsWith('/auth/') || path.startsWith('/auth/invites/'));
+    token !== undefined &&
+    (!path.startsWith('/auth/') || /^\/auth\/(invites|roles|permissions)(\/|$)/.test(path));
 
   if (!SAFE_METHODS.has(request.method) && request.headers.get('origin') !== url.origin) {
     return new Response('Forbidden', { status: 403, headers: { 'Cache-Control': 'no-store' } });

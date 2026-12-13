@@ -28,5 +28,8 @@ async function forwardedAuthorization(path: string): Promise<string | null> {
 test('the session goes to app and invite endpoints, not to sign-in endpoints', async () => {
   assert.equal(await forwardedAuthorization('/profile/me'), `Bearer ${TOKEN}`);
   assert.equal(await forwardedAuthorization('/auth/invites/me'), `Bearer ${TOKEN}`);
+  assert.equal(await forwardedAuthorization('/auth/roles'), `Bearer ${TOKEN}`);
+  assert.equal(await forwardedAuthorization('/auth/roles/1/members'), `Bearer ${TOKEN}`);
+  assert.equal(await forwardedAuthorization('/auth/permissions'), `Bearer ${TOKEN}`);
   assert.equal(await forwardedAuthorization('/auth/otp/request'), null);
 });
