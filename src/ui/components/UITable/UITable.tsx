@@ -260,8 +260,8 @@ export function UITable<T>({
               const width = override ? `${override}px` : column.width;
               return <col key={column.key} style={width ? { width } : undefined} />;
             })}
-            {/* Empty filler owns the leftover space - no gap, content unpinned. */}
-            <col />
+            {/* Empty filler owns the leftover space once every column is sized; otherwise the flexible columns do. */}
+            <col style={sized ? undefined : { width: 0 }} />
           </colgroup>
 
           <TableHeader
