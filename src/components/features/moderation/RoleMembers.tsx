@@ -58,7 +58,7 @@ export function RoleMembers({ role }: RoleMembersProps) {
             {
               key: 'remove',
               header: '',
-              width: '64px',
+              width: '72px',
               align: 'right',
               cell: (member) => (
                 <ConfirmActionButton

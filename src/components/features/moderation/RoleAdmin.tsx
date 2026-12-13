@@ -88,7 +88,7 @@ export function RoleAdmin() {
               {
                 key: 'actions',
                 header: '',
-                width: '96px',
+                width: '112px',
                 align: 'right',
                 cell: (role) => (
                   <div className="flex justify-end">
