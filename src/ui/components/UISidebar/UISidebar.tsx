@@ -6,7 +6,7 @@ import { cn } from '../../cn';
 import { UICoin } from '../UICoin';
 import { formatCompactNumber } from '@/utils/numberFormat';
 import { UINavItem } from '../UINavItem';
-import { getNavigationGroups, isAdmin } from '@/utils';
+import { getNavigationGroups } from '@/utils';
 import { useChatUnread, useMyProfile } from '@/hooks';
 import { useFeatureFlagEnabled } from '@posthog/react';
 import { sidebarStyles, sidebarGroupStyles, sidebarUserStyles } from './variants';
@@ -38,7 +38,7 @@ export function UISidebar({ user, counts, brandAction, className, ...props }: UI
         {brandAction}
       </div>
       <nav aria-label={t('sidebar.mainNavigation')} className="relative flex flex-col">
-        {getNavigationGroups(isAdmin(me), chatEnabled).map(({ section, items }) => (
+        {getNavigationGroups(me, chatEnabled).map(({ section, items }) => (
           <div
             key={section ?? 'main'}
             className={sidebarGroupStyles({ section: Boolean(section) })}

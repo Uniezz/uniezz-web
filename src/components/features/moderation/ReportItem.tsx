@@ -6,7 +6,7 @@ import type { ReportItemProps } from '@/@types';
 import { useDismissReport, useMyProfile, useRemoveContent, useReviewReport } from '@/hooks';
 import { UIButton, UICard, UITags } from '@/ui/components';
 import {
-  isAdmin,
+  can,
   isRemovableTarget,
   moderationErrorMessage,
   reportGround,
@@ -47,7 +47,8 @@ export function ReportItem({ report }: ReportItemProps) {
   const profileId = reportProfileId(report);
   const canOpen = Boolean(postId || courseId || profileId);
   // Only admins may remove a whole course, with every student's files on it.
-  const canRemove = isRemovableTarget(targetType) && (targetType !== 'course' || isAdmin(me));
+  const canRemove =
+    isRemovableTarget(targetType) && (targetType !== 'course' || can(me, 'courses'));
   const busy = isReviewing || isDismissing;
   const preview = snapshotPreview(report.snapshot);
   const { heading, body, tags, photos } = preview;
@@ -189,7 +190,7 @@ export function ReportItem({ report }: ReportItemProps) {
               danger
             />
           )}
-          {report.targetAuthorId && (
+          {report.targetAuthorId && can(me, 'bans') && (
             <BanButton userId={report.targetAuthorId} defaultGround={ground} inline />
           )}
         </div>

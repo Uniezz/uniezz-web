@@ -27,7 +27,7 @@ export const Route = createFileRoute('/_app')({
       }
       throw error;
     }
-    // The web is for moderators and admins only; students get the landing with the app links.
+    // The web is for staff, whose role carries any permission; students get the landing with the app links.
     if (!isStaff(profile)) throw redirect({ to: '/', replace: true });
   },
   validateSearch: (

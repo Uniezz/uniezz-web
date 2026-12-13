@@ -4,11 +4,9 @@ import {
   decideVerification,
   getBan,
   getModerationActions,
-  getModerators,
   getPendingReports,
   getPendingVerifications,
   getUnreviewedImages,
-  grantModerator,
   markImageReviewed,
   removeComment,
   removeCourse,
@@ -19,7 +17,6 @@ import {
   removeFile,
   removeImage,
   removePost,
-  revokeModerator,
   revokeVerification,
   unbanUser,
   updateReport,
@@ -77,23 +74,11 @@ export function useRemoveImage() {
   });
 }
 
-// Admins only: the log tab renders for admins alone.
+// Needs the audit permission: the log page renders only with it.
 export function useModerationActions() {
   return useInfiniteQuery({
     queryKey: ['moderation', 'actions'],
     queryFn: ({ pageParam }) => getModerationActions(pageParam),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (page) => page.nextCursor ?? undefined,
-    // Tab switches remount the list; mutations invalidate it, so 5 minutes is fresh enough.
-    staleTime: 5 * 60_000,
-  });
-}
-
-// Admins only: the moderators tab renders for admins alone.
-export function useModerators() {
-  return useInfiniteQuery({
-    queryKey: ['moderation', 'moderators'],
-    queryFn: ({ pageParam }) => getModerators(pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
     // Tab switches remount the list; mutations invalidate it, so 5 minutes is fresh enough.
@@ -184,33 +169,6 @@ export function useUnbanUser() {
     mutationFn: unbanUser,
     onSuccess: (_, userId) => {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'ban', userId] });
-      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
-    },
-  });
-}
-
-export function useGrantModerator() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    meta: { analyticsAction: 'moderator_grant', progress: () => i18n.t('progress.moderatorGrant') },
-    mutationFn: grantModerator,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation', 'moderators'] });
-      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
-    },
-  });
-}
-
-export function useRevokeModerator() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    meta: {
-      analyticsAction: 'moderator_revoke',
-      progress: () => i18n.t('progress.moderatorRevoke'),
-    },
-    mutationFn: revokeModerator,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['moderation', 'moderators'] });
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });

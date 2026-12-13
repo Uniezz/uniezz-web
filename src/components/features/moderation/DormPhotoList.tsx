@@ -1,9 +1,14 @@
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Star, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { VirtuosoGrid } from 'react-virtuoso';
 import type { DormPhotoListProps } from '@/@types';
-import { useDeleteDormPhoto, useDormPhotos } from '@/hooks';
+import {
+  useDeleteDormPhoto,
+  useDormPhotos,
+  useSetDormPhotoCover,
+  useUnsetDormPhotoCover,
+} from '@/hooks';
 import {
   UIButton,
   UIEmpty,
@@ -14,11 +19,12 @@ import {
   type UIImagePreviewState,
 } from '@/ui/components';
 import { gridComponents } from '@/ui/virtuoso';
+import { cn } from '@/ui/cn';
 import { moderationErrorMessage, toast } from '@/utils';
 
 const gridClass = 'grid grid-cols-2 gap-3';
 
-/** A dorm's approved photos, newest first; the first is the cover. Deleting needs no confirmation. */
+/** A dorm's approved photos: the chosen cover first, then newest first. Deleting needs no confirmation. */
 export function DormPhotoList({ dormId }: DormPhotoListProps) {
   const { t } = useTranslation();
   const [preview, setPreview] = useState<UIImagePreviewState | null>(null);
@@ -29,6 +35,8 @@ export function DormPhotoList({ dormId }: DormPhotoListProps) {
     isPending: isDeleting,
     variables: deletingId,
   } = useDeleteDormPhoto();
+  const { mutateAsync: setCover, isPending: isSetting } = useSetDormPhotoCover();
+  const { mutateAsync: unsetCover, isPending: isUnsetting } = useUnsetDormPhotoCover();
   const photos = data?.pages.flatMap((page) => page.items ?? []) ?? [];
 
   async function remove(id: string) {
@@ -37,6 +45,16 @@ export function DormPhotoList({ dormId }: DormPhotoListProps) {
       toast.success(t('moderation.dormPhotoDeleted'));
     } catch (error) {
       toast.error(moderationErrorMessage(error, t('moderation.deleteDormPhoto'), t));
+    }
+  }
+
+  async function toggleCover(id: string, isCover: boolean) {
+    const action = t(isCover ? 'moderation.unsetDormCover' : 'moderation.setDormCover');
+    try {
+      await (isCover ? unsetCover(id) : setCover(id));
+      toast.success(t(isCover ? 'moderation.dormCoverUnset' : 'moderation.dormCoverSet'));
+    } catch (error) {
+      toast.error(moderationErrorMessage(error, action, t));
     }
   }
 
@@ -90,6 +108,27 @@ export function DormPhotoList({ dormId }: DormPhotoListProps) {
                 className="aspect-square w-full bg-white-5 object-cover"
               />
             </button>
+            {/* Filled while a moderator's choice; without one the newest photo is the cover. */}
+            <UITooltip
+              content={t(photo.isCover ? 'moderation.unsetDormCover' : 'moderation.setDormCover')}
+            >
+              <UIButton
+                size="icon"
+                bg="secondary"
+                aria-label={t(
+                  photo.isCover ? 'moderation.unsetDormCover' : 'moderation.setDormCover',
+                )}
+                aria-pressed={photo.isCover}
+                className="absolute top-2 left-2 bg-surface"
+                disabled={isSetting || isUnsetting}
+                onClick={() => void toggleCover(photo.id, photo.isCover)}
+              >
+                <Star
+                  className={cn('size-4', photo.isCover && 'fill-amber text-amber')}
+                  aria-hidden="true"
+                />
+              </UIButton>
+            </UITooltip>
             <UITooltip content={t('moderation.deleteDormPhoto')}>
               <UIButton
                 size="icon"

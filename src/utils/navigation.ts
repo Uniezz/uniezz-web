@@ -8,18 +8,42 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { type NavGroup, type NavItem } from '@/@types';
+import { type NavGroup, type NavItem, type WithRoles } from '@/@types';
+import { can } from './roles';
 
-// The web is for moderators and admins only; students use the mobile app.
+// The web is for staff only; students use the mobile app. Each tool needs one of its permissions.
 const MODERATION_NAV: NavItem[] = [
-  { to: '/moderation', labelKey: 'moderation.reports', leftIcon: Flag, exact: true },
-  { to: '/moderation/dorms', labelKey: 'moderation.dorms', leftIcon: Building2 },
-];
-
-const ADMIN_NAV: NavItem[] = [
-  { to: '/moderation/moderators', labelKey: 'moderation.moderators', leftIcon: ShieldCheck },
-  { to: '/moderation/log', labelKey: 'moderation.log', leftIcon: ScrollText },
-  { to: '/moderation/challenges', labelKey: 'moderation.challenges', leftIcon: Trophy },
+  {
+    to: '/moderation',
+    labelKey: 'moderation.reports',
+    leftIcon: Flag,
+    exact: true,
+    permissions: ['reports', 'verifications', 'images', 'housing', 'faq'],
+  },
+  {
+    to: '/moderation/dorms',
+    labelKey: 'moderation.dorms',
+    leftIcon: Building2,
+    permissions: ['housing'],
+  },
+  {
+    to: '/moderation/roles',
+    labelKey: 'roles.title',
+    leftIcon: ShieldCheck,
+    permissions: ['roles'],
+  },
+  {
+    to: '/moderation/log',
+    labelKey: 'moderation.log',
+    leftIcon: ScrollText,
+    permissions: ['audit'],
+  },
+  {
+    to: '/moderation/challenges',
+    labelKey: 'moderation.challenges',
+    leftIcon: Trophy,
+    permissions: ['rewards'],
+  },
 ];
 
 const STUDENTS_NAV: NavItem = {
@@ -32,13 +56,15 @@ const FEED_NAV: NavItem = { to: '/feed', labelKey: 'feed.title', leftIcon: Newsp
 
 const CHAT_NAV: NavItem = { to: '/chat', labelKey: 'chat.title', leftIcon: MessageCircle };
 
-/** The moderation tools a moderator gets; an admin also gets the admin-only ones. */
-export const moderationNav = (admin: boolean) =>
-  admin ? [...MODERATION_NAV, ...ADMIN_NAV] : MODERATION_NAV;
+/** The moderation tools the profile's role allows. */
+export const moderationNav = (profile: WithRoles) =>
+  MODERATION_NAV.filter(({ permissions = [] }) =>
+    permissions.some((permission) => can(profile, permission)),
+  );
 
 /** `chatEnabled`: the `chat` feature flag. */
-export const getNavigationGroups = (admin: boolean, chatEnabled: boolean): NavGroup[] => [
-  { items: moderationNav(admin) },
+export const getNavigationGroups = (profile: WithRoles, chatEnabled: boolean): NavGroup[] => [
+  { items: moderationNav(profile) },
   {
     section: 'people',
     items: chatEnabled ? [FEED_NAV, CHAT_NAV, STUDENTS_NAV] : [FEED_NAV, STUDENTS_NAV],

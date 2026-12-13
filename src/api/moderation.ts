@@ -70,19 +70,6 @@ export async function getModerationActions(cursor?: string) {
   return data!;
 }
 
-export async function getModerators(cursor?: string) {
-  const { data } = await api.GET('/moderation/moderators', { params: { query: { cursor } } });
-  return data!;
-}
-
-export async function grantModerator(id: string) {
-  await api.PUT('/moderation/moderators/{id}', { params: { path: { id } } });
-}
-
-export async function revokeModerator(id: string) {
-  await api.DELETE('/moderation/moderators/{id}', { params: { path: { id } } });
-}
-
 export async function getUnreviewedImages(cursor?: string) {
   const { data } = await api.GET('/media/images', { params: { query: { cursor } } });
   return data!;

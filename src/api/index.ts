@@ -15,5 +15,6 @@ export * from './finishLogin';
 export * from './invites';
 export * from './rewards';
 export * from './moderation';
+export * from './roles';
 export * from './notifications';
 export * from './housing';

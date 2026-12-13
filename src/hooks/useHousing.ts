@@ -11,6 +11,8 @@ import {
   getPendingDormPhotos,
   importDormFromGoogle,
   replaceDorm,
+  setDormPhotoCover,
+  unsetDormPhotoCover,
 } from '@/api';
 import i18n from '@/i18n';
 
@@ -138,6 +140,33 @@ export function useDeleteGoogleReview() {
     mutationFn: deleteGoogleReview,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['housing', 'google-reviews'] });
+    },
+  });
+}
+
+// The cover comes first in the dorm's photos and becomes its coverUrl.
+export function useSetDormPhotoCover() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { analyticsAction: 'dorm_cover_set', progress: () => i18n.t('progress.dormCoverSet') },
+    mutationFn: setDormPhotoCover,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing'] });
+    },
+  });
+}
+
+// The cover goes back to the newest approved photo.
+export function useUnsetDormPhotoCover() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'dorm_cover_unset',
+      progress: () => i18n.t('progress.dormCoverUnset'),
+    },
+    mutationFn: unsetDormPhotoCover,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['housing'] });
     },
   });
 }

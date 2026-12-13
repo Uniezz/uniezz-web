@@ -11,6 +11,7 @@ export const sampleProfile: components['schemas']['Profile'] = {
   language: 'pl',
   universityId: 'umcs',
   verified: true,
+  permissions: [],
   bio: null,
   coins: 0,
   email: null,

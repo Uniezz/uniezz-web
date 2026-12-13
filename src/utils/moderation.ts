@@ -20,8 +20,20 @@ export const reportGround = (reason: QueuedReport['reason']): ModerationGround |
   reason === 'inappropriate' ? undefined : reason;
 
 /** What a failed moderation action tells the moderator: handled elsewhere, not allowed, or what failed. */
+// Conflicts the backend names, which would otherwise read as "already handled".
+const errorCodeLabels = {
+  verified_by_university: 'moderation.verifiedByUniversity',
+  last_admin: 'roles.lastAdmin',
+  role_in_use: 'roles.roleInUse',
+  role_built_in: 'roles.roleBuiltIn',
+  role_name_taken: 'roles.roleNameTaken',
+} as const;
+
 export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
-  if (apiErrorCode(error) === 'verified_by_university') return t('moderation.verifiedByUniversity');
+  const code = apiErrorCode(error);
+  if (code && Object.hasOwn(errorCodeLabels, code)) {
+    return t(errorCodeLabels[code as keyof typeof errorCodeLabels]);
+  }
   const status = error instanceof Error && 'status' in error ? error.status : undefined;
   if (status === 404 || status === 409) return t('moderation.alreadyHandled');
   if (status === 403) return t('moderation.noPermission');

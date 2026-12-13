@@ -1,6 +1,6 @@
 import { useFeatureFlagEnabled } from '@posthog/react';
 import { useNavigate } from '@tanstack/react-router';
-import { Mars, MessageCircle, ShieldPlus, Venus } from 'lucide-react';
+import { Mars, MessageCircle, Venus } from 'lucide-react';
 import { BlockStudentButton } from '@/components/features/connections';
 import { useTranslation } from 'react-i18next';
 import type { PublicProfileProps } from '@/@types';
@@ -15,12 +15,8 @@ import {
   UIWordmark,
 } from '@/ui/components';
 import { ReportButton } from '@/components/features/reports';
-import {
-  BanButton,
-  GrantModeratorButton,
-  RevokeVerificationButton,
-} from '@/components/features/moderation';
-import { authorName, isAdmin, isStaff, profileUrl } from '@/utils';
+import { BanButton, RevokeVerificationButton } from '@/components/features/moderation';
+import { authorName, can, profileUrl } from '@/utils';
 import { cn } from '@/ui/cn';
 import { FollowButton } from './FollowButton';
 import { ProfileFollows } from './ProfileFollows';
@@ -78,9 +74,8 @@ export function PublicProfile({ profile }: PublicProfileProps) {
           {me && !isMe && (
             <div className="absolute right-3 bottom-3 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md">
               <ReportButton targetType="user" targetId={profile.id} danger />
-              {isStaff(me) && <BanButton userId={profile.id} inline />}
-              {isStaff(me) && <RevokeVerificationButton userId={profile.id} />}
-              {isAdmin(me) && <GrantModeratorButton userId={profile.id} icon={ShieldPlus} inline />}
+              {can(me, 'bans') && <BanButton userId={profile.id} inline />}
+              {can(me, 'verifications') && <RevokeVerificationButton userId={profile.id} />}
               <BlockStudentButton
                 studentId={profile.id}
                 onBlocked={() =>

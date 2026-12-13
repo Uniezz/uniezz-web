@@ -1,22 +1,23 @@
 import { useState } from 'react';
-import { ShieldCheck, UserPlus } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import type { RoleMemberSearchProps } from '@/@types';
 import { StudentSearchResults } from '@/components/features/connections';
-import { useModerators } from '@/hooks';
+import { useRoleMembers } from '@/hooks';
 import { UISearch } from '@/ui/components';
-import { GrantModeratorButton } from './GrantModeratorButton';
+import { AssignRoleButton } from './AssignRoleButton';
 
-/** The all-students search, submitted with Enter like the exams search, with the grant action on students who aren't moderators yet. */
-export function ModeratorSearch() {
+/** The all-students search, submitted with Enter like the exams search, with the assign action on students outside the role. */
+export function RoleMemberSearch({ role }: RoleMemberSearchProps) {
   const { t } = useTranslation();
   const form = useForm<{ search: string }>({ defaultValues: { search: '' } });
   const { search: text = '' } = useWatch({ control: form.control });
   // The submitted search; typing doesn't fetch until then, as on the exams page.
   const [query, setQuery] = useState('');
-  const { data: moderatorPages } = useModerators();
-  const moderatorIds = new Set(
-    moderatorPages?.pages.flatMap((page) => page.items ?? []).map(({ userId }) => userId),
+  const { data: memberPages } = useRoleMembers(role.id);
+  const memberIds = new Set(
+    memberPages?.pages.flatMap((page) => page.items ?? []).map(({ userId }) => userId),
   );
 
   return (
@@ -41,17 +42,17 @@ export function ModeratorSearch() {
           search={query}
           name={query}
           action={(student) =>
-            moderatorIds.has(student.id) ? (
+            memberIds.has(student.id) ? (
               <span
                 role="img"
-                aria-label={t('moderation.alreadyModerator')}
-                title={t('moderation.alreadyModerator')}
+                aria-label={t('roles.alreadyMember')}
+                title={t('roles.alreadyMember')}
                 className="flex size-9.5 shrink-0 items-center justify-center text-secondary"
               >
-                <ShieldCheck className="size-5" aria-hidden="true" />
+                <Check className="size-5" aria-hidden="true" />
               </span>
             ) : (
-              <GrantModeratorButton userId={student.id} icon={UserPlus} />
+              <AssignRoleButton role={role} userId={student.id} />
             )
           }
         />

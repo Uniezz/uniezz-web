@@ -12,3 +12,4 @@ export * from './rewards';
 export * from './moderation';
 export * from './notifications';
 export * from './housing';
+export * from './roles';

@@ -30,6 +30,7 @@ export * from './useUploadImage';
 export * from './useUploadPostImages';
 export * from './useRewards';
 export * from './useModeration';
+export * from './useRoles';
 export * from './useNotifications';
 export * from './useLeaveWhenGone';
 export * from './useEndReached';

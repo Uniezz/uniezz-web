@@ -75,6 +75,8 @@ export const apiMiddleware: Middleware = {
               '/profile/onboarding',
               '/media/images/{id}/review',
               '/moderation/verifications/{id}/decision',
+              '/auth/roles/{id}/members/{userId}',
+              '/housing/photos/{id}/cover',
               '/profiles/{id}/follow',
             ].includes(schemaPath)) ||
           (request.method === 'POST' &&
@@ -128,6 +130,9 @@ export const apiMiddleware: Middleware = {
               '/housing/photos/{id}',
               '/housing/google-reviews/{id}',
               '/moderation/users/{id}/verification',
+              '/auth/roles/{id}',
+              '/auth/roles/{id}/members/{userId}',
+              '/housing/photos/{id}/cover',
             ].includes(schemaPath));
         if (!allowsNoContent) {
           throw apiError(`${request.method} ${schemaPath}`, response);

@@ -44,6 +44,14 @@ export async function approveDormPhoto(id: string) {
   await api.PUT('/housing/photos/{id}/approval', { params: { path: { id } } });
 }
 
+export async function setDormPhotoCover(id: string) {
+  await api.PUT('/housing/photos/{id}/cover', { params: { path: { id } } });
+}
+
+export async function unsetDormPhotoCover(id: string) {
+  await api.DELETE('/housing/photos/{id}/cover', { params: { path: { id } } });
+}
+
 export async function deleteDormPhoto(id: string) {
   await api.DELETE('/housing/photos/{id}', { params: { path: { id } } });
 }

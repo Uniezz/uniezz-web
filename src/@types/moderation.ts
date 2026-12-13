@@ -5,7 +5,6 @@ import type { ChallengeFormSchema } from './rewards';
 import type { components, operations } from './schema';
 
 export type QueuedReport = components['schemas']['QueuedReport'];
-export type Moderator = components['schemas']['Moderator'];
 
 /** The ground of a removal or ban, named in the statement of reasons the student is emailed. */
 export type ModerationGround = operations['removePost']['parameters']['query']['reason'];
@@ -81,8 +80,6 @@ export type DecideVerificationInput = {
   id: string;
 } & components['schemas']['DecideVerificationInputBody'];
 
-export type GrantModeratorButtonProps = { userId: string; icon?: LucideIcon; inline?: boolean };
-
 export type ReportDecision = components['schemas']['UpdateReportInputBody']['status'];
 export type ReportDecisionInput = { id: string; status: ReportDecision };
 
@@ -100,4 +97,4 @@ export type RemoveContentInput = { type: RemovableTarget; id: string } & Moderat
 export type BanUserInput = { id: string } & ModerationDecision;
 
 /** Anything carrying staff roles, such as the signed-in profile while it loads. */
-export type WithRoles = { roles: string[] | null } | undefined;
+export type WithRoles = { roles: string[] | null; permissions?: string[] | null } | undefined;
