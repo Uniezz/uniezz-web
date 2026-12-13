@@ -31,7 +31,7 @@ export function RoleAdmin() {
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-2 gap-6">
-      <section className="flex min-h-0 flex-col gap-4">
+      <section className="flex min-h-0 min-w-0 flex-col gap-4">
         <div className="flex shrink-0 items-center justify-between gap-4">
           <h2 className="text-section font-semibold">{t('roles.title')}</h2>
           <UIButton size="sm" bg="secondary" onClick={() => setEditing(null)}>
@@ -121,7 +121,7 @@ export function RoleAdmin() {
           />
         )}
       </section>
-      <section className="flex min-h-0 flex-col gap-4">
+      <section className="flex min-h-0 min-w-0 flex-col gap-4">
         {selected && <RoleMembers key={selected.id} role={selected} />}
       </section>
       <RoleFormDialog
