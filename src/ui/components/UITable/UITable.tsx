@@ -247,7 +247,7 @@ export function UITable<T>({
         style={height === undefined ? undefined : { height }}
       >
         <table
-          className={cn('border-collapse', sized ? 'w-max' : undefined)}
+          className={cn('border-collapse', sized ? 'w-max' : 'w-full')}
           style={{
             tableLayout: 'fixed',
             minWidth: `max(100%, ${minTableWidth}px)`,
