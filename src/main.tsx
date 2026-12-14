@@ -156,21 +156,23 @@ posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   opt_out_capturing_by_default: import.meta.env.DEV,
 });
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <PostHogProvider client={posthog}>
-      <QueryClientProvider client={queryClient}>
-        <SkulletProvider
-          mode="dark"
-          theme={{
-            dark: { base: 'rgb(255 255 255 / 0.2)', highlight: 'rgb(255 255 255 / 0.3)' },
-            animation: 'pulse',
-            radius: '0.375rem',
-          }}
-        >
-          <RouterProvider router={router} />
-        </SkulletProvider>
-      </QueryClientProvider>
-    </PostHogProvider>
-  </StrictMode>,
-);
+// Leaving for the store: rendering would start requests the navigation aborts, and their error flashes first.
+if (!appStore)
+  createRoot(rootElement).render(
+    <StrictMode>
+      <PostHogProvider client={posthog}>
+        <QueryClientProvider client={queryClient}>
+          <SkulletProvider
+            mode="dark"
+            theme={{
+              dark: { base: 'rgb(255 255 255 / 0.2)', highlight: 'rgb(255 255 255 / 0.3)' },
+              animation: 'pulse',
+              radius: '0.375rem',
+            }}
+          >
+            <RouterProvider router={router} />
+          </SkulletProvider>
+        </QueryClientProvider>
+      </PostHogProvider>
+    </StrictMode>,
+  );
