@@ -13,6 +13,7 @@ type Sender = {
   id: string;
   firstName: string | null;
   lastName: string | null;
+  username: string | null;
   avatarUrl: string | null;
   roles: string[] | null;
   roleName: string | null;
@@ -178,6 +179,7 @@ export function createPendingMessage(
       id: me?.id ?? null,
       firstName: me?.firstName ?? null,
       lastName: me?.lastName ?? null,
+      username: me?.username ?? null,
       avatarUrl: me?.avatarUrl ?? null,
       roles: me?.roles ?? null,
       roleName: me?.roleName ?? null,

@@ -4,6 +4,7 @@ export const sampleProfile: components['schemas']['Profile'] = {
   id: 'skeleton',
   firstName: 'Student',
   lastName: 'Name',
+  username: null,
   avatarUrl: null,
   bannerUrl: null,
   songUrl: null,

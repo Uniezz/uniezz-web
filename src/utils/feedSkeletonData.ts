@@ -10,6 +10,7 @@ export const samplePost: FeedPost = {
     id: 'skeleton',
     firstName: 'Student',
     lastName: 'Name',
+    username: null,
     avatarUrl: null,
     roles: null,
     roleName: null,
