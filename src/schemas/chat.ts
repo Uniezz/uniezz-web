@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { MediaContentType } from '@/@types';
 
 export const groupSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -12,18 +13,93 @@ export type GroupSchema = z.infer<typeof groupSchema>;
 
 const MB = 1024 * 1024;
 export const MAX_CHAT_ATTACHMENTS = 5;
+export const MAX_CHAT_FILE_BYTES = 20 * MB;
+export const MAX_CHAT_IMAGE_BYTES = MAX_CHAT_FILE_BYTES;
+export const MAX_CHAT_FILE_NAME_LENGTH = 255;
 
-const chatImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+const chatImageTypes = ['image/jpeg', 'image/png', 'image/webp'] as const;
+const chatFileTypes = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'text/plain',
+  'text/markdown',
+  'application/zip',
+] as const satisfies readonly MediaContentType[];
 
-export const chatAttachmentAccept = chatImageTypes.join(',');
+const chatFileExtensions = [
+  '.pdf',
+  '.doc',
+  '.docx',
+  '.xls',
+  '.xlsx',
+  '.ppt',
+  '.pptx',
+  '.txt',
+  '.md',
+  '.markdown',
+  '.zip',
+] as const;
 
-export const isChatImage = (file: { type: string }) => chatImageTypes.includes(file.type);
+export const chatImageAccept = chatImageTypes.join(',');
+export const chatAttachmentAccept = [
+  ...chatImageTypes,
+  ...chatFileTypes,
+  ...chatFileExtensions,
+].join(',');
 
-// The chat backend accepts images only, up to 10 MB each; a bigger photo is compressed before upload.
-export const chatAttachmentSchema = z
-  .instanceof(File)
-  .refine(isChatImage)
-  .refine((file) => file.size > 0 && file.size <= 25 * MB);
+const normalizeMimeType = (type: string) => type.split(';', 1)[0].trim().toLowerCase();
+
+export const isChatImage = (file: { type: string }) =>
+  (chatImageTypes as readonly string[]).includes(normalizeMimeType(file.type));
+
+/** Maps browser MIME quirks (such as `;charset=utf-8`, empty `.md` type, or `x-zip-compressed`) to an API MIME type. */
+export function resolveChatFileContentType(
+  file: Pick<File, 'name' | 'type'>,
+): MediaContentType | undefined {
+  const mimeType = normalizeMimeType(file.type);
+  if ((chatFileTypes as readonly string[]).includes(mimeType)) {
+    return mimeType as MediaContentType;
+  }
+  const lowerName = file.name.toLowerCase();
+  if (
+    (mimeType === '' || mimeType === 'text/x-markdown') &&
+    (lowerName.endsWith('.md') || lowerName.endsWith('.markdown'))
+  ) {
+    return 'text/markdown';
+  }
+  if (mimeType === '' && lowerName.endsWith('.txt')) {
+    return 'text/plain';
+  }
+  if (
+    (mimeType === '' ||
+      mimeType === 'application/x-zip-compressed' ||
+      mimeType === 'multipart/x-zip') &&
+    lowerName.endsWith('.zip')
+  ) {
+    return 'application/zip';
+  }
+  return undefined;
+}
+
+// Any single chat attachment must be at most 20 MiB (images are also compressed up to 10 MiB before upload).
+export const chatAttachmentSchema = z.instanceof(File).refine((file) => {
+  if (isChatImage(file)) {
+    return file.size > 0 && file.size <= MAX_CHAT_IMAGE_BYTES;
+  }
+  const fileName = file.name.trim();
+  return (
+    Boolean(resolveChatFileContentType(file)) &&
+    file.size > 0 &&
+    file.size <= MAX_CHAT_FILE_BYTES &&
+    fileName.length > 0 &&
+    fileName.length <= MAX_CHAT_FILE_NAME_LENGTH
+  );
+});
 
 /** Renaming a group in its settings, as the app's renameGroupSchema. */
 export const renameGroupSchema = z.object({ groupName: z.string().trim().min(1).max(80) });

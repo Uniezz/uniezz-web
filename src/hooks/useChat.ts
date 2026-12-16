@@ -705,6 +705,7 @@ export function useRefreshChatPhotos() {
           })),
         },
     );
+    return fresh;
   };
 }
 

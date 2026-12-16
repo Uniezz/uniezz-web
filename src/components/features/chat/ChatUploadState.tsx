@@ -36,14 +36,16 @@ export function ChatUploadBar({
   );
 }
 
-/** Over a draft image: the bar while it uploads, or a red frame with Retry when it failed. */
+/** Over a draft attachment: the bar while it uploads, or a red frame with Retry when it failed. */
 export function ChatUploadState({
   state,
   progress,
+  isImage = true,
   onRetry,
 }: {
   state: ChatDraftAttachment['state'];
   progress?: number;
+  isImage?: boolean;
   onRetry: () => void;
 }) {
   const { t } = useTranslation();
@@ -59,7 +61,7 @@ export function ChatUploadState({
         )}
       >
         <ChatUploadBar
-          label={t('progress.imageUpload')}
+          label={t(isImage ? 'progress.imageUpload' : 'progress.fileUpload')}
           progress={percent}
           className="bg-white-40"
         />

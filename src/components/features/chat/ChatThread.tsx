@@ -61,7 +61,7 @@ export function ChatThread({
   }, [id, unreadCount, lastSeq, markRead]);
   return (
     // On a phone, the thread covers the page and its bottom tabs, as a pushed screen does in the app.
-    <UIPanel className="flex h-full min-h-0 flex-col p-0">
+    <UIPanel className="flex h-full min-h-0 min-w-0 flex-col p-0">
       {/* the open search floats under the header, over the messages */}
       <div className="relative">
         <ChatHeader
@@ -100,7 +100,7 @@ export function ChatThread({
         )}
       </div>
       <ChatOfflineBanner />
-      <div className="grid min-h-0 min-w-0 flex-1 grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
+      <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)_auto] overflow-hidden">
         <div className="min-h-0 overflow-hidden">
           <ChatHighlight.Provider value={search.query}>
             <ChatThreadActionsContext.Provider value={threadActions}>

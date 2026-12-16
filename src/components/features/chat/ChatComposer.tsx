@@ -7,7 +7,7 @@ import {
   toast,
 } from '@/utils';
 import { onlineManager } from '@tanstack/react-query';
-import { CalendarDays, Image, ListChecks, Paperclip, Send } from 'lucide-react';
+import { CalendarDays, FileText, Image, ListChecks, Paperclip, Send } from 'lucide-react';
 import {
   type ChangeEvent,
   type FormEvent,
@@ -25,6 +25,7 @@ import { UIButton, UIEmojiPicker, UIMenu } from '@/ui/components';
 import {
   MAX_CHAT_ATTACHMENTS,
   chatAttachmentAccept,
+  chatImageAccept,
   isChatImage,
   textFormSchema,
   type TextFormSchema,
@@ -70,6 +71,7 @@ export function ChatComposer({
     mode: 'onChange',
   });
   const [isMultiline, setIsMultiline] = useState(() => getChatDraft(conversationId).includes('\n'));
+  const photoInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const { attachments, isReady, add, remove, retry, send } = useSendDraft(conversationId, {
     get: () => getValues('text'),
@@ -164,14 +166,18 @@ export function ChatComposer({
   const [choice, setChoice] = useState<'poll' | 'event' | null>(null);
   const attachOptions = [
     ...(attachments.length < MAX_CHAT_ATTACHMENTS
-      ? [{ value: 'photo', label: t('chat.photo'), Icon: Image }]
+      ? [
+          { value: 'photo', label: t('chat.photo'), Icon: Image },
+          { value: 'file', label: t('chat.file'), Icon: FileText },
+        ]
       : []),
     { value: 'poll', label: t('chat.poll'), Icon: ListChecks },
     ...(isGroup ? [{ value: 'event', label: t('chat.event'), Icon: CalendarDays }] : []),
   ];
   function handleAttach(value: string) {
     closeAttach();
-    if (value === 'photo') fileInput.current?.click();
+    if (value === 'photo') photoInput.current?.click();
+    if (value === 'file') fileInput.current?.click();
     if (value === 'poll' || value === 'event') setChoice(value);
   }
   const handleChoiceSent = () => {
@@ -203,7 +209,7 @@ export function ChatComposer({
     <>
       <form
         className={cn(
-          'mx-5 mb-5 border border-white-10 bg-white-5',
+          'mx-5 mb-5 min-w-0 border border-white-10 bg-white-5',
           isMultiline || attachments.length > 0 || reply || editing
             ? 'rounded-2xl'
             : 'rounded-full',
@@ -238,7 +244,17 @@ export function ChatComposer({
             onRemove={remove}
           />
         )}
-        <div className="flex items-end gap-2 p-2 pl-4">
+        <div className="flex min-w-0 items-end gap-2 p-2 pl-4">
+          <input
+            ref={photoInput}
+            type="file"
+            multiple
+            accept={chatImageAccept}
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={handlePickFiles}
+          />
           <input
             ref={fileInput}
             type="file"

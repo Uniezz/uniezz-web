@@ -35,7 +35,7 @@ export function ChatReplyQuote({
           <span className={cn('truncate font-semibold', outgoing ? 'text-white' : 'text-sky')}>
             {name}
           </span>
-          <span className="truncate text-white-80">{body || t('chat.photo')}</span>
+          <span className="truncate text-white-80">{body || t('chat.attachment')}</span>
         </>
       ) : (
         <span className="text-white-60 italic">{t('chat.replyUnavailable')}</span>
