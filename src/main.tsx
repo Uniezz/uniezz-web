@@ -140,14 +140,15 @@ if (!rootElement) {
 posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   api_host: import.meta.env.VITE_POSTHOG_HOST,
   defaults: 'latest',
-  capture_pageview: 'history_change',
+  // leaving for the store, the automatic page view can come too late: it is sent below
+  capture_pageview: appStore ? false : 'history_change',
   capture_pageleave: true,
   disable_scroll_properties: false,
   autocapture: true,
   mask_all_text: true,
   mask_all_element_attributes: true,
   disable_session_recording: true,
-  // feature flags still load everywhere; events leave only from the landing and the legal pages
+  // feature flags still load everywhere; events leave only from the landing, the legal pages and /get
   before_send: [
     (event) => (isTrackedPage(history.state, location.pathname) ? event : null),
     sanitizeAnalyticsEvent,
@@ -155,6 +156,10 @@ posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
   // dev sends nothing; init still runs so feature flags resolve
   opt_out_capturing_by_default: import.meta.env.DEV,
 });
+
+// A beacon outlives the page, so every /get scan is counted with its utm_* before the store opens.
+if (appStore)
+  posthog.capture('$pageview', undefined, { send_instantly: true, transport: 'sendBeacon' });
 
 // Leaving for the store: rendering would start requests the navigation aborts, and their error flashes first.
 if (!appStore)

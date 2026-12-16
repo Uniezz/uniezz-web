@@ -30,8 +30,8 @@ function safeUrl(value: string): string {
   }
 }
 
-// The landing and the legal pages; the staff pages send nothing.
-const TRACKED_PATH = /^\/(privacy|terms|child-safety)?\/?$/;
+// The landing, the legal pages and the ads' and flyers' /get link; the staff pages send nothing.
+const TRACKED_PATH = /^\/(privacy|terms|child-safety|get)?\/?$/;
 
 /**
  * The page's real path. A masked page shows `/` in the address bar; TanStack Router keeps its real
