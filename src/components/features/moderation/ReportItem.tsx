@@ -140,7 +140,7 @@ export function ReportItem({ report }: ReportItemProps) {
           {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
           {photos > 0 && (
             <p className="text-detail text-secondary">
-              {t('chat.photo')} × {photos}
+              {t('chat.attachment')} × {photos}
             </p>
           )}
           <UITags tags={tags} />

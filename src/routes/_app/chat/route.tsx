@@ -54,7 +54,7 @@ function ChatPage() {
         onNewGroup={() => void navigate({ to: '/chat/new-group' })}
         onOpen={openConversation}
       />
-      <div className={`${showList ? '' : ''} min-h-0`}>
+      <div className="min-h-0 min-w-0">
         <Outlet />
       </div>
     </div>

@@ -1,5 +1,12 @@
 import type { MediaContentType, MediaKind } from '@/@types';
-import { studyMaterialFileSchema } from '@/schemas';
+import {
+  MAX_CHAT_FILE_BYTES,
+  MAX_CHAT_FILE_NAME_LENGTH,
+  MAX_CHAT_IMAGE_BYTES,
+  isChatImage,
+  resolveChatFileContentType,
+  studyMaterialFileSchema,
+} from '@/schemas';
 import { compressImage } from '@/utils';
 import { api } from './client';
 
@@ -22,12 +29,39 @@ export async function uploadStudyMaterial(file: File) {
   return uploadFile(file, 'exam');
 }
 
-async function uploadFile(file: File, kind: MediaKind, onProgress?: UploadProgress) {
+export async function uploadChatAttachment(picked: File, onProgress?: UploadProgress) {
+  if (isChatImage(picked)) {
+    if (picked.size === 0 || picked.size > MAX_CHAT_IMAGE_BYTES) {
+      throw new Error('Invalid attachment');
+    }
+    return uploadImage(picked, 'chat', onProgress);
+  }
+  const contentType = resolveChatFileContentType(picked);
+  const fileName = picked.name.trim();
+  if (
+    !contentType ||
+    picked.size === 0 ||
+    picked.size > MAX_CHAT_FILE_BYTES ||
+    !fileName ||
+    fileName.length > MAX_CHAT_FILE_NAME_LENGTH
+  ) {
+    throw new Error('Invalid attachment');
+  }
+  return uploadFile(picked, 'chat', onProgress, { contentType, fileName });
+}
+
+async function uploadFile(
+  file: File,
+  kind: MediaKind,
+  onProgress?: UploadProgress,
+  options?: { contentType?: MediaContentType; fileName?: string },
+) {
   const { data } = await api.POST('/media/uploads', {
     body: {
       kind,
       size: file.size,
-      contentType: file.type as MediaContentType,
+      contentType: options?.contentType ?? (file.type as MediaContentType),
+      ...(options?.fileName ? { fileName: options.fileName } : {}),
     },
   });
   await putFile(data!.uploadUrl, data!.headers, file, onProgress);

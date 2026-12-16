@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { ChatEvent, ChatPoll } from '@/@types';
-import type { ChatMessage } from '@/@types';
+import type { TFunction } from 'i18next';
+import type { ChatAttachment, ChatEvent, ChatMessage, ChatPoll } from '@/@types';
 import {
   answeredEvent,
   chatMessageBodyVisible,
+  chatMessageText,
   chatReturnPathMatchesConversation,
   DRAFT_CHAT_ID,
+  isChatAttachmentImage,
+  isPhotoOnlyChatMessage,
   votedPoll,
 } from './chat';
 
@@ -49,4 +52,50 @@ test('chatReturnPathMatchesConversation reads chat return paths', () => {
   assert.equal(chatReturnPathMatchesConversation(from, 'other'), false);
   const draftFrom = `/chat?conversationId=${DRAFT_CHAT_ID}&userId=u1`;
   assert.equal(chatReturnPathMatchesConversation(draftFrom, DRAFT_CHAT_ID, 'u1'), true);
+});
+
+test('isChatAttachmentImage distinguishes images from other chat files', () => {
+  assert.equal(isChatAttachmentImage({ contentType: 'image/jpeg' }), true);
+  assert.equal(isChatAttachmentImage({ contentType: 'image/webp' }), true);
+  assert.equal(isChatAttachmentImage({ contentType: 'application/pdf' }), false);
+  assert.equal(isChatAttachmentImage({ contentType: 'text/plain' }), false);
+});
+
+test('isPhotoOnlyChatMessage is false when any non-image attachment is present', () => {
+  const image = { mediaId: '1', contentType: 'image/png' } as ChatAttachment;
+  const pdf = {
+    mediaId: '2',
+    contentType: 'application/pdf',
+    fileName: 'notes.pdf',
+  } as ChatAttachment;
+  const base = { body: null, deletedAt: null } as ChatMessage;
+
+  assert.equal(isPhotoOnlyChatMessage({ ...base, attachments: [image] }, 1), true);
+  assert.equal(isPhotoOnlyChatMessage({ ...base, attachments: [pdf] }, 0), false);
+  assert.equal(isPhotoOnlyChatMessage({ ...base, attachments: [image, pdf] }, 1), false);
+});
+
+test('chatMessageText formats previews for photos, single files, multiple files, and mixed attachments', () => {
+  const t = ((key: string) => key) as unknown as TFunction;
+  const image = { mediaId: '1', contentType: 'image/jpeg', fileName: null } as ChatAttachment;
+  const pdf = {
+    mediaId: '2',
+    contentType: 'application/pdf',
+    fileName: 'Lecture 3.pdf',
+  } as ChatAttachment;
+  const zip = {
+    mediaId: '3',
+    contentType: 'application/zip',
+    fileName: 'notes.zip',
+  } as ChatAttachment;
+  const base = { kind: 'text', body: null, deletedAt: null } as ChatMessage;
+
+  assert.equal(chatMessageText({ ...base, attachments: [image] }, t), 'chat.photo');
+  assert.equal(chatMessageText({ ...base, attachments: [pdf] }, t), 'Lecture 3.pdf');
+  assert.equal(chatMessageText({ ...base, attachments: [pdf, zip] }, t), 'chat.file');
+  assert.equal(chatMessageText({ ...base, attachments: [image, pdf] }, t), 'chat.attachment');
+  assert.equal(
+    chatMessageText({ ...base, body: 'See attached', attachments: [pdf] }, t),
+    'See attached',
+  );
 });

@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import type {
+  ChatAttachment,
   ChatConversation,
   ChatDraftAttachment,
   ChatEvent,
@@ -228,7 +229,13 @@ export function chatMessageText(
   if (message.event) return t('chat.eventPreview', { title: message.event.title });
   if (message.location) return t(message.location.live ? 'chat.liveLocation' : 'chat.location');
   if (message.kind !== 'system') {
-    return message.body || (message.attachments?.length ? t('chat.photo') : '');
+    if (message.body) return message.body;
+    const attachments = message.attachments ?? [];
+    if (!attachments.length) return '';
+    const files = attachments.filter((attachment) => !isChatAttachmentImage(attachment));
+    if (!files.length) return t('chat.photo');
+    if (files.length === 1 && attachments.length === 1) return files[0].fileName || t('chat.file');
+    return files.length === attachments.length ? t('chat.file') : t('chat.attachment');
   }
   const { event, params } = message.payload as {
     event?: unknown;
@@ -293,9 +300,14 @@ export const chatMessageBodyVisible = (message: ChatMessage) =>
   !message.location &&
   !shownChatCard(message);
 
+/** Whether a chat attachment is an image (rendered in the photo grid rather than as a file chip). */
+export const isChatAttachmentImage = (attachment: Pick<ChatAttachment, 'contentType'>) =>
+  attachment.contentType.startsWith('image/');
+
 /** A message that is only photos (and maybe reactions or a time row under them). */
 export const isPhotoOnlyChatMessage = (message: ChatMessage, imageCount: number) =>
   imageCount > 0 &&
+  !(message.attachments ?? []).some((attachment) => !isChatAttachmentImage(attachment)) &&
   !message.deletedAt &&
   !chatMessageBodyVisible(message) &&
   !message.forward &&

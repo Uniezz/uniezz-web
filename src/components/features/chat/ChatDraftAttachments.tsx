@@ -22,40 +22,49 @@ export function ChatDraftAttachments({
   if (!drafts.length) return null;
   return (
     <ul
-      className="scrollbar-hidden flex gap-3 overflow-x-auto px-4 pt-3"
+      className="flex max-w-full min-w-0 gap-3 overflow-x-auto px-4 pt-3 pb-1 max-lg:scrollbar-hidden"
       aria-label={t('app.attachmentsToSend')}
     >
-      {drafts.map(({ id, file, url, state, progress }) => (
-        <li
-          key={id}
-          className={isChatImage(file) ? 'relative size-20 shrink-0' : 'relative w-52 shrink-0'}
-        >
-          {isChatImage(file) ? (
-            <button
+      {drafts.map(({ id, file, url, state, progress }) => {
+        const isImage = isChatImage(file);
+        return (
+          <li key={id} className={isImage ? 'relative size-20 shrink-0' : 'relative w-52 shrink-0'}>
+            {isImage ? (
+              <button
+                type="button"
+                aria-label={t('app.openImage')}
+                data-ph-capture-attribute-label="Open chat image preview"
+                className="size-full cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-blue"
+                onClick={() => onOpenImage(id)}
+              >
+                <img src={url} alt={file.name} className="size-full rounded-xl object-cover" />
+              </button>
+            ) : (
+              <ChatFileChip
+                name={file.name}
+                size={file.size}
+                className="h-full min-h-15 pr-8 pb-4"
+              />
+            )}
+            <ChatUploadState
+              state={state}
+              progress={progress}
+              isImage={isImage}
+              onRetry={() => onRetry(id)}
+            />
+            <UIButton
               type="button"
-              aria-label={t('app.openImage')}
-              data-ph-capture-attribute-label="Open chat image preview"
-              className="size-full cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-blue"
-              onClick={() => onOpenImage(id)}
+              size="icon"
+              bg="secondary"
+              aria-label={t('app.removeAttachment')}
+              className="absolute top-1 right-1 size-5 min-h-0 bg-surface p-0"
+              onClick={() => onRemove(id)}
             >
-              <img src={url} alt={file.name} className="size-full rounded-xl object-cover" />
-            </button>
-          ) : (
-            <ChatFileChip name={file.name} size={file.size} className="h-full pr-8" />
-          )}
-          <ChatUploadState state={state} progress={progress} onRetry={() => onRetry(id)} />
-          <UIButton
-            type="button"
-            size="icon"
-            bg="secondary"
-            aria-label={t('app.removeAttachment')}
-            className="absolute top-1 right-1 size-5 min-h-0 bg-surface p-0"
-            onClick={() => onRemove(id)}
-          >
-            <X size={12} aria-hidden="true" />
-          </UIButton>
-        </li>
-      ))}
+              <X size={12} aria-hidden="true" />
+            </UIButton>
+          </li>
+        );
+      })}
     </ul>
   );
 }

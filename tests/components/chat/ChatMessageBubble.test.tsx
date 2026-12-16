@@ -101,3 +101,43 @@ test('a group names the sender under the last incoming bubble of a run', () => {
   expect(hasPhoneSender({ isGroup: true, outgoing: true })).toBe(false);
   expect(hasPhoneSender({ isGroup: false })).toBe(false);
 });
+
+test('renders non-image file attachments as downloadable chips without photo-only mode', () => {
+  const pdf = {
+    mediaId: 'f1',
+    contentType: 'application/pdf',
+    fileName: 'Lecture 3.pdf',
+    size: 2048,
+    url: 'https://cdn.example/lecture.pdf',
+    expiresAt: '2026-12-31T00:00:00Z',
+  };
+  const image = {
+    mediaId: 'i1',
+    contentType: 'image/png',
+    fileName: null,
+    size: 1024,
+    url: 'https://cdn.example/photo.png',
+    expiresAt: '2026-12-31T00:00:00Z',
+  };
+
+  const fileOnlyHtml = render({
+    outgoing: true,
+    message: { ...pending, status: undefined, body: null, attachments: [pdf] },
+  });
+  expect(fileOnlyHtml).toContain('href="https://cdn.example/lecture.pdf"');
+  expect(fileOnlyHtml).toContain('download="Lecture 3.pdf"');
+  expect(fileOnlyHtml).toContain('Lecture 3.pdf');
+  expect(fileOnlyHtml).toContain('2 KB');
+  expect(fileOnlyHtml).toContain('text-white-80');
+  expect(fileOnlyHtml).not.toContain('!p-0');
+  expect(fileOnlyHtml).not.toContain('<img');
+
+  const mixedHtml = render({
+    outgoing: false,
+    message: { ...pending, status: undefined, body: null, attachments: [image, pdf] },
+  });
+  expect(mixedHtml).toContain('https://cdn.example/photo.png');
+  expect(mixedHtml).toContain('https://cdn.example/lecture.pdf');
+  expect(mixedHtml).toContain('text-secondary');
+  expect(mixedHtml).not.toContain('!p-0');
+});
