@@ -4,7 +4,7 @@ import { proxyApi } from './sessionProxy';
 
 const TOKEN = 'a'.repeat(43);
 
-async function forwardedAuthorization(path: string): Promise<string | null> {
+async function forwardedAuthorization(path: string, method = 'GET'): Promise<string | null> {
   let authorization: string | null = null;
   const realFetch = globalThis.fetch;
   globalThis.fetch = (async (input: Request) => {
@@ -14,7 +14,8 @@ async function forwardedAuthorization(path: string): Promise<string | null> {
   try {
     await proxyApi(
       new Request(`http://localhost/api${path}`, {
-        headers: { cookie: `uniezz-session=${TOKEN}` },
+        method,
+        headers: { cookie: `uniezz-session=${TOKEN}`, origin: 'http://localhost' },
       }),
       'https://backend.test',
       true,
@@ -32,4 +33,10 @@ test('the session goes to app and invite endpoints, not to sign-in endpoints', a
   assert.equal(await forwardedAuthorization('/auth/roles/1/members'), `Bearer ${TOKEN}`);
   assert.equal(await forwardedAuthorization('/auth/permissions'), `Bearer ${TOKEN}`);
   assert.equal(await forwardedAuthorization('/auth/otp/request'), null);
+});
+
+test('adding and editing a university sends the session; its sign-in list does not', async () => {
+  assert.equal(await forwardedAuthorization('/auth/universities', 'POST'), `Bearer ${TOKEN}`);
+  assert.equal(await forwardedAuthorization('/auth/universities/kul', 'PUT'), `Bearer ${TOKEN}`);
+  assert.equal(await forwardedAuthorization('/auth/universities'), null);
 });
