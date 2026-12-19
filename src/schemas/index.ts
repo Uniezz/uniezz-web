@@ -10,3 +10,4 @@ export * from './report';
 export * from './routeSearch';
 export * from './challenges';
 export * from './housing';
+export * from './universities';

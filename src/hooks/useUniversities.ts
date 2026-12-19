@@ -1,5 +1,6 @@
-import { getUniversities } from '@/api';
-import { useQuery } from '@tanstack/react-query';
+import { createUniversity, getUniversities, replaceUniversity } from '@/api';
+import i18n from '@/i18n';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useUniversities() {
   return useQuery({
@@ -15,5 +16,30 @@ export function useUniversitiesWithDocument() {
     queryKey: ['universities', 'withDocument'],
     queryFn: () => getUniversities(true),
     staleTime: 60 * 60 * 1000,
+  });
+}
+
+// Both lists start with ['universities'], so one invalidation refreshes them.
+export function useCreateUniversity() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'university_create',
+      progress: () => i18n.t('progress.universitySave'),
+    },
+    mutationFn: createUniversity,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['universities'] }),
+  });
+}
+
+export function useReplaceUniversity() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'university_update',
+      progress: () => i18n.t('progress.universitySave'),
+    },
+    mutationFn: replaceUniversity,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['universities'] }),
   });
 }

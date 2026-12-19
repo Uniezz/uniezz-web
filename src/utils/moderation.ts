@@ -27,6 +27,9 @@ const errorCodeLabels = {
   role_in_use: 'roles.roleInUse',
   role_built_in: 'roles.roleBuiltIn',
   role_name_taken: 'roles.roleNameTaken',
+  university_exists: 'moderation.universityExists',
+  domain_taken: 'moderation.domainTaken',
+  faculty_in_use: 'moderation.facultyInUse',
 } as const;
 
 export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
@@ -179,3 +182,10 @@ export function moderationActionLabel(type: string) {
 }
 
 export const MODERATION_NOTE_MAX_LENGTH = 500;
+
+// How a university's students log in, in the order the admin picks from.
+export const UNIVERSITY_AUTH_METHODS = [
+  { value: 'OTP', labelKey: 'moderation.authOtp' },
+  { value: 'USOS', labelKey: 'moderation.authUsos' },
+  { value: 'DOCUMENT', labelKey: 'moderation.authDocument' },
+] as const;

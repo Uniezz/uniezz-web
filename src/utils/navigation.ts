@@ -1,6 +1,7 @@
 import {
   Building2,
   Flag,
+  GraduationCap,
   MessageCircle,
   Newspaper,
   ScrollText,
@@ -25,6 +26,12 @@ const MODERATION_NAV: NavItem[] = [
     labelKey: 'moderation.dorms',
     leftIcon: Building2,
     permissions: ['housing'],
+  },
+  {
+    to: '/moderation/universities',
+    labelKey: 'moderation.universities',
+    leftIcon: GraduationCap,
+    permissions: ['universities'],
   },
   {
     to: '/moderation/roles',
