@@ -1,7 +1,7 @@
 import type { UniversityCreateBody, UniversityUpdateInput } from '@/@types/auth';
 import { api } from './client';
 
-/** DOCUMENT universities sign in with Google or Apple, which the web lacks, so only moderation lists them. */
+/** `includeDocument`: also DOCUMENT universities, whose students sign in with Google or Apple in the app only. */
 export async function getUniversities(includeDocument?: boolean) {
   const { data } = await api.GET('/auth/universities', {
     params: { query: { includeDocument } },

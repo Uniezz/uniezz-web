@@ -3,11 +3,7 @@ import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
 import type { QueuedVerification } from '@/@types';
-import {
-  useDecideVerification,
-  usePendingVerifications,
-  useUniversitiesWithDocument,
-} from '@/hooks';
+import { useDecideVerification, usePendingVerifications, useUniversities } from '@/hooks';
 import {
   UIButton,
   UIEmpty,
@@ -33,7 +29,7 @@ export function VerificationQueue() {
   const { data, isPending, isError, refetch, hasNextPage, isFetchingNextPage, fetchNextPage } =
     usePendingVerifications();
   const { mutateAsync: decide, isPending: isDeciding, variables } = useDecideVerification();
-  const { data: universities = [] } = useUniversitiesWithDocument();
+  const { data: universities = [] } = useUniversities();
   const requests = data?.pages.flatMap((page) => page.items ?? []) ?? [];
   const formatDate = dateFormatter(i18n.resolvedLanguage, {
     dateStyle: 'medium',

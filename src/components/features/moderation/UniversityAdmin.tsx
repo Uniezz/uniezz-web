@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 import type { University } from '@/@types/auth';
-import { useUniversitiesWithDocument } from '@/hooks';
+import { useUniversities } from '@/hooks';
 import { UIButton, UIEmpty, UIQueryError, UISkeleton, UIUniversityLogo } from '@/ui/components';
 import { UNIVERSITY_AUTH_METHODS } from '@/utils';
 import { UniversityFormDialog } from './UniversityFormDialog';
@@ -10,7 +10,7 @@ import { UniversityFormDialog } from './UniversityFormDialog';
 /** The universities students can log in to, DOCUMENT ones included, with add and edit. */
 export function UniversityAdmin() {
   const { t } = useTranslation();
-  const { data: universities = [], isPending, isError, refetch } = useUniversitiesWithDocument();
+  const { data: universities = [], isPending, isError, refetch } = useUniversities();
   // `null`: the dialog adds a new university.
   const [editing, setEditing] = useState<University | null | undefined>(undefined);
   const authLabel = (method: string) => {

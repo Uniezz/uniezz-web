@@ -2,19 +2,20 @@ import { createUniversity, getUniversities, replaceUniversity } from '@/api';
 import i18n from '@/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+// Every university, DOCUMENT ones included: their students use the app, and staff and the landing show them.
 export function useUniversities() {
   return useQuery({
     queryKey: ['universities'],
-    queryFn: () => getUniversities(),
+    queryFn: () => getUniversities(true),
     staleTime: 60 * 60 * 1000,
   });
 }
 
-// Moderation also sees students of DOCUMENT universities, which the sign-in list leaves out.
-export function useUniversitiesWithDocument() {
+// The sign-in page only: DOCUMENT universities sign in with Google or Apple, which the web lacks.
+export function useSignInUniversities() {
   return useQuery({
-    queryKey: ['universities', 'withDocument'],
-    queryFn: () => getUniversities(true),
+    queryKey: ['universities', 'signIn'],
+    queryFn: () => getUniversities(),
     staleTime: 60 * 60 * 1000,
   });
 }

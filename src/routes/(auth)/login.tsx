@@ -1,6 +1,6 @@
 import { captureAnalytics, getInviteCode, startUniversityLogin } from '@/utils';
 import { AuthPage } from '@/components';
-import { myProfileQueryOptions, useUniversities } from '@/hooks';
+import { myProfileQueryOptions, useSignInUniversities } from '@/hooks';
 import { UIButton, UIRow, UIText } from '@/ui/components';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
@@ -25,7 +25,7 @@ function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [selectedId, setSelectedId] = useState<string>();
-  const { data, isPending, isError, refetch } = useUniversities();
+  const { data, isPending, isError, refetch } = useSignInUniversities();
   const universities = data ?? [];
   const selectedUniversity = universities.find(({ id }) => id === selectedId) ?? universities[0];
 

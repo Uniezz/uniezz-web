@@ -3,15 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { DormFormInput, DormFormProps, DormFormSchema } from '@/@types';
-import { useUniversitiesWithDocument } from '@/hooks';
+import { useUniversities } from '@/hooks';
 import { dormFormValues, dormSchema } from '@/schemas';
 import { UIChip, UIField } from '@/ui/components';
 
 /** The dorm fields; the dialog mounts it on every opening, so it starts from that dorm's values. */
 export function DormForm({ id, dorm, onSubmit, onDirtyChange }: DormFormProps) {
   const { t } = useTranslation();
-  // a dorm can be near a DOCUMENT university too, which the sign-in list leaves out
-  const { data: universities = [] } = useUniversitiesWithDocument();
+  const { data: universities = [] } = useUniversities();
   const {
     register,
     control,
