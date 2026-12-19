@@ -72,6 +72,7 @@ export const UNIVERSITY_SHORT_NAMES: Record<string, string> = {
   pollub: 'Politechnika Lubelska',
   wspa: 'WSPA',
   wsei: 'WSEI',
+  answp: 'ANS WP',
 };
 
 /** A calendar day ("2004-05-17") in local time, so the day never shifts. */
