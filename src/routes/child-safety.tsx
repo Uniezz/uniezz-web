@@ -40,7 +40,8 @@ function ChildSafetyPage() {
             'Funkcje randkowe są dostępne wyłącznie dla osób pełnoletnich; osoby niepełnoletnie nie są w nich pokazywane.',
             'Do czasu przyjęcia prośby o wiadomość nadawca może wysłać tylko jedną wiadomość tekstową, bez linków i zdjęć.',
             'Lokalizację, ankiety i wydarzenia można wysyłać dopiero po przyjęciu prośby; lokalizacja na żywo działa najwyżej godzinę.',
-            'Do rozmowy grupowej można dodać tylko swoje połączenia lub osoby, które obserwujecie się nawzajem. Osobę obserwowaną wzajemnie można dodać tylko wtedy, gdy jej ustawienie „Kto może do mnie pisać” na to pozwala, a osoba pełnoletnia nie może w ten sposób dodać osoby niepełnoletniej.',
+            'Użytkownik może dodać do rozmowy grupowej tylko swoje połączenia lub osoby, które obserwujecie się nawzajem. Osobę obserwowaną wzajemnie można dodać tylko wtedy, gdy jej ustawienie „Kto może do mnie pisać” na to pozwala, a osoba pełnoletnia nie może w ten sposób dodać osoby niepełnoletniej.',
+            'uniezz automatycznie dodaje każdego studenta do rozmów grupowych wszystkich studentów uniezz, jego uczelni i jego kierunku. Każdy może je opuścić w dowolnym momencie i nie zostanie dodany ponownie, a wiadomości i członków tych grup można zgłosić i zablokować tak jak w innych rozmowach.',
             'Liczba próśb o wiadomość jest ograniczona, a jedna osoba może mieć naraz tylko kilka oczekujących próśb od nowych kont.',
             'Każdy może ustawić, kto może do niego pisać, zablokować innego użytkownika i zgłosić wiadomość, profil lub kartę.',
             'Moderatorzy przeglądają przesłane zdjęcia profilowe, banery i zdjęcia w postach oraz każdą zgłoszoną wiadomość, którą mogą usunąć.',
@@ -87,7 +88,8 @@ function ChildSafetyPage() {
             'Dating features are available only to adults; people under 18 are never shown in them.',
             'Until a message request is accepted, the sender can send only one text message, without links or photos.',
             'Locations, polls and events can be sent only after a request is accepted; a live location lasts at most one hour.',
-            'Only your connections or people you follow mutually can be added to a group conversation. A mutual follower can be added only if their “Who can message me” setting allows it, and an adult cannot add someone under 18 this way.',
+            'A user can add only their connections or people they follow mutually to a group conversation. A mutual follower can be added only if their “Who can message me” setting allows it, and an adult cannot add someone under 18 this way.',
+            'uniezz automatically adds every student to the group conversations for all uniezz students, their university and their programme. Anyone can leave them at any time and will not be added back, and messages and members in these groups can be reported and blocked as in any other conversation.',
             'Message requests are rate-limited, and one person can hold only a few pending requests from new accounts at a time.',
             'Everyone can choose who can message them, block another user, and report a message, profile or card.',
             'Moderators review uploaded profile photos, banners and photos in posts, and every reported message, which they can remove.',
@@ -116,7 +118,7 @@ function ChildSafetyPage() {
           : 'Public standards for uniezz that prohibit Child Sexual Abuse and Exploitation (CSAE).'
       }
       sections={sections}
-      updatedAt="2026-12-04"
+      updatedAt="2026-12-20"
     />
   );
 }

@@ -34,7 +34,7 @@ function TermsPage() {
         {
           title: '4. Treści użytkowników',
           paragraphs: [
-            'Zachowujesz prawa do treści, które publikujesz. Udzielasz uniezz niewyłącznej, bezpłatnej licencji na przechowywanie, wyświetlanie, formatowanie i rozpowszechnianie tych treści w zakresie potrzebnym do działania serwisu. Licencja kończy się, gdy usuniesz treść lub konto, z wyjątkiem kopii, które musimy zachować lub zanonimizować zgodnie z prawem i Polityką prywatności.',
+            'Zachowujesz prawa do treści, które publikujesz. Udzielasz uniezz niewyłącznej, bezpłatnej licencji na przechowywanie, wyświetlanie, formatowanie, automatyczne tłumaczenie i rozpowszechnianie tych treści w zakresie potrzebnym do działania serwisu. Licencja kończy się, gdy usuniesz treść lub konto, z wyjątkiem kopii, które musimy zachować lub zanonimizować zgodnie z prawem i Polityką prywatności.',
             'Publikuj tylko treści, do których masz prawa i których udostępnienie jest zgodne z prawem. Nie publikuj treści bezprawnych, gróźb, nękania, mowy nienawiści, spamu, danych osobowych innych osób bez podstawy ani materiałów naruszających prawa autorskie. Nie podszywaj się pod innych, nie obchodź zabezpieczeń i nie zakłócaj działania usługi.',
             'Przesłane zdjęcia (profilowe, banery, zdjęcia w postach, zdjęcia grup i akademików) mogą zostać sprawdzone przez moderatorów i usunięte, jeśli naruszają regulamin lub prawo.',
           ],
@@ -44,7 +44,7 @@ function TermsPage() {
           paragraphs: [
             'Możesz pisać do swoich połączeń oraz wysłać prośbę o wiadomość do innego studenta, jeśli jego ustawienie „Kto może do mnie pisać” na to pozwala. Do czasu przyjęcia prośby możesz wysłać jedną wiadomość tekstową bez linków i zdjęć; odbiorca może ją przyjąć, odrzucić, zablokować nadawcę lub ją zgłosić.',
             'Liczba wiadomości i próśb o wiadomość jest ograniczona. Nie wysyłaj spamu, reklam ani niechcianych lub powtarzających się próśb, nie nękaj innych i nie próbuj obchodzić blokad ani ustawień innych osób. Za naruszenia możemy ograniczyć wysyłanie wiadomości lub zawiesić konto.',
-            'Do rozmowy grupowej możesz dodać swoje połączenia oraz osoby, które obserwujecie się nawzajem, jeśli ich ustawienie „Kto może do mnie pisać” na to pozwala; osoby pełnoletnie nie mogą w ten sposób dodawać osób niepełnoletnich. Przekazana dalej wiadomość pokazuje jej pierwotnego autora; nie przekazuj cudzych wiadomości, jeśli może to komuś zaszkodzić. Lokalizację, w tym lokalizację na żywo, wysyłasz na własną odpowiedzialność; udostępniaj ją tylko osobom, którym ufasz.',
+            'Do rozmowy grupowej możesz dodać swoje połączenia oraz osoby, które obserwujecie się nawzajem, jeśli ich ustawienie „Kto może do mnie pisać” na to pozwala; osoby pełnoletnie nie mogą w ten sposób dodawać osób niepełnoletnich. Do rozmów grupowych wszystkich studentów uniezz, Twojej uczelni i Twojego kierunku dodajemy Cię automatycznie; możesz je opuścić w każdej chwili. Przekazana dalej wiadomość pokazuje jej pierwotnego autora; nie przekazuj cudzych wiadomości, jeśli może to komuś zaszkodzić. Lokalizację, w tym lokalizację na żywo, wysyłasz na własną odpowiedzialność; udostępniaj ją tylko osobom, którym ufasz.',
           ],
         },
         {
@@ -101,7 +101,7 @@ function TermsPage() {
         {
           title: '4. User content',
           paragraphs: [
-            'You keep the rights to content you post. You grant uniezz a non-exclusive, royalty-free licence to store, display, format and distribute that content as needed to operate the service. The licence ends when you delete the content or account, except for copies we must retain or anonymise under the law and Privacy Policy.',
+            'You keep the rights to content you post. You grant uniezz a non-exclusive, royalty-free licence to store, display, format, automatically translate and distribute that content as needed to operate the service. The licence ends when you delete the content or account, except for copies we must retain or anonymise under the law and Privacy Policy.',
             'Post only content you have the right to share and that is lawful. Do not post unlawful content, threats, harassment, hate speech, spam, another person’s personal data without a lawful basis, or material that infringes intellectual property rights. Do not impersonate others, bypass security, or disrupt the service.',
             'Uploaded photos (profile photos, banners, photos in posts, group photos and dorm photos) may be reviewed by moderators and removed if they break these Terms or the law.',
           ],
@@ -111,7 +111,7 @@ function TermsPage() {
           paragraphs: [
             'You can message your connections and send a message request to another student if their “Who can message me” setting allows it. Until the request is accepted, you can send one text message without links or photos; the recipient can accept or decline it, block the sender or report it.',
             'Messages and message requests are rate-limited. Do not send spam, advertising, or unwanted or repeated requests, do not harass others, and do not try to get around blocks or other people’s settings. We may restrict messaging or suspend an account for violations.',
-            'You can add your connections to a group conversation, and people you follow mutually if their “Who can message me” setting allows it; adults cannot add people under 18 this way. A forwarded message shows its original author; do not forward other people’s messages where it could harm someone. You share a location, including a live location, at your own risk; share it only with people you trust.',
+            'You can add your connections to a group conversation, and people you follow mutually if their “Who can message me” setting allows it; adults cannot add people under 18 this way. We automatically add you to the group conversations for all uniezz students, your university and your programme; you can leave them at any time. A forwarded message shows its original author; do not forward other people’s messages where it could harm someone. You share a location, including a live location, at your own risk; share it only with people you trust.',
           ],
         },
         {
@@ -156,7 +156,7 @@ function TermsPage() {
           : 'These Terms explain the rules for using the uniezz service.'
       }
       sections={sections}
-      updatedAt="2026-12-13"
+      updatedAt="2026-12-20"
     />
   );
 }
