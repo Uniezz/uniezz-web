@@ -86,6 +86,8 @@ export const apiMiddleware: Middleware = {
               '/auth/exchange',
               '/chat/conversations/{id}/typing',
               '/housing/dorms/{id}/google-import',
+              '/campaigns/{id}/test',
+              '/campaigns/unsubscribe/{id}',
             ].includes(schemaPath)) ||
           (request.method === 'DELETE' &&
             [
@@ -113,6 +115,7 @@ export const apiMiddleware: Middleware = {
               '/moderation/moderators/{id}',
               '/moderation/users/{id}/ban',
               '/rewards/challenges/{id}',
+              '/campaigns/{id}',
               '/media/images/{id}',
               '/chat/messages/{id}',
               '/chat/requests/{id}',

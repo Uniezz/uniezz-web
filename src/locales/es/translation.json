@@ -372,7 +372,11 @@
     "liveUntil": "En directo hasta las {{time}}",
     "liveEnded": "Ubicación en tiempo real finalizada",
     "openInMaps": "Abrir en Mapas",
-    "sendToChat": "Enviar al chat"
+    "sendToChat": "Enviar al chat",
+    "members_many": "",
+    "pollVoters_many": "",
+    "pollVotes_many": "",
+    "typingMany_many": ""
   },
   "common": {
     "appName": "uniezz",
@@ -813,7 +817,8 @@
     "removeFaculty": "Quitar facultad",
     "universityExists": "Ya existe una universidad con este ID.",
     "domainTaken": "Uno de los dominios ya pertenece a otra universidad.",
-    "facultyInUse": "Una facultad quitada aún tiene asignaturas, así que no se puede quitar."
+    "facultyInUse": "Una facultad quitada aún tiene asignaturas, así que no se puede quitar.",
+    "universityFacultyCount_many": ""
   },
   "onboarding": {
     "details": {
@@ -834,7 +839,7 @@
     "skip": "Omitir",
     "step": "Paso {{current}} de {{total}}",
     "invite": {
-      "description": "¿Te invitó un amigo? Escribe su código: tú ganas 50 monedas y él 100. Puedes saltar este paso.",
+      "description": "¿Te invitó un amigo? Escribe su código y ambos ganáis monedas. Puedes saltar este paso.",
       "title": "¿Tienes un código?"
     }
   },
@@ -934,7 +939,14 @@
     "userBan": "Bloqueando la cuenta…",
     "userUnban": "Desbloqueando la cuenta…",
     "verificationDecide": "Guardando decisión…",
-    "verificationRevoke": "Retirando verificación…"
+    "verificationRevoke": "Retirando verificación…",
+    "campaignDelete": "Eliminando borrador…",
+    "campaignSave": "Guardando borrador…",
+    "campaignSchedule": "Programando envío…",
+    "campaignTest": "Enviando prueba…",
+    "campaignUnschedule": "Cancelando envío…",
+    "coinRateSave": "Guardando cantidad…",
+    "shopItemSave": "Guardando artículo…"
   },
   "report": {
     "candidate": "Reportar perfil",
@@ -1012,7 +1024,7 @@
     "reasonWelcome": "Bono de bienvenida",
     "redeemAlreadySet": "Ya usaste otro código de invitación.",
     "redeemApplied": "Código de invitación aplicado.",
-    "redeemHint": "Introduce el código de un amigo en tus primeros 7 días. Tú recibes 50 monedas y él 100.",
+    "redeemHint": "Introduce el código de un amigo en tus primeros 7 días. Ambos recibís monedas.",
     "redeemInvalid": "Ese código no existe. Revísalo y vuelve a intentarlo.",
     "redeemSubmit": "Aplicar",
     "redeemTitle": "¿Tienes un código de invitación?",
@@ -1183,7 +1195,8 @@
     "new": "Notificaciones nuevas",
     "clearAll": "Borrar todas",
     "clearAllTitle": "¿Borrar todas las notificaciones?",
-    "title": "Notificaciones"
+    "title": "Notificaciones",
+    "andOthers_many": ""
   },
   "roles": {
     "title": "Roles",
@@ -1226,6 +1239,94 @@
     "lastAdmin": "El último admin no puede perder el rol de admin.",
     "roleInUse": "Alguien aún tiene este rol. Quítaselo a todos primero.",
     "roleBuiltIn": "Los roles integrados no se pueden eliminar y el rol de admin no se puede cambiar.",
-    "roleNameTaken": "Ya existe un rol con este nombre."
+    "roleNameTaken": "Ya existe un rol con este nombre.",
+    "permissionCampaigns": "Campañas push y por correo"
+  },
+  "campaigns": {
+    "addImage": "Añadir imagen",
+    "alreadySent": "Esta campaña ya se envió.",
+    "audience": "Quién lo recibe",
+    "audienceHint": "Sin marcar nada, la reciben todos.",
+    "cancel": "Cancelar envío",
+    "cancelled": "Envío cancelado, la campaña vuelve a ser un borrador.",
+    "changeImage": "Cambiar imagen",
+    "channelError": "Elige al menos uno.",
+    "channels": "Enviar como",
+    "delete": "Eliminar",
+    "deleted": "Borrador eliminado.",
+    "deleteDescription": "El borrador se borra para siempre.",
+    "draft": "Borrador",
+    "edit": "Editar",
+    "email": "Correo",
+    "emailDisabled": "Las campañas por correo aún no están configuradas en el servidor.",
+    "emailHint": "Solo lo reciben quienes activaron las novedades por correo.",
+    "emailStats": "Correo: {{sent}} enviados, {{delivered}} entregados, {{opened}} abiertos, {{clicked}} con clic",
+    "empty": "Aún no hay campañas.",
+    "everyone": "Todos",
+    "formDescription": "Al guardar queda un borrador. No se envía nada hasta que pulses Enviar en la lista.",
+    "image": "Imagen (opcional)",
+    "link": "Enlace (opcional)",
+    "linkError": "El enlace debe empezar por https://",
+    "linkHint": "Lo que se abre al tocar. Un enlace de uniezz.pl se abre en la app.",
+    "new": "Nueva campaña",
+    "notDraft": "Solo se puede cambiar un borrador. Cancela antes el envío.",
+    "otherLanguages": "Otros idiomas (opcional; sin ellos se envía el texto en polaco)",
+    "push": "Notificación push",
+    "pushStats": "Push: {{sent}} enviadas, {{opened}} abiertas",
+    "removeImage": "Quitar",
+    "save": "Guardar borrador",
+    "saved": "Borrador guardado.",
+    "schedule": "Programar",
+    "scheduled": "Programada",
+    "scheduledToast": "Campaña programada.",
+    "send": "Enviar",
+    "sendAt": "Cuándo",
+    "sendAtHint": "Déjalo vacío para enviar ahora.",
+    "sendDescription": "Un push o correo enviado no se puede retirar. Envíatelo antes a ti.",
+    "sending": "Sale en menos de un minuto.",
+    "sendNow": "Enviar ahora",
+    "sent": "Enviada",
+    "test": "Enviármela",
+    "tested": "Prueba enviada a ti.",
+    "text": "Texto ({{language}})",
+    "textError": "Rellena el título y el texto.",
+    "textTitle": "Título ({{language}})",
+    "title": "Campañas"
+  },
+  "coinAdmin": {
+    "title": "Monedas",
+    "editItem": "Editar",
+    "emoji": "Emoji",
+    "frame": "Marco",
+    "gifAvatar": "GIF como avatar",
+    "itemDescription": "La insignia o el marco no se pueden cambiar después. Quien lo compró lo conserva cuando termina la venta.",
+    "itemExists": "Esta insignia o marco ya está en la tienda.",
+    "items": "Artículos de la tienda",
+    "kind": "Qué es",
+    "kindBadge": "Insignia junto al nombre",
+    "kindFrame": "Marco del avatar",
+    "kindPerk": "Extra",
+    "newItem": "Nuevo artículo",
+    "offSale": "No está en venta",
+    "onSale": "En venta",
+    "price": "Precio (monedas)",
+    "prices": "Lo que cuestan las cosas",
+    "rateChatColor": "Color del chat, por cambio",
+    "rateNameColor": "Color del nombre, por cambio",
+    "ratePostFrame": "Marco de una publicación",
+    "rateReferral": "Invitar a un amigo",
+    "rateReferralJoined": "Unirse con un código de invitación",
+    "rateSuperLike": "Superlike",
+    "rewards": "Lo que se gana",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "showMore": "Mostrar más"
+  },
+  "unsubscribe": {
+    "description": "Dejarás de recibir novedades de uniezz por correo. Los códigos de acceso seguirán llegando.",
+    "done": "Listo. Puedes volver a activar las novedades en los ajustes de la app.",
+    "failed": "No ha funcionado. Abre de nuevo el enlace del correo o desactiva las novedades en los ajustes de la app.",
+    "submit": "Darme de baja",
+    "title": "Darse de baja"
   }
 }

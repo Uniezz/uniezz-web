@@ -32,7 +32,7 @@ export const CHALLENGE_PERIODS = [
 ] as const satisfies readonly ChallengePeriod[];
 
 // datetime-local inputs give "yyyy-mm-ddThh:mm" or "" when cleared.
-const localDateTime = z.union([z.literal(''), z.iso.datetime({ local: true })]);
+export const localDateTime = z.union([z.literal(''), z.iso.datetime({ local: true })]);
 
 export const challengeSchema = z
   .object({
@@ -72,7 +72,7 @@ export function challengeBody(values: ChallengeFormSchema): ChallengeCreateBody 
 }
 
 // datetime-local wants local wall time without a zone.
-function toLocalInput(iso: string | null) {
+export function toLocalInput(iso: string | null) {
   if (!iso) return '';
   const date = new Date(iso);
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);

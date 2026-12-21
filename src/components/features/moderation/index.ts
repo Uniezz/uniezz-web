@@ -14,3 +14,5 @@ export * from './DormPhotoQueue';
 export * from './VerificationQueue';
 export * from './RoleAdmin';
 export * from './UniversityAdmin';
+export * from './CampaignAdmin';
+export * from './CoinAdmin';

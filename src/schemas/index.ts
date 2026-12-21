@@ -11,3 +11,5 @@ export * from './routeSearch';
 export * from './challenges';
 export * from './housing';
 export * from './universities';
+export * from './campaigns';
+export * from './shopItems';

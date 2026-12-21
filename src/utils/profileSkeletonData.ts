@@ -25,6 +25,8 @@ export const sampleProfile: components['schemas']['Profile'] = {
   openTo: null,
   roles: null,
   roleName: null,
+  style: { nameHue: null, badge: null, frame: null },
+  translateContent: true,
   createdAt: '2026-01-01T12:00:00Z',
   onboardedAt: '2026-01-01T12:00:00Z',
   privacy: { showEmail: false, showFaculty: true, showYear: true },

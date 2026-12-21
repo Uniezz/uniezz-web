@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { challengeSchema } from '@/schemas';
+import type { challengeSchema, shopItemSchema } from '@/schemas';
 import type { components } from './schema';
 
 export type CoinGrant = components['schemas']['CoinGrant'];
@@ -15,3 +15,24 @@ export type ChallengeUpdateBody = components['schemas']['UpdateChallengeInputBod
 export type ChallengeUpdateInput = { id: string; body: ChallengeUpdateBody };
 export type ChallengeFormInput = z.input<typeof challengeSchema>;
 export type ChallengeFormSchema = z.output<typeof challengeSchema>;
+
+export type CoinRate = components['schemas']['CoinRate'];
+export type CoinRateInput = { key: string; amount: number };
+export type ShopItem = components['schemas']['ShopItem'];
+export type ShopItemCreateBody = components['schemas']['CreateShopItemInputBody'];
+export type ShopItemInput = { id: string; body: components['schemas']['ShopItemTerms'] };
+export type ShopItemFormInput = z.input<typeof shopItemSchema>;
+export type ShopItemFormSchema = z.output<typeof shopItemSchema>;
+export type CoinRateRowProps = { rate: CoinRate };
+export type ShopItemFormDialogProps = {
+  open: boolean;
+  /** Left out to add a new item. */
+  item?: ShopItem;
+  onClose: () => void;
+};
+export type ShopItemFormProps = {
+  id: string;
+  item?: ShopItem;
+  onSubmit: (values: ShopItemFormSchema) => void;
+  onDirtyChange?: (dirty: boolean) => void;
+};

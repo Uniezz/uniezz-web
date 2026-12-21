@@ -71,3 +71,23 @@ export const CHALLENGE_PERIOD_LABELS = {
   week: 'rewards.challengeWeekly',
   once: null,
 } as const;
+
+// Keys are the backend's rate keys; a key this version does not know shows as it is.
+const coinRateLabels = {
+  ...coinGrantReasonLabels,
+  referral: 'coinAdmin.rateReferral',
+  referral_joined: 'coinAdmin.rateReferralJoined',
+  name_color: 'coinAdmin.rateNameColor',
+  post_frame: 'coinAdmin.ratePostFrame',
+  chat_color: 'coinAdmin.rateChatColor',
+  super_like: 'coinAdmin.rateSuperLike',
+} as const;
+
+export const coinRateLabel = (key: string) =>
+  Object.hasOwn(coinRateLabels, key) ? coinRateLabels[key as keyof typeof coinRateLabels] : null;
+
+export const shopItemKindLabels = {
+  badge: 'coinAdmin.kindBadge',
+  frame: 'coinAdmin.kindFrame',
+  perk: 'coinAdmin.kindPerk',
+} as const;

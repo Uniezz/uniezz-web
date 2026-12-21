@@ -89,3 +89,12 @@ export function privateRouteHead(canonicalPath: string) {
     robots: 'noindex, nofollow',
   });
 }
+
+export function unsubscribeRouteHead() {
+  return buildPageHead({
+    title: i18n.t('unsubscribe.title'),
+    description: i18n.t('unsubscribe.description'),
+    canonicalPath: '/unsubscribe',
+    robots: 'noindex, nofollow',
+  });
+}

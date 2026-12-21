@@ -16,6 +16,7 @@ import { Route as ChildSafetyRouteImport } from './routes/child-safety'
 import { Route as GetRouteImport } from './routes/get'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as authFinishRouteImport } from './routes/(auth)/finish'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authOtpRouteImport } from './routes/(auth)/otp'
@@ -33,7 +34,9 @@ import { Route as AppChatNewGroupRouteImport } from './routes/_app/chat/new-grou
 import { Route as AppConnectionsIndexRouteImport } from './routes/_app/connections/index'
 import { Route as AppFeedIndexRouteImport } from './routes/_app/feed/index'
 import { Route as AppModerationIndexRouteImport } from './routes/_app/moderation/index'
+import { Route as AppModerationCampaignsRouteImport } from './routes/_app/moderation/campaigns'
 import { Route as AppModerationChallengesRouteImport } from './routes/_app/moderation/challenges'
+import { Route as AppModerationCoinsRouteImport } from './routes/_app/moderation/coins'
 import { Route as AppModerationDormsRouteImport } from './routes/_app/moderation/dorms'
 import { Route as AppModerationLogRouteImport } from './routes/_app/moderation/log'
 import { Route as AppModerationRolesRouteImport } from './routes/_app/moderation/roles'
@@ -79,6 +82,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authFinishRoute = authFinishRouteImport.update({
@@ -166,9 +174,19 @@ const AppModerationIndexRoute = AppModerationIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppModerationRouteRoute,
 } as any)
+const AppModerationCampaignsRoute = AppModerationCampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
 const AppModerationChallengesRoute = AppModerationChallengesRouteImport.update({
   id: '/challenges',
   path: '/challenges',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
+const AppModerationCoinsRoute = AppModerationCoinsRouteImport.update({
+  id: '/coins',
+  path: '/coins',
   getParentRoute: () => AppModerationRouteRoute,
 } as any)
 const AppModerationDormsRoute = AppModerationDormsRouteImport.update({
@@ -249,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/chat': typeof AppChatRouteRouteWithChildren
   '/feed': typeof AppFeedRouteRouteWithChildren
   '/moderation': typeof AppModerationRouteRouteWithChildren
@@ -262,7 +281,9 @@ export interface FileRoutesByFullPath {
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
+  '/moderation/campaigns': typeof AppModerationCampaignsRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/coins': typeof AppModerationCoinsRoute
   '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/roles': typeof AppModerationRolesRoute
@@ -287,6 +308,7 @@ export interface FileRoutesByTo {
   '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/finish': typeof authFinishRoute
   '/login': typeof authLoginRoute
   '/otp': typeof authOtpRoute
@@ -297,7 +319,9 @@ export interface FileRoutesByTo {
   '/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/chat/new-group': typeof AppChatNewGroupRoute
+  '/moderation/campaigns': typeof AppModerationCampaignsRoute
   '/moderation/challenges': typeof AppModerationChallengesRoute
+  '/moderation/coins': typeof AppModerationCoinsRoute
   '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
   '/moderation/roles': typeof AppModerationRolesRoute
@@ -325,6 +349,7 @@ export interface FileRoutesById {
   '/get': typeof GetRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/_app/chat': typeof AppChatRouteRouteWithChildren
   '/_app/feed': typeof AppFeedRouteRouteWithChildren
   '/_app/moderation': typeof AppModerationRouteRouteWithChildren
@@ -338,7 +363,9 @@ export interface FileRoutesById {
   '/_app/rewards': typeof AppRewardsRoute
   '/auth/done': typeof AuthDoneRoute
   '/_app/chat/new-group': typeof AppChatNewGroupRoute
+  '/_app/moderation/campaigns': typeof AppModerationCampaignsRoute
   '/_app/moderation/challenges': typeof AppModerationChallengesRoute
+  '/_app/moderation/coins': typeof AppModerationCoinsRoute
   '/_app/moderation/dorms': typeof AppModerationDormsRoute
   '/_app/moderation/log': typeof AppModerationLogRoute
   '/_app/moderation/roles': typeof AppModerationRolesRoute
@@ -365,6 +392,7 @@ export interface FileRouteTypes {
     | '/get'
     | '/privacy'
     | '/terms'
+    | '/unsubscribe'
     | '/chat'
     | '/feed'
     | '/moderation'
@@ -378,7 +406,9 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/auth/done'
     | '/chat/new-group'
+    | '/moderation/campaigns'
     | '/moderation/challenges'
+    | '/moderation/coins'
     | '/moderation/dorms'
     | '/moderation/log'
     | '/moderation/roles'
@@ -403,6 +433,7 @@ export interface FileRouteTypes {
     | '/get'
     | '/privacy'
     | '/terms'
+    | '/unsubscribe'
     | '/finish'
     | '/login'
     | '/otp'
@@ -413,7 +444,9 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/auth/done'
     | '/chat/new-group'
+    | '/moderation/campaigns'
     | '/moderation/challenges'
+    | '/moderation/coins'
     | '/moderation/dorms'
     | '/moderation/log'
     | '/moderation/roles'
@@ -440,6 +473,7 @@ export interface FileRouteTypes {
     | '/get'
     | '/privacy'
     | '/terms'
+    | '/unsubscribe'
     | '/_app/chat'
     | '/_app/feed'
     | '/_app/moderation'
@@ -453,7 +487,9 @@ export interface FileRouteTypes {
     | '/_app/rewards'
     | '/auth/done'
     | '/_app/chat/new-group'
+    | '/_app/moderation/campaigns'
     | '/_app/moderation/challenges'
+    | '/_app/moderation/coins'
     | '/_app/moderation/dorms'
     | '/_app/moderation/log'
     | '/_app/moderation/roles'
@@ -481,6 +517,7 @@ export interface RootRouteChildren {
   GetRoute: typeof GetRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   AuthDoneRoute: typeof AuthDoneRoute
 }
 
@@ -533,6 +570,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/finish': {
@@ -654,11 +698,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppModerationIndexRouteImport
       parentRoute: typeof AppModerationRouteRoute
     }
+    '/_app/moderation/campaigns': {
+      id: '/_app/moderation/campaigns'
+      path: '/campaigns'
+      fullPath: '/moderation/campaigns'
+      preLoaderRoute: typeof AppModerationCampaignsRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
     '/_app/moderation/challenges': {
       id: '/_app/moderation/challenges'
       path: '/challenges'
       fullPath: '/moderation/challenges'
       preLoaderRoute: typeof AppModerationChallengesRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
+    '/_app/moderation/coins': {
+      id: '/_app/moderation/coins'
+      path: '/coins'
+      fullPath: '/moderation/coins'
+      preLoaderRoute: typeof AppModerationCoinsRouteImport
       parentRoute: typeof AppModerationRouteRoute
     }
     '/_app/moderation/dorms': {
@@ -813,7 +871,9 @@ const AppFeedRouteRouteWithChildren = AppFeedRouteRoute._addFileChildren(
 )
 
 interface AppModerationRouteRouteChildren {
+  AppModerationCampaignsRoute: typeof AppModerationCampaignsRoute
   AppModerationChallengesRoute: typeof AppModerationChallengesRoute
+  AppModerationCoinsRoute: typeof AppModerationCoinsRoute
   AppModerationDormsRoute: typeof AppModerationDormsRoute
   AppModerationLogRoute: typeof AppModerationLogRoute
   AppModerationRolesRoute: typeof AppModerationRolesRoute
@@ -822,7 +882,9 @@ interface AppModerationRouteRouteChildren {
 }
 
 const AppModerationRouteRouteChildren: AppModerationRouteRouteChildren = {
+  AppModerationCampaignsRoute: AppModerationCampaignsRoute,
   AppModerationChallengesRoute: AppModerationChallengesRoute,
+  AppModerationCoinsRoute: AppModerationCoinsRoute,
   AppModerationDormsRoute: AppModerationDormsRoute,
   AppModerationLogRoute: AppModerationLogRoute,
   AppModerationRolesRoute: AppModerationRolesRoute,
@@ -889,6 +951,7 @@ const rootRouteChildren: RootRouteChildren = {
   GetRoute: GetRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   AuthDoneRoute: AuthDoneRoute,
 }
 export const routeTree = rootRouteImport

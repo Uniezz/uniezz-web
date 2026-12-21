@@ -13,6 +13,7 @@ export type StaffPermission =
   | 'faq'
   | 'courses'
   | 'rewards'
+  | 'campaigns'
   | 'universities'
   | 'audit'
   | 'roles';
