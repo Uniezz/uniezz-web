@@ -41,3 +41,4 @@ export * from './useConversationMenu';
 export * from './useLongPress';
 export * from './useGoBack';
 export * from './useHousing';
+export * from './useCampaigns';

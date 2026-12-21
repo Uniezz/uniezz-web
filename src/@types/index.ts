@@ -13,3 +13,4 @@ export * from './moderation';
 export * from './notifications';
 export * from './housing';
 export * from './roles';
+export * from './campaigns';

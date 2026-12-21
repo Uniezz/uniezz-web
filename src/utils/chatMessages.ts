@@ -17,6 +17,7 @@ type Sender = {
   avatarUrl: string | null;
   roles: string[] | null;
   roleName: string | null;
+  style: ChatMessage['sender']['style'];
   universityId: string;
 };
 
@@ -183,6 +184,7 @@ export function createPendingMessage(
       avatarUrl: me?.avatarUrl ?? null,
       roles: me?.roles ?? null,
       roleName: me?.roleName ?? null,
+      style: me?.style ?? { nameHue: null, badge: null, frame: null },
       universityId: me?.universityId ?? null,
       deleted: false,
     },

@@ -1,7 +1,9 @@
 import {
   Building2,
+  Coins,
   Flag,
   GraduationCap,
+  Megaphone,
   MessageCircle,
   Newspaper,
   ScrollText,
@@ -50,6 +52,18 @@ const MODERATION_NAV: NavItem[] = [
     labelKey: 'moderation.challenges',
     leftIcon: Trophy,
     permissions: ['rewards'],
+  },
+  {
+    to: '/moderation/coins',
+    labelKey: 'coinAdmin.title',
+    leftIcon: Coins,
+    permissions: ['rewards'],
+  },
+  {
+    to: '/moderation/campaigns',
+    labelKey: 'campaigns.title',
+    leftIcon: Megaphone,
+    permissions: ['campaigns'],
   },
 ];
 

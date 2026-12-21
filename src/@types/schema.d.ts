@@ -482,6 +482,159 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List campaigns with their statistics
+         * @description Newest first, paginated by cursor.
+         */
+        get: operations["listCampaigns"];
+        put?: never;
+        /**
+         * Create a campaign draft
+         * @description Nothing is sent until scheduleCampaign.
+         */
+        post: operations["createCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/unsubscribe/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop news by email for the student who got this email
+         * @description Needs no session. Repeating it, or sending an unknown id, succeeds.
+         */
+        post: operations["unsubscribeFromEmailNews"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/webhooks/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Receive delivery, open, click and complaint events of campaign emails
+         * @description For Resend only, signed with its webhook secret. A complaint turns news by email off for the student.
+         */
+        post: operations["receiveResendWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a campaign with its statistics */
+        get: operations["getCampaign"];
+        /**
+         * Replace the content and audience of a campaign draft
+         * @description A field left out is removed. A scheduled or sent campaign is 409 campaign_not_draft: cancel its schedule first.
+         */
+        put: operations["replaceCampaign"];
+        post?: never;
+        /**
+         * Delete a campaign draft
+         * @description A scheduled or sent campaign is 409 campaign_not_draft. Deleting it again succeeds.
+         */
+        delete: operations["deleteCampaign"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{id}/opened": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Record that the logged-in student opened a campaign
+         * @description Call it when the student taps the push or its entry in the notification list. Repeating it, or sending an unknown id, succeeds and changes nothing.
+         */
+        put: operations["markCampaignOpened"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Send a campaign now or at a set time
+         * @description Scheduling again moves the time. A time in the past is 400, a sent campaign 409 campaign_sent, and an email campaign on a server without a campaign sender address 409 email_disabled.
+         */
+        put: operations["scheduleCampaign"];
+        post?: never;
+        /**
+         * Cancel a scheduled campaign and make it a draft again
+         * @description Succeeds for a draft. A sent campaign is 409 campaign_sent.
+         */
+        delete: operations["unscheduleCampaign"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a campaign to the logged-in admin only
+         * @description On the campaign's channels and in the admin's language, whether or not the admin turned emailNews on. The statistics do not count it.
+         */
+        post: operations["testCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/chat/conversations": {
         parameters: {
             query?: never;
@@ -587,6 +740,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat/conversations/{id}/color": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Buy a message colour for a conversation
+         * @description Everyone in the conversation sees it, and gets a system message. The owner sets it in a group, either student in a direct conversation; a message request must be accepted first: 409 request_pending. Every new colour costs the chat_color rate; sending the current one again changes nothing and is free. A balance below the price is 409 not_enough_coins, and a price other than the current one is 409 price_changed; neither takes coins.
+         */
+        put: operations["setChatConversationColor"];
+        post?: never;
+        /**
+         * Return a conversation to the default message colour
+         * @description Free, and gives no coins back. Those who may set the colour may remove it. Succeeds when the conversation has none.
+         */
+        delete: operations["removeChatConversationColor"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/chat/conversations/{id}/me": {
         parameters: {
             query?: never;
@@ -643,7 +820,7 @@ export interface paths {
         post?: never;
         /**
          * Leave a group conversation
-         * @description When the owner leaves, the longest-standing member becomes owner. The last member leaving deletes the group.
+         * @description When the owner leaves, the longest-standing member becomes owner. The last member leaving deletes the group, except a group students are put into automatically: whoever leaves it is not put back unless they add its programme again.
          */
         delete: operations["leaveChatConversation"];
         options?: never;
@@ -900,6 +1077,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/chat/messages/{id}/poll/voters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get each option's latest voters of a poll message
+         * @description Up to 3 latest voters per option, so all options show in one request; list one option's voters with listChatPollVotes. An anonymous poll refuses with 403 poll_anonymous. Students blocked either way or banned are left out.
+         */
+        get: operations["getChatPollVoters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chat/messages/{id}/poll/votes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List who chose an option of a poll message
+         * @description Latest vote first. An anonymous poll refuses with 403 poll_anonymous. Students blocked either way or banned are left out here but still counted in the option's votes.
+         */
+        get: operations["listChatPollVotes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/chat/messages/{id}/reaction": {
         parameters: {
             query?: never;
@@ -1062,7 +1279,7 @@ export interface paths {
         };
         /**
          * Open the live event stream of the logged-in student
-         * @description Server-Sent Events for every conversation of the student, without subscribing: ready, message.created, message.updated, conversation.updated, conversation.removed, read.updated, typing, presence.updated, reconnect and auth_expired, plus a ping comment every 20 seconds. The stream is not a delivery guarantee: after every (re)connect, catch up through listChatConversations and listChatMessages with changedAfter. A student has at most 5 streams; opening another closes the oldest.
+         * @description Server-Sent Events for every conversation of the student, without subscribing: ready, message.created, message.updated, conversation.updated, conversation.removed, read.updated, group.joined (only to the student who was put into a group chat automatically), typing, presence.updated, reconnect and auth_expired, plus a ping comment every 20 seconds. The stream is not a delivery guarantee: after every (re)connect, catch up through listChatConversations and listChatMessages with changedAfter. A student has at most 5 streams; opening another closes the oldest.
          */
         get: operations["openChatStream"];
         put?: never;
@@ -1164,7 +1381,7 @@ export interface paths {
         get?: never;
         /**
          * Like or pass a discovery card
-         * @description A like cannot be undone; at most 50 likes per 24 hours. A pass hides the student for 30 days from the latest pass. Mutual likes in the same mode create one connection. Returns 404 when the candidate id belongs to another viewer or has expired, or when the two students can no longer meet in this mode.
+         * @description A like cannot be undone; at most 50 likes per 24 hours. A pass hides the student for 30 days from the latest pass. A superLike is a like that costs the super_like rate, at most 3 per 24 hours: the student gets a notification and sees the card first. A balance below the price is 409 not_enough_coins, a price other than the current one 409 price_changed and the fourth super like 429 super_like_limit; none of them takes coins or likes. Mutual likes in the same mode create one connection. Returns 404 when the candidate id belongs to another viewer or has expired, or when the two students can no longer meet in this mode.
          */
         put: operations["actOnCandidate"];
         post?: never;
@@ -1183,7 +1400,7 @@ export interface paths {
         };
         /**
          * Discover anonymous students
-         * @description A deck of up to limit cards, best match first, with no cursor: liked, hidden, blocked and connected students and those passed in the last 30 days are left out, so the next call shows the next cards. Both students must be open to the mode, and dating shows only adults. A card never contains the user id, name, photos, faculty, programme or year; issuing its candidateId is the only write. likesRemaining and likesResetAt let a client stop a like the limit would refuse. The bio comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written.
+         * @description A deck of up to limit cards, best match first, with no cursor: liked, hidden, blocked and connected students and those passed in the last 30 days are left out, so the next call shows the next cards. Both students must be open to the mode, and dating shows only adults. Students who super liked the viewer in the mode come before all others. Issuing its candidateId is the only write. likesRemaining and likesResetAt let a client stop a like the limit would refuse. The bio comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written.
          */
         get: operations["discoverConnections"];
         put?: never;
@@ -1377,7 +1594,7 @@ export interface paths {
         };
         /**
          * List replies to a root comment
-         * @description Oldest first. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Oldest first. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listFeedCommentReplies"];
         put?: never;
@@ -1397,13 +1614,13 @@ export interface paths {
         };
         /**
          * List feed posts
-         * @description Newest first by createdAt, then ID descending. All signed-in students can browse posts across universities. Keep the same search and filters when following a cursor; results reflect current data. Pass nextCursor as cursor to load older posts or previousCursor as beforeCursor to load newer posts. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first by createdAt, then ID descending. All signed-in students can browse posts across universities. Keep the same search and filters when following a cursor; results reflect current data. Pass nextCursor as cursor to load older posts or previousCursor as beforeCursor to load newer posts. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listFeedPosts"];
         put?: never;
         /**
          * Create a feed post
-         * @description At most 1 post every 2 minutes and 5 per hour; a retry with the same Idempotency-Key returns the first post and does not count again.
+         * @description At most 1 post every 2 minutes and 5 per hour; a retry with the same Idempotency-Key returns the first post and does not count or charge again. A frame costs the post_frame rate: a balance below it is 409 not_enough_coins, a price other than the current one is 409 price_changed, and neither creates the post.
          */
         post: operations["createFeedPost"];
         delete?: never;
@@ -1421,7 +1638,7 @@ export interface paths {
         };
         /**
          * Get featured feed posts
-         * @description Up to five posts visible in the regular feed, ranked by likes received during the current calendar week (Monday 00:00 to next Monday 00:00, Europe/Warsaw). Posts of any age and type qualify with at least one remaining like from that week and at least one ready image. Ties use createdAt and ID descending. Rankings update when likes are added or removed; posts leave on deletion, when outranked, when the last image is gone, or when the week changes. Every item has an image. An empty section returns items: []. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Up to five posts visible in the regular feed, ranked by likes received during the current calendar week (Monday 00:00 to next Monday 00:00, Europe/Warsaw). Posts of any age and type qualify with at least one remaining like from that week and at least one ready image. Ties use createdAt and ID descending. Rankings update when likes are added or removed; posts leave on deletion, when outranked, when the last image is gone, or when the week changes. Every item has an image. An empty section returns items: []. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listFeaturedFeedPosts"];
         put?: never;
@@ -1441,7 +1658,7 @@ export interface paths {
         };
         /**
          * List posts liked by the signed-in student
-         * @description The caller's likes only, newest like first, then post ID descending. Each item is the same post as in the feed, including likedByMe and savedByMe. A deleted post, or a like that was removed, is absent. Keep the same limit when following a cursor. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description The caller's likes only, newest like first, then post ID descending. Each item is the same post as in the feed, including likedByMe and savedByMe. A deleted post, or a like that was removed, is absent. Keep the same limit when following a cursor. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listLikedFeedPosts"];
         put?: never;
@@ -1461,7 +1678,7 @@ export interface paths {
         };
         /**
          * List posts saved by the signed-in student
-         * @description The caller's saves only, newest save first, then post ID descending. Each item is the same post as in the feed, including likedByMe and savedByMe. A deleted post is absent. Keep the same limit when following a cursor. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description The caller's saves only, newest save first, then post ID descending. Each item is the same post as in the feed, including likedByMe and savedByMe. A deleted post is absent. Keep the same limit when following a cursor. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listSavedFeedPosts"];
         put?: never;
@@ -1481,7 +1698,7 @@ export interface paths {
         };
         /**
          * Get a feed post
-         * @description A post by a banned student or by a student blocked in either direction is not found. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description A post by a banned student or by a student blocked in either direction is not found. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["getFeedPost"];
         put?: never;
@@ -1509,7 +1726,7 @@ export interface paths {
         };
         /**
          * List root comments of a post
-         * @description Oldest first. Replies are listed per root comment. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Oldest first. Replies are listed per root comment. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listFeedComments"];
         put?: never;
@@ -1757,7 +1974,7 @@ export interface paths {
         };
         /**
          * List the student reviews of a dorm
-         * @description Newest first, without reviews of blocked students. Open to guests without a session, who read pl. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first, without reviews of blocked students. Open to guests without a session, who read pl. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listDormReviews"];
         put?: never;
@@ -2544,7 +2761,7 @@ export interface paths {
         put?: never;
         /**
          * Add a study programme
-         * @description The programme must be one of the student's university in listProgrammes; any other id is invalid input.
+         * @description The programme must be one of the student's university in listProgrammes; any other id is invalid input. An onboarded student joins the programme's group chat, even one they left before.
          */
         post: operations["createMyProgramme"];
         delete?: never;
@@ -2626,7 +2843,7 @@ export interface paths {
         };
         /**
          * Get a student's public profile
-         * @description Fields the student hides through privacy settings are null. Gender is always included (null until set) and has no privacy toggle. The bio comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; students always get their own original.
+         * @description Fields the student hides through privacy settings are null. Gender is always included (null until set) and has no privacy toggle. The bio comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; students always get their own original.
          */
         get: operations["getProfile"];
         put?: never;
@@ -2694,6 +2911,26 @@ export interface paths {
          */
         get: operations["listProfileFollowing"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/profiles/{id}/gifts/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Buy a shop item for another student
+         * @description The caller pays, the student owns the item and gets a gift notification. An account younger than 7 days is 403 account_too_new. An item the student already owns is 409 already_owned, a balance below the price 409 not_enough_coins and a price other than the current one 409 price_changed; none of them takes coins. A blocked or unknown student and an item not on sale are 404.
+         */
+        put: operations["giftShopItem"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2862,6 +3099,54 @@ export interface paths {
         patch: operations["updateChallenge"];
         trace?: never;
     };
+    "/rewards/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List every shop item, those not on sale included
+         * @description Newest first. Admins only.
+         */
+        get: operations["listShopItems"];
+        put?: never;
+        /**
+         * Add a badge or an avatar frame to the shop
+         * @description Kind and value cannot change later, and each value exists once: 409 item_exists. Admins only.
+         */
+        post: operations["createShopItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a shop item
+         * @description Items not on sale too. Admins only.
+         */
+        get: operations["getShopItem"];
+        /**
+         * Set a shop item's price, sale dates and whether it is on sale
+         * @description Replaces all of them: a date left out is removed. Students who own the item keep it. Admins only.
+         */
+        put: operations["replaceShopItem"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rewards/me/challenges": {
         parameters: {
             query?: never;
@@ -2891,12 +3176,100 @@ export interface paths {
         };
         /**
          * List the coins the logged-in student has earned
-         * @description Newest first, paginated by cursor. Coins are only earned; nothing spends them yet.
+         * @description Newest first, paginated by cursor. What the student spent is in listMyCoinSpends.
          */
         get: operations["listMyCoinGrants"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/me/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the shop items on sale now and those the logged-in student owns
+         * @description Newest first. An owned item stays in the list after its sale ends.
+         */
+        get: operations["listMyShopItems"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/me/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Buy a shop item
+         * @description Buying an owned item again succeeds and costs nothing. A balance below the price is 409 not_enough_coins, and a price other than the current one is 409 price_changed; neither takes coins. An item not on sale is 404.
+         */
+        put: operations["buyShopItem"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/me/items/{id}/worn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put on an owned badge or avatar frame
+         * @description Replaces the one of the same kind worn before. An item the student does not own is 404.
+         */
+        put: operations["wearShopItem"];
+        post?: never;
+        /**
+         * Take off a badge or avatar frame
+         * @description The student still owns it. Taking off an item that is not worn succeeds.
+         */
+        delete: operations["takeOffShopItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/me/name-color": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Buy a colour for the logged-in student's name
+         * @description Every new colour costs the name_color rate; sending the current one again changes nothing and is free. A balance below the price is 409 not_enough_coins, and a price other than the current one is 409 price_changed; neither takes coins.
+         */
+        put: operations["setMyNameColor"];
+        post?: never;
+        /**
+         * Return the logged-in student's name to the default colour
+         * @description Free, and gives no coins back. Removing it again succeeds.
+         */
+        delete: operations["removeMyNameColor"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2915,6 +3288,66 @@ export interface paths {
          */
         get: operations["getMyDailyQuests"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/me/spends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List what the logged-in student spent coins on
+         * @description Newest first, paginated by cursor. What cost 0 coins is left out.
+         */
+        get: operations["listMyCoinSpends"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List what each action pays and each paid action costs in coins
+         * @description The whole list, without pages. Challenges and shop items carry their own reward and price.
+         */
+        get: operations["listCoinRates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rewards/rates/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set what an action pays or costs in coins
+         * @description Applies to actions done after the change; coins already paid or spent stay. Admins only.
+         */
+        put: operations["updateCoinRate"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2951,7 +3384,7 @@ export interface paths {
         };
         /**
          * List courses
-         * @description Newest first. Filters combine: a course must match every filter that is set. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first. Filters combine: a course must match every filter that is set. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listCourses"];
         put?: never;
@@ -2975,7 +3408,7 @@ export interface paths {
         };
         /**
          * List courses of a faculty whose names are similar to a given name
-         * @description Up to 5 courses, most similar first, ignoring case, accents and small typos. Not paginated by design: it suggests existing courses before a student creates a new one. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Up to 5 courses, most similar first, ignoring case, accents and small typos. Not paginated by design: it suggests existing courses before a student creates a new one. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listSimilarCourses"];
         put?: never;
@@ -2995,7 +3428,7 @@ export interface paths {
         };
         /**
          * Get a course
-         * @description Returns the course with its average rating. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Returns the course with its average rating. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["getCourse"];
         put?: never;
@@ -3023,7 +3456,7 @@ export interface paths {
         };
         /**
          * List the comments on a course
-         * @description Oldest first. Comments of blocked students are left out. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Oldest first. Comments of blocked students are left out. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listCourseComments"];
         put?: never;
@@ -3047,7 +3480,7 @@ export interface paths {
         };
         /**
          * List the files of a course
-         * @description Newest first. Files of blocked students are left out. Open to guests without a session, who get no author or download link. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first. Files of blocked students are left out. Open to guests without a session, who get no author or download link. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listCourseFiles"];
         put?: never;
@@ -3072,7 +3505,7 @@ export interface paths {
         get?: never;
         /**
          * Rate a course
-         * @description One rating per student; rating again replaces the previous one. Returns the course with its new average. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description One rating per student; rating again replaces the previous one. Returns the course with its new average. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         put: operations["rateCourse"];
         post?: never;
@@ -3095,7 +3528,7 @@ export interface paths {
         };
         /**
          * Search files of all courses
-         * @description Newest first. Filters combine and apply to the course of the file. Files of blocked students are left out. Guests may call it without a session; they get no author or link, and mine=true gives them an empty list. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first. Filters combine and apply to the course of the file. Files of blocked students are left out. Guests may call it without a session; they get no author or link, and mine=true gives them an empty list. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["searchFiles"];
         put?: never;
@@ -3115,7 +3548,7 @@ export interface paths {
         };
         /**
          * Get a file
-         * @description A file of a blocked student is not found. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description A file of a blocked student is not found. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["getFile"];
         put?: never;
@@ -3227,7 +3660,7 @@ export interface paths {
         };
         /**
          * List the reviews of a professor
-         * @description Newest first. Reviews of blocked students are left out. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready, otherwise as written; authors always get their own original.
+         * @description Newest first. Reviews of blocked students are left out. Open to guests without a session. Text comes in the reader's profile language (pl, en, uk or ru; be reads ru, others en; guests pl) once a translation is ready and translateContent is on, otherwise as written; authors always get their own original.
          */
         get: operations["listProfessorReviews"];
         put?: never;
@@ -3264,9 +3697,14 @@ export interface components {
     schemas: {
         ActOnCandidateInputBody: {
             /** @enum {string} */
-            action: "like" | "pass";
+            action: "like" | "pass" | "superLike";
             /** @enum {string} */
             mode: "friends" | "studyBuddy" | "dating";
+            /**
+             * Format: int64
+             * @description For superLike only: the price the student saw
+             */
+            price?: number;
         };
         Action: {
             /**
@@ -3307,6 +3745,8 @@ export interface components {
              * @example Kowalska
              */
             lastName: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @description Shown when the student has no first or last name */
             username: string | null;
         };
@@ -3411,6 +3851,8 @@ export interface components {
             roleName: string | null;
             /** @description Staff roles of the student; empty for students without one. Set by Uniezz, never by the student */
             roles: string[] | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string;
             /** @description Shown when the author has no first or last name */
@@ -3435,8 +3877,107 @@ export interface components {
             id: string;
             /** @example Kowalski */
             lastName: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string;
+        };
+        BuyShopItemInputBody: {
+            /**
+             * Format: int64
+             * @description The price the student saw
+             */
+            price: number;
+        };
+        Campaign: {
+            /** Format: date-time */
+            createdAt: string;
+            email: boolean;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Null without a picture
+             */
+            imageMediaId: string | null;
+            /** @description Null without a picture */
+            imageUrl: string | null;
+            /** @description Null without a link */
+            link: string | null;
+            push: boolean;
+            /**
+             * Format: date-time
+             * @description When it goes out or went out; null for a draft
+             */
+            sendAt: string | null;
+            stats: components["schemas"]["CampaignStats"];
+            /** @enum {string} */
+            status: "draft" | "scheduled" | "sent";
+            /** @description By language; pl is always present */
+            texts: {
+                [key: string]: components["schemas"]["CampaignText"];
+            };
+            /** @description Empty when it goes to students of every university */
+            universityIds: string[] | null;
+        };
+        CampaignRequest: {
+            /** @description Send by email to students who turned emailNews on */
+            email: boolean;
+            /**
+             * Format: uuid
+             * @description mediaId of a campaign picture uploaded through createMediaUpload
+             */
+            imageMediaId?: string;
+            /**
+             * @description https address the push and the email button open; a uniezz.pl one opens in the app
+             * @example https://uniezz.pl/rewards
+             */
+            link?: string;
+            /** @description Send as a push and put it in the notification list */
+            push: boolean;
+            /** @description By language: pl is required; en, uk, ru, be, de and es are optional, and a student without a version in their language gets the Polish one */
+            texts: {
+                [key: string]: components["schemas"]["CampaignText"];
+            };
+            /**
+             * @description Only students of these universities; leave out for all
+             * @example [
+             *       "umcs"
+             *     ]
+             */
+            universityIds?: string[] | null;
+        };
+        CampaignStats: {
+            /** Format: int64 */
+            emailClicked: number;
+            /** Format: int64 */
+            emailDelivered: number;
+            /** Format: int64 */
+            emailOpened: number;
+            /** Format: int64 */
+            emailSent: number;
+            /**
+             * Format: int64
+             * @description Students who opened it from the push or the notification list
+             */
+            pushOpened: number;
+            /**
+             * Format: int64
+             * @description Students with a device the push went to
+             */
+            pushSent: number;
+        };
+        CampaignText: {
+            /**
+             * @description At most 2000 characters; a push shows the first 150
+             * @example Dodaj swój kierunek i zobacz, kto z Tobą studiuje.
+             */
+            text: string;
+            /**
+             * @description At most 100 characters
+             * @example Nowy semestr w uniezz
+             */
+            title: string;
         };
         Card: {
             /**
@@ -3464,6 +4005,8 @@ export interface components {
             /** @description The interests the viewer also has */
             sharedInterests: string[] | null;
             student: components["schemas"]["ProfileSummary"];
+            /** @description True when the student super liked the viewer in this mode; such cards come first */
+            superLiked: boolean;
             /** @example umcs */
             universityId: string;
         };
@@ -3551,6 +4094,14 @@ export interface components {
              */
             title: string;
         };
+        CoinBalance: {
+            /**
+             * Format: int64
+             * @description The student's balance now
+             * @example 40
+             */
+            coins: number;
+        };
         CoinGrant: {
             /**
              * Format: int64
@@ -3560,6 +4111,39 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             /** @description What earned the coins. welcome: the new account. like_given: liking another student's post. like_received: another student liked your post. comment: the first comment or reply on another student's post. profile_complete: filling every profile field. birth_date: the first birth date saved in connections. referral: inviting another student who signs up. referral_joined: signing up with an invitation code. daily_quests: finishing every daily quest. faq_approved: a moderator approved your FAQ proposal. challenge: finishing a challenge. More values may be added; show a generic label for unknown ones. */
+            reason: string;
+        };
+        CoinRate: {
+            /**
+             * Format: int64
+             * @description 0 pays or costs nothing
+             * @example 50
+             */
+            amount: number;
+            /** @description A reason of a coin grant for a reward, or of a coin spend for a price. More values may be added; skip unknown ones. */
+            key: string;
+            /**
+             * @description reward: what the action pays. price: what it costs
+             * @enum {string}
+             */
+            kind: "reward" | "price";
+        };
+        CoinSpend: {
+            /**
+             * Format: int64
+             * @example 100
+             */
+            amount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** @description The bought item's kind; null unless reason is item or gift */
+            itemKind: string | null;
+            /**
+             * @description The bought item's emoji or frame key; null unless reason is item or gift
+             * @example 🐸
+             */
+            itemValue: string | null;
+            /** @description What the coins paid for. name_color: a new name colour. post_frame: a frame on a post. chat_color: a new message colour in a conversation. super_like: a super like. item: something from the shop. gift: an item for another student. More values may be added; show a generic label for unknown ones. */
             reason: string;
         };
         Comment: {
@@ -3613,6 +4197,11 @@ export interface components {
              * @description The viewer deleted the messages up to this position for themselves; drop them from the cache. 0 when never
              */
             clearedSeq: number;
+            /**
+             * Format: int64
+             * @description Hue of the viewer's own message bubbles in degrees, the same for every member; the app picks the lightness. Null for the default colour
+             */
+            colorHue: number | null;
             /** Format: date-time */
             createdAt: string;
             /**
@@ -3889,6 +4478,8 @@ export interface components {
              * @description Required for event posts, not allowed for others
              */
             eventDate?: string;
+            /** @description Buys a coloured frame for the post */
+            frame?: components["schemas"]["PostFrame"];
             /** @description Uploads of kind feed, shown in this order */
             mediaIds?: string[] | null;
             /** @description Up to 10 tags of up to 30 characters */
@@ -3920,6 +4511,12 @@ export interface components {
             editedAt: string | null;
             /** Format: date-time */
             eventDate: string | null;
+            /**
+             * Format: int64
+             * @description Hue in degrees of the coloured frame the author bought for the post; null without one
+             * @example 340
+             */
+            frameHue: number | null;
             /** Format: uuid */
             id: string;
             likedByMe: boolean;
@@ -3964,6 +4561,31 @@ export interface components {
              */
             permissions?: string[] | null;
         };
+        CreateShopItemInputBody: {
+            /**
+             * Format: date-time
+             * @description Must be after startsAt
+             */
+            endsAt?: string;
+            /**
+             * @description Set once
+             * @enum {string}
+             */
+            kind: "badge" | "frame";
+            onSale: boolean;
+            /**
+             * Format: int64
+             * @example 150
+             */
+            price: number;
+            /** Format: date-time */
+            startsAt?: string;
+            /**
+             * @description Set once. An emoji for a badge; the key of a frame picture the apps ship, in lowercase letters, digits and underscores, for a frame
+             * @example 🐸
+             */
+            value: string;
+        };
         CreateUniversityInputBody: {
             /**
              * @description How students log in; DOCUMENT universities have neither USOS nor student email, so students sign in with Google or Apple and verify with a student ID photo
@@ -4004,23 +4626,23 @@ export interface components {
         };
         CreateUploadInputBody: {
             /**
-             * @description MIME type the file will be uploaded with; images for every kind, application/pdf also for exam, and every other type for chat only
+             * @description MIME type the file will be uploaded with; images for every kind, image/gif for avatar only, application/pdf also for exam, and every other type for chat only
              * @enum {string}
              */
-            contentType: "image/jpeg" | "image/png" | "image/webp" | "application/pdf" | "application/msword" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "application/vnd.ms-excel" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.ms-powerpoint" | "application/vnd.openxmlformats-officedocument.presentationml.presentation" | "text/plain" | "text/markdown" | "application/zip";
+            contentType: "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "application/pdf" | "application/msword" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "application/vnd.ms-excel" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "application/vnd.ms-powerpoint" | "application/vnd.openxmlformats-officedocument.presentationml.presentation" | "text/plain" | "text/markdown" | "application/zip";
             /**
              * @description Name shown to others and used for the download; required for chat files, 255 characters at most after cleaning
              * @example Lecture 3 - Thermodynamics.pdf
              */
             fileName?: string;
             /**
-             * @description What the file will be used for; group_avatar is a group conversation's photo, student_id a private photo of a student ID for verification, deleted once a moderator decides
+             * @description What the file will be used for; group_avatar is a group conversation's photo, student_id a private photo of a student ID for verification, deleted once a moderator decides, campaign the picture of an admin's campaign
              * @enum {string}
              */
-            kind: "avatar" | "banner" | "feed" | "chat" | "exam" | "dorm" | "group_avatar" | "student_id";
+            kind: "avatar" | "banner" | "feed" | "chat" | "exam" | "dorm" | "group_avatar" | "student_id" | "campaign";
             /**
              * Format: int64
-             * @description Exact file size in bytes; 5 MiB max for avatars and group photos, 10 MiB for banners, feed, dorm, chat and exam images, 20 MiB for exam PDFs and chat files
+             * @description Exact file size in bytes; 5 MiB max for avatars, group photos and campaigns, 2 MiB for a GIF avatar, 10 MiB for banners, feed, dorm, chat and exam images, 20 MiB for exam PDFs and chat files
              */
             size: number;
         };
@@ -4072,6 +4694,11 @@ export interface components {
              * @description When the like count starts over, at most 24 hours from now
              */
             likesResetAt: string;
+            /**
+             * Format: int64
+             * @description Super likes the viewer has left until likesResetAt; each also takes a like
+             */
+            superLikesRemaining: number;
         };
         Dorm: {
             /**
@@ -4450,6 +5077,10 @@ export interface components {
              */
             longitude: number;
         };
+        GetChatPollVotersOutputBody: {
+            /** @description One entry per option, in the poll's order */
+            options: components["schemas"]["PollOptionVoters"][] | null;
+        };
         GetChatUnreadOutputBody: {
             /**
              * Format: int64
@@ -4461,6 +5092,13 @@ export interface components {
              * @description Conversations with at least one unread message
              */
             unreadConversations: number;
+        };
+        GiftShopItemInputBody: {
+            /**
+             * Format: int64
+             * @description The price the student saw
+             */
+            price: number;
         };
         GoogleLoginInputBody: {
             /** @description ID token from Google Sign-In */
@@ -4595,6 +5233,11 @@ export interface components {
             /** @description Pass as cursor to get the next page; null on the last page */
             nextCursor: string | null;
         };
+        ListCampaignsOutputBody: {
+            items: components["schemas"]["Campaign"][] | null;
+            /** @description Pass as cursor to get the next page; null on the last page */
+            nextCursor: string | null;
+        };
         ListChallengesOutputBody: {
             items: components["schemas"]["Challenge"][] | null;
             /** @description Pass as cursor to get the next page; null on the last page */
@@ -4622,6 +5265,11 @@ export interface components {
             /** @description Pass as cursor to get older messages (or the next catch-up page); null when there are none */
             nextCursor: string | null;
         };
+        ListChatPollVotesOutputBody: {
+            items: components["schemas"]["PollVote"][] | null;
+            /** @description Pass as cursor to get earlier votes; null on the last page */
+            nextCursor: string | null;
+        };
         ListChatReactionsOutputBody: {
             items: components["schemas"]["Reaction"][] | null;
             /** @description Pass as cursor to get earlier reactions; null on the last page */
@@ -4631,6 +5279,9 @@ export interface components {
             items: components["schemas"]["Conversation"][] | null;
             /** @description Pass as cursor to get the next page; null on the last page */
             nextCursor: string | null;
+        };
+        ListCoinRatesOutputBody: {
+            items: components["schemas"]["CoinRate"][] | null;
         };
         ListCommentsOutputBody: {
             items: components["schemas"]["Comment"][] | null;
@@ -4702,9 +5353,19 @@ export interface components {
             /** @description Pass as cursor to get the next page; null on the last page */
             nextCursor: string | null;
         };
+        ListMyCoinSpendsOutputBody: {
+            items: components["schemas"]["CoinSpend"][] | null;
+            /** @description Pass as cursor to get the next page; null on the last page */
+            nextCursor: string | null;
+        };
         ListMyPushNotificationsOutputBody: {
             items: components["schemas"]["Notification"][] | null;
             /** @description Pass as cursor to get older notifications; null on the last page */
+            nextCursor: string | null;
+        };
+        ListMyShopItemsOutputBody: {
+            items: components["schemas"]["MyShopItem"][] | null;
+            /** @description Pass as cursor to get the next page; null on the last page */
             nextCursor: string | null;
         };
         ListPendingDormPhotosOutputBody: {
@@ -4766,6 +5427,11 @@ export interface components {
         ListRolesOutputBody: {
             items: components["schemas"]["StaffRole"][] | null;
             /** @description Null on the last page */
+            nextCursor: string | null;
+        };
+        ListShopItemsOutputBody: {
+            items: components["schemas"]["ShopItem"][] | null;
+            /** @description Pass as cursor to get the next page; null on the last page */
             nextCursor: string | null;
         };
         ListSimilarCoursesOutputBody: {
@@ -4908,7 +5574,7 @@ export interface components {
             linkPreview?: components["schemas"]["LinkPreview"];
             /** @description Set when kind is location and the message is not deleted */
             location?: components["schemas"]["Location"];
-            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code: group_created, renamed, member_added, member_removed, member_left, owner_changed, avatar_changed, avatar_removed, description_changed, description_removed, or connected when the two students of a direct conversation became a Connection */
+            /** @description System messages: {event, actorId, params}; empty for others. Clients translate the event code: group_created, renamed, member_added, member_removed, member_left, member_joined, owner_changed, avatar_changed, avatar_removed, description_changed, description_removed, color_changed, color_removed, or connected when the two students of a direct conversation became a Connection */
             payload: {
                 [key: string]: unknown;
             };
@@ -4982,9 +5648,35 @@ export interface components {
                 [key: string]: components["schemas"]["ChallengeText"];
             };
         };
+        MyShopItem: {
+            /**
+             * Format: date-time
+             * @description When the sale ends; null when it has no end date
+             */
+            endsAt: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description badge: an emoji beside the name. frame: a picture around the avatar. perk: a right the student keeps, never worn. More kinds may be added; skip unknown ones. */
+            kind: string;
+            owned: boolean;
+            /**
+             * Format: int64
+             * @example 150
+             */
+            price: number;
+            /**
+             * @description The badge's emoji, or the key of a frame picture; skip a frame the app does not have. The perk gif_avatar allows a GIF as the avatar
+             * @example 🐸
+             */
+            value: string;
+            /** @description True while other students see it on the student */
+            worn: boolean;
+        };
         Notification: {
-            /** @description Who did it; for likes, the latest student */
+            /** @description Who did it; for likes, the latest student. For campaign, the reader themselves: show uniezz instead */
             actor: components["schemas"]["Actor"];
+            /** @description What to show for campaign, in the reader's language; omitted otherwise */
+            campaign?: components["schemas"]["NotificationCampaign"];
             /**
              * Format: uuid
              * @description The new comment of comment, reply and course_comment, or the liked comment of comment_like; null otherwise
@@ -5000,6 +5692,11 @@ export interface components {
             /** Format: uuid */
             id: string;
             /**
+             * @description The mode of super_like, to open the deck in; null otherwise
+             * @enum {string|null}
+             */
+            mode: "friends" | "studyBuddy" | "dating" | null;
+            /**
              * Format: int64
              * @description How many other students liked it as well; 0 for other events
              */
@@ -5009,7 +5706,7 @@ export interface components {
              * @description The post of comment, reply, post_like and comment_like; null otherwise
              */
             postId: string | null;
-            /** @description The first 150 characters of the comment; null for events without text */
+            /** @description The first 150 characters of the comment; null for events without text. For gift, the badge's emoji; null when it is not a badge */
             preview: string | null;
             /**
              * Format: date-time
@@ -5017,14 +5714,28 @@ export interface components {
              */
             updatedAt: string;
         };
+        NotificationCampaign: {
+            /** Format: uuid */
+            id: string;
+            /** @description Null when the campaign has no picture */
+            imageUrl: string | null;
+            /** @description https address to open; null when the campaign has none */
+            link: string | null;
+            text: string;
+            title: string;
+        };
         NotificationSettings: {
+            /** @description News from uniezz */
+            campaigns: boolean;
+            /** @description News from uniezz by email; false until the student turns it on */
+            emailNews: boolean;
             /** @description false stops every push notification to the student's devices */
             enabled: boolean;
             /** @description New matches */
             matches: boolean;
             /** @description Messages, chat requests, reactions to the student's messages and being added to a group */
             messages: boolean;
-            /** @description Friends who joined with the student's invite */
+            /** @description Friends who joined with the student's invite, and gifts */
             rewards: boolean;
             /** @description Comments, replies, likes, new followers and comments on the student's courses */
             social: boolean;
@@ -5117,6 +5828,12 @@ export interface components {
              */
             votes: number;
         };
+        PollOptionVoters: {
+            /** Format: int64 */
+            optionId: number;
+            /** @description Up to 3 latest students who chose this option */
+            voters: components["schemas"]["Student"][] | null;
+        };
         PollRequest: {
             /** @description Hide who voted for what */
             anonymous?: boolean;
@@ -5134,6 +5851,11 @@ export interface components {
              */
             question: string;
         };
+        PollVote: {
+            student: components["schemas"]["Student"];
+            /** Format: date-time */
+            votedAt: string;
+        };
         Post: {
             author: components["schemas"]["Author"];
             /** Format: int64 */
@@ -5145,6 +5867,12 @@ export interface components {
             editedAt: string | null;
             /** Format: date-time */
             eventDate: string | null;
+            /**
+             * Format: int64
+             * @description Hue in degrees of the coloured frame the author bought for the post; null without one
+             * @example 340
+             */
+            frameHue: number | null;
             /** Format: uuid */
             id: string;
             likedByMe: boolean;
@@ -5161,6 +5889,19 @@ export interface components {
              * @example umcs
              */
             university: string;
+        };
+        PostFrame: {
+            /**
+             * Format: int64
+             * @description Hue in degrees
+             * @example 340
+             */
+            hue: number;
+            /**
+             * Format: int64
+             * @description The post_frame rate the student saw
+             */
+            price: number;
         };
         PostNavigation: {
             /**
@@ -5259,7 +6000,7 @@ export interface components {
             birthDate: string | null;
             /**
              * Format: int64
-             * @description Uniezz coins the student has earned. Only the student sees them, and nothing spends them yet.
+             * @description The student's balance of Uniezz coins. Only the student sees it.
              * @example 100
              */
             coins: number;
@@ -5346,6 +6087,10 @@ export interface components {
              * @example https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
              */
             songUrl: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
+            /** @description Whether other students' posts, comments, reviews and bios come translated into the interface language; true by default. When false they come as written. */
+            translateContent: boolean;
             /** @example umcs */
             universityId: string;
             /** @description Unique, case-insensitive handle; null until set */
@@ -5384,6 +6129,8 @@ export interface components {
             roleName: string | null;
             /** @description Staff roles of the student; empty for students without one. Set by Uniezz, never by the student */
             roles: string[] | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string;
             /** @description Null until set; shown when the student has no first or last name */
@@ -5489,6 +6236,8 @@ export interface components {
             roles: string[] | null;
             /** @description Link to the song the student associates with themselves. Null when unset. Always visible, with no privacy toggle. */
             songUrl: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string;
             /** @description Null until set; shown when the student has no first or last name */
@@ -5764,6 +6513,13 @@ export interface components {
         SaveState: {
             saved: boolean;
         };
+        ScheduleCampaignInputBody: {
+            /**
+             * Format: date-time
+             * @description Leave out to send within a minute
+             */
+            sendAt?: string;
+        };
         SearchChatMessagesOutputBody: {
             items: components["schemas"]["Message"][] | null;
             /** @description Pass as cursor to get older matches; null on the last page */
@@ -5799,6 +6555,32 @@ export interface components {
              * @description Answer this message of the same conversation (400 otherwise); a deleted message or one the sender cannot see is 404
              */
             replyToId?: string;
+        };
+        SetChatConversationColorInputBody: {
+            /**
+             * Format: int64
+             * @description Hue in degrees
+             * @example 200
+             */
+            hue: number;
+            /**
+             * Format: int64
+             * @description The price the student saw
+             */
+            price: number;
+        };
+        SetMyNameColorInputBody: {
+            /**
+             * Format: int64
+             * @description Hue in degrees
+             * @example 340
+             */
+            hue: number;
+            /**
+             * Format: int64
+             * @description The price the student saw
+             */
+            price: number;
         };
         Settings: {
             /** @description Whether chat partners see when the student is online and was last seen */
@@ -5891,8 +6673,55 @@ export interface components {
              * @example Computer Science
              */
             programme: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string;
+        };
+        ShopItem: {
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Null when the sale has no end date
+             */
+            endsAt: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description badge: an emoji beside the name. frame: a picture around the avatar. perk: a right, not worn */
+            kind: string;
+            /** @description False keeps the item out of the shop; students who own it keep it */
+            onSale: boolean;
+            /**
+             * Format: int64
+             * @example 150
+             */
+            price: number;
+            /**
+             * Format: date-time
+             * @description Null when the sale has no start date
+             */
+            startsAt: string | null;
+            /**
+             * @description The badge's emoji, the key of a frame picture the apps ship, or the perk: gif_avatar allows a GIF as the avatar
+             * @example 🐸
+             */
+            value: string;
+        };
+        ShopItemTerms: {
+            /**
+             * Format: date-time
+             * @description Must be after startsAt
+             */
+            endsAt?: string;
+            onSale: boolean;
+            /**
+             * Format: int64
+             * @example 150
+             */
+            price: number;
+            /** Format: date-time */
+            startsAt?: string;
         };
         StaffRole: {
             /** @description Admin and moderator cannot be deleted, and admin cannot be changed */
@@ -5952,10 +6781,30 @@ export interface components {
             roleName: string | null;
             /** @description Staff roles of the student; empty for students without one and for deleted students. Set by Uniezz, never by the student */
             roles: string[] | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
             /** @example umcs */
             universityId: string | null;
             /** @description Shown when the student has no first or last name */
             username: string | null;
+        };
+        StudentStyle: {
+            /**
+             * @description Emoji shown beside the name; null without one
+             * @example 🐸
+             */
+            badge: string | null;
+            /**
+             * @description Key of the frame picture around the avatar; null without one, and show none for a key the app does not have
+             * @example cat_ears
+             */
+            frame: string | null;
+            /**
+             * Format: int64
+             * @description Hue of the student's name in degrees; the app picks the lightness, so the name stays readable. Null for the default colour
+             * @example 340
+             */
+            nameHue: number | null;
         };
         TextsRequest: {
             /** @description By two-letter language code; en, pl, uk, ru, be, de and es are all required */
@@ -5969,6 +6818,8 @@ export interface components {
              * @example USOS
              */
             authMethod: string;
+            /** @example Lublin */
+            city: string;
             /**
              * @description Allowed student email domains for OTP authentication; empty for USOS universities
              * @example [
@@ -6087,6 +6938,13 @@ export interface components {
              */
             lng: number;
         };
+        UpdateCoinRateInputBody: {
+            /**
+             * Format: int64
+             * @description At most 1000 for a reward and 10000 for a price
+             */
+            amount: number;
+        };
         UpdateCommentInputBody: {
             content: string;
         };
@@ -6158,6 +7016,8 @@ export interface components {
             };
             /** @description http or https URL, up to 500 characters. An empty string clears it. Anything else returns 400 invalid_input and leaves the saved link unchanged. */
             songUrl?: string;
+            /** @description False shows other students' text as written instead of translated */
+            translateContent?: boolean;
             /** @description 3–30 letters, numbers, underscores or periods; unique without case sensitivity. Can be changed once every 30 days. */
             username?: string;
         };
@@ -6178,7 +7038,7 @@ export interface components {
             birthDate: string | null;
             /**
              * Format: int64
-             * @description Uniezz coins the student has earned. Only the student sees them, and nothing spends them yet.
+             * @description The student's balance of Uniezz coins. Only the student sees it.
              * @example 100
              */
             coins: number;
@@ -6271,6 +7131,10 @@ export interface components {
              * @example https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
              */
             songUrl: string | null;
+            /** @description What the student wears from the shop; show it wherever the name or avatar is shown */
+            style: components["schemas"]["StudentStyle"];
+            /** @description Whether other students' posts, comments, reviews and bios come translated into the interface language; true by default. When false they come as written. */
+            translateContent: boolean;
             /** @example umcs */
             universityId: string;
             /** @description Unique, case-insensitive handle; null until set */
@@ -6299,13 +7163,17 @@ export interface components {
             whoCanMessage?: "everyone" | "university" | "matches";
         };
         UpdateMyPushSettingsInputBody: {
+            /** @description News from uniezz */
+            campaigns?: boolean;
+            /** @description The student's consent to news by email; works whatever enabled is */
+            emailNews?: boolean;
             /** @description false stops every push notification to the student's devices */
             enabled?: boolean;
             /** @description New matches */
             matches?: boolean;
             /** @description Messages, chat requests, reactions and group invites */
             messages?: boolean;
-            /** @description Friends who joined with the student's invite */
+            /** @description Friends who joined with the student's invite, and gifts */
             rewards?: boolean;
             /** @description Comments, replies, likes, followers and course comments */
             social?: boolean;
@@ -8331,6 +9199,735 @@ export interface operations {
             };
         };
     };
+    listCampaigns: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListCampaignsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    createCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    unsubscribeFromEmailNews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description From the link in the email */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    receiveResendWebhook: {
+        parameters: {
+            query?: never;
+            header?: {
+                "svix-id"?: string;
+                "svix-timestamp"?: string;
+                "svix-signature"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    replaceCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    deleteCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    markCampaignOpened: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    scheduleCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScheduleCampaignInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    unscheduleCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    testCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     listChatConversations: {
         parameters: {
             query?: {
@@ -8845,6 +10442,169 @@ export interface operations {
             };
         };
     };
+    setChatConversationColor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetChatConversationColorInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    removeChatConversationColor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     updateMyChatConversation: {
         parameters: {
             query?: never;
@@ -8880,15 +10640,6 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9124,15 +10875,6 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9540,15 +11282,6 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10304,6 +12037,156 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getChatPollVoters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetChatPollVotersOutputBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listChatPollVotes: {
+        parameters: {
+            query: {
+                /** @description Only students who chose this option */
+                optionId: number;
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListChatPollVotesOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11514,6 +13397,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
             /** @description Unprocessable Entity */
             422: {
                 headers: {
@@ -12668,6 +14560,15 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18096,6 +19997,96 @@ export interface operations {
             };
         };
     };
+    giftShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GiftShopItemInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoinBalance"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     listMyPushNotifications: {
         parameters: {
             query?: {
@@ -18861,6 +20852,301 @@ export interface operations {
             };
         };
     };
+    listShopItems: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListShopItemsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    createShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateShopItemInputBody"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopItem"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    replaceShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShopItemTerms"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopItem"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     listMyChallenges: {
         parameters: {
             query?: {
@@ -18983,6 +21269,400 @@ export interface operations {
             };
         };
     };
+    listMyShopItems: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListMyShopItemsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    buyShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BuyShopItemInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoinBalance"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    wearShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    takeOffShopItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    setMyNameColor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMyNameColorInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoinBalance"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    removeMyNameColor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     getMyDailyQuests: {
         parameters: {
             query?: never;
@@ -19003,6 +21683,185 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listMyCoinSpends: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page; omit for the first page */
+                cursor?: string;
+                /** @description Maximum number of items in the page */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListMyCoinSpendsOutputBody"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listCoinRates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListCoinRatesOutputBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    updateCoinRate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCoinRateInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoinRate"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

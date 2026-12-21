@@ -30,6 +30,10 @@ const errorCodeLabels = {
   university_exists: 'moderation.universityExists',
   domain_taken: 'moderation.domainTaken',
   faculty_in_use: 'moderation.facultyInUse',
+  item_exists: 'coinAdmin.itemExists',
+  email_disabled: 'campaigns.emailDisabled',
+  campaign_not_draft: 'campaigns.notDraft',
+  campaign_sent: 'campaigns.alreadySent',
 } as const;
 
 export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
