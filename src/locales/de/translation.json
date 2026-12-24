@@ -1342,7 +1342,7 @@
     "cancelDescription": "Der Plan verschwindet von der Karte und alle Teilnehmenden werden benachrichtigt.",
     "canceled": "Plan abgesagt.",
     "capacity": "Plätze",
-    "capacityHint": "2–20, einer davon ist deiner.",
+    "capacityHint": "2–500, einer davon ist deiner.",
     "create": "Plan hinzufügen",
     "created": "Der Plan ist auf der Karte.",
     "duration": "Dauer (Minuten)",

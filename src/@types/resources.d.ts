@@ -699,7 +699,7 @@ export default interface Resources {
       "cancelDescription": "The plan leaves the map and everyone going is notified.",
       "canceled": "Plan canceled.",
       "capacity": "Places",
-      "capacityHint": "2–20, you take one of them.",
+      "capacityHint": "2–500, you take one of them.",
       "create": "Add plan",
       "created": "The plan is on the map.",
       "duration": "Duration (minutes)",

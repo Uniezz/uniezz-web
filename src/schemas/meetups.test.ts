@@ -19,7 +19,7 @@ test('an official plan needs a point on the map and a start within 92 days', () 
   assert.equal(meetupSchema.safeParse({ ...valid, startsAt: '' }).success, false);
   assert.equal(meetupSchema.safeParse({ ...valid, startsAt: inDays(-1) }).success, false);
   assert.equal(meetupSchema.safeParse({ ...valid, startsAt: inDays(93) }).success, false);
-  assert.equal(meetupSchema.safeParse({ ...valid, capacity: '21' }).success, false);
+  assert.equal(meetupSchema.safeParse({ ...valid, capacity: '501' }).success, false);
 });
 
 test('plan body carries the point as coordinates and the start in UTC', () => {
@@ -30,6 +30,6 @@ test('plan body carries the point as coordinates and the start in UTC', () => {
     longitude: 22.5,
     startsAt: new Date(valid.startsAt).toISOString(),
     durationMinutes: 90,
-    capacity: 20,
+    capacity: 100,
   });
 });

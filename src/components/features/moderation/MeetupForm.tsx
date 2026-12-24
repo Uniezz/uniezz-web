@@ -82,7 +82,13 @@ export function MeetupForm({ id, onSubmit, onDirtyChange }: MeetupFormProps) {
           hint={t('meetups.capacityHint')}
           error={errors.capacity ? t('moderation.challengeNumberError') : undefined}
         >
-          <input type="number" min={2} max={20} className="app-control" {...register('capacity')} />
+          <input
+            type="number"
+            min={2}
+            max={500}
+            className="app-control"
+            {...register('capacity')}
+          />
         </UIField>
       </div>
     </form>

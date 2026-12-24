@@ -19,7 +19,7 @@ export const meetupSchema = z.object({
     return lead > 0 && lead <= MAX_LEAD_MS;
   }),
   durationMinutes: z.coerce.number().int().min(15).max(720),
-  capacity: z.coerce.number().int().min(2).max(20),
+  capacity: z.coerce.number().int().min(2).max(500),
 });
 
 export const meetupFormValues: MeetupFormInput = {
@@ -28,7 +28,7 @@ export const meetupFormValues: MeetupFormInput = {
   point: null,
   startsAt: '',
   durationMinutes: 90,
-  capacity: 20,
+  capacity: 100,
 };
 
 export function meetupBody({ point, startsAt, ...values }: MeetupFormSchema): MeetupBody {

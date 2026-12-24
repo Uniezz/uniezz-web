@@ -1358,7 +1358,7 @@
     "cancelDescription": "Plan zniknie z mapy, a wszyscy uczestnicy dostaną powiadomienie.",
     "canceled": "Plan odwołany.",
     "capacity": "Miejsca",
-    "capacityHint": "2–20, jedno z nich jest twoje.",
+    "capacityHint": "2–500, jedno z nich jest twoje.",
     "create": "Dodaj plan",
     "created": "Plan jest na mapie.",
     "duration": "Czas trwania (minuty)",

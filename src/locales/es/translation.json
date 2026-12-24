@@ -1349,7 +1349,7 @@
     "cancelDescription": "El plan desaparece del mapa y se avisa a todos los participantes.",
     "canceled": "Plan cancelado.",
     "capacity": "Plazas",
-    "capacityHint": "2–20, una es tuya.",
+    "capacityHint": "2–500, una es tuya.",
     "create": "Añadir plan",
     "created": "El plan ya está en el mapa.",
     "duration": "Duración (minutos)",
