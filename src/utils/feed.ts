@@ -53,8 +53,12 @@ export function postFormDefaults(
   };
 }
 
+/** The full name, or the @username for a student without a name; empty without either. */
 export function authorName(author?: FeedAuthorName) {
-  return [author?.firstName, author?.lastName].filter(Boolean).join(' ');
+  return (
+    [author?.firstName, author?.lastName].filter(Boolean).join(' ') ||
+    (author?.username ? `@${author.username}` : '')
+  );
 }
 
 export function postDate(post: PostDateInput, locale: string) {

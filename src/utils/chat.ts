@@ -27,6 +27,7 @@ export const chatAvatar = (conversation: ChatConversation) =>
 export const initials = (name: string) =>
   name
     .trim()
+    .replace(/^@/, '')
     .split(/\s+/)
     .slice(0, 2)
     .map((word) => [...word][0] ?? '')

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isLiveEvent, midnightDaysAgo } from './feed';
+import { initials } from './chat';
+import { authorName, isLiveEvent, midnightDaysAgo } from './feed';
 
 test('midnightDaysAgo starts at local midnight', () => {
   const value = new Date(midnightDaysAgo(6, new Date(2026, 4, 10, 15, 30)));
@@ -17,4 +18,12 @@ test('isLiveEvent covers the first two hours', () => {
   assert.equal(isLiveEvent(start, at(13)), true);
   assert.equal(isLiveEvent(start, at(14)), false);
   assert.equal(isLiveEvent(null, at(13)), false);
+});
+
+test('authorName falls back to the username, whose avatar letter skips the @', () => {
+  const nameless = { firstName: null, lastName: null, username: 'ewa1' };
+  assert.equal(authorName({ ...nameless, firstName: 'Ewa' }), 'Ewa');
+  assert.equal(authorName(nameless), '@ewa1');
+  assert.equal(authorName({ ...nameless, username: null }), '');
+  assert.equal(initials(authorName(nameless)).toLowerCase(), 'e');
 });

@@ -18,7 +18,8 @@ export type CreateFeedPostInput = components['schemas']['CreatePostInputBody'];
 export type UpdateFeedPostInput = components['schemas']['UpdatePostInputBody'];
 export type UpdateFeedPostRequest = { id: string; body: UpdateFeedPostInput };
 export type FeedPostSubmission = { body: CreateFeedPostInput; key: string };
-export type FeedAuthorName = Pick<components['schemas']['Author'], 'firstName' | 'lastName'>;
+export type FeedAuthorName = Pick<components['schemas']['Author'], 'firstName' | 'lastName'> &
+  Partial<Pick<components['schemas']['Author'], 'username'>>;
 export type PostDateInput = Pick<FeedPost, 'eventDate' | 'createdAt'>;
 export type DatePreset = 'today' | 'week' | 'month' | 'year';
 export type FeedFilterValues = FeedFilters & { date?: DatePreset };
