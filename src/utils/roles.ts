@@ -36,6 +36,7 @@ export const permissionLabels = {
   courses: 'roles.permissionCourses',
   rewards: 'roles.permissionRewards',
   campaigns: 'roles.permissionCampaigns',
+  meetups: 'roles.permissionMeetups',
   universities: 'roles.permissionUniversities',
   audit: 'roles.permissionAudit',
   roles: 'roles.permissionRoles',

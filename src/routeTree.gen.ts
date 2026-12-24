@@ -39,6 +39,7 @@ import { Route as AppModerationChallengesRouteImport } from './routes/_app/moder
 import { Route as AppModerationCoinsRouteImport } from './routes/_app/moderation/coins'
 import { Route as AppModerationDormsRouteImport } from './routes/_app/moderation/dorms'
 import { Route as AppModerationLogRouteImport } from './routes/_app/moderation/log'
+import { Route as AppModerationMeetupsRouteImport } from './routes/_app/moderation/meetups'
 import { Route as AppModerationRolesRouteImport } from './routes/_app/moderation/roles'
 import { Route as AppModerationUniversitiesRouteImport } from './routes/_app/moderation/universities'
 import { Route as AppConnectionsStudentsIndexRouteImport } from './routes/_app/connections/students/index'
@@ -199,6 +200,11 @@ const AppModerationLogRoute = AppModerationLogRouteImport.update({
   path: '/log',
   getParentRoute: () => AppModerationRouteRoute,
 } as any)
+const AppModerationMeetupsRoute = AppModerationMeetupsRouteImport.update({
+  id: '/meetups',
+  path: '/meetups',
+  getParentRoute: () => AppModerationRouteRoute,
+} as any)
 const AppModerationRolesRoute = AppModerationRolesRouteImport.update({
   id: '/roles',
   path: '/roles',
@@ -286,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/moderation/coins': typeof AppModerationCoinsRoute
   '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
+  '/moderation/meetups': typeof AppModerationMeetupsRoute
   '/moderation/roles': typeof AppModerationRolesRoute
   '/moderation/universities': typeof AppModerationUniversitiesRoute
   '/chat/': typeof AppChatIndexRoute
@@ -324,6 +331,7 @@ export interface FileRoutesByTo {
   '/moderation/coins': typeof AppModerationCoinsRoute
   '/moderation/dorms': typeof AppModerationDormsRoute
   '/moderation/log': typeof AppModerationLogRoute
+  '/moderation/meetups': typeof AppModerationMeetupsRoute
   '/moderation/roles': typeof AppModerationRolesRoute
   '/moderation/universities': typeof AppModerationUniversitiesRoute
   '/chat': typeof AppChatIndexRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/_app/moderation/coins': typeof AppModerationCoinsRoute
   '/_app/moderation/dorms': typeof AppModerationDormsRoute
   '/_app/moderation/log': typeof AppModerationLogRoute
+  '/_app/moderation/meetups': typeof AppModerationMeetupsRoute
   '/_app/moderation/roles': typeof AppModerationRolesRoute
   '/_app/moderation/universities': typeof AppModerationUniversitiesRoute
   '/_app/chat/': typeof AppChatIndexRoute
@@ -411,6 +420,7 @@ export interface FileRouteTypes {
     | '/moderation/coins'
     | '/moderation/dorms'
     | '/moderation/log'
+    | '/moderation/meetups'
     | '/moderation/roles'
     | '/moderation/universities'
     | '/chat/'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/moderation/coins'
     | '/moderation/dorms'
     | '/moderation/log'
+    | '/moderation/meetups'
     | '/moderation/roles'
     | '/moderation/universities'
     | '/chat'
@@ -492,6 +503,7 @@ export interface FileRouteTypes {
     | '/_app/moderation/coins'
     | '/_app/moderation/dorms'
     | '/_app/moderation/log'
+    | '/_app/moderation/meetups'
     | '/_app/moderation/roles'
     | '/_app/moderation/universities'
     | '/_app/chat/'
@@ -733,6 +745,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppModerationLogRouteImport
       parentRoute: typeof AppModerationRouteRoute
     }
+    '/_app/moderation/meetups': {
+      id: '/_app/moderation/meetups'
+      path: '/meetups'
+      fullPath: '/moderation/meetups'
+      preLoaderRoute: typeof AppModerationMeetupsRouteImport
+      parentRoute: typeof AppModerationRouteRoute
+    }
     '/_app/moderation/roles': {
       id: '/_app/moderation/roles'
       path: '/roles'
@@ -876,6 +895,7 @@ interface AppModerationRouteRouteChildren {
   AppModerationCoinsRoute: typeof AppModerationCoinsRoute
   AppModerationDormsRoute: typeof AppModerationDormsRoute
   AppModerationLogRoute: typeof AppModerationLogRoute
+  AppModerationMeetupsRoute: typeof AppModerationMeetupsRoute
   AppModerationRolesRoute: typeof AppModerationRolesRoute
   AppModerationUniversitiesRoute: typeof AppModerationUniversitiesRoute
   AppModerationIndexRoute: typeof AppModerationIndexRoute
@@ -887,6 +907,7 @@ const AppModerationRouteRouteChildren: AppModerationRouteRouteChildren = {
   AppModerationCoinsRoute: AppModerationCoinsRoute,
   AppModerationDormsRoute: AppModerationDormsRoute,
   AppModerationLogRoute: AppModerationLogRoute,
+  AppModerationMeetupsRoute: AppModerationMeetupsRoute,
   AppModerationRolesRoute: AppModerationRolesRoute,
   AppModerationUniversitiesRoute: AppModerationUniversitiesRoute,
   AppModerationIndexRoute: AppModerationIndexRoute,

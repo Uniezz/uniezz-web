@@ -16,3 +16,5 @@ export * from './RoleAdmin';
 export * from './UniversityAdmin';
 export * from './CampaignAdmin';
 export * from './CoinAdmin';
+export * from './MeetupAdmin';
+export * from './ResetUsernameButton';

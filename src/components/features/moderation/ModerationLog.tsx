@@ -5,7 +5,13 @@ import { moderationActionLabel, moderationGroundLabel, dateFormatter } from '@/u
 import { ModerationStudent } from './ModerationStudent';
 
 // Log actions whose target is a student; the others target a report or a piece of content.
-const studentActions = new Set(['grant_moderator', 'revoke_moderator', 'ban', 'unban']);
+const studentActions = new Set([
+  'grant_moderator',
+  'revoke_moderator',
+  'ban',
+  'unban',
+  'reset_username',
+]);
 
 /** What moderators and admins did, newest first; the backend keeps a year. */
 export function ModerationLog() {

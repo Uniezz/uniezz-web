@@ -54,6 +54,10 @@ export function ReportItem({ report }: ReportItemProps) {
   const { heading, body, tags, photos } = preview;
   const hasPreview = snapshotHasPreview(preview);
   const ground = reportGround(report.reason);
+  const formatDate = dateFormatter(i18n.resolvedLanguage, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
 
   // Where a moderator can see the reported content, when the app has a page for it.
   function openContent() {
@@ -120,12 +124,7 @@ export function ReportItem({ report }: ReportItemProps) {
           </h3>
           <div className="flex min-w-0 items-center gap-3 text-detail text-secondary">
             {report.targetAuthorId && <ModerationStudent userId={report.targetAuthorId} />}
-            <span className="shrink-0">
-              {dateFormatter(i18n.resolvedLanguage, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              }).format(new Date(report.createdAt))}
-            </span>
+            <span className="shrink-0">{formatDate.format(new Date(report.createdAt))}</span>
           </div>
         </div>
         {canOpen && (
@@ -138,6 +137,12 @@ export function ReportItem({ report }: ReportItemProps) {
         <div className="space-y-2 rounded-xl bg-white-5 p-3">
           {heading && <p className="font-semibold wrap-anywhere text-white">{heading}</p>}
           {body && <p className="wrap-anywhere whitespace-pre-line text-white-80">{body}</p>}
+          {/* only a reported meetup has a start */}
+          {typeof snapshot.startsAt === 'string' && (
+            <p className="text-detail text-secondary">
+              {formatDate.format(new Date(snapshot.startsAt))}
+            </p>
+          )}
           {photos > 0 && (
             <p className="text-detail text-secondary">
               {t('chat.photo')} × {photos}

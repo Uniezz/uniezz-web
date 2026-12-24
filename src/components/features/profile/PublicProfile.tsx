@@ -15,8 +15,12 @@ import {
   UIWordmark,
 } from '@/ui/components';
 import { ReportButton } from '@/components/features/reports';
-import { BanButton, RevokeVerificationButton } from '@/components/features/moderation';
-import { authorName, can, profileUrl } from '@/utils';
+import {
+  BanButton,
+  ResetUsernameButton,
+  RevokeVerificationButton,
+} from '@/components/features/moderation';
+import { authorName, can, profileUrl, staffRoleLabel } from '@/utils';
 import { cn } from '@/ui/cn';
 import { FollowButton } from './FollowButton';
 import { ProfileFollows } from './ProfileFollows';
@@ -75,6 +79,9 @@ export function PublicProfile({ profile }: PublicProfileProps) {
             <div className="absolute right-3 bottom-3 z-10 flex flex-col items-end gap-2 rounded-xl border border-white-10 bg-surface/75 px-3 py-2 backdrop-blur-md">
               <ReportButton targetType="user" targetId={profile.id} danger />
               {can(me, 'bans') && <BanButton userId={profile.id} inline />}
+              {can(me, 'bans') && profile.username && !staffRoleLabel(profile, t) && (
+                <ResetUsernameButton userId={profile.id} username={profile.username} />
+              )}
               {can(me, 'verifications') && <RevokeVerificationButton userId={profile.id} />}
               <BlockStudentButton
                 studentId={profile.id}

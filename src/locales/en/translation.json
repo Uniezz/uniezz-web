@@ -812,7 +812,17 @@
     "removeFaculty": "Remove faculty",
     "universityExists": "A university with this ID already exists.",
     "domainTaken": "One of the domains already belongs to another university.",
-    "facultyInUse": "A removed faculty still has courses, so it cannot be removed."
+    "facultyInUse": "A removed faculty still has courses, so it cannot be removed.",
+    "targetMeetup": "Plan",
+    "actionRemoveCourseComment": "Course comment removed",
+    "actionRemoveProfessorReview": "Professor review removed",
+    "actionRemoveMessage": "Chat message removed",
+    "actionRemoveDormReview": "Dorm review removed",
+    "actionRemoveMeetup": "Plan removed",
+    "actionResetUsername": "Username reset",
+    "resetUsername": "Reset username",
+    "resetUsernameDescription": "The username is cleared and the student has to choose another one.",
+    "usernameReset": "Username reset."
   },
   "onboarding": {
     "details": {
@@ -940,7 +950,10 @@
     "campaignTest": "Sending test…",
     "campaignUnschedule": "Cancelling…",
     "coinRateSave": "Saving amount…",
-    "shopItemSave": "Saving item…"
+    "shopItemSave": "Saving item…",
+    "meetupCreate": "Adding plan…",
+    "meetupCancel": "Canceling plan…",
+    "usernameReset": "Resetting username…"
   },
   "report": {
     "candidate": "Report profile",
@@ -1233,7 +1246,8 @@
     "roleInUse": "Someone still holds this role. Take it away from everyone first.",
     "roleBuiltIn": "Built-in roles cannot be deleted, and the admin role cannot be changed.",
     "roleNameTaken": "A role with this name already exists.",
-    "permissionCampaigns": "Push and email campaigns"
+    "permissionCampaigns": "Push and email campaigns",
+    "permissionMeetups": "Official plans"
   },
   "campaigns": {
     "addImage": "Add picture",
@@ -1321,5 +1335,29 @@
     "failed": "That didn't work. Open the link from the email again, or turn the news off in the app's settings.",
     "submit": "Unsubscribe",
     "title": "Unsubscribe"
+  },
+  "meetups": {
+    "adultsOnly": "Plans are 18+. Add your birth date to your profile in the app.",
+    "cancel": "Cancel plan",
+    "cancelDescription": "The plan leaves the map and everyone going is notified.",
+    "canceled": "Plan canceled.",
+    "capacity": "Places",
+    "capacityHint": "2–20, you take one of them.",
+    "create": "Add plan",
+    "created": "The plan is on the map.",
+    "duration": "Duration (minutes)",
+    "empty": "No upcoming official plans.",
+    "formDescription": "Everyone sees the exact place and joins without asking. No push is sent.",
+    "goal": "What for",
+    "going": "{{total}} of {{capacity}} going",
+    "new": "New official plan",
+    "place": "Place in words",
+    "placeHint": "Name and address.",
+    "point": "Place on the map",
+    "pointError": "Move the map to the place.",
+    "pointHint": "Move the map under the pin or click a place.",
+    "startsAt": "Starts",
+    "startsAtError": "Choose a time in the next 92 days.",
+    "title": "Official plans"
   }
 }

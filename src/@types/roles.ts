@@ -14,6 +14,7 @@ export type StaffPermission =
   | 'courses'
   | 'rewards'
   | 'campaigns'
+  | 'meetups'
   | 'universities'
   | 'audit'
   | 'roles';

@@ -3,6 +3,7 @@ import {
   Coins,
   Flag,
   GraduationCap,
+  MapPin,
   Megaphone,
   MessageCircle,
   Newspaper,
@@ -64,6 +65,12 @@ const MODERATION_NAV: NavItem[] = [
     labelKey: 'campaigns.title',
     leftIcon: Megaphone,
     permissions: ['campaigns'],
+  },
+  {
+    to: '/moderation/meetups',
+    labelKey: 'meetups.title',
+    leftIcon: MapPin,
+    permissions: ['meetups'],
   },
 ];
 

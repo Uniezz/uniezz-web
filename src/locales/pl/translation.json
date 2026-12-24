@@ -826,7 +826,17 @@
     "removeFaculty": "Usuń wydział",
     "universityExists": "Uczelnia o tym ID już istnieje.",
     "domainTaken": "Jedna z domen należy już do innej uczelni.",
-    "facultyInUse": "Usunięty wydział ma jeszcze przedmioty, więc nie można go usunąć."
+    "facultyInUse": "Usunięty wydział ma jeszcze przedmioty, więc nie można go usunąć.",
+    "targetMeetup": "Plan",
+    "actionRemoveCourseComment": "Komentarz do kursu usunięty",
+    "actionRemoveProfessorReview": "Opinia o wykładowcy usunięta",
+    "actionRemoveMessage": "Wiadomość usunięta",
+    "actionRemoveDormReview": "Opinia o akademiku usunięta",
+    "actionRemoveMeetup": "Plan usunięty",
+    "actionResetUsername": "Nazwa użytkownika zresetowana",
+    "resetUsername": "Zresetuj nazwę użytkownika",
+    "resetUsernameDescription": "Nazwa zniknie, a student będzie musiał wybrać inną.",
+    "usernameReset": "Nazwa użytkownika zresetowana."
   },
   "onboarding": {
     "details": {
@@ -954,7 +964,10 @@
     "campaignTest": "Wysyłanie testu…",
     "campaignUnschedule": "Anulowanie wysyłki…",
     "coinRateSave": "Zapisywanie kwoty…",
-    "shopItemSave": "Zapisywanie rzeczy…"
+    "shopItemSave": "Zapisywanie rzeczy…",
+    "meetupCreate": "Dodawanie planu…",
+    "meetupCancel": "Odwoływanie planu…",
+    "usernameReset": "Resetowanie nazwy…"
   },
   "report": {
     "candidate": "Zgłoś profil",
@@ -1249,7 +1262,8 @@
     "roleInUse": "Ktoś nadal ma tę rolę. Najpierw odbierz ją wszystkim.",
     "roleBuiltIn": "Wbudowanych ról nie można usunąć, a roli administratora nie można zmienić.",
     "roleNameTaken": "Rola o tej nazwie już istnieje.",
-    "permissionCampaigns": "Kampanie push i e-mail"
+    "permissionCampaigns": "Kampanie push i e-mail",
+    "permissionMeetups": "Oficjalne plany"
   },
   "campaigns": {
     "addImage": "Dodaj obrazek",
@@ -1337,5 +1351,29 @@
     "failed": "Nie udało się. Otwórz link z e-maila jeszcze raz albo wyłącz nowości w ustawieniach aplikacji.",
     "submit": "Wypisz mnie",
     "title": "Wypisz się"
+  },
+  "meetups": {
+    "adultsOnly": "Plany są od 18 lat. Dodaj datę urodzenia w profilu w aplikacji.",
+    "cancel": "Odwołaj plan",
+    "cancelDescription": "Plan zniknie z mapy, a wszyscy uczestnicy dostaną powiadomienie.",
+    "canceled": "Plan odwołany.",
+    "capacity": "Miejsca",
+    "capacityHint": "2–20, jedno z nich jest twoje.",
+    "create": "Dodaj plan",
+    "created": "Plan jest na mapie.",
+    "duration": "Czas trwania (minuty)",
+    "empty": "Nie ma nadchodzących oficjalnych planów.",
+    "formDescription": "Wszyscy widzą dokładne miejsce i dołączają bez pytania. Push nie jest wysyłany.",
+    "goal": "Cel",
+    "going": "Idzie {{total}} z {{capacity}}",
+    "new": "Nowy oficjalny plan",
+    "place": "Miejsce słownie",
+    "placeHint": "Nazwa i adres.",
+    "point": "Miejsce na mapie",
+    "pointError": "Przesuń mapę na właściwe miejsce.",
+    "pointHint": "Przesuń mapę pod pinezką albo kliknij miejsce.",
+    "startsAt": "Początek",
+    "startsAtError": "Wybierz termin w ciągu najbliższych 92 dni.",
+    "title": "Oficjalne plany"
   }
 }

@@ -812,7 +812,17 @@
     "removeFaculty": "Fakultät entfernen",
     "universityExists": "Eine Hochschule mit dieser ID gibt es schon.",
     "domainTaken": "Eine der Domains gehört schon zu einer anderen Hochschule.",
-    "facultyInUse": "Eine entfernte Fakultät hat noch Kurse und kann daher nicht entfernt werden."
+    "facultyInUse": "Eine entfernte Fakultät hat noch Kurse und kann daher nicht entfernt werden.",
+    "targetMeetup": "Plan",
+    "actionRemoveCourseComment": "Kurskommentar entfernt",
+    "actionRemoveProfessorReview": "Dozentenbewertung entfernt",
+    "actionRemoveMessage": "Nachricht entfernt",
+    "actionRemoveDormReview": "Wohnheimbewertung entfernt",
+    "actionRemoveMeetup": "Plan entfernt",
+    "actionResetUsername": "Benutzername zurückgesetzt",
+    "resetUsername": "Benutzernamen zurücksetzen",
+    "resetUsernameDescription": "Der Benutzername wird gelöscht und die Person muss einen anderen wählen.",
+    "usernameReset": "Benutzername zurückgesetzt."
   },
   "onboarding": {
     "details": {
@@ -940,7 +950,10 @@
     "campaignTest": "Test wird gesendet…",
     "campaignUnschedule": "Versand wird abgebrochen…",
     "coinRateSave": "Betrag wird gespeichert…",
-    "shopItemSave": "Artikel wird gespeichert…"
+    "shopItemSave": "Artikel wird gespeichert…",
+    "meetupCreate": "Plan wird hinzugefügt…",
+    "meetupCancel": "Plan wird abgesagt…",
+    "usernameReset": "Benutzername wird zurückgesetzt…"
   },
   "report": {
     "candidate": "Profil melden",
@@ -1233,7 +1246,8 @@
     "roleInUse": "Jemand hat diese Rolle noch. Entziehe sie zuerst allen.",
     "roleBuiltIn": "Eingebaute Rollen können nicht gelöscht und die Admin-Rolle nicht geändert werden.",
     "roleNameTaken": "Eine Rolle mit diesem Namen gibt es schon.",
-    "permissionCampaigns": "Push- und E-Mail-Kampagnen"
+    "permissionCampaigns": "Push- und E-Mail-Kampagnen",
+    "permissionMeetups": "Offizielle Pläne"
   },
   "campaigns": {
     "addImage": "Bild hinzufügen",
@@ -1321,5 +1335,29 @@
     "failed": "Das hat nicht geklappt. Öffne den Link aus der E-Mail noch einmal oder schalte die Neuigkeiten in den App-Einstellungen aus.",
     "submit": "Abmelden",
     "title": "Abmelden"
+  },
+  "meetups": {
+    "adultsOnly": "Pläne sind ab 18. Trag dein Geburtsdatum im Profil in der App ein.",
+    "cancel": "Plan absagen",
+    "cancelDescription": "Der Plan verschwindet von der Karte und alle Teilnehmenden werden benachrichtigt.",
+    "canceled": "Plan abgesagt.",
+    "capacity": "Plätze",
+    "capacityHint": "2–20, einer davon ist deiner.",
+    "create": "Plan hinzufügen",
+    "created": "Der Plan ist auf der Karte.",
+    "duration": "Dauer (Minuten)",
+    "empty": "Keine anstehenden offiziellen Pläne.",
+    "formDescription": "Alle sehen den genauen Ort und machen ohne Anfrage mit. Es wird kein Push gesendet.",
+    "goal": "Wofür",
+    "going": "{{total}} von {{capacity}} dabei",
+    "new": "Neuer offizieller Plan",
+    "place": "Ort in Worten",
+    "placeHint": "Name und Adresse.",
+    "point": "Ort auf der Karte",
+    "pointError": "Bewege die Karte zum Ort.",
+    "pointHint": "Bewege die Karte unter der Nadel oder klicke auf einen Ort.",
+    "startsAt": "Beginn",
+    "startsAtError": "Wähle einen Zeitpunkt in den nächsten 92 Tagen.",
+    "title": "Offizielle Pläne"
   }
 }

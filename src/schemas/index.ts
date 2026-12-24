@@ -13,3 +13,4 @@ export * from './housing';
 export * from './universities';
 export * from './campaigns';
 export * from './shopItems';
+export * from './meetups';

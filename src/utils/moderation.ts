@@ -34,6 +34,8 @@ const errorCodeLabels = {
   email_disabled: 'campaigns.emailDisabled',
   campaign_not_draft: 'campaigns.notDraft',
   campaign_sent: 'campaigns.alreadySent',
+  adults_only: 'meetups.adultsOnly',
+  content_not_allowed: 'apiState.contentNotAllowed',
 } as const;
 
 export function moderationErrorMessage(error: unknown, action: string, t: TFunction) {
@@ -88,6 +90,7 @@ const reportTargetLabels = {
   professor_review: 'moderation.targetProfessorReview',
   dorm_review: 'moderation.targetDormReview',
   group: 'moderation.targetGroup',
+  meetup: 'moderation.targetMeetup',
 } as const;
 
 // The report targets the moderation API can remove; users are banned instead.
@@ -100,6 +103,7 @@ const removableTargets: readonly string[] = [
   'professor_review',
   'message',
   'dorm_review',
+  'meetup',
 ] satisfies readonly RemovableTarget[];
 
 export function isRemovableTarget(type: string): type is RemovableTarget {
@@ -125,7 +129,12 @@ function snapshotText(value: unknown) {
  * the target, and ids such as postId or universityId are left out.
  */
 export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
-  const name = [snapshotText(snapshot.firstName), snapshotText(snapshot.lastName)]
+  const username = snapshotText(snapshot.username);
+  const name = [
+    snapshotText(snapshot.firstName),
+    snapshotText(snapshot.lastName),
+    username && `@${username}`,
+  ]
     .filter(Boolean)
     .join(' ');
   const body = [
@@ -137,6 +146,7 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     snapshot.intent,
     snapshot.bio,
     snapshot.songUrl,
+    snapshot.place,
   ]
     .map(snapshotText)
     .filter(Boolean)
@@ -145,7 +155,12 @@ export function snapshotPreview(snapshot: QueuedReport['snapshot']) {
     ? snapshot.interests.map(snapshotText).filter((tag) => tag !== undefined)
     : [];
   return {
-    heading: snapshotText(snapshot.title) ?? snapshotText(snapshot.name) ?? (name || undefined),
+    heading:
+      snapshotText(snapshot.title) ??
+      snapshotText(snapshot.name) ??
+      // a meetup's
+      snapshotText(snapshot.goal) ??
+      (name || undefined),
     body: body || undefined,
     tags,
     // a chat message keeps only how many photos it had, not the photos
@@ -170,6 +185,12 @@ const moderationActionLabels = {
   remove_comment: 'moderation.actionRemoveComment',
   remove_file: 'moderation.actionRemoveFile',
   remove_course: 'moderation.actionRemoveCourse',
+  remove_course_comment: 'moderation.actionRemoveCourseComment',
+  remove_professor_review: 'moderation.actionRemoveProfessorReview',
+  remove_message: 'moderation.actionRemoveMessage',
+  remove_dorm_review: 'moderation.actionRemoveDormReview',
+  remove_meetup: 'moderation.actionRemoveMeetup',
+  reset_username: 'moderation.actionResetUsername',
   ban: 'moderation.actionBan',
   unban: 'moderation.actionUnban',
   grant_moderator: 'moderation.actionGrantModerator',

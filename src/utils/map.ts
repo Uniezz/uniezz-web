@@ -113,3 +113,6 @@ export function groupCampuses(universities: University[]) {
   }
   return [...byLocation.values()];
 }
+
+/** West, south, east and north edges of Poland. */
+export const POLAND_BOUNDS: [number, number, number, number] = [14, 48.9, 24.3, 55];

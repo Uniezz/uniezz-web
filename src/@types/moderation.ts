@@ -70,6 +70,8 @@ export type ModerationStudentProps = { userId: string };
 
 export type RevokeVerificationButtonProps = { userId: string };
 
+export type ResetUsernameButtonProps = { userId: string; username: string };
+
 export type ReviewQueue = 'reports' | 'verifications' | 'images' | 'dormPhotos' | 'faq';
 
 export type QueuedVerification = components['schemas']['QueuedVerification'];
@@ -92,7 +94,8 @@ export type RemovableTarget =
   | 'course_comment'
   | 'professor_review'
   | 'message'
-  | 'dorm_review';
+  | 'dorm_review'
+  | 'meetup';
 export type RemoveContentInput = { type: RemovableTarget; id: string } & ModerationDecision;
 export type BanUserInput = { id: string } & ModerationDecision;
 

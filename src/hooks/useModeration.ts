@@ -16,7 +16,9 @@ import {
   removeChatMessage,
   removeFile,
   removeImage,
+  removeMeetup,
   removePost,
+  resetUsername,
   revokeVerification,
   unbanUser,
   updateReport,
@@ -135,6 +137,7 @@ export function useRemoveContent() {
         professor_review: removeProfessorReview,
         message: removeChatMessage,
         dorm_review: removeDormReview,
+        meetup: removeMeetup,
       } satisfies Record<RemovableTarget, typeof removePost>;
       return remove[type](id, decision);
     },
@@ -144,6 +147,7 @@ export function useRemoveContent() {
       void queryClient.invalidateQueries({ queryKey: ['feed'] });
       void queryClient.invalidateQueries({ queryKey: ['study'] });
       void queryClient.invalidateQueries({ queryKey: ['housing'] });
+      void queryClient.invalidateQueries({ queryKey: ['meetups'] });
     },
   });
 }
@@ -169,6 +173,22 @@ export function useUnbanUser() {
     mutationFn: unbanUser,
     onSuccess: (_, userId) => {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'ban', userId] });
+      void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
+    },
+  });
+}
+
+// The student picks a new username in the app.
+export function useResetUsername() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: {
+      analyticsAction: 'username_reset',
+      progress: () => i18n.t('progress.usernameReset'),
+    },
+    mutationFn: resetUsername,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['profiles'] });
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });

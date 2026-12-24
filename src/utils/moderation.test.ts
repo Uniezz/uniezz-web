@@ -21,6 +21,7 @@ test('report labels map known codes and fall back for unknown targets', () => {
   assert.equal(isRemovableTarget('professor_review'), true);
   assert.equal(isRemovableTarget('message'), true);
   assert.equal(isRemovableTarget('dorm_review'), true);
+  assert.equal(isRemovableTarget('meetup'), true);
   assert.equal(moderationGroundLabel('csae'), 'moderation.groundCsae');
   assert.equal(moderationGroundLabel('toString'), null);
   assert.equal(moderationGroundLabel(null), null);
@@ -50,6 +51,11 @@ test('snapshot preview shows the content and leaves out ids', () => {
     }),
     { heading: 'Ewa', body: 'bio', tags: ['Music'], photos: 0 },
   );
+  assert.deepEqual(
+    snapshotPreview({ goal: 'Kawa', place: 'Costa', startsAt: '2026-12-30T10:00:00Z' }),
+    { heading: 'Kawa', body: 'Costa', tags: [], photos: 0 },
+  );
+  assert.equal(snapshotPreview({ firstName: 'Ewa', username: 'ewa1' }).heading, 'Ewa @ewa1');
   assert.deepEqual(snapshotPreview({}), {
     heading: undefined,
     body: undefined,

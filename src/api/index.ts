@@ -19,3 +19,4 @@ export * from './roles';
 export * from './notifications';
 export * from './housing';
 export * from './campaigns';
+export * from './meetups';

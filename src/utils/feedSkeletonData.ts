@@ -14,7 +14,7 @@ export const samplePost: FeedPost = {
     avatarUrl: null,
     roles: null,
     roleName: null,
-    style: { nameHue: null, badge: null, frame: null },
+    style: { nameHue: null, messageHue: null, badge: null, frame: null },
     universityId: 'umcs',
   },
   mediaUrls: ['/app/avatar.png'],
