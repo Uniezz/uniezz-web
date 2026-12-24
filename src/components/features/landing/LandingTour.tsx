@@ -9,7 +9,7 @@ export const TOUR_CHAPTERS = [
   {
     id: 'people',
     label: 'connections.title',
-    screens: ['/landing/screens/profile.webp', '/landing/screens/profile-more.webp'],
+    screens: ['/landing/screens/profile.webp', '/landing/screens/plan.webp'],
   },
   {
     id: 'chat',
