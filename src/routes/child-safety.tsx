@@ -38,6 +38,7 @@ function ChildSafetyPage() {
           title: 'Ochrona w wiadomościach i funkcji Poznaj',
           bullets: [
             'Funkcje randkowe są dostępne wyłącznie dla osób pełnoletnich; osoby niepełnoletnie nie są w nich pokazywane.',
+            'Plany (spotkania na mapie w aplikacji od wersji 4.0.0) mogą tworzyć i dołączać do nich tylko osoby, które według podanej daty urodzenia mają co najmniej 18 lat.',
             'Do czasu przyjęcia prośby o wiadomość nadawca może wysłać tylko jedną wiadomość tekstową, bez linków i zdjęć.',
             'Lokalizację, ankiety i wydarzenia można wysyłać dopiero po przyjęciu prośby; lokalizacja na żywo działa najwyżej godzinę.',
             'Użytkownik może dodać do rozmowy grupowej tylko swoje połączenia lub osoby, które obserwujecie się nawzajem. Osobę obserwowaną wzajemnie można dodać tylko wtedy, gdy jej ustawienie „Kto może do mnie pisać” na to pozwala, a osoba pełnoletnia nie może w ten sposób dodać osoby niepełnoletniej.',
@@ -50,7 +51,7 @@ function ChildSafetyPage() {
         {
           title: 'Zgłoszenia i działania',
           paragraphs: [
-            'Zgłoś naruszenie w aplikacji funkcją zgłoszenia (przy wiadomości, profilu, karcie, poście lub komentarzu) albo napisz na adres kontaktu ds. bezpieczeństwa dzieci. Usuwamy takie treści, zawieszamy lub zamykamy konta i zawiadamiamy właściwe organy, gdy wymaga tego prawo.',
+            'Zgłoś naruszenie w aplikacji funkcją zgłoszenia (przy wiadomości, profilu, karcie, planie, poście lub komentarzu) albo napisz na adres kontaktu ds. bezpieczeństwa dzieci. Usuwamy takie treści, zawieszamy lub zamykamy konta i zawiadamiamy właściwe organy, gdy wymaga tego prawo.',
           ],
         },
         {
@@ -86,6 +87,7 @@ function ChildSafetyPage() {
           title: 'Safeguards in messages and Meet',
           bullets: [
             'Dating features are available only to adults; people under 18 are never shown in them.',
+            'Only people who are at least 18 by the date of birth they gave can create or join plans (meetups on the map, in the app from version 4.0.0).',
             'Until a message request is accepted, the sender can send only one text message, without links or photos.',
             'Locations, polls and events can be sent only after a request is accepted; a live location lasts at most one hour.',
             'A user can add only their connections or people they follow mutually to a group conversation. A mutual follower can be added only if their “Who can message me” setting allows it, and an adult cannot add someone under 18 this way.',
@@ -98,7 +100,7 @@ function ChildSafetyPage() {
         {
           title: 'Reports and enforcement',
           paragraphs: [
-            'Report a violation with the in-app report tool (on a message, profile, card, post or comment) or email the child safety contact. We remove the content, suspend or terminate accounts, and notify competent authorities where the law requires it.',
+            'Report a violation with the in-app report tool (on a message, profile, card, plan, post or comment) or email the child safety contact. We remove the content, suspend or terminate accounts, and notify competent authorities where the law requires it.',
           ],
         },
         {
@@ -118,7 +120,7 @@ function ChildSafetyPage() {
           : 'Public standards for uniezz that prohibit Child Sexual Abuse and Exploitation (CSAE).'
       }
       sections={sections}
-      updatedAt="2026-12-20"
+      updatedAt="2026-12-24"
     />
   );
 }
