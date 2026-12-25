@@ -1,5 +1,6 @@
 import {
   Building2,
+  ChartColumn,
   Coins,
   Flag,
   GraduationCap,
@@ -41,6 +42,12 @@ const MODERATION_NAV: NavItem[] = [
     labelKey: 'roles.title',
     leftIcon: ShieldCheck,
     permissions: ['roles'],
+  },
+  {
+    to: '/moderation/stats',
+    labelKey: 'stats.title',
+    leftIcon: ChartColumn,
+    permissions: ['audit'],
   },
   {
     to: '/moderation/log',

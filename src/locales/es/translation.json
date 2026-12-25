@@ -1367,5 +1367,19 @@
     "startsAt": "Inicio",
     "startsAtError": "Elige una hora en los próximos 92 días.",
     "title": "Planes oficiales"
+  },
+  "stats": {
+    "activity": "Quién entró",
+    "activityHint": "Últimos 14 días, app y web juntas. Pulsa un día para ver quién.",
+    "all": "Todos",
+    "calendar": "Calendario de nuevos",
+    "new": "Nuevos por día",
+    "noRating": "Aún no hay valoraciones",
+    "ratingCount": "Valoraciones: {{total}}",
+    "ratingFailed": "No se pudo cargar",
+    "ratings": "Valoraciones en las tiendas",
+    "title": "Estadísticas",
+    "total": "Total de estudiantes",
+    "verified": "Verificados"
   }
 }

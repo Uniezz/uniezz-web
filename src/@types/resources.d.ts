@@ -1261,6 +1261,20 @@ export default interface Resources {
     "sidebar": {
       "mainNavigation": "Main navigation"
     },
+    "stats": {
+      "activity": "Who was active",
+      "activityHint": "Last 14 days, app and website together. Click a day to see who.",
+      "all": "All",
+      "calendar": "New students calendar",
+      "new": "New per day",
+      "noRating": "No ratings yet",
+      "ratingCount": "Ratings: {{total}}",
+      "ratingFailed": "Could not load",
+      "ratings": "Store ratings",
+      "title": "Statistics",
+      "total": "Total students",
+      "verified": "Verified"
+    },
     "students": {
       "allStudents": "All students",
       "bio": "Bio",

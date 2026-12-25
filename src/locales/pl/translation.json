@@ -1376,5 +1376,19 @@
     "startsAt": "Początek",
     "startsAtError": "Wybierz termin w ciągu najbliższych 92 dni.",
     "title": "Oficjalne plany"
+  },
+  "stats": {
+    "activity": "Kto wchodził",
+    "activityHint": "Ostatnie 14 dni, aplikacja i strona razem. Kliknij dzień, żeby zobaczyć kto.",
+    "all": "Wszyscy",
+    "calendar": "Kalendarz nowych",
+    "new": "Nowi według dni",
+    "noRating": "Nie ma jeszcze ocen",
+    "ratingCount": "Liczba ocen: {{total}}",
+    "ratingFailed": "Nie udało się wczytać",
+    "ratings": "Oceny w sklepach",
+    "title": "Statystyki",
+    "total": "Wszyscy studenci",
+    "verified": "Zweryfikowani"
   }
 }

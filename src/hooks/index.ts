@@ -43,3 +43,4 @@ export * from './useGoBack';
 export * from './useHousing';
 export * from './useCampaigns';
 export * from './useMeetups';
+export * from './useStats';

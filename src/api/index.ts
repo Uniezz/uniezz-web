@@ -20,3 +20,4 @@ export * from './notifications';
 export * from './housing';
 export * from './campaigns';
 export * from './meetups';
+export * from './stats';

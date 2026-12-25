@@ -3551,6 +3551,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/stats/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get who used uniezz on each of the last 14 days
+         * @description Read from the request log, which is kept for 14 days; days are Europe/Warsaw. Deleted accounts are left out. Answers 502 activity_unavailable when the log cannot be read.
+         */
+        get: operations["getActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats/growth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get how many students joined each day
+         * @description Every day from the first student to today, Europe/Warsaw, without a cursor. Deleted and banned accounts are left out of past days too.
+         */
+        get: operations["getGrowth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stats/store-ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the app's ratings in the stores
+         * @description The public rating in Poland, one item per store. A store that cannot be read right now is left out.
+         */
+        get: operations["listStoreRatings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/study/comments/{id}": {
         parameters: {
             query?: never;
@@ -3925,6 +3985,15 @@ export interface components {
             /** @description Present when this like created the match */
             connection?: components["schemas"]["Connection"];
             matched: boolean;
+        };
+        ActivityDay: {
+            /**
+             * Format: date
+             * @example 2026-12-24
+             */
+            date: string;
+            /** @description Students who used the app or the website that day, in no order */
+            studentIds: string[] | null;
         };
         Actor: {
             /** @description Null when the student has no avatar */
@@ -5268,6 +5337,12 @@ export interface components {
              */
             longitude: number;
         };
+        GetActivityOutputBody: {
+            /** @description Oldest first; a day without anyone is left out */
+            items: components["schemas"]["ActivityDay"][] | null;
+            /** @description Everyone named in the days, once, in no order */
+            students: components["schemas"]["ProfileSummary"][] | null;
+        };
         GetChatPollVotersOutputBody: {
             /** @description One entry per option, in the poll's order */
             options: components["schemas"]["PollOptionVoters"][] | null;
@@ -5283,6 +5358,9 @@ export interface components {
              * @description Conversations with at least one unread message
              */
             unreadConversations: number;
+        };
+        GetGrowthOutputBody: {
+            items: components["schemas"]["GrowthDay"][] | null;
         };
         GiftShopItemInputBody: {
             /**
@@ -5326,6 +5404,25 @@ export interface components {
              * @example Informatyka rok 2
              */
             name: string;
+        };
+        GrowthDay: {
+            /**
+             * Format: date
+             * @example 2026-12-24
+             */
+            date: string;
+            /**
+             * Format: int64
+             * @description Students who finished onboarding that day
+             * @example 29
+             */
+            joined: number;
+            /**
+             * Format: int64
+             * @description Onboarded students who became verified that day; one verified before onboarding counts on the day of onboarding
+             * @example 21
+             */
+            verified: number;
         };
         Image: {
             /** Format: date-time */
@@ -5643,6 +5740,9 @@ export interface components {
         };
         ListSimilarCoursesOutputBody: {
             items: components["schemas"]["Course"][] | null;
+        };
+        ListStoreRatingsOutputBody: {
+            items: components["schemas"]["StoreRating"][] | null;
         };
         ListUnreviewedImagesOutputBody: {
             items: components["schemas"]["Image"][] | null;
@@ -7148,6 +7248,22 @@ export interface components {
         StartMyUsosVerificationOutputBody: {
             /** @description USOS page to open in a browser */
             authorizeUrl: string;
+        };
+        StoreRating: {
+            /**
+             * Format: double
+             * @description Null while the store shows no rating
+             * @example 4.8
+             */
+            average: number | null;
+            /**
+             * Format: int64
+             * @description How many people rated the app; 0 while the store shows no rating
+             * @example 12
+             */
+            count: number;
+            /** @enum {string} */
+            store: "app_store" | "google_play";
         };
         Student: {
             avatarUrl: string | null;
@@ -23186,6 +23302,156 @@ export interface operations {
             };
             /** @description Unprocessable Entity */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getActivity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetActivityOutputBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    getGrowth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetGrowthOutputBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    listStoreRatings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListStoreRatingsOutputBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

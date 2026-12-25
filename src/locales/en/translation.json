@@ -1360,5 +1360,19 @@
     "startsAt": "Starts",
     "startsAtError": "Choose a time in the next 92 days.",
     "title": "Official plans"
+  },
+  "stats": {
+    "activity": "Who was active",
+    "activityHint": "Last 14 days, app and website together. Click a day to see who.",
+    "all": "All",
+    "calendar": "New students calendar",
+    "new": "New per day",
+    "noRating": "No ratings yet",
+    "ratingCount": "Ratings: {{total}}",
+    "ratingFailed": "Could not load",
+    "ratings": "Store ratings",
+    "title": "Statistics",
+    "total": "Total students",
+    "verified": "Verified"
   }
 }

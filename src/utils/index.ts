@@ -42,3 +42,4 @@ export * from './reports';
 export * from './landing';
 export * from './faq';
 export * from './profile';
+export * from './stats';

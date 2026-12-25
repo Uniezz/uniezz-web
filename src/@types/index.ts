@@ -15,3 +15,4 @@ export * from './housing';
 export * from './roles';
 export * from './campaigns';
 export * from './meetups';
+export * from './stats';

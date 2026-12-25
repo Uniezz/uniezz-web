@@ -1360,5 +1360,19 @@
     "startsAt": "Beginn",
     "startsAtError": "Wähle einen Zeitpunkt in den nächsten 92 Tagen.",
     "title": "Offizielle Pläne"
+  },
+  "stats": {
+    "activity": "Wer aktiv war",
+    "activityHint": "Letzte 14 Tage, App und Website zusammen. Klicke auf einen Tag, um zu sehen, wer.",
+    "all": "Alle",
+    "calendar": "Kalender der Neuen",
+    "new": "Neue pro Tag",
+    "noRating": "Noch keine Bewertungen",
+    "ratingCount": "Bewertungen: {{total}}",
+    "ratingFailed": "Konnte nicht geladen werden",
+    "ratings": "Bewertungen in den Stores",
+    "title": "Statistik",
+    "total": "Studierende gesamt",
+    "verified": "Verifiziert"
   }
 }
