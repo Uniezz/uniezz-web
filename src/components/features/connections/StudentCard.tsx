@@ -1,3 +1,4 @@
+import { BadgeCheck } from 'lucide-react';
 import { Link, useLocation } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { StudentCardProps } from '@/@types';
@@ -22,8 +23,15 @@ export function StudentCard({ student, search, university, action }: StudentCard
         className="shrink-0"
       />
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-body font-medium text-white">
+        <h3 className="flex items-center gap-1 text-body font-medium text-white">
           <UIStaffName staff={student}>{authorName(student) || t('apiState.student')}</UIStaffName>
+          {student.verified && (
+            <BadgeCheck
+              role="img"
+              aria-label={t('students.verified')}
+              className="size-4 shrink-0 text-sky"
+            />
+          )}
         </h3>
         <p className="truncate text-detail text-secondary">
           {university ?? student.universityId.toUpperCase()}

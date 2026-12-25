@@ -899,7 +899,7 @@ export interface paths {
         put?: never;
         /**
          * Tell the other members that the caller is typing in a conversation
-         * @description Send it about every 5 seconds while typing; other members receive a typing event and should hide the indicator 6 seconds after the last one. Nothing is stored; repeats within 3 seconds and message requests not yet accepted are ignored.
+         * @description Send it about every 5 seconds while typing; other members receive a typing event with the student and should hide the indicator 6 seconds after the last one. Nothing is stored; repeats within 3 seconds and message requests not yet accepted are ignored.
          */
         post: operations["sendChatTyping"];
         delete?: never;
@@ -1403,7 +1403,7 @@ export interface paths {
         head?: never;
         /**
          * Set what Connections may show about the logged-in student
-         * @description A missing field keeps its current value. Birth date is used only to compute age; saving it for the first time pays 10 Uniezz coins.
+         * @description A missing field keeps its current value. Birth date is used only to compute age; saving it for the first time pays 10 Uniezz coins. Students who have not verified their student status may call it too.
          */
         patch: operations["updateMyConnectionPreferences"];
         trace?: never;
@@ -2453,7 +2453,7 @@ export interface paths {
         post?: never;
         /**
          * Remove any student's meetup from the map
-         * @description Deletes the meetup and marks its pending reports reviewed; its chat stays. Removing a meetup that is already gone succeeds. Moderators and admins only.
+         * @description Deletes the meetup, tells the students who take part or ask to that it is canceled, and marks its pending reports reviewed; its chat stays. Removing a meetup that is already gone succeeds. Moderators and admins only.
          */
         delete: operations["removeMeetup"];
         options?: never;
@@ -2623,7 +2623,7 @@ export interface paths {
         get: operations["getBan"];
         /**
          * Ban a student
-         * @description Ends every session of the student at once, refuses new sign-ins with 403 banned, and marks pending reports about the student reviewed. Banning again changes nothing. Moderators and admins cannot be banned: an admin revokes the role first.
+         * @description Ends every session of the student at once, refuses new sign-ins with 403 banned, cancels the student's meetups that are not over, and marks pending reports about the student reviewed. Banning again changes nothing. Moderators and admins cannot be banned: an admin revokes the role first.
          */
         put: operations["banUser"];
         post?: never;
@@ -2975,7 +2975,7 @@ export interface paths {
         };
         /**
          * List students
-         * @description Newest accounts first, paginated by cursor. Students who have not finished onboarding are left out; names are optional. Gender is included (null until set) and has no privacy toggle.
+         * @description Newest accounts first, paginated by cursor. Students who have not finished onboarding are left out, and so are unverified ones, except for staff with the verifications permission; names are optional. Gender is included (null until set) and has no privacy toggle.
          */
         get: operations["listProfiles"];
         put?: never;
@@ -5880,7 +5880,7 @@ export interface components {
         MeetupRequest: {
             /**
              * Format: int64
-             * @description Places in total, the author's included
+             * @description Places in total, the author's included; at most 20 unless the meetup is official
              * @example 6
              */
             capacity: number;
@@ -6532,6 +6532,8 @@ export interface components {
             universityId: string;
             /** @description Null until set; shown when the student has no first or last name */
             username: string | null;
+            /** @description Whether the student has verified their student status */
+            verified: boolean;
         };
         Programme: {
             /**
@@ -6639,6 +6641,8 @@ export interface components {
             universityId: string;
             /** @description Null until set; shown when the student has no first or last name */
             username: string | null;
+            /** @description Whether the student has verified their student status */
+            verified: boolean;
         };
         PublicProgramme: {
             /** @description Null when the student hides it */
@@ -13810,15 +13814,6 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorBody"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
                 headers: {
                     [name: string]: unknown;
                 };

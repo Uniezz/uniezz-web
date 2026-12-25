@@ -218,6 +218,7 @@ export function useDecideVerification() {
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'verifications'] });
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
+      void queryClient.invalidateQueries({ queryKey: ['profiles', 'search'] });
     },
   });
 }
@@ -233,6 +234,7 @@ export function useRevokeVerification() {
     mutationFn: revokeVerification,
     onSuccess: (_, userId) => {
       void queryClient.invalidateQueries({ queryKey: ['profiles', userId] });
+      void queryClient.invalidateQueries({ queryKey: ['profiles', 'search'] });
       void queryClient.invalidateQueries({ queryKey: ['moderation', 'actions'] });
     },
   });

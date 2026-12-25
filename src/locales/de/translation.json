@@ -1062,6 +1062,7 @@
     "mainNavigation": "Hauptnavigation"
   },
   "students": {
+    "verified": "Verifiziert",
     "allStudents": "Alle Studenten",
     "bio": "Bio",
     "bioError": "Die Biografie darf höchstens 500 Zeichen lang sein.",

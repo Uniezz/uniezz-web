@@ -1062,6 +1062,7 @@
     "mainNavigation": "Main navigation"
   },
   "students": {
+    "verified": "Verified student",
     "allStudents": "All students",
     "bio": "Bio",
     "bioError": "Bio must be 500 characters or fewer.",

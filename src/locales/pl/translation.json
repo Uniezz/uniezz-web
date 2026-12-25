@@ -1076,6 +1076,7 @@
     "mainNavigation": "Nawigacja główna"
   },
   "students": {
+    "verified": "Zweryfikowany student",
     "allStudents": "Wszyscy studenci",
     "bio": "O mnie",
     "bioError": "Opis może mieć maksymalnie 500 znaków.",

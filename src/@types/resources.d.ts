@@ -1301,7 +1301,8 @@ export default interface Resources {
       "songError": "Use an http or https link, up to 500 characters.",
       "songHint": "Link to the song that represents you — Spotify, YouTube, anywhere",
       "songPlaceholder": "https://open.spotify.com/track/…",
-      "tryAnotherName": "Try a different name."
+      "tryAnotherName": "Try a different name.",
+      "verified": "Verified student"
     },
     "study": {
       "addCourse": "Add course",
