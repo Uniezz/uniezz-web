@@ -1346,6 +1346,7 @@
   },
   "meetups": {
     "adultsOnly": "Los planes son para mayores de 18. Añade tu fecha de nacimiento al perfil en la app.",
+    "all": "Todos",
     "cancel": "Cancelar plan",
     "cancelDescription": "El plan desaparece del mapa y se avisa a todos los participantes.",
     "canceled": "Plan cancelado.",
@@ -1354,19 +1355,22 @@
     "create": "Añadir plan",
     "created": "El plan ya está en el mapa.",
     "duration": "Duración (minutos)",
-    "empty": "No hay próximos planes oficiales.",
+    "empty": "No hay próximos planes.",
     "formDescription": "Todos ven el lugar exacto y se unen sin pedirlo. No se envía ningún push.",
     "goal": "Para qué",
     "going": "Van {{total}} de {{capacity}}",
     "new": "Nuevo plan oficial",
+    "official": "Oficiales",
     "place": "Lugar en palabras",
+    "placeApprox": "Lugar aproximado, hasta 300 m",
     "placeHint": "Nombre y dirección.",
     "point": "Lugar en el mapa",
     "pointError": "Mueve el mapa hasta el lugar.",
     "pointHint": "Mueve el mapa bajo el marcador o haz clic en un lugar.",
     "startsAt": "Inicio",
     "startsAtError": "Elige una hora en los próximos 92 días.",
-    "title": "Planes oficiales"
+    "students": "De estudiantes",
+    "title": "Planes"
   },
   "stats": {
     "activity": "Quién entró",

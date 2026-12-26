@@ -695,6 +695,7 @@ export default interface Resources {
     },
     "meetups": {
       "adultsOnly": "Plans are 18+. Add your birth date to your profile in the app.",
+      "all": "All",
       "cancel": "Cancel plan",
       "cancelDescription": "The plan leaves the map and everyone going is notified.",
       "canceled": "Plan canceled.",
@@ -703,19 +704,22 @@ export default interface Resources {
       "create": "Add plan",
       "created": "The plan is on the map.",
       "duration": "Duration (minutes)",
-      "empty": "No upcoming official plans.",
+      "empty": "No upcoming plans.",
       "formDescription": "Everyone sees the exact place and joins without asking. No push is sent.",
       "goal": "What for",
       "going": "{{total}} of {{capacity}} going",
       "new": "New official plan",
+      "official": "Official",
       "place": "Place in words",
+      "placeApprox": "Approximate place, within 300 m",
       "placeHint": "Name and address.",
       "point": "Place on the map",
       "pointError": "Move the map to the place.",
       "pointHint": "Move the map under the pin or click a place.",
       "startsAt": "Starts",
       "startsAtError": "Choose a time in the next 92 days.",
-      "title": "Official plans"
+      "students": "Students’",
+      "title": "Plans"
     },
     "moderation": {
       "actionApproveVerification": "Verification approved",

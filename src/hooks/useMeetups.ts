@@ -1,14 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { cancelMeetup, createOfficialMeetup, getOfficialMeetups } from '@/api';
+import { cancelMeetup, createOfficialMeetup, getMeetup, getMeetups } from '@/api';
 import i18n from '@/i18n';
 
-export function useOfficialMeetups() {
+export function useMeetups() {
   return useQuery({
-    queryKey: ['meetups', 'official'],
-    queryFn: getOfficialMeetups,
+    queryKey: ['meetups', 'list'],
+    queryFn: getMeetups,
     // Students join by themselves, so the counts move.
     staleTime: 30_000,
   });
+}
+
+export function useMeetup(id: string) {
+  return useQuery({ queryKey: ['meetups', 'detail', id], queryFn: () => getMeetup(id) });
 }
 
 export function useCreateOfficialMeetup() {

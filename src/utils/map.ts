@@ -1,10 +1,11 @@
 import {
   type CircleLayerSpecification,
   type LineLayerSpecification,
+  type MapProps,
   type SymbolLayerSpecification,
 } from '@vis.gl/react-maplibre';
 import type { MapLibreMap } from 'maplibre-gl';
-import { type Campus } from '@/@types';
+import type { Campus, MeetupPoint } from '@/@types';
 import type { University } from '@/@types/auth';
 
 export const SOURCE_ID = 'campus-locations';
@@ -112,6 +113,25 @@ export function groupCampuses(universities: University[]) {
     }
   }
   return [...byLocation.values()];
+}
+
+// The centre of Lublin, as in the app.
+export const MEETUP_MAP_START = { latitude: 51.2465, longitude: 22.5684, zoom: 12 };
+
+/** A view that holds every plan, or Lublin without any. */
+export function meetupMapView(points: MeetupPoint[]): MapProps['initialViewState'] {
+  if (points.length === 0) return MEETUP_MAP_START;
+  const latitudes = points.map(({ latitude }) => latitude);
+  const longitudes = points.map(({ longitude }) => longitude);
+  return {
+    bounds: [
+      Math.min(...longitudes),
+      Math.min(...latitudes),
+      Math.max(...longitudes),
+      Math.max(...latitudes),
+    ],
+    fitBoundsOptions: { padding: 80, maxZoom: 13 },
+  };
 }
 
 /** West, south, east and north edges of Poland. */

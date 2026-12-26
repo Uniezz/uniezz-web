@@ -1355,6 +1355,7 @@
   },
   "meetups": {
     "adultsOnly": "Plany są od 18 lat. Dodaj datę urodzenia w profilu w aplikacji.",
+    "all": "Wszystkie",
     "cancel": "Odwołaj plan",
     "cancelDescription": "Plan zniknie z mapy, a wszyscy uczestnicy dostaną powiadomienie.",
     "canceled": "Plan odwołany.",
@@ -1363,19 +1364,22 @@
     "create": "Dodaj plan",
     "created": "Plan jest na mapie.",
     "duration": "Czas trwania (minuty)",
-    "empty": "Nie ma nadchodzących oficjalnych planów.",
+    "empty": "Nie ma nadchodzących planów.",
     "formDescription": "Wszyscy widzą dokładne miejsce i dołączają bez pytania. Push nie jest wysyłany.",
     "goal": "Cel",
     "going": "Idzie {{total}} z {{capacity}}",
     "new": "Nowy oficjalny plan",
+    "official": "Oficjalne",
     "place": "Miejsce słownie",
+    "placeApprox": "Przybliżone miejsce, do 300 m",
     "placeHint": "Nazwa i adres.",
     "point": "Miejsce na mapie",
     "pointError": "Przesuń mapę na właściwe miejsce.",
     "pointHint": "Przesuń mapę pod pinezką albo kliknij miejsce.",
     "startsAt": "Początek",
     "startsAtError": "Wybierz termin w ciągu najbliższych 92 dni.",
-    "title": "Oficjalne plany"
+    "students": "Studentów",
+    "title": "Plany"
   },
   "stats": {
     "activity": "Kto wchodził",
